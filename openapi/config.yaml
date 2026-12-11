@@ -1,0 +1,9 @@
+# Options du générateur dart-dio (voir `openapi-generator-cli config-help -g dart-dio`).
+pubName: yougc_api
+pubVersion: 0.1.0
+pubDescription: Client Dio généré depuis docs/openapi.json (ne pas modifier à la main).
+serializationLibrary: json_serializable
+# Une valeur d'enum inconnue (backend plus récent) devient `unknownDefaultOpenApi`
+# au lieu de lever une exception.
+enumUnknownDefaultCase: true
+nullSafe: true

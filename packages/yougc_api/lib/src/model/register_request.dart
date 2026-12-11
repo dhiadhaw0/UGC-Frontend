@@ -1,0 +1,204 @@
+//
+// AUTO-GENERATED FILE, DO NOT MODIFY!
+//
+
+// ignore_for_file: unused_element
+import 'package:yougc_api/src/model/creative_role.dart';
+import 'package:yougc_api/src/model/user_type.dart';
+import 'package:json_annotation/json_annotation.dart';
+
+part 'register_request.g.dart';
+
+
+@JsonSerializable(
+  checked: true,
+  createToJson: true,
+  disallowUnrecognizedKeys: false,
+  explicitToJson: true,
+)
+class RegisterRequest {
+  /// Returns a new [RegisterRequest] instance.
+  RegisterRequest({
+
+    required  this.email,
+
+    required  this.password,
+
+    required  this.userType,
+
+     this.firstName,
+
+     this.lastName,
+
+     this.phone,
+
+     this.companyName,
+
+     this.displayName,
+
+     this.primaryRole,
+
+     this.locale,
+  });
+
+  @JsonKey(
+    
+    name: r'email',
+    required: true,
+    includeIfNull: false,
+  )
+
+
+  final String email;
+
+
+
+  @JsonKey(
+    
+    name: r'password',
+    required: true,
+    includeIfNull: false,
+  )
+
+
+  final String password;
+
+
+
+  @JsonKey(
+    
+    name: r'userType',
+    required: true,
+    includeIfNull: false,
+  unknownEnumValue: UserType.unknownDefaultOpenApi,
+  )
+
+
+  final UserType userType;
+
+
+
+  @JsonKey(
+    
+    name: r'firstName',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? firstName;
+
+
+
+  @JsonKey(
+    
+    name: r'lastName',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? lastName;
+
+
+
+  @JsonKey(
+    
+    name: r'phone',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? phone;
+
+
+
+  @JsonKey(
+    
+    name: r'companyName',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? companyName;
+
+
+
+  @JsonKey(
+    
+    name: r'displayName',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? displayName;
+
+
+
+  @JsonKey(
+    
+    name: r'primaryRole',
+    required: false,
+    includeIfNull: false,
+  unknownEnumValue: CreativeRole.unknownDefaultOpenApi,
+  )
+
+
+  final CreativeRole? primaryRole;
+
+
+
+  @JsonKey(
+    
+    name: r'locale',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? locale;
+
+
+
+
+
+    @override
+    bool operator ==(Object other) => identical(this, other) || other is RegisterRequest &&
+      other.email == email &&
+      other.password == password &&
+      other.userType == userType &&
+      other.firstName == firstName &&
+      other.lastName == lastName &&
+      other.phone == phone &&
+      other.companyName == companyName &&
+      other.displayName == displayName &&
+      other.primaryRole == primaryRole &&
+      other.locale == locale;
+
+    @override
+    int get hashCode =>
+        email.hashCode +
+        password.hashCode +
+        userType.hashCode +
+        firstName.hashCode +
+        lastName.hashCode +
+        phone.hashCode +
+        companyName.hashCode +
+        displayName.hashCode +
+        primaryRole.hashCode +
+        locale.hashCode;
+
+  factory RegisterRequest.fromJson(Map<String, dynamic> json) => _$RegisterRequestFromJson(json);
+
+  Map<String, dynamic> toJson() => _$RegisterRequestToJson(this);
+
+  @override
+  String toString() {
+    return toJson().toString();
+  }
+
+}
+

@@ -1,0 +1,2355 @@
+{
+  "@@locale": "fr",
+  "appName": "YouGC",
+  "@appName": {
+    "description": "Nom de l'application"
+  },
+  "commonRetry": "Réessayer",
+  "commonLoading": "Chargement en cours",
+  "commonClose": "Fermer",
+  "commonBack": "Retour",
+  "commonShowPassword": "Afficher le mot de passe",
+  "commonHidePassword": "Masquer le mot de passe",
+  "errorTitle": "Une erreur est survenue",
+  "errorGenericMessage": "Impossible de charger les données. Vérifiez votre connexion puis réessayez.",
+  "errorNetwork": "Pas de connexion au serveur. Vérifiez votre réseau puis réessayez.",
+  "errorTimeout": "Le serveur met trop de temps à répondre. Réessayez dans un instant.",
+  "errorServer": "Le service est momentanément indisponible. Réessayez plus tard.",
+  "errorUnexpected": "Une erreur inattendue est survenue. Réessayez.",
+  "errorRateLimited": "Trop de tentatives. Patientez un instant avant de réessayer.",
+  "errorForbidden": "Vous n'avez pas le droit d'effectuer cette action.",
+  "errorNotFound": "Élément introuvable.",
+  "errorConflict": "Cette action n'est plus possible dans l'état actuel. Actualisez puis réessayez.",
+  "errorValidation": "Certains champs sont invalides. Corrigez-les puis réessayez.",
+  "errorSessionExpired": "Votre session a expiré. Reconnectez-vous.",
+  "authInvalidCredentials": "Adresse e-mail ou mot de passe incorrect.",
+  "authEmailNotVerified": "Votre adresse e-mail n'est pas encore vérifiée.",
+  "authAccountLocked": "Compte verrouillé après trop d'échecs. Réessayez dans quelques minutes.",
+  "authAccountInactive": "Ce compte est désactivé.",
+  "authAccountErased": "Ce compte a été supprimé.",
+  "authEmailTaken": "Un compte existe déjà avec cette adresse e-mail.",
+  "authInvalidToken": "Ce lien n'est plus valable. Demandez-en un nouveau.",
+  "authRoleUnsupported": "Ce type de compte n'est pas pris en charge par l'application.",
+  "fieldRequired": "Ce champ est obligatoire.",
+  "fieldInvalid": "Valeur invalide.",
+  "fieldTooLong": "Texte trop long.",
+  "fieldEmailInvalid": "Adresse e-mail invalide.",
+  "fieldPasswordRule": "8 à 72 caractères, avec au moins une lettre et un chiffre.",
+  "fieldPasswordMismatch": "Les mots de passe ne correspondent pas.",
+  "fieldPhoneInvalid": "Numéro de téléphone invalide.",
+  "fieldEmail": "Adresse e-mail",
+  "fieldPassword": "Mot de passe",
+  "fieldNewPassword": "Nouveau mot de passe",
+  "fieldConfirmPassword": "Confirmer le mot de passe",
+  "fieldFirstName": "Prénom",
+  "fieldLastName": "Nom",
+  "fieldPhone": "Téléphone",
+  "fieldCompanyName": "Nom de l'entreprise",
+  "fieldDisplayName": "Nom d'affichage",
+  "fieldPrimaryRole": "Métier principal",
+  "fieldVerifyToken": "Code de vérification",
+  "fieldOptional": "{label} (facultatif)",
+  "@fieldOptional": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "splashRestoring": "Ouverture de votre session",
+  "loginTitle": "Connexion",
+  "loginSubtitle": "Retrouvez vos productions et vos campagnes.",
+  "loginSubmit": "Se connecter",
+  "loginForgot": "Mot de passe oublié ?",
+  "loginNoAccount": "Pas encore de compte ?",
+  "loginCreateAccount": "Créer un compte",
+  "loginVerifyCta": "Vérifier mon adresse e-mail",
+  "registerTitle": "Créer un compte",
+  "registerRoleQuestion": "Vous êtes…",
+  "registerSubmit": "Créer mon compte",
+  "registerHaveAccount": "Déjà un compte ?",
+  "registerSignIn": "Se connecter",
+  "registerBrand": "Une marque",
+  "registerBrandHint": "Je commande des productions et des campagnes.",
+  "registerCreator": "Un créateur",
+  "registerCreatorHint": "Je propose mes services et je livre des contenus.",
+  "creativeRolePhotographer": "Photographe",
+  "creativeRoleVideographer": "Vidéaste",
+  "creativeRoleModel": "Modèle",
+  "creativeRoleMua": "Maquilleur·se",
+  "creativeRoleStylist": "Styliste",
+  "creativeRoleDa": "Directeur·rice artistique",
+  "creativeRoleAudio": "Ingénieur·e du son",
+  "creativeRoleEditor": "Monteur·se",
+  "creativeRoleProducer": "Producteur·rice",
+  "creativeRoleUgcCreator": "Créateur·rice UGC",
+  "creativeRoleStudio": "Studio",
+  "creativeRoleMarketingStrategist": "Stratège marketing",
+  "creativeRoleCommunityManager": "Community manager",
+  "creativeRoleCopywriter": "Rédacteur·rice / copywriter",
+  "creativeRoleGraphicDesigner": "Graphiste",
+  "creativeRoleMotionDesigner": "Motion designer",
+  "creativeRoleSeoSpecialist": "Spécialiste SEO",
+  "creativeRolePaidAds": "Spécialiste publicité payante",
+  "creativeRolePrInfluence": "Relations presse et influence",
+  "creativeRoleUnknown": "Autre",
+  "verifyTitle": "Vérifiez votre adresse e-mail",
+  "verifySentTo": "Nous avons envoyé un lien de confirmation à {email}.",
+  "@verifySentTo": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "verifySentGeneric": "Ouvrez le lien reçu par e-mail ou collez le code ci-dessous.",
+  "verifySubmit": "Confirmer",
+  "verifyChecking": "Vérification en cours",
+  "verifyResend": "Renvoyer l'e-mail",
+  "verifyResent": "Si un compte correspond, un nouvel e-mail vient d'être envoyé.",
+  "verifyDone": "Adresse e-mail confirmée. Vous pouvez vous connecter.",
+  "verifyGoLogin": "Aller à la connexion",
+  "forgotTitle": "Mot de passe oublié",
+  "forgotBody": "Saisissez votre adresse e-mail : si un compte existe, vous recevrez un lien de réinitialisation.",
+  "forgotSubmit": "Envoyer le lien",
+  "forgotSent": "Si un compte existe pour cette adresse, un e-mail vient d'être envoyé.",
+  "resetTitle": "Nouveau mot de passe",
+  "resetSubmit": "Enregistrer",
+  "resetDone": "Mot de passe modifié. Reconnectez-vous avec le nouveau.",
+  "resetMissingToken": "Lien invalide ou incomplet. Demandez un nouveau lien.",
+  "navHome": "Accueil",
+  "navSettings": "Réglages",
+  "homeBrandTitle": "Espace marque",
+  "homeBrandBody": "Vos briefs, réservations et campagnes apparaîtront ici.",
+  "homeCreatorTitle": "Espace créateur",
+  "homeCreatorBody": "Vos invitations, missions et paiements apparaîtront ici.",
+  "homeAdminTitle": "Administration",
+  "creatorPendingTitle": "Profil en cours de validation",
+  "creatorPendingBody": "Notre équipe vérifie votre profil. Vous serez prévenu dès qu'il est validé.",
+  "creatorRejectedTitle": "Profil refusé",
+  "creatorRejectedBody": "Votre profil n'a pas été validé. Mettez-le à jour ou contactez le support.",
+  "creatorRefresh": "Actualiser",
+  "settingsTitle": "Réglages",
+  "settingsAccount": "Compte",
+  "settingsSignOut": "Se déconnecter",
+  "userTypeBrand": "Marque",
+  "userTypeCreator": "Créateur",
+  "userTypeAdmin": "Administrateur",
+  "emptyTitle": "Rien à afficher pour le moment",
+  "offlineTitle": "Vous êtes hors ligne",
+  "offlineMessage": "Les dernières données connues sont affichées en lecture seule. Reconnectez-vous pour continuer.",
+  "homePlaceholderTitle": "Bienvenue sur YouGC",
+  "homePlaceholderBody": "Le socle de l'application est en place. Les écrans arrivent dans les prochaines phases.",
+  "homePlaceholderEnvironment": "Environnement : {environment}",
+  "@homePlaceholderEnvironment": {
+    "placeholders": {
+      "environment": {
+        "type": "String"
+      }
+    }
+  },
+  "statusIconLabel": "Statut : {label}",
+  "@statusIconLabel": {
+    "description": "Libellé d'accessibilité d'un badge de statut",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "commonSave": "Enregistrer",
+  "commonCancel": "Annuler",
+  "commonDelete": "Supprimer",
+  "commonAdd": "Ajouter",
+  "commonEdit": "Modifier",
+  "commonSaved": "Modifications enregistrées.",
+  "commonAnyOption": "Tous",
+  "commonNone": "Aucun",
+  "commonOpen": "Ouvrir",
+  "navCreators": "Créateurs",
+  "navCatalog": "Catalogue",
+  "navProfile": "Profil",
+  "fieldIndustry": "Secteur d'activité",
+  "fieldWebsite": "Site web",
+  "fieldDescription": "Description",
+  "fieldLogoUrl": "Adresse du logo (URL)",
+  "fieldLocation": "Localisation",
+  "fieldDefaultBudget": "Budget par défaut",
+  "fieldCurrency": "Devise (TND ou EUR)",
+  "fieldUsername": "Nom d'utilisateur",
+  "fieldUsernameHelp": "3 à 30 caractères : lettres, chiffres, _ ou .",
+  "fieldBio": "Présentation",
+  "fieldSecondaryRoles": "Autres métiers",
+  "fieldCountry": "Pays (code à 2 lettres)",
+  "fieldBudgetTier": "Palier de tarifs",
+  "fieldRateMin": "Tarif minimum",
+  "fieldRateMax": "Tarif maximum",
+  "fieldAvailable": "Disponible pour de nouvelles missions",
+  "fieldPortfolioUrl": "Site ou portfolio externe",
+  "fieldExperienceYears": "Années d'expérience",
+  "fieldNumberInvalid": "Nombre invalide (3 décimales maximum).",
+  "fieldRateOrder": "Le minimum dépasse le maximum.",
+  "fieldUrlInvalid": "Adresse web invalide (http ou https).",
+  "fieldCountryInvalid": "Code pays à 2 lettres.",
+  "fieldCurrencyInvalid": "Devises acceptées : TND ou EUR.",
+  "fieldUsernameInvalid": "3 à 30 caractères : lettres, chiffres, _ ou .",
+  "fieldExperienceInvalid": "Un nombre entre 0 et 80.",
+  "profileUsernameTaken": "Ce nom d'utilisateur est déjà pris.",
+  "budgetTierBudgetFriendly": "Économique",
+  "budgetTierStandard": "Standard",
+  "budgetTierPremium": "Premium",
+  "budgetTierUnknown": "Autre",
+  "creatorTierNano": "Nano",
+  "creatorTierMicro": "Micro",
+  "creatorTierMid": "Moyen",
+  "creatorTierMacro": "Macro",
+  "creatorTierCeleb": "Célébrité",
+  "creatorTierUnknown": "Autre",
+  "verificationVerified": "Profil validé",
+  "verificationPending": "En attente de validation",
+  "verificationRejected": "Profil refusé",
+  "verificationUnknown": "Statut inconnu",
+  "availabilityKindAvailable": "Disponible",
+  "availabilityKindBlocked": "Indisponible",
+  "availabilityKindUnknown": "Autre",
+  "reportReasonSpam": "Spam",
+  "reportReasonHarassment": "Harcèlement",
+  "reportReasonInappropriate": "Contenu inapproprié",
+  "reportReasonIllegal": "Contenu illégal",
+  "reportReasonOther": "Autre",
+  "reportReasonUnknown": "Autre",
+  "brandProfileTitle": "Profil de la marque",
+  "brandProfileCompanyHint": "Ces informations aident les créateurs à vous connaître.",
+  "creatorProfileTitle": "Mon profil",
+  "creatorProfileEditTitle": "Modifier mon profil",
+  "creatorProfileRates": "Tarifs",
+  "creatorProfileNoRates": "Tarifs non renseignés",
+  "creatorProfileLinksPortfolio": "Portfolio",
+  "creatorProfileLinksPortfolioHint": "Photos et vidéos visibles par les marques",
+  "creatorProfileLinksAvailability": "Disponibilités",
+  "creatorProfileLinksAvailabilityHint": "Périodes libres ou indisponibles",
+  "creatorProfileIncomplete": "Complétez votre profil et votre portfolio pour être validé.",
+  "portfolioTitle": "Portfolio",
+  "portfolioAdd": "Ajouter des photos ou vidéos",
+  "portfolioEmpty": "Votre portfolio est vide",
+  "portfolioEmptyHint": "Ajoutez des photos et des vidéos : les marques les voient sur votre profil.",
+  "portfolioCount": "{count, plural, =0{Aucun élément} =1{1 élément} other{{count} éléments}}",
+  "@portfolioCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "portfolioUploadingName": "Envoi de {name}",
+  "@portfolioUploadingName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "portfolioQueued": "En attente",
+  "portfolioCancelUpload": "Annuler l'envoi",
+  "portfolioRetryUpload": "Réessayer l'envoi",
+  "portfolioDismiss": "Fermer",
+  "portfolioDeleteTitle": "Supprimer cet élément ?",
+  "portfolioDeleteBody": "Il disparaîtra de votre profil public.",
+  "portfolioDeleteItem": "Supprimer {title}",
+  "@portfolioDeleteItem": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "portfolioUntitled": "Sans titre",
+  "uploadErrorUnsupported": "Format non accepté. Utilisez JPEG, PNG, WebP, GIF, MP4, MOV ou WebM.",
+  "uploadErrorTooLarge": "Fichier trop volumineux : 15 Mo maximum pour une image, 500 Mo pour une vidéo.",
+  "uploadErrorEmpty": "Le fichier est vide.",
+  "uploadErrorRejected": "Le stockage a refusé l'envoi (lien expiré ?). Réessayez.",
+  "uploadErrorFailed": "L'envoi a échoué. Réessayez.",
+  "errorPortfolioFull": "Votre portfolio est plein : supprimez un élément pour en ajouter.",
+  "errorFileTooLarge": "Fichier trop volumineux.",
+  "errorUnsupportedMedia": "Format de fichier non accepté.",
+  "errorUploadNotFound": "Le fichier n'est pas arrivé jusqu'au stockage. Réessayez.",
+  "errorPortfolioItemExists": "Ce fichier est déjà dans votre portfolio.",
+  "availabilityTitle": "Disponibilités",
+  "availabilityHelp": "Indiquez vos périodes libres ou indisponibles : les marques peuvent filtrer sur ces dates.",
+  "availabilityAddPeriod": "Ajouter une période",
+  "availabilityEmpty": "Aucune période renseignée",
+  "availabilityRange": "{start} → {end}",
+  "@availabilityRange": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "availabilityRemove": "Retirer la période {range}",
+  "@availabilityRemove": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "availabilityLimit": "100 périodes au maximum.",
+  "availabilityPickKind": "Type de période",
+  "catalogTitle": "Catalogue",
+  "catalogTabProductions": "Productions",
+  "catalogTabRates": "Tarifs",
+  "catalogEmpty": "Le catalogue est vide.",
+  "catalogCampaignBadge": "Campagne",
+  "catalogComplexity": "Complexité",
+  "catalogModes": "Modes de réservation",
+  "catalogTeam": "Équipe type",
+  "catalogRoleRequired": "{role} × {count} (obligatoire)",
+  "@catalogRoleRequired": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "catalogRoleOptional": "{role} × {count}",
+  "@catalogRoleOptional": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "catalogCampaignSizes": "Tailles de campagne",
+  "catalogSizeBudget": "Budget : {range}",
+  "@catalogSizeBudget": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogSizePhotos": "{min} à {max} photos",
+  "@catalogSizePhotos": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "catalogSizeVideos": "{min} à {max} vidéos",
+  "@catalogSizeVideos": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "catalogRateRanges": "Fourchettes de tarifs par métier",
+  "catalogRateHint": "Tarifs indicatifs selon le palier choisi.",
+  "productionCategoryPhoto": "Photo",
+  "productionCategoryVideo": "Vidéo",
+  "productionCategoryPodcast": "Podcast et interview",
+  "productionCategoryUgc": "Contenu UGC",
+  "productionCategoryEvent": "Événement",
+  "productionCategoryCampaign": "Campagne",
+  "productionCategoryUnknown": "Autre",
+  "complexitySimple": "Simple",
+  "complexityStandard": "Standard",
+  "complexityAdvanced": "Avancée",
+  "complexityUnknown": "Autre",
+  "bookingModeBuild": "Construire mon équipe",
+  "bookingModeSuggest": "Équipes suggérées",
+  "bookingModeCurated": "Sur mesure",
+  "bookingModeUnknown": "Autre",
+  "campaignSizeS": "Petite (S)",
+  "campaignSizeM": "Moyenne (M)",
+  "campaignSizeL": "Grande (L)",
+  "campaignSizeUnknown": "Autre",
+  "creatorsTitle": "Créateurs",
+  "creatorsSearchHint": "Rechercher un nom, une ville…",
+  "creatorsFilters": "Filtres",
+  "creatorsFiltersActive": "Filtres ({count})",
+  "@creatorsFiltersActive": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "creatorsFiltersTitle": "Filtrer les créateurs",
+  "creatorsFiltersApply": "Appliquer",
+  "creatorsFiltersReset": "Réinitialiser",
+  "creatorsFilterRole": "Métier",
+  "creatorsFilterTier": "Palier de tarifs",
+  "creatorsFilterCountry": "Pays (code ISO, ex. FR)",
+  "creatorsFilterRateMin": "Tarif min.",
+  "creatorsFilterRateMax": "Tarif max.",
+  "creatorsFilterAvailableOnly": "Disponibles uniquement",
+  "creatorsFilterDates": "Disponible sur une période",
+  "creatorsFilterDatesPick": "Choisir des dates",
+  "creatorsFilterDatesClear": "Effacer les dates",
+  "creatorsSort": "Trier par",
+  "creatorsSortBestRated": "Meilleure note",
+  "creatorsSortRateAscending": "Tarif croissant",
+  "creatorsSortRateDescending": "Tarif décroissant",
+  "creatorsSortExperience": "Expérience",
+  "creatorsCount": "{count, plural, =0{Aucun créateur} =1{1 créateur} other{{count} créateurs}}",
+  "@creatorsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "creatorsEmptyTitle": "Aucun créateur ne correspond",
+  "creatorsEmptyHint": "Élargissez vos critères ou réinitialisez les filtres.",
+  "creatorsLoadMoreError": "Impossible de charger la suite.",
+  "creatorsAvailable": "Disponible",
+  "creatorsUnavailable": "Indisponible",
+  "creatorsNoRating": "Pas encore d'avis",
+  "creatorsRatingValue": "{rating} ({count, plural, =1{1 avis} other{{count} avis}})",
+  "@creatorsRatingValue": {
+    "placeholders": {
+      "rating": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "creatorsRatingSemantics": "Note {rating} sur 5, {count, plural, =1{1 avis} other{{count} avis}}",
+  "@creatorsRatingSemantics": {
+    "placeholders": {
+      "rating": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "creatorPublicTitle": "Profil du créateur",
+  "creatorPublicAbout": "À propos",
+  "creatorPublicExperience": "{years, plural, =0{Moins d'un an d'expérience} =1{1 an d'expérience} other{{years} ans d'expérience}}",
+  "@creatorPublicExperience": {
+    "placeholders": {
+      "years": {
+        "type": "int"
+      }
+    }
+  },
+  "creatorPublicSecondaryRoles": "Autres métiers",
+  "creatorPublicPortfolio": "Portfolio",
+  "creatorPublicPortfolioEmpty": "Aucun média pour le moment.",
+  "creatorPublicWebsite": "Site externe",
+  "creatorPublicNotFound": "Ce profil est introuvable ou n'est pas encore validé.",
+  "mediaPlayVideo": "Lire la vidéo",
+  "mediaOpenImage": "Agrandir l'image {title}",
+  "@mediaOpenImage": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "mediaClose": "Fermer le média",
+  "mediaVideoError": "Impossible de lire cette vidéo.",
+  "reportAction": "Signaler",
+  "reportTitle": "Signaler ce contenu",
+  "reportReason": "Motif",
+  "reportDetails": "Précisions (facultatif)",
+  "reportSend": "Envoyer le signalement",
+  "reportSent": "Merci, votre signalement a été transmis à la modération.",
+  "errorAlreadyReported": "Vous avez déjà signalé ce contenu.",
+  "errorOwnContent": "Vous ne pouvez pas signaler votre propre contenu.",
+  "settingsMyProfile": "Mon profil",
+  "commonContinue": "Continuer",
+  "briefNewTitle": "Nouvelle production",
+  "briefEditTitle": "Mon brief",
+  "briefExit": "Quitter",
+  "briefDraftSaved": "Brouillon enregistré : vous pourrez le reprendre depuis l'accueil.",
+  "briefStepProgress": "Question {current} sur {total}",
+  "@briefStepProgress": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "briefSuggestions": "Idées de réponse",
+  "briefTypeTitle": "Quel type de production ?",
+  "briefTypeHint": "Choisissez dans le catalogue. Ce choix ne pourra plus être modifié pour ce brief.",
+  "briefTypeEmpty": "Aucun type de production n'est disponible.",
+  "briefObjectiveTitle": "Quel est l'objectif ?",
+  "briefObjectiveHint": "Dites ce que cette production doit accomplir.",
+  "fieldBriefObjective": "Objectif",
+  "briefObjective1": "Lancer un nouveau produit",
+  "briefObjective2": "Alimenter nos réseaux sociaux",
+  "briefObjective3": "Illustrer une campagne saisonnière",
+  "briefObjective4": "Enrichir notre catalogue e-commerce",
+  "briefObjective5": "Gagner en notoriété",
+  "briefStyleTitle": "Quel style visuel ?",
+  "briefStyleHint": "Ambiance, références, ton souhaité.",
+  "fieldBriefStyle": "Style",
+  "briefStyle1": "Minimaliste et épuré",
+  "briefStyle2": "Lifestyle et naturel",
+  "briefStyle3": "Luxe et élégant",
+  "briefStyle4": "Brut et authentique",
+  "briefStyle5": "Coloré et ludique",
+  "briefLocationTitle": "Où se déroule la production ?",
+  "briefLocationHint": "Ville, studio, extérieur… Nous proposons votre localisation habituelle.",
+  "fieldBriefLocation": "Lieu",
+  "briefDatesTitle": "Quand ?",
+  "briefDatesHint": "La période souhaitée pour la production. Nous proposons dans deux semaines.",
+  "briefDatesRange": "Du {start} au {end}",
+  "@briefDatesRange": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "briefDatesPick": "Modifier la période",
+  "briefBudgetTitle": "Quel budget ?",
+  "briefBudgetHint": "Le budget total pour toute l'équipe. Le palier guide le choix des créateurs.",
+  "briefCampaignSize": "Taille de la campagne",
+  "briefBudgetTier": "Palier de tarifs",
+  "fieldBudgetAmount": "Budget total",
+  "briefRecapTitle": "Récapitulatif",
+  "briefRecapType": "Production",
+  "briefRecapObjective": "Objectif",
+  "briefRecapStyle": "Style",
+  "briefRecapLocation": "Lieu",
+  "briefRecapDates": "Dates",
+  "briefRecapTier": "Palier",
+  "briefRecapSize": "Taille",
+  "briefRecapBudget": "Budget",
+  "briefRecapEdit": "Modifier",
+  "briefModeTitle": "Comment composer l'équipe ?",
+  "briefModeBuildHint": "Vous choisissez chaque créateur.",
+  "briefModeSuggestHint": "Nous proposons des équipes, une par palier.",
+  "briefModeCuratedHint": "Notre équipe prépare une proposition sur mesure.",
+  "briefSubmitSuggest": "Voir les propositions",
+  "briefSubmitBuild": "Construire mon équipe",
+  "briefSubmitCurated": "Envoyer le brief",
+  "briefFixTitle": "À corriger avant de continuer",
+  "briefFixAction": "Corriger",
+  "briefViolationDatesInconsistent": "La date de fin doit suivre la date de début.",
+  "briefViolationDateInPast": "La date de début ne peut pas être dans le passé.",
+  "briefViolationBudgetTooLow": "Budget trop bas pour ce type de production et ce palier. Augmentez-le ou choisissez un palier plus économique.",
+  "briefViolationBudgetTooHigh": "Budget trop élevé pour cette taille de campagne : choisissez une taille supérieure.",
+  "briefViolationModeNotAllowed": "Ce mode de réservation n'est pas disponible pour ce type de production.",
+  "briefViolationSizeNotApplicable": "La taille de campagne ne s'applique pas à ce type de production.",
+  "briefViolationTypeUnavailable": "Ce type de production n'est plus disponible.",
+  "briefStatusDraft": "Brouillon",
+  "briefStatusSubmitted": "Envoyé",
+  "briefStatusMatched": "Propositions prêtes",
+  "briefStatusBooked": "Réservé",
+  "briefStatusCancelled": "Annulé",
+  "briefStatusUnknown": "Statut inconnu",
+  "errorBriefInvalid": "Le brief contient des réponses à corriger.",
+  "errorBriefNotEditable": "Ce brief n'est plus modifiable.",
+  "errorBriefNotReady": "Ce brief n'est pas prêt pour cette action.",
+  "errorBookingModeMismatch": "Ce brief utilise un autre mode de réservation.",
+  "errorProposalAlreadySelected": "Une proposition a déjà été choisie pour ce brief.",
+  "errorProposalNotSelected": "Choisissez d'abord cette proposition.",
+  "errorCreatorNotPayable": "Un créateur de cette équipe n'a pas terminé la configuration de ses paiements : il ne peut pas être invité.",
+  "errorCampaignTeamUnavailable": "Impossible de composer l'équipe de cette campagne pour le moment.",
+  "errorTeamSize": "Une équipe compte de 1 à 8 créateurs.",
+  "errorDuplicateMember": "Ce créateur est déjà dans l'équipe pour ce rôle.",
+  "errorRoleNotOffered": "Ce créateur ne propose pas ce rôle.",
+  "errorCreatorUnavailable": "Ce créateur n'est pas disponible ou pas encore validé.",
+  "errorTeamInvalid": "Cette équipe ne peut pas être enregistrée telle quelle.",
+  "errorOperationInProgress": "Cette opération est déjà en cours : patientez un instant puis réessayez.",
+  "proposalsTitle": "Propositions",
+  "proposalsBudget": "Votre budget : {budget}",
+  "@proposalsBudget": {
+    "placeholders": {
+      "budget": {
+        "type": "String"
+      }
+    }
+  },
+  "proposalsAlreadyBooked": "Une proposition a été choisie : la réservation est créée.",
+  "proposalsEmptyTitle": "Aucune équipe ne tient dans votre budget et vos dates",
+  "proposalsEmptyHint": "Pas assez de créateurs validés, disponibles et prêts à être payés pour ce brief. Créez un brief avec un budget ou des dates plus larges.",
+  "proposalsEmptyCurated": "Votre proposition sur mesure est en préparation",
+  "proposalsEmptyCuratedHint": "Notre équipe sélectionne les créateurs de votre brief. Revenez ici pour la découvrir.",
+  "proposalsRefresh": "Actualiser",
+  "proposalChosen": "Choisie",
+  "proposalRejected": "Non retenue",
+  "proposalTier": "Palier",
+  "proposalTotal": "Prix total",
+  "proposalDescription": "Description",
+  "proposalTeam": "Équipe",
+  "proposalDeliverables": "Livrables",
+  "proposalChoose": "Choisir cette équipe",
+  "proposalChooseCampaign": "Choisir cette proposition",
+  "proposalConfirmTitle": "Confirmer ce choix ?",
+  "proposalConfirmBody": "Les créateurs seront invités et pourront accepter ou refuser. Aucun paiement n'est demandé maintenant : il s'ouvre quand tous ont accepté.",
+  "proposalConfirmTotal": "Prix total : {total}",
+  "@proposalConfirmTotal": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "proposalConfirm": "Confirmer",
+  "buildTitle": "Construire mon équipe",
+  "buildBasket": "Mon équipe",
+  "buildBasketEmpty": "Ajoutez des créateurs depuis la liste.",
+  "buildBudget": "Budget",
+  "buildTotal": "Total",
+  "buildRemaining": "Reste du budget",
+  "buildWithin": "Dans le budget",
+  "buildOver": "Budget dépassé",
+  "buildSyncing": "Mise à jour du total…",
+  "buildAdded": "Dans l'équipe",
+  "buildAddNamed": "Ajouter {name}",
+  "@buildAddNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "buildRemove": "Retirer {name}",
+  "@buildRemove": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "buildRolePick": "Pour quel rôle ?",
+  "buildFull": "Équipe complète : 8 créateurs au maximum.",
+  "buildValidate": "Valider mon équipe",
+  "buildBasketSummary": "Équipe ({count}) · {total}",
+  "@buildBasketSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "buildOpenBasket": "Voir l'équipe",
+  "bookingTitle": "Réservation",
+  "bookingTotal": "Total",
+  "bookingTeam": "Équipe",
+  "bookingAnswerBefore": "Réponse avant le {date}",
+  "@bookingAnswerBefore": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "bookingStatusPending": "En attente des créatifs",
+  "bookingStatusConfirmed": "Confirmé",
+  "bookingStatusInProgress": "En production",
+  "bookingStatusDelivered": "Livré",
+  "bookingStatusCompleted": "Terminé",
+  "bookingStatusDisputed": "En litige",
+  "bookingStatusCancelled": "Annulé",
+  "bookingStatusUnknown": "Statut inconnu",
+  "inviteStatusInvited": "Invité",
+  "inviteStatusAccepted": "A accepté",
+  "inviteStatusDeclined": "A refusé",
+  "inviteStatusExpired": "Expirée",
+  "inviteStatusUnknown": "Inconnu",
+  "brandHomeTitle": "Mes productions",
+  "brandHomeNewProduction": "Nouvelle production",
+  "brandHomeEmpty": "Aucune production pour le moment",
+  "brandHomeEmptyHint": "Créez votre premier brief : cinq questions, moins de deux minutes.",
+  "brandHomeUntitledProduction": "Production",
+  "brandHomeResume": "Reprendre",
+  "brandHomeSeeProposals": "Voir les propositions",
+  "brandHomeOpen": "Ouvrir",
+  "brandHomeLoadMore": "Voir plus",
+  "catalogStartBrief": "Créer un brief avec ce type",
+  "navBookings": "Réservations",
+  "navMessages": "Messages",
+  "navMissions": "Missions",
+  "bookingsTitle": "Mes réservations",
+  "missionsTitle": "Mes missions",
+  "bookingsFilterAll": "Toutes",
+  "bookingsEmpty": "Aucune réservation",
+  "bookingsEmptyBrand": "Vos réservations apparaîtront ici dès que vous aurez choisi une équipe.",
+  "bookingsEmptyCreator": "Vos missions apparaîtront ici quand une marque vous invitera.",
+  "bookingsEmptyFiltered": "Aucune réservation avec ce statut.",
+  "brandHomeBrowseCatalog": "Parcourir le catalogue",
+  "bookingCreatedOn": "Créée le {date}",
+  "@bookingCreatedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "bookingShootOn": "Prestation le {date}",
+  "@bookingShootOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "bookingMemberCount": "{count, plural, =1{1 créateur} other{{count} créateurs}}",
+  "@bookingMemberCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bookingPlatformFee": "Frais de plateforme : {amount}",
+  "@bookingPlatformFee": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bookingMemberYou": "{name} (vous)",
+  "@bookingMemberYou": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "bookingMemberReplaced": "remplacé",
+  "bookingOpenChat": "Ouvrir la discussion",
+  "bookingHistory": "Historique",
+  "bookingHistoryEmpty": "Aucun changement de statut pour l'instant.",
+  "bookingHistoryChange": "{from} → {to}",
+  "@bookingHistoryChange": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "bookingCancel": "Annuler la réservation",
+  "bookingCancelTitle": "Annuler cette réservation ?",
+  "bookingCancelBody": "Les invitations en attente seront annulées. Cette action est définitive.",
+  "bookingCancelReason": "Motif (facultatif)",
+  "bookingCancelKeep": "Conserver",
+  "bookingCancelConfirm": "Oui, annuler",
+  "bookingNotePendingBrand": "Certains rôles ne sont pas encore pourvus : un remplaçant est recherché.",
+  "bookingNoteWaiting": "En attente de la réponse des créateurs invités.",
+  "bookingNoteAllAccepted": "Tous les créateurs ont accepté. Vous pouvez maintenant payer : les fonds restent en séquestre jusqu'à la validation de la livraison.",
+  "bookingNotePendingCreator": "Vous avez déjà répondu à cette invitation.",
+  "bookingNoteConfirmed": "Réservation confirmée : la discussion est ouverte.",
+  "bookingNoteCancelled": "Cette réservation a été annulée.",
+  "bookingNoteDisputed": "Un litige est en cours sur cette réservation.",
+  "invitationsTitle": "Invitations",
+  "invitationsEmpty": "Aucune invitation en attente",
+  "invitationsEmptyHint": "Vous serez prévenu quand une marque vous invitera.",
+  "invitationsPending": "{count, plural, =1{1 invitation en attente} other{{count} invitations en attente}}",
+  "@invitationsPending": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "invitationsSeeAll": "Voir mes invitations",
+  "invitationReceived": "Invitation reçue",
+  "invitationAccept": "Accepter",
+  "invitationDecline": "Refuser",
+  "invitationAcceptTitle": "Accepter l'invitation ?",
+  "invitationAcceptBody": "Vous vous engagez à intervenir comme {role}. La marque en sera informée.",
+  "@invitationAcceptBody": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "invitationDeclineTitle": "Refuser l'invitation ?",
+  "invitationDeclineBody": "Vous renoncez à intervenir comme {role}. Un autre créateur sera recherché pour cette place.",
+  "@invitationDeclineBody": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "chatListTitle": "Messages",
+  "chatListEmpty": "Aucune conversation",
+  "chatListEmptyHint": "La discussion s'ouvre quand une réservation est confirmée.",
+  "chatTitle": "Discussion",
+  "chatTitleBooking": "Réservation",
+  "chatTitleCampaign": "Campagne",
+  "chatNoMessageYet": "Aucun message pour l'instant",
+  "chatUnreadCount": "{count, plural, =1{1 message non lu} other{{count} messages non lus}}",
+  "@chatUnreadCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatEmpty": "Aucun message",
+  "chatEmptyHint": "Écrivez le premier message.",
+  "chatMessageHint": "Votre message",
+  "chatSend": "Envoyer",
+  "chatSending": "Envoi en cours…",
+  "chatAttach": "Joindre un fichier",
+  "chatAttachment": "Pièce jointe",
+  "chatAttachmentOpen": "Ouvrir la pièce jointe",
+  "chatAttachmentScanning": "Analyse du fichier en cours…",
+  "chatAttachmentBlocked": "Fichier bloqué par l'analyse de sécurité",
+  "chatMessageRemoved": "Message retiré par la modération",
+  "chatRead": "Lu",
+  "chatReportMessage": "Signaler ce message",
+  "chatDiscard": "Supprimer",
+  "chatLoadOlder": "Voir les messages précédents",
+  "chatConnecting": "Connexion en cours…",
+  "chatOffline": "Hors connexion : reconnexion en cours. Les messages manqués seront rechargés.",
+  "chatNotAvailable": "La discussion n'est pas encore ouverte pour cette réservation.",
+  "notificationsTitle": "Notifications",
+  "notificationsEmpty": "Aucune notification",
+  "notificationsEmptyHint": "Les invitations, messages et mises à jour de vos réservations apparaissent ici.",
+  "notificationsMarkAllRead": "Tout marquer comme lu",
+  "notificationsBellUnread": "{count, plural, =1{Notifications, 1 non lue} other{Notifications, {count} non lues}}",
+  "@notificationsBellUnread": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notificationUnread": "Non lue",
+  "notificationUntitled": "Notification",
+  "errorInviteExpired": "Cette invitation a expiré.",
+  "errorBookingNotPending": "Cette réservation n'attend plus de réponse.",
+  "errorFileNotScanned": "Ce fichier est en cours d'analyse ; réessayez dans un instant.",
+  "errorFileRejected": "Ce fichier a été refusé par l'analyse de sécurité.",
+  "payTitle": "Paiement sécurisé",
+  "payEscrowExplain": "Votre paiement est placé en séquestre : les créateurs ne sont payés qu'après validation de la livraison.",
+  "payAction": "Payer {total}",
+  "@payAction": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "payActionNoAmount": "Payer en séquestre",
+  "payResume": "Reprendre le paiement",
+  "payRecheck": "Vérifier le paiement",
+  "payConfirming": "Paiement en cours de confirmation…",
+  "payCanceled": "Paiement annulé. Aucun montant n'a été débité.",
+  "payFailed": "Le paiement a échoué. Vous pouvez réessayer.",
+  "payTimedOut": "La confirmation prend plus de temps que prévu. Vérifiez à nouveau dans un instant : ne payez pas une seconde fois.",
+  "payUnsupported": "Le paiement n'est pas disponible sur le web. Payez depuis l'application mobile.",
+  "payConfirmTitle": "Confirmer le paiement",
+  "payConfirmAmount": "Total : {total}",
+  "@payConfirmAmount": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "payConfirmFee": "Dont frais de service : {fee}",
+  "@payConfirmFee": {
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "payConfirmBody": "Les fonds sont conservés en séquestre et libérés aux créateurs après la validation de la livraison.",
+  "payConfirmAction": "Payer",
+  "paymentTitle": "Paiement",
+  "paymentAmount": "Montant payé",
+  "paymentFee": "Frais de service",
+  "paymentEscrowBalance": "Solde en séquestre",
+  "paymentPaidOn": "Payé le",
+  "paymentShares": "Parts des créateurs",
+  "paymentYourShare": "Votre part",
+  "paymentReleasedOn": "Libérée le {date}",
+  "@paymentReleasedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "paymentRefunds": "Remboursements",
+  "paymentStatusPending": "En attente",
+  "paymentStatusEscrowed": "En séquestre",
+  "paymentStatusPartiallyReleased": "Partiellement libéré",
+  "paymentStatusReleased": "Libéré",
+  "paymentStatusRefunded": "Remboursé",
+  "paymentStatusFailed": "Échoué",
+  "paymentStatusUnknown": "Statut inconnu",
+  "splitStatusPending": "En séquestre",
+  "splitStatusReleased": "Libérée",
+  "splitStatusRefunded": "Remboursée",
+  "refundStatusPending": "En cours",
+  "refundStatusSucceeded": "Effectué",
+  "refundStatusFailed": "Échoué",
+  "payoutTitle": "Compte de paiement",
+  "payoutHeadline": "Recevoir vos paiements",
+  "payoutReadyBody": "Votre compte est prêt : vos gains peuvent être versés.",
+  "payoutNotReadyBody": "Configurez votre compte de paiement pour être invité sur des productions et recevoir vos gains.",
+  "payoutCheckDetails": "Informations transmises",
+  "payoutCheckCharges": "Compte vérifié",
+  "payoutCheckPayouts": "Versements activés",
+  "payoutStart": "Configurer mon compte",
+  "payoutContinue": "Continuer la configuration",
+  "payoutRefresh": "Actualiser",
+  "payoutOpened": "La page de configuration s'est ouverte. Revenez ici ensuite pour actualiser l'état.",
+  "payoutStatusNotStarted": "Non configuré",
+  "payoutStatusPending": "En cours",
+  "payoutStatusComplete": "Actif",
+  "payoutStatusRestricted": "Restreint",
+  "payoutBannerTitle": "Compte de paiement à configurer",
+  "payoutBannerBody": "Sans compte de paiement actif, vous ne pouvez pas être invité ni payé.",
+  "payoutBannerAction": "Configurer",
+  "errorPaymentAlreadyProcessed": "Ce paiement a déjà été effectué.",
+  "errorBookingNotReadyForPayment": "Tous les créateurs doivent avoir accepté avant de payer.",
+  "errorPaymentsNotConfigured": "Les paiements ne sont pas encore configurés. Réessayez plus tard.",
+  "errorPaymentProviderUnavailable": "Le service de paiement est momentanément indisponible. Réessayez dans un instant.",
+  "errorPaymentRejected": "Le paiement a été refusé. Vérifiez votre moyen de paiement.",
+  "errorPayoutAccountNotReady": "Le compte de paiement d'un créateur n'est pas prêt.",
+  "errorNoPayment": "Aucun paiement n'existe pour cette réservation.",
+  "errorFundsFrozen": "Les fonds sont gelés pendant le litige.",
+  "deliveryTitle": "Livraisons",
+  "deliveryNone": "Aucune livraison pour l'instant.",
+  "deliveryStatusPending": "À livrer",
+  "deliveryStatusUnderReview": "En relecture",
+  "deliveryStatusApproved": "Approuvée",
+  "deliveryStatusRevision": "Révision demandée",
+  "deliveryStatusUnknown": "Statut inconnu",
+  "deliverableDraft": "Brouillon",
+  "deliverableFinal": "Final",
+  "deliverableRaw": "Brut",
+  "deliverableUnknown": "Fichier",
+  "deliverySummaryBrand": "{approved} sur {total} livraisons approuvées",
+  "@deliverySummaryBrand": {
+    "placeholders": {
+      "approved": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "deliverySummaryToReview": "{count} à relire",
+  "@deliverySummaryToReview": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "deliveryViewAll": "Voir les livraisons",
+  "deliverySubmittedOn": "Livrée le {date}",
+  "@deliverySubmittedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "deliveryRevisionCount": "Révisions utilisées : {used} sur {max}",
+  "@deliveryRevisionCount": {
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "deliveryYourComment": "Votre demande : {comment}",
+  "@deliveryYourComment": {
+    "placeholders": {
+      "comment": {
+        "type": "String"
+      }
+    }
+  },
+  "deliveryNoVisibleFile": "Aucun fichier visible pour l'instant.",
+  "deliveryWaitingCreator": "En attente de la livraison du créateur.",
+  "deliveryScanPending": "Les fichiers sont en cours d'analyse : l'approbation sera possible dès qu'ils seront sains.",
+  "deliveryRevisionLimit": "Plafond de révisions atteint : approuvez, négociez avec le créateur ou signalez un problème.",
+  "deliveryApprove": "Approuver",
+  "deliveryApproveTitle": "Approuver cette livraison ?",
+  "deliveryApproveBody": "Vous validez le travail de {name}. Sa part du paiement lui sera libérée et cette action est définitive.",
+  "@deliveryApproveBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deliveryRequestRevision": "Demander une révision",
+  "deliveryRevisionTitle": "Demander une révision",
+  "deliveryRevisionHint": "Ce qui doit être modifié",
+  "deliveryRevisionRequired": "Expliquez ce qui doit être modifié.",
+  "deliveryRevisionSend": "Envoyer la demande",
+  "deliveryFileOpen": "Ouvrir le fichier {type}",
+  "@deliveryFileOpen": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "deliveryFileScanning": "Analyse du fichier en cours…",
+  "deliveryFileBlocked": "Fichier bloqué : il n'a pas passé l'analyse.",
+  "deliverTitle": "Ma livraison",
+  "deliverMyDelivery": "Livraison",
+  "deliverNone": "Aucune livraison n'est attendue pour l'instant.",
+  "deliverAction": "Livrer mes fichiers",
+  "deliverViewMine": "Voir ma livraison",
+  "deliverTypesHelp": "Brouillon : pour avis. Final : rendu définitif. Brut : fichiers sources, visibles par la marque une fois votre part libérée. Ajoutez au moins un brouillon ou un final.",
+  "deliverAddFiles": "Ajouter des fichiers",
+  "deliverRemove": "Retirer le fichier",
+  "deliverUploaded": "Envoyé",
+  "deliverWaitUploads": "Attendez la fin des envois avant de soumettre.",
+  "deliverNeedsReviewable": "Ajoutez au moins un fichier Brouillon ou Final : des fichiers bruts seuls ne peuvent pas être relus.",
+  "deliverTooMany": "Au plus {max} fichiers par livraison.",
+  "@deliverTooMany": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "deliverSubmit": "Soumettre la livraison",
+  "deliverSubmitTitle": "Soumettre la livraison ?",
+  "deliverSubmitBody": "La marque pourra relire vos fichiers. Vous ne pourrez plus en ajouter tant qu'elle n'a pas répondu.",
+  "deliverUnderReview": "Votre livraison est en cours de relecture par la marque.",
+  "deliverApproved": "Votre livraison est approuvée.",
+  "deliverRevisionAsked": "La marque demande une révision",
+  "reviewTitle": "Donner un avis",
+  "reviewOpenAction": "Donner un avis",
+  "reviewBrand": "La marque",
+  "reviewBrandIntro": "Notez les créateurs de cette production.",
+  "reviewCreatorIntro": "Notez votre collaboration avec la marque.",
+  "reviewStars": "{count} sur 5",
+  "@reviewStars": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewRatingRequired": "Choisissez une note de 1 à 5.",
+  "reviewComment": "Commentaire (facultatif)",
+  "reviewSend": "Envoyer l'avis",
+  "reviewDone": "Avis envoyé, merci.",
+  "reviewAlready": "Vous avez déjà donné votre avis.",
+  "disputeOpenAction": "Signaler un problème",
+  "disputeTitle": "Ouvrir un litige",
+  "disputeBody": "Un litige gèle les fonds jusqu'à la décision de l'équipe YouGC. Essayez d'abord d'en parler dans la discussion.",
+  "disputeReason": "Décrivez le problème",
+  "disputeReasonRequired": "Décrivez le problème pour ouvrir un litige.",
+  "disputeSubmit": "Ouvrir le litige",
+  "disputeBack": "Retour",
+  "errorDeliveryNotOpen": "Cette livraison n'accepte plus de fichiers.",
+  "errorBookingNotActive": "Cette réservation n'est plus active.",
+  "errorNothingToReview": "Ajoutez au moins un fichier Brouillon ou Final.",
+  "errorRevisionLimit": "Le nombre de révisions incluses est atteint.",
+  "errorFileAlreadySubmitted": "Ce fichier a déjà été envoyé.",
+  "errorDisputeAlreadyOpen": "Un litige est déjà ouvert sur cette réservation.",
+  "errorBookingNotCompleted": "Les avis ouvrent quand la réservation est terminée.",
+  "errorReviewAlreadyPosted": "Vous avez déjà donné votre avis.",
+  "ugcObjectiveAwareness": "Notoriété",
+  "ugcObjectiveAwarenessHint": "Faire connaître la marque au plus grand nombre.",
+  "ugcObjectiveUgcCreation": "Création de contenu",
+  "ugcObjectiveUgcCreationHint": "Obtenir des vidéos authentiques à réutiliser dans vos publicités.",
+  "ugcObjectiveConversions": "Ventes",
+  "ugcObjectiveConversionsHint": "Générer des visites et des achats.",
+  "ugcObjectiveEvent": "Événement",
+  "ugcObjectiveEventHint": "Annoncer ou couvrir un lancement, une ouverture, un évènement.",
+  "ugcObjectiveSeeding": "Envoi de produits",
+  "ugcObjectiveSeedingHint": "Envoyer vos produits à des créateurs qui en parlent.",
+  "ugcObjectiveUnknown": "Objectif inconnu",
+  "ugcStatusSetup": "Préparation",
+  "ugcStatusMatching": "Sélection des créateurs",
+  "ugcStatusActive": "En cours",
+  "ugcStatusReviewing": "Validation des contenus",
+  "ugcStatusCompleted": "Terminée",
+  "ugcStatusCancelled": "Annulée",
+  "ugcStatusUnknown": "Statut inconnu",
+  "ugcCreatorPending": "Offre envoyée",
+  "ugcCreatorAccepted": "Accepté",
+  "ugcCreatorDeclined": "Refusé",
+  "ugcCreatorReplaced": "Remplacé",
+  "ugcCreatorDelivered": "Contenus livrés",
+  "ugcCreatorPaid": "Payé",
+  "ugcCreatorRemoved": "Retiré",
+  "ugcCreatorUnknown": "Statut inconnu",
+  "ugcDeliverablePending": "À valider",
+  "ugcDeliverableRevision": "Révision demandée",
+  "ugcDeliverableApproved": "Approuvé",
+  "ugcWizardTitleNew": "Nouvelle campagne UGC",
+  "ugcWizardTitleEdit": "Modifier la campagne",
+  "ugcWizardExit": "Quitter l'assistant",
+  "ugcWizardProgress": "Étape {step} sur {total}",
+  "@ugcWizardProgress": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "ugcWizardBack": "Retour",
+  "ugcWizardContinue": "Continuer",
+  "ugcCreate": "Créer la campagne",
+  "ugcSave": "Enregistrer",
+  "ugcAdd": "Ajouter",
+  "ugcStepObjectiveTitle": "Quel est votre objectif ?",
+  "ugcStepObjectiveHint": "Donnez un nom à la campagne et choisissez ce que vous voulez obtenir.",
+  "ugcFieldName": "Nom de la campagne",
+  "ugcStepProductTitle": "Quel produit mettez-vous en avant ?",
+  "ugcStepProductHint": "Les créateurs liront cette description.",
+  "ugcFieldProductType": "Type de produit",
+  "ugcFieldProductDescription": "Description (facultatif)",
+  "ugcFieldShips": "J'envoie le produit aux créateurs",
+  "ugcFieldShipsHint": "Active le suivi de l'expédition et de la réception.",
+  "ugcStepPlatformsTitle": "Où publier ?",
+  "ugcStepPlatformsHint": "Choisissez au moins un réseau.",
+  "ugcFieldFormats": "Formats",
+  "ugcFormatAdd": "Ajouter un format",
+  "ugcStepToneTitle": "Ton et pays ciblés",
+  "ugcStepToneHint": "Facultatif : aide à trouver les bons créateurs.",
+  "ugcFieldTone": "Ton",
+  "ugcFieldCountries": "Pays ciblés",
+  "ugcStepDatesTitle": "Dates",
+  "ugcStepDatesHint": "Facultatif : la période de publication souhaitée.",
+  "ugcDatesRange": "Du {start} au {end}",
+  "@ugcDatesRange": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "ugcDatesNone": "Pas de dates",
+  "ugcDatesPick": "Choisir la période",
+  "ugcDatesClear": "Retirer les dates",
+  "ugcStepSizeTitle": "Quelle taille de campagne ?",
+  "ugcStepSizeHint": "Indiquez une seule grandeur : le serveur calcule les deux autres.",
+  "ugcSizeCreators": "Nombre de créateurs",
+  "ugcSizeBudget": "Budget total",
+  "ugcSizeReach": "Portée visée",
+  "ugcEstimate": "Estimer",
+  "ugcPlanTitle": "Plan estimé",
+  "ugcPlanCreators": "Créateurs",
+  "ugcPlanBudget": "Budget",
+  "ugcPlanReach": "Portée estimée",
+  "ugcPlanAvgPrice": "Prix moyen par vidéo",
+  "ugcPlanAvgViews": "Vues moyennes par vidéo",
+  "ugcPlanPool": "Estimation fondée sur les créateurs de la plateforme.",
+  "ugcPlanDefault": "Estimation indicative : peu de créateurs correspondent encore.",
+  "ugcStepRecapTitle": "Récapitulatif",
+  "ugcStepRecapHint": "Vérifiez avant de créer. Vous pourrez encore modifier tant que la campagne n'est pas lancée.",
+  "ugcRecapObjective": "Objectif",
+  "ugcCampaignsTitle": "Mes campagnes UGC",
+  "ugcCampaignNew": "Nouvelle campagne UGC",
+  "ugcCampaignsEmpty": "Aucune campagne",
+  "ugcCampaignsEmptyHint": "Lancez une campagne pour recevoir des vidéos de créateurs.",
+  "ugcCampaignUnnamed": "Campagne sans nom",
+  "ugcCampaignTitle": "Campagne",
+  "ugcCampaignOpen": "Voir la campagne",
+  "ugcCreatorsCount": "{count, plural, =1{1 créateur} other{{count} créateurs}}",
+  "@ugcCreatorsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ugcStepEditAnswers": "Modifier mes réponses",
+  "ugcStatCommitted": "Montant engagé",
+  "ugcStatEscrowed": "Fonds en séquestre",
+  "ugcStatReleased": "Libéré aux créateurs",
+  "ugcStatTargetReach": "Portée visée",
+  "ugcStatOffersQueued": "Offres en attente d'envoi",
+  "ugcStatOffersSent": "Offres envoyées",
+  "ugcStatToReview": "Contenus à valider",
+  "ugcStatProgress": "{percent} %",
+  "@ugcStatProgress": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "ugcCreatorsTitle": "Créateurs",
+  "ugcCreatorsEmpty": "Aucun créateur pour le moment.",
+  "ugcDeadline": "Échéance : {date}",
+  "@ugcDeadline": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "ugcHistoryTitle": "Historique",
+  "ugcHistoryChange": "{from} → {to}",
+  "@ugcHistoryChange": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "ugcCancel": "Annuler la campagne",
+  "ugcCancelTitle": "Annuler cette campagne ?",
+  "ugcCancelBody": "Les offres en cours sont retirées. Le dépôt éventuel est remboursé par le serveur, moins les frais de traitement.",
+  "ugcCancelReason": "Motif (facultatif)",
+  "ugcCancelConfirm": "Annuler la campagne",
+  "ugcOffersTitle": "Envoyer les offres",
+  "ugcOffersBody": "Les créateurs choisis reçoivent leur offre ; elles partent par vagues pour ne pas surcharger les créateurs.",
+  "ugcOffersQueued": "{count, plural, =1{1 offre en attente d'envoi} other{{count} offres en attente d'envoi}}",
+  "@ugcOffersQueued": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ugcOffersSend": "Envoyer les offres",
+  "ugcPayWaiting": "Le paiement sera possible dès qu'au moins un créateur aura accepté son offre.",
+  "ugcBriefTitle": "Brief de campagne",
+  "ugcBriefIntro": "Le brief est ce que les créateurs lisent avant d'accepter. Laissez l'IA le rédiger à partir de vos réponses, puis ajustez-le.",
+  "ugcBriefGenerate": "Générer avec l'IA",
+  "ugcBriefWrite": "Écrire moi-même",
+  "ugcBriefRegenerate": "Régénérer avec l'IA",
+  "ugcBriefRegenerateTitle": "Régénérer le brief ?",
+  "ugcBriefRegenerateBody": "Le brief actuel sera remplacé par une nouvelle version.",
+  "ugcBriefByAi": "Rédigé par l'IA, modifiable.",
+  "ugcBriefManual": "Rédigé par vous.",
+  "ugcBriefLocked": "Les offres sont parties : le brief n'est plus modifiable.",
+  "ugcBriefText": "Texte du brief",
+  "ugcBriefGuidelines": "Consignes",
+  "ugcBriefDeliverables": "Contenus attendus",
+  "ugcBriefAddDeliverable": "Ajouter un contenu",
+  "ugcBriefRemoveDeliverable": "Retirer ce contenu",
+  "ugcBriefFormat": "Format (ex. vidéo verticale)",
+  "ugcBriefCount": "Nombre",
+  "ugcBriefDuration": "Durée (secondes)",
+  "ugcBriefSaved": "Brief enregistré.",
+  "ugcBriefContinue": "Continuer vers la sélection",
+  "ugcShortlistTitle": "Sélection des créateurs",
+  "ugcShortlistTarget": "Objectif : {count, plural, =1{1 créateur} other{{count} créateurs}}",
+  "@ugcShortlistTarget": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ugcShortlistByAi": "Classement par l'IA selon l'adéquation avec votre marque.",
+  "ugcShortlistByRules": "Classement selon l'adéquation avec votre marque.",
+  "ugcShortlistDone": "La sélection est déjà confirmée.",
+  "ugcShortlistEmpty": "Aucun créateur disponible",
+  "ugcShortlistEmptyHint": "Modifiez vos critères (réseaux, pays) pour élargir la recherche.",
+  "ugcShortlistConfirm": "Confirmer ma sélection ({count})",
+  "@ugcShortlistConfirm": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ugcShortlistAuto": "Choisir automatiquement les meilleurs",
+  "ugcAvgViews": "{views} vues en moyenne",
+  "@ugcAvgViews": {
+    "placeholders": {
+      "views": {
+        "type": "String"
+      }
+    }
+  },
+  "ugcEngagement": "{rate} d'engagement",
+  "@ugcEngagement": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "ugcPricePerVideo": "{price} par vidéo",
+  "@ugcPricePerVideo": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "ugcBrandFit": "Adéquation avec la marque : {score}",
+  "@ugcBrandFit": {
+    "placeholders": {
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "ugcContentsTitle": "Contenus",
+  "ugcContentsNone": "Aucun contenu déposé pour le moment.",
+  "ugcContentsNoneYet": "Vous n'avez encore rien déposé.",
+  "ugcApproveTitle": "Approuver ce contenu ?",
+  "ugcApproveDraftBody": "Le créateur pourra déposer la version finale. Rien n'est payé à cette étape.",
+  "ugcUploadTitle": "Déposer un contenu",
+  "ugcUploadHint": "Brouillon pour validation, puis version finale. Les fichiers bruts restent cachés à la marque jusqu'à la libération de votre part.",
+  "ugcUploadPick": "Choisir un fichier",
+  "ugcUploading": "Envoi en cours",
+  "ugcUploadDone": "Contenu déposé.",
+  "ugcInsightsTitle": "Résultats",
+  "ugcInsightsOverview": "Vue d'ensemble",
+  "ugcInsightsEmpty": "Aucune statistique saisie pour le moment.",
+  "ugcInsightsEstimated": "CPM, valeur média et ROI sont des estimations du serveur.",
+  "ugcInsightsRanking": "Classement des créateurs",
+  "ugcInsightReporting": "Créateurs ayant saisi leurs résultats",
+  "ugcInsightReportingValue": "{reporting} sur {total}",
+  "@ugcInsightReportingValue": {
+    "placeholders": {
+      "reporting": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "ugcInsightViews": "Vues",
+  "ugcInsightLikes": "J'aime",
+  "ugcInsightComments": "Commentaires",
+  "ugcInsightShares": "Partages",
+  "ugcInsightSaves": "Enregistrements",
+  "ugcInsightEngagement": "Engagement",
+  "ugcInsightSpend": "Dépense déclarée",
+  "ugcInsightCpm": "CPM",
+  "ugcInsightBenchmarkCpm": "CPM de référence",
+  "ugcInsightMediaValue": "Valeur média estimée",
+  "ugcInsightRoi": "ROI estimé",
+  "ugcInsightReachAchieved": "Portée atteinte",
+  "ugcInsightViewsCount": "{count} vues",
+  "@ugcInsightViewsCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "ugcInsightCpmValue": "CPM {value}",
+  "@ugcInsightCpmValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "ugcInsightRecord": "Saisir les statistiques",
+  "ugcInsightHistory": "Historique des statistiques",
+  "ugcInsightFormTitle": "Statistiques du contenu publié",
+  "ugcInsightFormHint": "Indiquez le lien de la publication et ses chiffres actuels.",
+  "ugcInsightPostUrl": "Lien de la publication",
+  "ugcInsightSave": "Enregistrer",
+  "ugcReportTitle": "Rapport de campagne",
+  "ugcReportPdf": "Télécharger le PDF",
+  "ugcReportCsv": "Télécharger le CSV",
+  "ugcReportSaved": "Rapport enregistré.",
+  "ugcOffersMineTitle": "Mes offres de campagne",
+  "ugcOffersEmpty": "Aucune offre",
+  "ugcOffersEmptyHint": "Complétez votre profil UGC pour recevoir des offres de marques.",
+  "ugcOfferTitle": "Offre de campagne",
+  "ugcOfferNotFound": "Cette offre est introuvable.",
+  "ugcOfferBrand": "Marque",
+  "ugcOfferPrice": "Votre rémunération",
+  "ugcOfferDeadline": "Livraison avant le",
+  "ugcOfferExpires": "Offre valable jusqu'au",
+  "ugcOfferExpiresOn": "Valable jusqu'au {date}",
+  "@ugcOfferExpiresOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "ugcOfferShips": "Le produit vous sera envoyé par la marque.",
+  "ugcOfferAccept": "Accepter l'offre",
+  "ugcOfferDecline": "Refuser",
+  "ugcOfferDeclineTitle": "Refuser cette offre ?",
+  "ugcOfferDeclineBody": "Cette décision est définitive : la marque proposera la place à un autre créateur.",
+  "ugcProfileTitle": "Profil UGC",
+  "ugcProfileLinkHint": "Réseau, audience et tarif par vidéo",
+  "ugcProfileIntro": "Ces informations servent à vous proposer les bonnes campagnes. Votre palier et vos scores sont calculés par la plateforme.",
+  "ugcProfileHandle": "Identifiant du compte",
+  "ugcProfileAvgViews": "Vues moyennes par vidéo",
+  "ugcProfileEngagement": "Taux d'engagement (%)",
+  "ugcProfileEngagementHint": "Par exemple 4,5",
+  "ugcProfileFrequency": "Publications par semaine (facultatif)",
+  "ugcProfilePrice": "Tarif par vidéo",
+  "ugcProfileAcceptsPaid": "J'accepte les missions rémunérées",
+  "ugcProfileAcceptsGifted": "J'accepte les produits offerts",
+  "ugcProfileAcceptsGiftedHint": "Envoi de produit en échange d'un contenu.",
+  "ugcProfileCategories": "Catégories (5 au plus)",
+  "ugcProfileTags": "Styles et formats (15 au plus)",
+  "ugcProfileSaved": "Profil UGC enregistré.",
+  "ugcProfileTier": "Palier : {tier}",
+  "@ugcProfileTier": {
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      }
+    }
+  },
+  "ugcProfileScore": "Score de performance : {score}",
+  "@ugcProfileScore": {
+    "placeholders": {
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "ugcProfileReliability": "Fiabilité : {score}",
+  "@ugcProfileReliability": {
+    "placeholders": {
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "ugcProfileDeliveryDays": "Délai moyen de livraison : {days, plural, =1{1 jour} other{{days} jours}}",
+  "@ugcProfileDeliveryDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "errorCampaignNotEditable": "La campagne n'est plus modifiable.",
+  "errorCampaignNotMatching": "La campagne n'est pas à l'étape de sélection des créateurs.",
+  "errorCampaignNotActive": "La campagne n'est pas active.",
+  "errorCampaignNotReadyForPayment": "Aucun créateur n'a encore accepté : le paiement n'est pas possible.",
+  "errorCreatorsOutOfRange": "Le nombre de créateurs est hors des limites autorisées.",
+  "errorUgcBudgetExceeded": "Le budget serait dépassé.",
+  "errorBriefRequired": "Écrivez ou générez le brief avant de continuer.",
+  "errorShortlistInvalid": "Cette sélection n'est plus valable : un créateur n'est plus disponible.",
+  "errorShortlistAlreadyComplete": "La sélection est déjà confirmée.",
+  "errorNotEnoughCreators": "Pas assez de créateurs disponibles pour cette campagne.",
+  "errorOfferNotOpen": "Cette offre n'est plus ouverte.",
+  "errorOfferExpired": "Cette offre a expiré.",
+  "errorNotDeliverable": "Cette offre n'accepte pas de contenu pour le moment.",
+  "errorDraftAfterFinal": "Un brouillon ne peut plus être déposé après la version finale.",
+  "errorDraftNotApproved": "Le brouillon doit être approuvé avant la version finale.",
+  "errorDeliverableNotOpen": "Ce contenu n'attend pas de nouvelle version.",
+  "errorRawNotReviewed": "Les fichiers bruts ne se valident pas.",
+  "errorProductNotReceived": "Vous pourrez livrer après réception du produit.",
+  "errorInconsistentMetrics": "Ces chiffres sont incohérents : vérifiez-les.",
+  "errorContentNotPublished": "Le contenu n'est pas encore publié.",
+  "errorUgcProfileInvalid": "Profil invalide : catégorie, style ou audience inconnus.",
+  "shippingTitle": "Envoi du produit",
+  "shippingStatusToShip": "À expédier",
+  "shippingStatusShipped": "Expédié",
+  "shippingStatusDelivered": "Livré",
+  "shippingStatusReceived": "Reçu",
+  "shippingStatusLost": "Perdu",
+  "shippingAddressLabel": "Adresse de livraison",
+  "shippingAddressHint": "Nom, rue, code postal, ville, pays",
+  "shippingAddressPrivacy": "Votre adresse n'est visible que de la marque.",
+  "shippingAddressSave": "Enregistrer mon adresse",
+  "shippingAddressSaved": "Adresse enregistrée.",
+  "shippingAddressRequired": "Saisissez votre adresse.",
+  "shippingWaitingAddress": "Le créateur n'a pas encore indiqué son adresse.",
+  "shippingWaitingProduct": "La marque va vous envoyer le produit.",
+  "shippingCarrier": "Transporteur",
+  "shippingTracking": "Numéro de suivi",
+  "shippingFieldsRequired": "Renseignez le transporteur et le numéro de suivi.",
+  "shippingShipAction": "Marquer comme expédié",
+  "shippingMarkDelivered": "Marquer comme livré",
+  "shippingMarkLost": "Signaler comme perdu",
+  "shippingLostTitle": "Signaler le colis perdu ?",
+  "shippingLostBody": "Le colis sera marqué comme perdu pour ce créateur.",
+  "shippingReceivedAction": "J'ai reçu le produit",
+  "shippingReceivedHint": "Le délai de livraison démarre à la confirmation de réception.",
+  "shippingLostCreator": "Le colis est signalé perdu. Écrivez à la marque par la messagerie.",
+  "shippingTrackingLine": "{carrier} · suivi {tracking}",
+  "@shippingTrackingLine": {
+    "placeholders": {
+      "carrier": {
+        "type": "String"
+      },
+      "tracking": {
+        "type": "String"
+      }
+    }
+  },
+  "shippingShippedOn": "Expédié le {date}",
+  "@shippingShippedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "shippingReceivedOn": "Reçu le {date}",
+  "@shippingReceivedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "shippingUploadLocked": "Le dépôt de contenu s'ouvre après réception du produit.",
+  "errorAddressMissing": "Le créateur n'a pas encore indiqué son adresse.",
+  "errorShippingClosed": "L'envoi est clôturé : il ne peut plus être modifié.",
+  "errorShippingNotAvailable": "Cette étape d'envoi n'est pas possible pour le moment.",
+  "errorNoShippingRequired": "Cette campagne n'implique pas d'envoi de produit.",
+  "navAdminPayments": "Paiements",
+  "navAdminDisputes": "Litiges",
+  "navAdminMore": "Plus",
+  "adminFilterAll": "Tous",
+  "adminReasonRequired": "Indiquez un motif.",
+  "adminDashboardUsers": "Utilisateurs",
+  "adminDashboardPendingCreators": "Créateurs à valider",
+  "adminDashboardOpenDisputes": "Litiges ouverts",
+  "adminDashboardEscrowed": "Fonds en séquestre",
+  "adminDashboardReleased": "Fonds versés",
+  "adminDashboardRevenue": "Revenus de la plateforme",
+  "adminDashboardRefunded": "Montants remboursés",
+  "adminDashboardBookings": "Réservations par statut",
+  "adminDashboardPayments": "Paiements par statut",
+  "adminCount": "{label} : {count}",
+  "@adminCount": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adminCreatorsEmpty": "Aucun créateur dans cet état.",
+  "adminCreatorApprove": "Valider",
+  "adminCreatorReject": "Refuser",
+  "adminCreatorApproveTitle": "Valider ce créateur ?",
+  "adminCreatorApproveBody": "Il pourra recevoir des invitations et des offres.",
+  "adminCreatorRejectTitle": "Refuser ce créateur ?",
+  "adminCreatorRejectReason": "Motif du refus",
+  "adminCreatorSubtitle": "@{username} · {role}",
+  "@adminCreatorSubtitle": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      },
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "adminPaymentsEmpty": "Aucun paiement.",
+  "adminPaymentBooking": "Réservation {id}",
+  "@adminPaymentBooking": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "adminPaymentAmount": "Montant",
+  "adminPaymentFee": "Frais de plateforme",
+  "adminPaymentBalance": "Reste en séquestre",
+  "adminPaymentPaidOn": "Payé le {date}",
+  "@adminPaymentPaidOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "adminRefundAction": "Rembourser",
+  "adminRefundTitle": "Rembourser la marque",
+  "adminRefundBody": "Sans montant, tout ce qui reste en séquestre est remboursé. Le serveur vérifie le solde.",
+  "adminRefundAmount": "Montant (facultatif)",
+  "adminRefundAmountInvalid": "Montant invalide.",
+  "adminRefundReason": "Motif (facultatif)",
+  "adminRefundConfirm": "Confirmer le remboursement",
+  "adminRefundResult": "Remboursement {status} : {amount}",
+  "@adminRefundResult": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "adminDisputesEmpty": "Aucun litige.",
+  "adminDisputeFilterOpen": "En cours",
+  "adminDisputeFilterResolved": "Tranchés",
+  "adminDisputeStatusOpen": "Ouvert",
+  "adminDisputeStatusReview": "En examen",
+  "adminDisputeStatusBrand": "Tranché : marque",
+  "adminDisputeStatusCreator": "Tranché : créateur",
+  "adminDisputeStatusSplit": "Partagé",
+  "adminDisputeTake": "Prendre en charge",
+  "adminDisputeResolve": "Trancher",
+  "adminDisputeResolveTitle": "Trancher le litige",
+  "adminDisputeDecisionBrand": "Rembourser la marque",
+  "adminDisputeDecisionCreator": "Libérer au créateur",
+  "adminDisputeDecisionSplit": "Partager entre les deux",
+  "adminDisputeShare": "Part de la marque (%)",
+  "adminDisputeShareHint": "Entre 0,01 et 99,99 ; le reste va au créateur.",
+  "adminDisputeShareInvalid": "Part invalide (de 0,01 à 99,99).",
+  "adminDisputeResolution": "Décision motivée",
+  "adminDisputeWarning": "Décision définitive : le serveur rembourse ou libère les fonds.",
+  "adminDisputeConfirm": "Confirmer la décision",
+  "adminDisputeReasonLine": "Motif : {reason}",
+  "@adminDisputeReasonLine": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "adminDisputeResolutionLine": "Décision : {text}",
+  "@adminDisputeResolutionLine": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "adminDisputeTargetCampaign": "Campagne UGC",
+  "adminRemoveCreator": "Retirer le créateur et rembourser",
+  "adminRemoveTitle": "Retirer ce créateur de la campagne ?",
+  "adminRemoveBody": "Sa part est remboursée en totalité à la marque, sans frais. Action définitive.",
+  "adminRemoveReason": "Motif du retrait",
+  "adminRemoveConfirm": "Retirer et rembourser",
+  "adminRemoveResult": "Créateur retiré. Remboursement {status} : {amount}",
+  "@adminRemoveResult": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "adminMoreTitle": "Plus",
+  "adminMoreCurated": "Briefs sur mesure",
+  "adminMoreCuratedHint": "Composer une équipe pour un brief en mode sur mesure.",
+  "adminMoreCatalog": "Fourchettes de tarifs",
+  "adminMoreCatalogHint": "Tarifs par rôle et par palier de budget.",
+  "adminMoreSettings": "Paramètres métier",
+  "adminMoreSettingsHint": "Commission, délais, plafonds…",
+  "adminMoreReports": "Signalements",
+  "adminMoreReportsHint": "Messages et portfolios signalés.",
+  "adminMoreFiles": "Fichiers",
+  "adminMoreFilesHint": "Statut de l'analyse antivirus.",
+  "adminMoreAudit": "Journal d'audit",
+  "adminMoreAuditHint": "Actions sensibles, en lecture seule.",
+  "adminCuratedTitle": "Briefs sur mesure",
+  "adminCuratedEmpty": "Aucun brief à traiter.",
+  "adminCuratedCreate": "Créer une équipe",
+  "adminTeamTitle": "Équipe sur mesure",
+  "adminTeamName": "Nom de l'équipe",
+  "adminTeamNameRequired": "Donnez un nom à l'équipe.",
+  "adminTeamDescription": "Description",
+  "adminTeamMoodboard": "Lien du moodboard",
+  "adminTeamMembers": "Membres",
+  "adminTeamNoMembers": "Aucun membre pour le moment.",
+  "adminTeamNeedMembers": "Ajoutez au moins un créateur.",
+  "adminTeamAddMember": "Ajouter un créateur",
+  "adminTeamPickTitle": "Choisir un créateur",
+  "adminTeamPickEmpty": "Aucun créateur validé.",
+  "adminTeamRemoveMember": "Retirer ce membre",
+  "adminTeamSave": "Créer l'équipe",
+  "adminTeamCreated": "Équipe créée.",
+  "adminCatalogTitle": "Fourchettes de tarifs",
+  "adminCatalogHint": "Une fourchette par rôle et par palier de budget.",
+  "adminCatalogMin": "Minimum",
+  "adminCatalogMax": "Maximum",
+  "adminCatalogSave": "Enregistrer ce rôle",
+  "adminCatalogSaved": "Fourchettes enregistrées.",
+  "adminCatalogInvalid": "Vérifiez les montants : le minimum ne dépasse pas le maximum.",
+  "adminSettingsTitle": "Paramètres métier",
+  "adminSettingsHint": "Le serveur n'expose pas les valeurs actuelles : saisissez la nouvelle valeur. Chaque modification est auditée.",
+  "adminSettingKey": "Paramètre",
+  "adminSettingOther": "Autre paramètre (clé exacte)",
+  "adminSettingOtherKey": "Clé du paramètre",
+  "adminSettingValue": "Nouvelle valeur",
+  "adminSettingValueRequired": "Saisissez une valeur.",
+  "adminSettingKeyRequired": "Saisissez la clé du paramètre.",
+  "adminSettingSave": "Enregistrer le paramètre",
+  "adminSettingSaved": "Paramètre « {key} » enregistré : {value}.",
+  "@adminSettingSaved": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "adminSettingInviteExpiry": "Validité d'une invitation (heures)",
+  "adminSettingMaxRevisions": "Révisions maximum par livrable",
+  "adminSettingAutoApprove": "Approbation automatique (jours)",
+  "adminSettingPlatformFee": "Commission de la plateforme (%)",
+  "adminSettingCancellationFee": "Frais de traitement d'une annulation (%)",
+  "adminSettingDeadlineReminder": "Rappel avant échéance (heures)",
+  "adminSettingLoginAttempts": "Tentatives de connexion avant blocage",
+  "adminSettingLoginLock": "Durée du blocage (minutes)",
+  "adminSettingBulkOffers": "Offres envoyées par minute",
+  "adminSettingAiEnabled": "Assistant IA activé (true ou false)",
+  "adminReportsTitle": "Signalements",
+  "adminReportsEmpty": "Aucun signalement.",
+  "adminReportStatusOpen": "Ouvert",
+  "adminReportStatusActioned": "Traité",
+  "adminReportStatusDismissed": "Rejeté",
+  "adminReportTargetMessage": "Message",
+  "adminReportTargetPortfolio": "Élément de portfolio",
+  "adminReportDismiss": "Rejeter",
+  "adminReportRemove": "Retirer le contenu",
+  "adminReportDismissTitle": "Rejeter ce signalement ?",
+  "adminReportRemoveTitle": "Retirer le contenu signalé ?",
+  "adminReportNote": "Note",
+  "adminReportNoteRequired": "Un motif est obligatoire pour retirer un contenu.",
+  "adminReportNoteLine": "Note : {note}",
+  "@adminReportNoteLine": {
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "adminFilesTitle": "Fichiers",
+  "adminFilesEmpty": "Aucun fichier.",
+  "adminFileScanPending": "En attente",
+  "adminFileScanClean": "Sain",
+  "adminFileScanInfected": "Infecté",
+  "adminFileScanError": "Erreur d'analyse",
+  "adminFileRescan": "Relancer l'analyse",
+  "adminFilePurposePortfolio": "Portfolio",
+  "adminFilePurposeDelivery": "Livraison",
+  "adminFilePurposeUgc": "Contenu UGC",
+  "adminFilePurposeChat": "Messagerie",
+  "adminFileSizeKb": "{value} Ko",
+  "@adminFileSizeKb": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "adminFileSizeMb": "{value} Mo",
+  "@adminFileSizeMb": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "adminFileAttempts": "Analyses tentées : {count}",
+  "@adminFileAttempts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adminAuditTitle": "Journal d'audit",
+  "adminAuditEmpty": "Aucune entrée.",
+  "adminAuditEntityType": "Type d'entité",
+  "adminAuditEntityId": "Identifiant de l'entité",
+  "adminAuditFilter": "Filtrer",
+  "adminAuditClear": "Effacer le filtre",
+  "adminAuditBefore": "Avant",
+  "adminAuditAfter": "Après",
+  "adminAuditActor": "Acteur {id}",
+  "@adminAuditActor": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "errorNothingInEscrow": "Il ne reste rien en séquestre à rembourser.",
+  "errorRefundExceedsBalance": "Le montant dépasse ce qui reste en séquestre.",
+  "errorRefundFailed": "Le remboursement a échoué auprès du prestataire de paiement.",
+  "errorPaymentNotRefundable": "Ce paiement ne peut pas être remboursé.",
+  "errorPaymentRefunded": "Ce paiement est déjà remboursé.",
+  "errorDisputeResolved": "Ce litige est déjà tranché.",
+  "errorDisputeUnderReview": "Ce litige est déjà pris en charge.",
+  "errorReportAlreadyResolved": "Ce signalement est déjà traité.",
+  "errorContentRemoved": "Ce contenu a déjà été retiré.",
+  "errorUgcCreatorRefunded": "Ce créateur a déjà été remboursé.",
+  "errorAlreadyRemoved": "Ce créateur est déjà retiré de la campagne.",
+  "errorInvalidArgument": "La demande est invalide.",
+  "settingsPreferences": "Affichage",
+  "settingsLanguage": "Langue",
+  "settingsLanguageSystem": "Langue du système",
+  "settingsLanguageFr": "Français",
+  "settingsLanguageEn": "English",
+  "settingsTheme": "Thème",
+  "settingsThemeSystem": "Système",
+  "settingsThemeLight": "Clair",
+  "settingsThemeDark": "Sombre",
+  "settingsMyAccount": "Mes informations",
+  "settingsMyAccountHint": "Prénom, nom et téléphone.",
+  "settingsData": "Mes données",
+  "settingsExport": "Télécharger mes données",
+  "settingsExportHint": "Un fichier JSON avec toutes vos données personnelles.",
+  "settingsExportDone": "Fichier enregistré.",
+  "settingsDanger": "Zone sensible",
+  "settingsDelete": "Supprimer mon compte",
+  "settingsDeleteTitle": "Supprimer votre compte ?",
+  "settingsDeleteBody": "Votre compte sera anonymisé : action définitive. Elle est refusée tant que des réservations, des campagnes ou des fonds sont en cours.",
+  "settingsDeletePassword": "Mot de passe pour confirmer",
+  "settingsDeleteConfirm": "Supprimer définitivement",
+  "settingsDeleteBlocked": "Suppression impossible pour le moment :",
+  "accountObligationBookings": "Des réservations sont en cours.",
+  "accountObligationCampaigns": "Des campagnes sont en cours.",
+  "accountObligationFunds": "Des fonds sont encore en séquestre.",
+  "accountObligationUnknown": "Un engagement est en cours.",
+  "accountTitle": "Mes informations",
+  "accountFirstName": "Prénom",
+  "accountLastName": "Nom",
+  "accountPhone": "Téléphone",
+  "accountSaved": "Informations enregistrées.",
+  "errorInvalidPassword": "Mot de passe incorrect.",
+  "notifPrefsTitle": "Notifications",
+  "notifPrefsIntro": "Choisissez comment être prévenu pour chaque type d’événement. Les e-mails et les notifications push arrivent même quand l’app est fermée.",
+  "notifGroupMessages": "Messages",
+  "notifGroupMessagesHint": "Nouveau message dans une conversation.",
+  "notifGroupBookings": "Réservations",
+  "notifGroupBookingsHint": "Invitations, réponses de l’équipe, confirmation, annulation et rappels d’échéance.",
+  "notifGroupDeliveries": "Livraisons",
+  "notifGroupDeliveriesHint": "Fichiers à relire, approuvés ou à reprendre.",
+  "notifGroupPayments": "Paiements",
+  "notifGroupPaymentsHint": "Fonds libérés ou remboursés.",
+  "notifGroupCampaigns": "Campagnes UGC",
+  "notifGroupCampaignsHint": "Offres, activation, envoi du produit et contenus à relire.",
+  "notifGroupDisputes": "Litiges et avis",
+  "notifGroupDisputesHint": "Ouverture et décision d’un litige, avis reçus.",
+  "notifGroupAccount": "Compte et modération",
+  "notifGroupAccountHint": "Vérification du profil, fichiers refusés, signalements traités, réseau social à reconnecter.",
+  "notifChannelInApp": "Dans l’app",
+  "notifChannelEmail": "Par e-mail",
+  "notifChannelPush": "Notification push",
+  "settingsNotifications": "Notifications",
+  "settingsNotificationsHint": "Choisir quoi recevoir, dans l’app, par e-mail ou en push.",
+  "disputeCampaignBody": "Un litige gèle la part de ce créateur jusqu’à la décision de l’équipe YouGC. Les autres créateurs de la campagne continuent. Essayez d’abord d’en parler dans la discussion.",
+  "disputeOpened": "Litige ouvert. L’équipe YouGC va l’examiner.",
+  "myReportsTitle": "Mes signalements",
+  "myReportsIntro": "Les contenus que vous avez signalés. L’équipe de modération les examine et décide.",
+  "myReportsEmpty": "Vous n’avez rien signalé.",
+  "myReportsSentOn": "Envoyé le {date}",
+  "@myReportsSentOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "myReportsStatusOpen": "En cours d’examen",
+  "myReportsStatusActioned": "Suite donnée",
+  "myReportsStatusDismissed": "Sans suite",
+  "settingsMyReports": "Mes signalements",
+  "settingsMyReportsHint": "Voir où en sont les contenus que vous avez signalés.",
+  "earningsTitle": "Mes gains",
+  "earningsLinkHint": "Montant reçu, en séquestre et commission, mission par mission.",
+  "earningsIntro": "Une part est bloquée dès que la marque a payé, puis versée quand son contenu est approuvé. Les montants viennent du serveur.",
+  "earningsEmpty": "Aucun gain pour l’instant : une part apparaît dès qu’une marque a payé une mission.",
+  "earningsTotalReleased": "Déjà reçu (net)",
+  "earningsTotalInEscrow": "Bloqué, à venir",
+  "earningsTotalFees": "Commission retenue",
+  "earningsTotalRefunded": "Rendu à la marque",
+  "earningsShares": "Mes parts",
+  "earningsMission": "Mission",
+  "earningsCampaign": "Campagne : {name}",
+  "@earningsCampaign": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "earningsShareAmount": "Part : {amount}",
+  "@earningsShareAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "earningsShareFee": "Commission : {amount}",
+  "@earningsShareFee": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "earningsShareNet": "Net reçu : {amount}",
+  "@earningsShareNet": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "earningsReleasedOn": "Versée le {date}",
+  "@earningsReleasedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "disputeHistoryTitle": "Litiges",
+  "disputeInProgress": "Un litige est en cours : les fonds restent gelés jusqu’à la décision de l’équipe YouGC.",
+  "disputeOpenedOn": "Litige ouvert le {date}",
+  "@disputeOpenedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "disputeDecision": "Décision : {text}",
+  "@disputeDecision": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewsGivenTitle": "Avis que vous avez donnés",
+  "reviewsReceivedTitle": "Avis reçus",
+  "reviewsRating": "{rating}/5",
+  "@reviewsRating": {
+    "placeholders": {
+      "rating": {
+        "type": "int"
+      }
+    }
+  },
+  "brandHeroSubtitle": "Briefs, équipes de créateurs et campagnes UGC : lancez votre prochain contenu en quelques minutes.",
+  "brandHomeUgcHint": "Faites créer des contenus par 10 à 120 créateurs",
+  "brandHomeCatalogHint": "Découvrez les types de production et leurs tarifs",
+  "creatorHeroSubtitle": "Vos invitations, vos missions et vos gains, au même endroit.",
+  "creatorHomeEarningsHint": "Suivez ce qui est payé, en attente et libéré",
+  "creatorHomeMissionsHint": "Vos réservations en cours et passées",
+  "creatorHomeOffersHint": "Les campagnes qui vous ont choisi",
+  "settingsLanguageAr": "العربية",
+  "adminHeroSubtitle": "Vue d’ensemble : créateurs à valider, litiges et flux d’argent de la plateforme.",
+  "marketUnknownStatus": "Inconnu",
+  "marketFilterAll": "Tous",
+  "marketAnyRole": "Tous les métiers",
+  "marketSearchHint": "Rechercher par mot-clé",
+  "marketSearchAction": "Lancer la recherche",
+  "marketDateClear": "Effacer la date",
+  "marketOpenBooking": "Voir la réservation",
+  "marketFromPrice": "À partir de {price}",
+  "@marketFromPrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "marketDeliveryDays": "{days, plural, =1{Livraison en 1 jour} other{Livraison en {days} jours}}",
+  "@marketDeliveryDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "marketRevisions": "{count, plural, =0{Sans révision} =1{1 révision} other{{count} révisions}}",
+  "@marketRevisions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "jobStatusOpen": "Ouverte",
+  "jobStatusClosed": "Fermée aux candidatures",
+  "jobStatusFilled": "Pourvue",
+  "jobStatusCancelled": "Annulée",
+  "brandJobsTitle": "Mes missions",
+  "brandHomeJobsHint": "Publiez une mission et choisissez parmi les candidatures.",
+  "brandJobsEmpty": "Aucune mission publiée",
+  "brandJobsEmptyHint": "Décrivez votre besoin : les créateurs vous proposent leur prix et leur délai.",
+  "jobNew": "Publier une mission",
+  "jobFormNewTitle": "Nouvelle mission",
+  "jobFormEditTitle": "Modifier la mission",
+  "jobFieldTitle": "Titre de la mission",
+  "jobFieldDescription": "Description du besoin",
+  "jobFieldDescriptionHint": "Livrables attendus, ton, références, contraintes…",
+  "jobFieldRole": "Métier recherché",
+  "jobFieldCategory": "Type de production",
+  "jobFieldBudgetMin": "Budget minimum",
+  "jobFieldBudgetMax": "Budget maximum",
+  "jobFieldLocation": "Lieu",
+  "jobFieldRemote": "Possible à distance",
+  "jobFieldApplyUntil": "Candidatures jusqu'au",
+  "jobFieldDueDate": "Livraison souhaitée le",
+  "jobPublish": "Publier",
+  "jobSaved": "Mission enregistrée.",
+  "jobDetailTitle": "Mission",
+  "jobNotFound": "Cette mission est introuvable.",
+  "jobNotOpen": "Cette mission n'accepte plus de candidatures.",
+  "jobBudgetLine": "Budget : {range}",
+  "@jobBudgetLine": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "jobApplyUntilLine": "Candidatures jusqu'au {date}",
+  "@jobApplyUntilLine": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "jobRemote": "À distance possible",
+  "jobApplicationCount": "{count, plural, =0{Aucune candidature} =1{1 candidature} other{{count} candidatures}}",
+  "@jobApplicationCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "jobApplicationsTitle": "Candidatures ({count})",
+  "@jobApplicationsTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "jobApplicationsEmpty": "Aucune candidature pour l'instant.",
+  "jobEdit": "Modifier",
+  "jobClose": "Fermer aux candidatures",
+  "jobReopen": "Rouvrir",
+  "jobCancel": "Annuler la mission",
+  "jobCloseConfirmTitle": "Fermer aux candidatures ?",
+  "jobCloseConfirmBody": "Plus aucun créateur ne pourra postuler. Vous pourrez la rouvrir.",
+  "jobCancelConfirmTitle": "Annuler la mission ?",
+  "jobCancelConfirmBody": "La mission disparaît des recherches et les candidats en sont informés. Cette action est définitive.",
+  "jobBoardTitle": "Missions à pourvoir",
+  "creatorHomeJobsHint": "Postulez aux missions publiées par les marques.",
+  "jobBoardEmpty": "Aucune mission ne correspond",
+  "jobBoardEmptyHint": "Changez de métier ou de mot-clé, ou revenez plus tard.",
+  "applicationStatusSubmitted": "Envoyée",
+  "applicationStatusShortlisted": "Présélectionnée",
+  "applicationStatusAccepted": "Retenue",
+  "applicationStatusRejected": "Non retenue",
+  "applicationStatusWithdrawn": "Retirée",
+  "applicationSortReceived": "Plus récentes",
+  "applicationSortPrice": "Prix croissant",
+  "applicationSortDelay": "Délai le plus court",
+  "applicationShortlist": "Présélectionner",
+  "applicationReject": "Refuser",
+  "applicationHire": "Retenir",
+  "applicationHireConfirmTitle": "Retenir ce créateur ?",
+  "applicationHireConfirmBody": "Une réservation est créée au prix proposé, que vous réglez ensuite en séquestre. La mission est fermée et les autres candidats sont refusés.",
+  "applicationRejectConfirmTitle": "Refuser cette candidature ?",
+  "applicationRejectConfirmBody": "Le créateur en est informé. Cette action est définitive.",
+  "applicationMine": "Ma candidature",
+  "applicationWithdraw": "Retirer ma candidature",
+  "applicationWithdrawConfirmTitle": "Retirer votre candidature ?",
+  "applicationWithdrawConfirmBody": "La marque ne la verra plus. Vous ne pourrez pas postuler de nouveau à cette mission.",
+  "applyTitle": "Postuler",
+  "applyHint": "Proposez votre prix, votre délai et dites pourquoi vous êtes la bonne personne.",
+  "applyFieldPrice": "Votre prix",
+  "applyFieldDays": "Délai (jours)",
+  "applyFieldMessage": "Message à la marque",
+  "applySubmit": "Envoyer ma candidature",
+  "applySent": "Candidature envoyée.",
+  "myApplicationsTitle": "Mes candidatures",
+  "myApplicationsEmpty": "Aucune candidature",
+  "myApplicationsEmptyHint": "Les missions auxquelles vous postulez apparaissent ici.",
+  "gigStatusDraft": "Brouillon",
+  "gigStatusActive": "En ligne",
+  "gigStatusPaused": "En pause",
+  "gigStatusArchived": "Archivé",
+  "gigTierBasic": "Basique",
+  "gigTierStandard": "Standard",
+  "gigTierPremium": "Premium",
+  "gigsBrowseTitle": "Services au forfait",
+  "brandHomeGigsHint": "Commandez en un clic une prestation à prix fixe.",
+  "gigsBrowseEmpty": "Aucun service pour l'instant",
+  "gigsBrowseEmptyHint": "Changez de métier ou de mot-clé, ou revenez plus tard.",
+  "gigsMineTitle": "Mes services",
+  "creatorHomeGigsHint": "Proposez des prestations à prix fixe, avec leurs formules.",
+  "gigsMineEmpty": "Aucun service",
+  "gigsMineEmptyHint": "Créez un service : les marques le commandent sans négocier.",
+  "gigNew": "Nouveau service",
+  "gigDetailTitle": "Service",
+  "gigNotFound": "Ce service est introuvable.",
+  "gigOrdersCount": "{count, plural, =1{1 commande} other{{count} commandes}}",
+  "@gigOrdersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "gigFormNewTitle": "Nouveau service",
+  "gigFormEditTitle": "Modifier le service",
+  "gigFieldTitle": "Titre du service",
+  "gigFieldDescription": "Description",
+  "gigFieldDescriptionHint": "Ce que vous livrez, votre méthode, ce qui est inclus.",
+  "gigFieldRole": "Métier",
+  "gigFieldCategory": "Type de production",
+  "gigPackagesTitle": "Formules",
+  "gigPackagesHint": "Proposez de une à trois formules. Chacune a son prix, son délai et son nombre de révisions.",
+  "gigPackagesRequired": "Activez au moins une formule.",
+  "gigPackageName": "Nom de la formule",
+  "gigPackageDescription": "Ce qui est inclus",
+  "gigPackagePrice": "Prix",
+  "gigPackageDays": "Délai (jours)",
+  "gigPackageRevisions": "Révisions",
+  "gigSaved": "Service enregistré.",
+  "gigEdit": "Modifier",
+  "gigPublish": "Publier",
+  "gigPause": "Mettre en pause",
+  "gigArchive": "Archiver",
+  "gigArchiveConfirmTitle": "Archiver ce service ?",
+  "gigArchiveConfirmBody": "Il n'est plus proposé et ne peut plus être modifié. Les commandes en cours ne changent pas.",
+  "gigNotOrderable": "Ce service n'est pas disponible à la commande.",
+  "gigChoosePackage": "Choisissez une formule pour commander.",
+  "gigOrder": "Commander",
+  "gigOrderRequirements": "Vos consignes",
+  "gigOrderRequirementsHint": "Produit, ton, références, délais particuliers…",
+  "gigOrderConfirmTitle": "Commander cette formule ?",
+  "gigOrderConfirmBody": "La formule « {name} » est commandée pour {price}. Une réservation est créée : vous la réglez ensuite en séquestre.",
+  "@gigOrderConfirmBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "creatorPublicGigs": "Services au forfait",
+  "quoteStatusRequested": "Demandé",
+  "quoteStatusOffered": "Offre reçue",
+  "quoteStatusAccepted": "Accepté",
+  "quoteStatusDeclined": "Refusé",
+  "quoteStatusWithdrawn": "Retiré",
+  "quoteStatusExpired": "Offre expirée",
+  "quotesTitle": "Devis",
+  "brandHomeQuotesHint": "Demandez une offre sur mesure à un créateur et négociez dans le chat.",
+  "creatorHomeQuotesHint": "Répondez aux demandes de devis des marques.",
+  "quotesEmpty": "Aucun devis",
+  "quotesEmptyHintBrand": "Ouvrez le profil d'un créateur et demandez-lui un devis.",
+  "quotesEmptyHintCreator": "Les demandes de devis des marques apparaissent ici.",
+  "quoteValidUntil": "Offre valable jusqu'au {date}",
+  "@quoteValidUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "quoteDetailTitle": "Devis",
+  "quoteNotFound": "Ce devis est introuvable.",
+  "quoteRequestAction": "Demander un devis",
+  "quoteRequestTitle": "Demande de devis",
+  "quoteRequestFor": "Demande de devis à {name}",
+  "@quoteRequestFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "quoteRequestHint": "Décrivez votre besoin. Le créateur répond par une offre ; vous pouvez en discuter dans le chat.",
+  "quoteFieldTitle": "Objet",
+  "quoteFieldDescription": "Votre besoin",
+  "quoteFieldBudget": "Budget indicatif",
+  "quoteFieldBudgetHint": "Aide le créateur à calibrer son offre.",
+  "quoteRequestSend": "Envoyer la demande",
+  "quoteRequestSent": "Demande envoyée.",
+  "quoteBudgetHintLine": "Budget indicatif : {budget}",
+  "@quoteBudgetHintLine": {
+    "placeholders": {
+      "budget": {
+        "type": "String"
+      }
+    }
+  },
+  "quoteOfferTitle": "Offre du créateur",
+  "quoteExpiredNote": "Cette offre a expiré : demandez une nouvelle offre.",
+  "quoteWaitingForOffer": "En attente de l'offre du créateur. Vous serez prévenu dès qu'elle arrive.",
+  "quoteOpenChat": "Discuter",
+  "quoteAccept": "Accepter l'offre",
+  "quoteAcceptConfirmTitle": "Accepter cette offre ?",
+  "quoteAcceptConfirmBody": "Une réservation est créée au prix de {price}. Vous la réglez ensuite en séquestre.",
+  "@quoteAcceptConfirmBody": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "quoteDecline": "Refuser",
+  "quoteDeclineConfirmTitle": "Refuser ce devis ?",
+  "quoteDeclineConfirmBody": "L'autre partie en est informée. Cette action est définitive.",
+  "quoteDeclineCreatorConfirmBody": "La marque en est informée. Cette action est définitive.",
+  "quoteWithdraw": "Retirer la demande",
+  "quoteWithdrawConfirmTitle": "Retirer cette demande ?",
+  "quoteWithdrawConfirmBody": "Le créateur en est informé. Cette action est définitive.",
+  "quoteOfferFormTitle": "Votre offre",
+  "quoteOfferEditTitle": "Modifier votre offre",
+  "quoteOfferMessage": "Message",
+  "quoteOfferValidDays": "Validité de l'offre (jours)",
+  "quoteOfferValidDaysHint": "De 1 à 30 jours.",
+  "quoteOfferSend": "Envoyer l'offre",
+  "quoteOfferResend": "Envoyer la nouvelle offre",
+  "quoteOfferSent": "Offre envoyée.",
+  "chatTitleQuote": "Devis",
+  "notifGroupMarketplace": "Missions, services et devis",
+  "notifGroupMarketplaceHint": "Candidatures, commandes de services et échanges de devis.",
+  "errorJobNotOpen": "Cette mission n'accepte plus de candidatures.",
+  "errorJobNotEditable": "Cette mission ne peut plus être modifiée.",
+  "errorJobNotHiring": "Cette mission est déjà pourvue ou annulée.",
+  "errorAlreadyApplied": "Vous avez déjà postulé à cette mission.",
+  "errorApplicationNotOpen": "Cette candidature n'est plus en cours.",
+  "errorRoleMismatch": "Votre profil ne comprend pas le métier demandé par cette mission.",
+  "errorGigNotAvailable": "Ce service n'est plus disponible à la commande.",
+  "errorGigArchived": "Un service archivé ne peut plus être modifié.",
+  "errorQuoteExpired": "Cette offre a expiré : demandez-en une nouvelle au créateur.",
+  "errorQuoteNotOffered": "Il n'y a pas d'offre à accepter pour ce devis.",
+  "agencyTitle": "Mon agence",
+  "creatorHomeAgencyHint": "Équipe, parts de revenus, invitations",
+  "agencyNoneTitle": "Vous n'avez pas d'agence",
+  "agencyNoneBody": "Créez une agence pour réunir d'autres créateurs. Vous restez réservé sous votre nom ; chaque membre est payé séparément, selon la part que vous fixez.",
+  "agencyFieldName": "Nom de l'agence",
+  "agencyFieldDescription": "Présentation",
+  "agencyCreate": "Créer mon agence",
+  "agencyCreated": "Agence créée",
+  "agencyInvitationsTitle": "Invitations reçues",
+  "agencyInvitationBy": "Agence de {name}",
+  "@agencyInvitationBy": {"placeholders": {"name": {"type": "String"}}},
+  "agencyAccept": "Rejoindre",
+  "agencyDecline": "Refuser",
+  "agencyJoined": "Vous avez rejoint l'agence",
+  "agencyYourShare": "Votre part des revenus : {share}",
+  "@agencyYourShare": {"placeholders": {"share": {"type": "String"}}},
+  "agencyOwnerBadge": "Propriétaire",
+  "agencyManagerBadge": "Responsable de compte",
+  "agencyInvitedBadge": "Invité",
+  "agencyMembersTitle": "Membres",
+  "agencyMemberShare": "{share} des revenus",
+  "@agencyMemberShare": {"placeholders": {"share": {"type": "String"}}},
+  "agencyInviteMember": "Inviter un créateur",
+  "agencyInviteTitle": "Inviter dans l'agence",
+  "agencyInviteAction": "Inviter",
+  "agencyInviteSent": "Invitation envoyée",
+  "agencyEditProfile": "Modifier le profil",
+  "agencyEditTitle": "Profil de l'agence",
+  "agencyFieldManager": "Responsable de compte",
+  "agencyNoManager": "Aucun",
+  "agencySaved": "Agence enregistrée",
+  "agencySharesTitle": "Répartition des revenus",
+  "agencySharesEdit": "Modifier la répartition",
+  "agencySharesHint": "Chaque membre est payé séparément sur son compte de paiement, avec la commission calculée sur sa propre part. Un changement ne concerne que les réservations futures : celles déjà faites gardent leurs pourcentages.",
+  "agencyShareField": "Part de {name} (%)",
+  "@agencyShareField": {"placeholders": {"name": {"type": "String"}}},
+  "agencySharesTotal": "Total : {total}",
+  "@agencySharesTotal": {"placeholders": {"total": {"type": "String"}}},
+  "agencySharesNeedFull": "Le total doit faire exactement 100 %.",
+  "agencySharesInvalid": "Saisissez un pourcentage valide (deux décimales au plus).",
+  "agencySharesSaved": "Répartition enregistrée",
+  "agencyRemoveMember": "Retirer",
+  "agencyRemoveConfirmTitle": "Retirer ce membre ?",
+  "agencyRemoveConfirmBody": "Sa part revient au propriétaire. Les réservations déjà faites gardent ses pourcentages.",
+  "agencyCancelInvite": "Annuler l'invitation",
+  "agencyLeave": "Quitter l'agence",
+  "agencyLeaveConfirmTitle": "Quitter l'agence ?",
+  "agencyLeaveConfirmBody": "Votre part revient au propriétaire. Les réservations déjà faites vous paieront quand même votre part d'origine.",
+  "agencyLeft": "Vous avez quitté l'agence",
+  "agencyPayoutsTitle": "Versements d'agence",
+  "agencyPayoutsLink": "Voir mes versements d'agence",
+  "agencyPayoutsEmpty": "Aucun versement pour l'instant",
+  "agencyPayoutsEmptyHint": "Vous verrez ici ce que vous recevez quand une réservation de l'agence est libérée.",
+  "agencyPayoutNet": "Reçu : {amount}",
+  "@agencyPayoutNet": {"placeholders": {"amount": {"type": "String"}}},
+  "agencyPayoutGross": "Part brute : {amount}",
+  "@agencyPayoutGross": {"placeholders": {"amount": {"type": "String"}}},
+  "agencyPayoutFee": "Commission : {amount}",
+  "@agencyPayoutFee": {"placeholders": {"amount": {"type": "String"}}},
+  "agencyPublicTitle": "Agence",
+  "agencyManagerLabel": "Responsable de compte : {name}",
+  "@agencyManagerLabel": {"placeholders": {"name": {"type": "String"}}},
+  "agencyOwnerOnlyHint": "Seul le propriétaire modifie l'agence.",
+  "errorAlreadyInAgency": "Ce créateur appartient déjà à une agence (ou vous en avez déjà une).",
+  "errorAlreadyInvited": "Ce créateur est déjà invité.",
+  "errorAgencySharesInvalid": "La répartition doit couvrir tous les membres actifs et faire 100 %.",
+  "errorAgencyMemberNotPayable": "Un membre qui a une part n'a pas terminé son compte de paiement.",
+  "errorAgencyOwnerCannotLeave": "Le propriétaire ne peut pas quitter l'agence.",
+  "errorCurrencyNotSupported": "Cette devise n'est pas prise en charge (dinar tunisien ou euro).",
+  "errorAmountPrecisionInvalid": "Ce montant a trop de décimales pour sa devise (3 pour le dinar, 2 pour l'euro).",
+  "errorAccountManagerNotMember": "Le responsable de compte doit être un membre actif de l'agence.",
+  "agencyInvitationsEmpty": "Aucune invitation pour l'instant"
+}

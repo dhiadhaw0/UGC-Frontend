@@ -1,0 +1,116 @@
+import 'package:yougc/design_system/tokens/app_colors.dart';
+import 'package:yougc/l10n/gen/app_localizations.dart';
+import 'package:yougc_api/yougc_api.dart';
+
+/// Libellés et tons des énumérations du back-office.
+String disputeStatusLabel(AppLocalizations l10n, DisputeStatus s) =>
+    switch (s) {
+      DisputeStatus.OPEN => l10n.adminDisputeStatusOpen,
+      DisputeStatus.UNDER_REVIEW => l10n.adminDisputeStatusReview,
+      DisputeStatus.RESOLVED_BRAND => l10n.adminDisputeStatusBrand,
+      DisputeStatus.RESOLVED_CREATOR => l10n.adminDisputeStatusCreator,
+      DisputeStatus.SPLIT => l10n.adminDisputeStatusSplit,
+      DisputeStatus.unknownDefaultOpenApi => l10n.verificationUnknown,
+    };
+
+StatusTone disputeStatusTone(DisputeStatus s) => switch (s) {
+  DisputeStatus.OPEN => StatusTone.critical,
+  DisputeStatus.UNDER_REVIEW => StatusTone.attention,
+  DisputeStatus.RESOLVED_BRAND ||
+  DisputeStatus.RESOLVED_CREATOR ||
+  DisputeStatus.SPLIT => StatusTone.positive,
+  DisputeStatus.unknownDefaultOpenApi => StatusTone.neutral,
+};
+
+bool isDisputeResolved(DisputeStatus s) =>
+    s == DisputeStatus.RESOLVED_BRAND ||
+    s == DisputeStatus.RESOLVED_CREATOR ||
+    s == DisputeStatus.SPLIT;
+
+String reportStatusLabel(AppLocalizations l10n, ReportStatus s) => switch (s) {
+  ReportStatus.OPEN => l10n.adminReportStatusOpen,
+  ReportStatus.ACTIONED => l10n.adminReportStatusActioned,
+  ReportStatus.DISMISSED => l10n.adminReportStatusDismissed,
+  ReportStatus.unknownDefaultOpenApi => l10n.verificationUnknown,
+};
+
+StatusTone reportStatusTone(ReportStatus s) => switch (s) {
+  ReportStatus.OPEN => StatusTone.attention,
+  ReportStatus.ACTIONED => StatusTone.positive,
+  ReportStatus.DISMISSED => StatusTone.neutral,
+  ReportStatus.unknownDefaultOpenApi => StatusTone.neutral,
+};
+
+String reportTargetLabel(AppLocalizations l10n, ReportTargetType t) =>
+    switch (t) {
+      ReportTargetType.MESSAGE => l10n.adminReportTargetMessage,
+      ReportTargetType.PORTFOLIO_ITEM => l10n.adminReportTargetPortfolio,
+      ReportTargetType.unknownDefaultOpenApi => l10n.verificationUnknown,
+    };
+
+String fileScanLabel(AppLocalizations l10n, FileScanStatus s) => switch (s) {
+  FileScanStatus.PENDING => l10n.adminFileScanPending,
+  FileScanStatus.CLEAN => l10n.adminFileScanClean,
+  FileScanStatus.INFECTED => l10n.adminFileScanInfected,
+  FileScanStatus.ERROR => l10n.adminFileScanError,
+  FileScanStatus.unknownDefaultOpenApi => l10n.verificationUnknown,
+};
+
+StatusTone fileScanTone(FileScanStatus s) => switch (s) {
+  FileScanStatus.PENDING => StatusTone.attention,
+  FileScanStatus.CLEAN => StatusTone.positive,
+  FileScanStatus.INFECTED => StatusTone.critical,
+  FileScanStatus.ERROR => StatusTone.critical,
+  FileScanStatus.unknownDefaultOpenApi => StatusTone.neutral,
+};
+
+String filePurposeLabel(AppLocalizations l10n, FilePurpose p) => switch (p) {
+  FilePurpose.PORTFOLIO => l10n.adminFilePurposePortfolio,
+  FilePurpose.DELIVERY => l10n.adminFilePurposeDelivery,
+  FilePurpose.UGC_DELIVERABLE => l10n.adminFilePurposeUgc,
+  FilePurpose.CHAT => l10n.adminFilePurposeChat,
+  FilePurpose.unknownDefaultOpenApi => l10n.verificationUnknown,
+};
+
+StatusTone verificationTone(VerificationStatus s) => switch (s) {
+  VerificationStatus.PENDING => StatusTone.attention,
+  VerificationStatus.VERIFIED => StatusTone.positive,
+  VerificationStatus.REJECTED => StatusTone.critical,
+  VerificationStatus.unknownDefaultOpenApi => StatusTone.neutral,
+};
+
+/// Libellé d'un type d'utilisateur reçu comme clé du tableau de bord.
+String? userTypeKeyLabel(AppLocalizations l10n, String key) => switch (key) {
+  'BRAND' => l10n.userTypeBrand,
+  'CREATOR' => l10n.userTypeCreator,
+  'ADMIN' => l10n.userTypeAdmin,
+  _ => null,
+};
+
+/// Paramètres métier connus (`PUT /admin/settings/{key}`) : clé → libellé.
+const List<String> knownSettingKeys = [
+  'platform_fee_percent',
+  'cancellation_processing_fee_percent',
+  'invite_expiry_hours',
+  'max_revisions_per_deliverable',
+  'auto_approve_days',
+  'deadline_reminder_hours',
+  'login_max_failed_attempts',
+  'login_lock_minutes',
+  'bulk_offers_per_minute',
+  'ai_enabled',
+];
+
+String settingLabel(AppLocalizations l10n, String key) => switch (key) {
+  'platform_fee_percent' => l10n.adminSettingPlatformFee,
+  'cancellation_processing_fee_percent' => l10n.adminSettingCancellationFee,
+  'invite_expiry_hours' => l10n.adminSettingInviteExpiry,
+  'max_revisions_per_deliverable' => l10n.adminSettingMaxRevisions,
+  'auto_approve_days' => l10n.adminSettingAutoApprove,
+  'deadline_reminder_hours' => l10n.adminSettingDeadlineReminder,
+  'login_max_failed_attempts' => l10n.adminSettingLoginAttempts,
+  'login_lock_minutes' => l10n.adminSettingLoginLock,
+  'bulk_offers_per_minute' => l10n.adminSettingBulkOffers,
+  'ai_enabled' => l10n.adminSettingAiEnabled,
+  _ => key,
+};

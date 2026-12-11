@@ -1,0 +1,25 @@
+include: package:very_good_analysis/analysis_options.yaml
+
+analyzer:
+  exclude:
+    # Code généré : ne se lint pas à la main.
+    - "lib/l10n/gen/**"
+    - "packages/yougc_api/**"
+    - "**/*.g.dart"
+    - "**/*.freezed.dart"
+    - build/**
+    - android/**
+    - ios/**
+    - web/**
+  errors:
+    invalid_annotation_target: ignore
+
+linter:
+  rules:
+    # Les phrases de l'interface vivent dans les ARB ; la documentation des
+    # membres publics d'une app n'apporte rien de plus que les noms.
+    public_member_api_docs: false
+    # Les tests et le code généré importent de façon relative.
+    always_use_package_imports: false
+    prefer_relative_imports: false
+    lines_longer_than_80_chars: false

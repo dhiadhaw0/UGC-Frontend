@@ -1,0 +1,5086 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for French (`fr`).
+class AppLocalizationsFr extends AppLocalizations {
+  AppLocalizationsFr([String locale = 'fr']) : super(locale);
+
+  @override
+  String get appName => 'YouGC';
+
+  @override
+  String get commonRetry => 'Réessayer';
+
+  @override
+  String get commonLoading => 'Chargement en cours';
+
+  @override
+  String get commonClose => 'Fermer';
+
+  @override
+  String get commonBack => 'Retour';
+
+  @override
+  String get commonShowPassword => 'Afficher le mot de passe';
+
+  @override
+  String get commonHidePassword => 'Masquer le mot de passe';
+
+  @override
+  String get errorTitle => 'Une erreur est survenue';
+
+  @override
+  String get errorGenericMessage =>
+      'Impossible de charger les données. Vérifiez votre connexion puis réessayez.';
+
+  @override
+  String get errorNetwork =>
+      'Pas de connexion au serveur. Vérifiez votre réseau puis réessayez.';
+
+  @override
+  String get errorTimeout =>
+      'Le serveur met trop de temps à répondre. Réessayez dans un instant.';
+
+  @override
+  String get errorServer =>
+      'Le service est momentanément indisponible. Réessayez plus tard.';
+
+  @override
+  String get errorUnexpected =>
+      'Une erreur inattendue est survenue. Réessayez.';
+
+  @override
+  String get errorRateLimited =>
+      'Trop de tentatives. Patientez un instant avant de réessayer.';
+
+  @override
+  String get errorForbidden =>
+      'Vous n\'avez pas le droit d\'effectuer cette action.';
+
+  @override
+  String get errorNotFound => 'Élément introuvable.';
+
+  @override
+  String get errorConflict =>
+      'Cette action n\'est plus possible dans l\'état actuel. Actualisez puis réessayez.';
+
+  @override
+  String get errorValidation =>
+      'Certains champs sont invalides. Corrigez-les puis réessayez.';
+
+  @override
+  String get errorSessionExpired => 'Votre session a expiré. Reconnectez-vous.';
+
+  @override
+  String get authInvalidCredentials =>
+      'Adresse e-mail ou mot de passe incorrect.';
+
+  @override
+  String get authEmailNotVerified =>
+      'Votre adresse e-mail n\'est pas encore vérifiée.';
+
+  @override
+  String get authAccountLocked =>
+      'Compte verrouillé après trop d\'échecs. Réessayez dans quelques minutes.';
+
+  @override
+  String get authAccountInactive => 'Ce compte est désactivé.';
+
+  @override
+  String get authAccountErased => 'Ce compte a été supprimé.';
+
+  @override
+  String get authEmailTaken =>
+      'Un compte existe déjà avec cette adresse e-mail.';
+
+  @override
+  String get authInvalidToken =>
+      'Ce lien n\'est plus valable. Demandez-en un nouveau.';
+
+  @override
+  String get authRoleUnsupported =>
+      'Ce type de compte n\'est pas pris en charge par l\'application.';
+
+  @override
+  String get fieldRequired => 'Ce champ est obligatoire.';
+
+  @override
+  String get fieldInvalid => 'Valeur invalide.';
+
+  @override
+  String get fieldTooLong => 'Texte trop long.';
+
+  @override
+  String get fieldEmailInvalid => 'Adresse e-mail invalide.';
+
+  @override
+  String get fieldPasswordRule =>
+      '8 à 72 caractères, avec au moins une lettre et un chiffre.';
+
+  @override
+  String get fieldPasswordMismatch => 'Les mots de passe ne correspondent pas.';
+
+  @override
+  String get fieldPhoneInvalid => 'Numéro de téléphone invalide.';
+
+  @override
+  String get fieldEmail => 'Adresse e-mail';
+
+  @override
+  String get fieldPassword => 'Mot de passe';
+
+  @override
+  String get fieldNewPassword => 'Nouveau mot de passe';
+
+  @override
+  String get fieldConfirmPassword => 'Confirmer le mot de passe';
+
+  @override
+  String get fieldFirstName => 'Prénom';
+
+  @override
+  String get fieldLastName => 'Nom';
+
+  @override
+  String get fieldPhone => 'Téléphone';
+
+  @override
+  String get fieldCompanyName => 'Nom de l\'entreprise';
+
+  @override
+  String get fieldDisplayName => 'Nom d\'affichage';
+
+  @override
+  String get fieldPrimaryRole => 'Métier principal';
+
+  @override
+  String get fieldVerifyToken => 'Code de vérification';
+
+  @override
+  String fieldOptional(String label) {
+    return '$label (facultatif)';
+  }
+
+  @override
+  String get splashRestoring => 'Ouverture de votre session';
+
+  @override
+  String get loginTitle => 'Connexion';
+
+  @override
+  String get loginSubtitle => 'Retrouvez vos productions et vos campagnes.';
+
+  @override
+  String get loginSubmit => 'Se connecter';
+
+  @override
+  String get loginForgot => 'Mot de passe oublié ?';
+
+  @override
+  String get loginNoAccount => 'Pas encore de compte ?';
+
+  @override
+  String get loginCreateAccount => 'Créer un compte';
+
+  @override
+  String get loginVerifyCta => 'Vérifier mon adresse e-mail';
+
+  @override
+  String get registerTitle => 'Créer un compte';
+
+  @override
+  String get registerRoleQuestion => 'Vous êtes…';
+
+  @override
+  String get registerSubmit => 'Créer mon compte';
+
+  @override
+  String get registerHaveAccount => 'Déjà un compte ?';
+
+  @override
+  String get registerSignIn => 'Se connecter';
+
+  @override
+  String get registerBrand => 'Une marque';
+
+  @override
+  String get registerBrandHint =>
+      'Je commande des productions et des campagnes.';
+
+  @override
+  String get registerCreator => 'Un créateur';
+
+  @override
+  String get registerCreatorHint =>
+      'Je propose mes services et je livre des contenus.';
+
+  @override
+  String get creativeRolePhotographer => 'Photographe';
+
+  @override
+  String get creativeRoleVideographer => 'Vidéaste';
+
+  @override
+  String get creativeRoleModel => 'Modèle';
+
+  @override
+  String get creativeRoleMua => 'Maquilleur·se';
+
+  @override
+  String get creativeRoleStylist => 'Styliste';
+
+  @override
+  String get creativeRoleDa => 'Directeur·rice artistique';
+
+  @override
+  String get creativeRoleAudio => 'Ingénieur·e du son';
+
+  @override
+  String get creativeRoleEditor => 'Monteur·se';
+
+  @override
+  String get creativeRoleProducer => 'Producteur·rice';
+
+  @override
+  String get creativeRoleUgcCreator => 'Créateur·rice UGC';
+
+  @override
+  String get creativeRoleStudio => 'Studio';
+
+  @override
+  String get creativeRoleMarketingStrategist => 'Stratège marketing';
+
+  @override
+  String get creativeRoleCommunityManager => 'Community manager';
+
+  @override
+  String get creativeRoleCopywriter => 'Rédacteur·rice / copywriter';
+
+  @override
+  String get creativeRoleGraphicDesigner => 'Graphiste';
+
+  @override
+  String get creativeRoleMotionDesigner => 'Motion designer';
+
+  @override
+  String get creativeRoleSeoSpecialist => 'Spécialiste SEO';
+
+  @override
+  String get creativeRolePaidAds => 'Spécialiste publicité payante';
+
+  @override
+  String get creativeRolePrInfluence => 'Relations presse et influence';
+
+  @override
+  String get creativeRoleUnknown => 'Autre';
+
+  @override
+  String get verifyTitle => 'Vérifiez votre adresse e-mail';
+
+  @override
+  String verifySentTo(String email) {
+    return 'Nous avons envoyé un lien de confirmation à $email.';
+  }
+
+  @override
+  String get verifySentGeneric =>
+      'Ouvrez le lien reçu par e-mail ou collez le code ci-dessous.';
+
+  @override
+  String get verifySubmit => 'Confirmer';
+
+  @override
+  String get verifyChecking => 'Vérification en cours';
+
+  @override
+  String get verifyResend => 'Renvoyer l\'e-mail';
+
+  @override
+  String get verifyResent =>
+      'Si un compte correspond, un nouvel e-mail vient d\'être envoyé.';
+
+  @override
+  String get verifyDone =>
+      'Adresse e-mail confirmée. Vous pouvez vous connecter.';
+
+  @override
+  String get verifyGoLogin => 'Aller à la connexion';
+
+  @override
+  String get forgotTitle => 'Mot de passe oublié';
+
+  @override
+  String get forgotBody =>
+      'Saisissez votre adresse e-mail : si un compte existe, vous recevrez un lien de réinitialisation.';
+
+  @override
+  String get forgotSubmit => 'Envoyer le lien';
+
+  @override
+  String get forgotSent =>
+      'Si un compte existe pour cette adresse, un e-mail vient d\'être envoyé.';
+
+  @override
+  String get resetTitle => 'Nouveau mot de passe';
+
+  @override
+  String get resetSubmit => 'Enregistrer';
+
+  @override
+  String get resetDone =>
+      'Mot de passe modifié. Reconnectez-vous avec le nouveau.';
+
+  @override
+  String get resetMissingToken =>
+      'Lien invalide ou incomplet. Demandez un nouveau lien.';
+
+  @override
+  String get navHome => 'Accueil';
+
+  @override
+  String get navSettings => 'Réglages';
+
+  @override
+  String get homeBrandTitle => 'Espace marque';
+
+  @override
+  String get homeBrandBody =>
+      'Vos briefs, réservations et campagnes apparaîtront ici.';
+
+  @override
+  String get homeCreatorTitle => 'Espace créateur';
+
+  @override
+  String get homeCreatorBody =>
+      'Vos invitations, missions et paiements apparaîtront ici.';
+
+  @override
+  String get homeAdminTitle => 'Administration';
+
+  @override
+  String get creatorPendingTitle => 'Profil en cours de validation';
+
+  @override
+  String get creatorPendingBody =>
+      'Notre équipe vérifie votre profil. Vous serez prévenu dès qu\'il est validé.';
+
+  @override
+  String get creatorRejectedTitle => 'Profil refusé';
+
+  @override
+  String get creatorRejectedBody =>
+      'Votre profil n\'a pas été validé. Mettez-le à jour ou contactez le support.';
+
+  @override
+  String get creatorRefresh => 'Actualiser';
+
+  @override
+  String get settingsTitle => 'Réglages';
+
+  @override
+  String get settingsAccount => 'Compte';
+
+  @override
+  String get settingsSignOut => 'Se déconnecter';
+
+  @override
+  String get userTypeBrand => 'Marque';
+
+  @override
+  String get userTypeCreator => 'Créateur';
+
+  @override
+  String get userTypeAdmin => 'Administrateur';
+
+  @override
+  String get emptyTitle => 'Rien à afficher pour le moment';
+
+  @override
+  String get offlineTitle => 'Vous êtes hors ligne';
+
+  @override
+  String get offlineMessage =>
+      'Les dernières données connues sont affichées en lecture seule. Reconnectez-vous pour continuer.';
+
+  @override
+  String get homePlaceholderTitle => 'Bienvenue sur YouGC';
+
+  @override
+  String get homePlaceholderBody =>
+      'Le socle de l\'application est en place. Les écrans arrivent dans les prochaines phases.';
+
+  @override
+  String homePlaceholderEnvironment(String environment) {
+    return 'Environnement : $environment';
+  }
+
+  @override
+  String statusIconLabel(String label) {
+    return 'Statut : $label';
+  }
+
+  @override
+  String get commonSave => 'Enregistrer';
+
+  @override
+  String get commonCancel => 'Annuler';
+
+  @override
+  String get commonDelete => 'Supprimer';
+
+  @override
+  String get commonAdd => 'Ajouter';
+
+  @override
+  String get commonEdit => 'Modifier';
+
+  @override
+  String get commonSaved => 'Modifications enregistrées.';
+
+  @override
+  String get commonAnyOption => 'Tous';
+
+  @override
+  String get commonNone => 'Aucun';
+
+  @override
+  String get commonOpen => 'Ouvrir';
+
+  @override
+  String get navCreators => 'Créateurs';
+
+  @override
+  String get navCatalog => 'Catalogue';
+
+  @override
+  String get navProfile => 'Profil';
+
+  @override
+  String get fieldIndustry => 'Secteur d\'activité';
+
+  @override
+  String get fieldWebsite => 'Site web';
+
+  @override
+  String get fieldDescription => 'Description';
+
+  @override
+  String get fieldLogoUrl => 'Adresse du logo (URL)';
+
+  @override
+  String get fieldLocation => 'Localisation';
+
+  @override
+  String get fieldDefaultBudget => 'Budget par défaut';
+
+  @override
+  String get fieldCurrency => 'Devise (TND ou EUR)';
+
+  @override
+  String get fieldUsername => 'Nom d\'utilisateur';
+
+  @override
+  String get fieldUsernameHelp =>
+      '3 à 30 caractères : lettres, chiffres, _ ou .';
+
+  @override
+  String get fieldBio => 'Présentation';
+
+  @override
+  String get fieldSecondaryRoles => 'Autres métiers';
+
+  @override
+  String get fieldCountry => 'Pays (code à 2 lettres)';
+
+  @override
+  String get fieldBudgetTier => 'Palier de tarifs';
+
+  @override
+  String get fieldRateMin => 'Tarif minimum';
+
+  @override
+  String get fieldRateMax => 'Tarif maximum';
+
+  @override
+  String get fieldAvailable => 'Disponible pour de nouvelles missions';
+
+  @override
+  String get fieldPortfolioUrl => 'Site ou portfolio externe';
+
+  @override
+  String get fieldExperienceYears => 'Années d\'expérience';
+
+  @override
+  String get fieldNumberInvalid => 'Nombre invalide (3 décimales maximum).';
+
+  @override
+  String get fieldRateOrder => 'Le minimum dépasse le maximum.';
+
+  @override
+  String get fieldUrlInvalid => 'Adresse web invalide (http ou https).';
+
+  @override
+  String get fieldCountryInvalid => 'Code pays à 2 lettres.';
+
+  @override
+  String get fieldCurrencyInvalid => 'Devises acceptées : TND ou EUR.';
+
+  @override
+  String get fieldUsernameInvalid =>
+      '3 à 30 caractères : lettres, chiffres, _ ou .';
+
+  @override
+  String get fieldExperienceInvalid => 'Un nombre entre 0 et 80.';
+
+  @override
+  String get profileUsernameTaken => 'Ce nom d\'utilisateur est déjà pris.';
+
+  @override
+  String get budgetTierBudgetFriendly => 'Économique';
+
+  @override
+  String get budgetTierStandard => 'Standard';
+
+  @override
+  String get budgetTierPremium => 'Premium';
+
+  @override
+  String get budgetTierUnknown => 'Autre';
+
+  @override
+  String get creatorTierNano => 'Nano';
+
+  @override
+  String get creatorTierMicro => 'Micro';
+
+  @override
+  String get creatorTierMid => 'Moyen';
+
+  @override
+  String get creatorTierMacro => 'Macro';
+
+  @override
+  String get creatorTierCeleb => 'Célébrité';
+
+  @override
+  String get creatorTierUnknown => 'Autre';
+
+  @override
+  String get verificationVerified => 'Profil validé';
+
+  @override
+  String get verificationPending => 'En attente de validation';
+
+  @override
+  String get verificationRejected => 'Profil refusé';
+
+  @override
+  String get verificationUnknown => 'Statut inconnu';
+
+  @override
+  String get availabilityKindAvailable => 'Disponible';
+
+  @override
+  String get availabilityKindBlocked => 'Indisponible';
+
+  @override
+  String get availabilityKindUnknown => 'Autre';
+
+  @override
+  String get reportReasonSpam => 'Spam';
+
+  @override
+  String get reportReasonHarassment => 'Harcèlement';
+
+  @override
+  String get reportReasonInappropriate => 'Contenu inapproprié';
+
+  @override
+  String get reportReasonIllegal => 'Contenu illégal';
+
+  @override
+  String get reportReasonOther => 'Autre';
+
+  @override
+  String get reportReasonUnknown => 'Autre';
+
+  @override
+  String get brandProfileTitle => 'Profil de la marque';
+
+  @override
+  String get brandProfileCompanyHint =>
+      'Ces informations aident les créateurs à vous connaître.';
+
+  @override
+  String get creatorProfileTitle => 'Mon profil';
+
+  @override
+  String get creatorProfileEditTitle => 'Modifier mon profil';
+
+  @override
+  String get creatorProfileRates => 'Tarifs';
+
+  @override
+  String get creatorProfileNoRates => 'Tarifs non renseignés';
+
+  @override
+  String get creatorProfileLinksPortfolio => 'Portfolio';
+
+  @override
+  String get creatorProfileLinksPortfolioHint =>
+      'Photos et vidéos visibles par les marques';
+
+  @override
+  String get creatorProfileLinksAvailability => 'Disponibilités';
+
+  @override
+  String get creatorProfileLinksAvailabilityHint =>
+      'Périodes libres ou indisponibles';
+
+  @override
+  String get creatorProfileIncomplete =>
+      'Complétez votre profil et votre portfolio pour être validé.';
+
+  @override
+  String get portfolioTitle => 'Portfolio';
+
+  @override
+  String get portfolioAdd => 'Ajouter des photos ou vidéos';
+
+  @override
+  String get portfolioEmpty => 'Votre portfolio est vide';
+
+  @override
+  String get portfolioEmptyHint =>
+      'Ajoutez des photos et des vidéos : les marques les voient sur votre profil.';
+
+  @override
+  String portfolioCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count éléments',
+      one: '1 élément',
+      zero: 'Aucun élément',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String portfolioUploadingName(String name) {
+    return 'Envoi de $name';
+  }
+
+  @override
+  String get portfolioQueued => 'En attente';
+
+  @override
+  String get portfolioCancelUpload => 'Annuler l\'envoi';
+
+  @override
+  String get portfolioRetryUpload => 'Réessayer l\'envoi';
+
+  @override
+  String get portfolioDismiss => 'Fermer';
+
+  @override
+  String get portfolioDeleteTitle => 'Supprimer cet élément ?';
+
+  @override
+  String get portfolioDeleteBody => 'Il disparaîtra de votre profil public.';
+
+  @override
+  String portfolioDeleteItem(String title) {
+    return 'Supprimer $title';
+  }
+
+  @override
+  String get portfolioUntitled => 'Sans titre';
+
+  @override
+  String get uploadErrorUnsupported =>
+      'Format non accepté. Utilisez JPEG, PNG, WebP, GIF, MP4, MOV ou WebM.';
+
+  @override
+  String get uploadErrorTooLarge =>
+      'Fichier trop volumineux : 15 Mo maximum pour une image, 500 Mo pour une vidéo.';
+
+  @override
+  String get uploadErrorEmpty => 'Le fichier est vide.';
+
+  @override
+  String get uploadErrorRejected =>
+      'Le stockage a refusé l\'envoi (lien expiré ?). Réessayez.';
+
+  @override
+  String get uploadErrorFailed => 'L\'envoi a échoué. Réessayez.';
+
+  @override
+  String get errorPortfolioFull =>
+      'Votre portfolio est plein : supprimez un élément pour en ajouter.';
+
+  @override
+  String get errorFileTooLarge => 'Fichier trop volumineux.';
+
+  @override
+  String get errorUnsupportedMedia => 'Format de fichier non accepté.';
+
+  @override
+  String get errorUploadNotFound =>
+      'Le fichier n\'est pas arrivé jusqu\'au stockage. Réessayez.';
+
+  @override
+  String get errorPortfolioItemExists =>
+      'Ce fichier est déjà dans votre portfolio.';
+
+  @override
+  String get availabilityTitle => 'Disponibilités';
+
+  @override
+  String get availabilityHelp =>
+      'Indiquez vos périodes libres ou indisponibles : les marques peuvent filtrer sur ces dates.';
+
+  @override
+  String get availabilityAddPeriod => 'Ajouter une période';
+
+  @override
+  String get availabilityEmpty => 'Aucune période renseignée';
+
+  @override
+  String availabilityRange(String start, String end) {
+    return '$start → $end';
+  }
+
+  @override
+  String availabilityRemove(String range) {
+    return 'Retirer la période $range';
+  }
+
+  @override
+  String get availabilityLimit => '100 périodes au maximum.';
+
+  @override
+  String get availabilityPickKind => 'Type de période';
+
+  @override
+  String get catalogTitle => 'Catalogue';
+
+  @override
+  String get catalogTabProductions => 'Productions';
+
+  @override
+  String get catalogTabRates => 'Tarifs';
+
+  @override
+  String get catalogEmpty => 'Le catalogue est vide.';
+
+  @override
+  String get catalogCampaignBadge => 'Campagne';
+
+  @override
+  String get catalogComplexity => 'Complexité';
+
+  @override
+  String get catalogModes => 'Modes de réservation';
+
+  @override
+  String get catalogTeam => 'Équipe type';
+
+  @override
+  String catalogRoleRequired(String role, int count) {
+    return '$role × $count (obligatoire)';
+  }
+
+  @override
+  String catalogRoleOptional(String role, int count) {
+    return '$role × $count';
+  }
+
+  @override
+  String get catalogCampaignSizes => 'Tailles de campagne';
+
+  @override
+  String catalogSizeBudget(String range) {
+    return 'Budget : $range';
+  }
+
+  @override
+  String catalogSizePhotos(int min, int max) {
+    return '$min à $max photos';
+  }
+
+  @override
+  String catalogSizeVideos(int min, int max) {
+    return '$min à $max vidéos';
+  }
+
+  @override
+  String get catalogRateRanges => 'Fourchettes de tarifs par métier';
+
+  @override
+  String get catalogRateHint => 'Tarifs indicatifs selon le palier choisi.';
+
+  @override
+  String get productionCategoryPhoto => 'Photo';
+
+  @override
+  String get productionCategoryVideo => 'Vidéo';
+
+  @override
+  String get productionCategoryPodcast => 'Podcast et interview';
+
+  @override
+  String get productionCategoryUgc => 'Contenu UGC';
+
+  @override
+  String get productionCategoryEvent => 'Événement';
+
+  @override
+  String get productionCategoryCampaign => 'Campagne';
+
+  @override
+  String get productionCategoryUnknown => 'Autre';
+
+  @override
+  String get complexitySimple => 'Simple';
+
+  @override
+  String get complexityStandard => 'Standard';
+
+  @override
+  String get complexityAdvanced => 'Avancée';
+
+  @override
+  String get complexityUnknown => 'Autre';
+
+  @override
+  String get bookingModeBuild => 'Construire mon équipe';
+
+  @override
+  String get bookingModeSuggest => 'Équipes suggérées';
+
+  @override
+  String get bookingModeCurated => 'Sur mesure';
+
+  @override
+  String get bookingModeUnknown => 'Autre';
+
+  @override
+  String get campaignSizeS => 'Petite (S)';
+
+  @override
+  String get campaignSizeM => 'Moyenne (M)';
+
+  @override
+  String get campaignSizeL => 'Grande (L)';
+
+  @override
+  String get campaignSizeUnknown => 'Autre';
+
+  @override
+  String get creatorsTitle => 'Créateurs';
+
+  @override
+  String get creatorsSearchHint => 'Rechercher un nom, une ville…';
+
+  @override
+  String get creatorsFilters => 'Filtres';
+
+  @override
+  String creatorsFiltersActive(int count) {
+    return 'Filtres ($count)';
+  }
+
+  @override
+  String get creatorsFiltersTitle => 'Filtrer les créateurs';
+
+  @override
+  String get creatorsFiltersApply => 'Appliquer';
+
+  @override
+  String get creatorsFiltersReset => 'Réinitialiser';
+
+  @override
+  String get creatorsFilterRole => 'Métier';
+
+  @override
+  String get creatorsFilterTier => 'Palier de tarifs';
+
+  @override
+  String get creatorsFilterCountry => 'Pays (code ISO, ex. FR)';
+
+  @override
+  String get creatorsFilterRateMin => 'Tarif min.';
+
+  @override
+  String get creatorsFilterRateMax => 'Tarif max.';
+
+  @override
+  String get creatorsFilterAvailableOnly => 'Disponibles uniquement';
+
+  @override
+  String get creatorsFilterDates => 'Disponible sur une période';
+
+  @override
+  String get creatorsFilterDatesPick => 'Choisir des dates';
+
+  @override
+  String get creatorsFilterDatesClear => 'Effacer les dates';
+
+  @override
+  String get creatorsSort => 'Trier par';
+
+  @override
+  String get creatorsSortBestRated => 'Meilleure note';
+
+  @override
+  String get creatorsSortRateAscending => 'Tarif croissant';
+
+  @override
+  String get creatorsSortRateDescending => 'Tarif décroissant';
+
+  @override
+  String get creatorsSortExperience => 'Expérience';
+
+  @override
+  String creatorsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count créateurs',
+      one: '1 créateur',
+      zero: 'Aucun créateur',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get creatorsEmptyTitle => 'Aucun créateur ne correspond';
+
+  @override
+  String get creatorsEmptyHint =>
+      'Élargissez vos critères ou réinitialisez les filtres.';
+
+  @override
+  String get creatorsLoadMoreError => 'Impossible de charger la suite.';
+
+  @override
+  String get creatorsAvailable => 'Disponible';
+
+  @override
+  String get creatorsUnavailable => 'Indisponible';
+
+  @override
+  String get creatorsNoRating => 'Pas encore d\'avis';
+
+  @override
+  String creatorsRatingValue(String rating, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count avis',
+      one: '1 avis',
+    );
+    return '$rating ($_temp0)';
+  }
+
+  @override
+  String creatorsRatingSemantics(String rating, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count avis',
+      one: '1 avis',
+    );
+    return 'Note $rating sur 5, $_temp0';
+  }
+
+  @override
+  String get creatorPublicTitle => 'Profil du créateur';
+
+  @override
+  String get creatorPublicAbout => 'À propos';
+
+  @override
+  String creatorPublicExperience(int years) {
+    String _temp0 = intl.Intl.pluralLogic(
+      years,
+      locale: localeName,
+      other: '$years ans d\'expérience',
+      one: '1 an d\'expérience',
+      zero: 'Moins d\'un an d\'expérience',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get creatorPublicSecondaryRoles => 'Autres métiers';
+
+  @override
+  String get creatorPublicPortfolio => 'Portfolio';
+
+  @override
+  String get creatorPublicPortfolioEmpty => 'Aucun média pour le moment.';
+
+  @override
+  String get creatorPublicWebsite => 'Site externe';
+
+  @override
+  String get creatorPublicNotFound =>
+      'Ce profil est introuvable ou n\'est pas encore validé.';
+
+  @override
+  String get mediaPlayVideo => 'Lire la vidéo';
+
+  @override
+  String mediaOpenImage(String title) {
+    return 'Agrandir l\'image $title';
+  }
+
+  @override
+  String get mediaClose => 'Fermer le média';
+
+  @override
+  String get mediaVideoError => 'Impossible de lire cette vidéo.';
+
+  @override
+  String get reportAction => 'Signaler';
+
+  @override
+  String get reportTitle => 'Signaler ce contenu';
+
+  @override
+  String get reportReason => 'Motif';
+
+  @override
+  String get reportDetails => 'Précisions (facultatif)';
+
+  @override
+  String get reportSend => 'Envoyer le signalement';
+
+  @override
+  String get reportSent =>
+      'Merci, votre signalement a été transmis à la modération.';
+
+  @override
+  String get errorAlreadyReported => 'Vous avez déjà signalé ce contenu.';
+
+  @override
+  String get errorOwnContent =>
+      'Vous ne pouvez pas signaler votre propre contenu.';
+
+  @override
+  String get settingsMyProfile => 'Mon profil';
+
+  @override
+  String get commonContinue => 'Continuer';
+
+  @override
+  String get briefNewTitle => 'Nouvelle production';
+
+  @override
+  String get briefEditTitle => 'Mon brief';
+
+  @override
+  String get briefExit => 'Quitter';
+
+  @override
+  String get briefDraftSaved =>
+      'Brouillon enregistré : vous pourrez le reprendre depuis l\'accueil.';
+
+  @override
+  String briefStepProgress(int current, int total) {
+    return 'Question $current sur $total';
+  }
+
+  @override
+  String get briefSuggestions => 'Idées de réponse';
+
+  @override
+  String get briefTypeTitle => 'Quel type de production ?';
+
+  @override
+  String get briefTypeHint =>
+      'Choisissez dans le catalogue. Ce choix ne pourra plus être modifié pour ce brief.';
+
+  @override
+  String get briefTypeEmpty => 'Aucun type de production n\'est disponible.';
+
+  @override
+  String get briefObjectiveTitle => 'Quel est l\'objectif ?';
+
+  @override
+  String get briefObjectiveHint =>
+      'Dites ce que cette production doit accomplir.';
+
+  @override
+  String get fieldBriefObjective => 'Objectif';
+
+  @override
+  String get briefObjective1 => 'Lancer un nouveau produit';
+
+  @override
+  String get briefObjective2 => 'Alimenter nos réseaux sociaux';
+
+  @override
+  String get briefObjective3 => 'Illustrer une campagne saisonnière';
+
+  @override
+  String get briefObjective4 => 'Enrichir notre catalogue e-commerce';
+
+  @override
+  String get briefObjective5 => 'Gagner en notoriété';
+
+  @override
+  String get briefStyleTitle => 'Quel style visuel ?';
+
+  @override
+  String get briefStyleHint => 'Ambiance, références, ton souhaité.';
+
+  @override
+  String get fieldBriefStyle => 'Style';
+
+  @override
+  String get briefStyle1 => 'Minimaliste et épuré';
+
+  @override
+  String get briefStyle2 => 'Lifestyle et naturel';
+
+  @override
+  String get briefStyle3 => 'Luxe et élégant';
+
+  @override
+  String get briefStyle4 => 'Brut et authentique';
+
+  @override
+  String get briefStyle5 => 'Coloré et ludique';
+
+  @override
+  String get briefLocationTitle => 'Où se déroule la production ?';
+
+  @override
+  String get briefLocationHint =>
+      'Ville, studio, extérieur… Nous proposons votre localisation habituelle.';
+
+  @override
+  String get fieldBriefLocation => 'Lieu';
+
+  @override
+  String get briefDatesTitle => 'Quand ?';
+
+  @override
+  String get briefDatesHint =>
+      'La période souhaitée pour la production. Nous proposons dans deux semaines.';
+
+  @override
+  String briefDatesRange(String start, String end) {
+    return 'Du $start au $end';
+  }
+
+  @override
+  String get briefDatesPick => 'Modifier la période';
+
+  @override
+  String get briefBudgetTitle => 'Quel budget ?';
+
+  @override
+  String get briefBudgetHint =>
+      'Le budget total pour toute l\'équipe. Le palier guide le choix des créateurs.';
+
+  @override
+  String get briefCampaignSize => 'Taille de la campagne';
+
+  @override
+  String get briefBudgetTier => 'Palier de tarifs';
+
+  @override
+  String get fieldBudgetAmount => 'Budget total';
+
+  @override
+  String get briefRecapTitle => 'Récapitulatif';
+
+  @override
+  String get briefRecapType => 'Production';
+
+  @override
+  String get briefRecapObjective => 'Objectif';
+
+  @override
+  String get briefRecapStyle => 'Style';
+
+  @override
+  String get briefRecapLocation => 'Lieu';
+
+  @override
+  String get briefRecapDates => 'Dates';
+
+  @override
+  String get briefRecapTier => 'Palier';
+
+  @override
+  String get briefRecapSize => 'Taille';
+
+  @override
+  String get briefRecapBudget => 'Budget';
+
+  @override
+  String get briefRecapEdit => 'Modifier';
+
+  @override
+  String get briefModeTitle => 'Comment composer l\'équipe ?';
+
+  @override
+  String get briefModeBuildHint => 'Vous choisissez chaque créateur.';
+
+  @override
+  String get briefModeSuggestHint =>
+      'Nous proposons des équipes, une par palier.';
+
+  @override
+  String get briefModeCuratedHint =>
+      'Notre équipe prépare une proposition sur mesure.';
+
+  @override
+  String get briefSubmitSuggest => 'Voir les propositions';
+
+  @override
+  String get briefSubmitBuild => 'Construire mon équipe';
+
+  @override
+  String get briefSubmitCurated => 'Envoyer le brief';
+
+  @override
+  String get briefFixTitle => 'À corriger avant de continuer';
+
+  @override
+  String get briefFixAction => 'Corriger';
+
+  @override
+  String get briefViolationDatesInconsistent =>
+      'La date de fin doit suivre la date de début.';
+
+  @override
+  String get briefViolationDateInPast =>
+      'La date de début ne peut pas être dans le passé.';
+
+  @override
+  String get briefViolationBudgetTooLow =>
+      'Budget trop bas pour ce type de production et ce palier. Augmentez-le ou choisissez un palier plus économique.';
+
+  @override
+  String get briefViolationBudgetTooHigh =>
+      'Budget trop élevé pour cette taille de campagne : choisissez une taille supérieure.';
+
+  @override
+  String get briefViolationModeNotAllowed =>
+      'Ce mode de réservation n\'est pas disponible pour ce type de production.';
+
+  @override
+  String get briefViolationSizeNotApplicable =>
+      'La taille de campagne ne s\'applique pas à ce type de production.';
+
+  @override
+  String get briefViolationTypeUnavailable =>
+      'Ce type de production n\'est plus disponible.';
+
+  @override
+  String get briefStatusDraft => 'Brouillon';
+
+  @override
+  String get briefStatusSubmitted => 'Envoyé';
+
+  @override
+  String get briefStatusMatched => 'Propositions prêtes';
+
+  @override
+  String get briefStatusBooked => 'Réservé';
+
+  @override
+  String get briefStatusCancelled => 'Annulé';
+
+  @override
+  String get briefStatusUnknown => 'Statut inconnu';
+
+  @override
+  String get errorBriefInvalid => 'Le brief contient des réponses à corriger.';
+
+  @override
+  String get errorBriefNotEditable => 'Ce brief n\'est plus modifiable.';
+
+  @override
+  String get errorBriefNotReady =>
+      'Ce brief n\'est pas prêt pour cette action.';
+
+  @override
+  String get errorBookingModeMismatch =>
+      'Ce brief utilise un autre mode de réservation.';
+
+  @override
+  String get errorProposalAlreadySelected =>
+      'Une proposition a déjà été choisie pour ce brief.';
+
+  @override
+  String get errorProposalNotSelected =>
+      'Choisissez d\'abord cette proposition.';
+
+  @override
+  String get errorCreatorNotPayable =>
+      'Un créateur de cette équipe n\'a pas terminé la configuration de ses paiements : il ne peut pas être invité.';
+
+  @override
+  String get errorCampaignTeamUnavailable =>
+      'Impossible de composer l\'équipe de cette campagne pour le moment.';
+
+  @override
+  String get errorTeamSize => 'Une équipe compte de 1 à 8 créateurs.';
+
+  @override
+  String get errorDuplicateMember =>
+      'Ce créateur est déjà dans l\'équipe pour ce rôle.';
+
+  @override
+  String get errorRoleNotOffered => 'Ce créateur ne propose pas ce rôle.';
+
+  @override
+  String get errorCreatorUnavailable =>
+      'Ce créateur n\'est pas disponible ou pas encore validé.';
+
+  @override
+  String get errorTeamInvalid =>
+      'Cette équipe ne peut pas être enregistrée telle quelle.';
+
+  @override
+  String get errorOperationInProgress =>
+      'Cette opération est déjà en cours : patientez un instant puis réessayez.';
+
+  @override
+  String get proposalsTitle => 'Propositions';
+
+  @override
+  String proposalsBudget(String budget) {
+    return 'Votre budget : $budget';
+  }
+
+  @override
+  String get proposalsAlreadyBooked =>
+      'Une proposition a été choisie : la réservation est créée.';
+
+  @override
+  String get proposalsEmptyTitle =>
+      'Aucune équipe ne tient dans votre budget et vos dates';
+
+  @override
+  String get proposalsEmptyHint =>
+      'Pas assez de créateurs validés, disponibles et prêts à être payés pour ce brief. Créez un brief avec un budget ou des dates plus larges.';
+
+  @override
+  String get proposalsEmptyCurated =>
+      'Votre proposition sur mesure est en préparation';
+
+  @override
+  String get proposalsEmptyCuratedHint =>
+      'Notre équipe sélectionne les créateurs de votre brief. Revenez ici pour la découvrir.';
+
+  @override
+  String get proposalsRefresh => 'Actualiser';
+
+  @override
+  String get proposalChosen => 'Choisie';
+
+  @override
+  String get proposalRejected => 'Non retenue';
+
+  @override
+  String get proposalTier => 'Palier';
+
+  @override
+  String get proposalTotal => 'Prix total';
+
+  @override
+  String get proposalDescription => 'Description';
+
+  @override
+  String get proposalTeam => 'Équipe';
+
+  @override
+  String get proposalDeliverables => 'Livrables';
+
+  @override
+  String get proposalChoose => 'Choisir cette équipe';
+
+  @override
+  String get proposalChooseCampaign => 'Choisir cette proposition';
+
+  @override
+  String get proposalConfirmTitle => 'Confirmer ce choix ?';
+
+  @override
+  String get proposalConfirmBody =>
+      'Les créateurs seront invités et pourront accepter ou refuser. Aucun paiement n\'est demandé maintenant : il s\'ouvre quand tous ont accepté.';
+
+  @override
+  String proposalConfirmTotal(String total) {
+    return 'Prix total : $total';
+  }
+
+  @override
+  String get proposalConfirm => 'Confirmer';
+
+  @override
+  String get buildTitle => 'Construire mon équipe';
+
+  @override
+  String get buildBasket => 'Mon équipe';
+
+  @override
+  String get buildBasketEmpty => 'Ajoutez des créateurs depuis la liste.';
+
+  @override
+  String get buildBudget => 'Budget';
+
+  @override
+  String get buildTotal => 'Total';
+
+  @override
+  String get buildRemaining => 'Reste du budget';
+
+  @override
+  String get buildWithin => 'Dans le budget';
+
+  @override
+  String get buildOver => 'Budget dépassé';
+
+  @override
+  String get buildSyncing => 'Mise à jour du total…';
+
+  @override
+  String get buildAdded => 'Dans l\'équipe';
+
+  @override
+  String buildAddNamed(String name) {
+    return 'Ajouter $name';
+  }
+
+  @override
+  String buildRemove(String name) {
+    return 'Retirer $name';
+  }
+
+  @override
+  String get buildRolePick => 'Pour quel rôle ?';
+
+  @override
+  String get buildFull => 'Équipe complète : 8 créateurs au maximum.';
+
+  @override
+  String get buildValidate => 'Valider mon équipe';
+
+  @override
+  String buildBasketSummary(int count, String total) {
+    return 'Équipe ($count) · $total';
+  }
+
+  @override
+  String get buildOpenBasket => 'Voir l\'équipe';
+
+  @override
+  String get bookingTitle => 'Réservation';
+
+  @override
+  String get bookingTotal => 'Total';
+
+  @override
+  String get bookingTeam => 'Équipe';
+
+  @override
+  String bookingAnswerBefore(String date) {
+    return 'Réponse avant le $date';
+  }
+
+  @override
+  String get bookingStatusPending => 'En attente des créatifs';
+
+  @override
+  String get bookingStatusConfirmed => 'Confirmé';
+
+  @override
+  String get bookingStatusInProgress => 'En production';
+
+  @override
+  String get bookingStatusDelivered => 'Livré';
+
+  @override
+  String get bookingStatusCompleted => 'Terminé';
+
+  @override
+  String get bookingStatusDisputed => 'En litige';
+
+  @override
+  String get bookingStatusCancelled => 'Annulé';
+
+  @override
+  String get bookingStatusUnknown => 'Statut inconnu';
+
+  @override
+  String get inviteStatusInvited => 'Invité';
+
+  @override
+  String get inviteStatusAccepted => 'A accepté';
+
+  @override
+  String get inviteStatusDeclined => 'A refusé';
+
+  @override
+  String get inviteStatusExpired => 'Expirée';
+
+  @override
+  String get inviteStatusUnknown => 'Inconnu';
+
+  @override
+  String get brandHomeTitle => 'Mes productions';
+
+  @override
+  String get brandHomeNewProduction => 'Nouvelle production';
+
+  @override
+  String get brandHomeEmpty => 'Aucune production pour le moment';
+
+  @override
+  String get brandHomeEmptyHint =>
+      'Créez votre premier brief : cinq questions, moins de deux minutes.';
+
+  @override
+  String get brandHomeUntitledProduction => 'Production';
+
+  @override
+  String get brandHomeResume => 'Reprendre';
+
+  @override
+  String get brandHomeSeeProposals => 'Voir les propositions';
+
+  @override
+  String get brandHomeOpen => 'Ouvrir';
+
+  @override
+  String get brandHomeLoadMore => 'Voir plus';
+
+  @override
+  String get catalogStartBrief => 'Créer un brief avec ce type';
+
+  @override
+  String get navBookings => 'Réservations';
+
+  @override
+  String get navMessages => 'Messages';
+
+  @override
+  String get navMissions => 'Missions';
+
+  @override
+  String get bookingsTitle => 'Mes réservations';
+
+  @override
+  String get missionsTitle => 'Mes missions';
+
+  @override
+  String get bookingsFilterAll => 'Toutes';
+
+  @override
+  String get bookingsEmpty => 'Aucune réservation';
+
+  @override
+  String get bookingsEmptyBrand =>
+      'Vos réservations apparaîtront ici dès que vous aurez choisi une équipe.';
+
+  @override
+  String get bookingsEmptyCreator =>
+      'Vos missions apparaîtront ici quand une marque vous invitera.';
+
+  @override
+  String get bookingsEmptyFiltered => 'Aucune réservation avec ce statut.';
+
+  @override
+  String get brandHomeBrowseCatalog => 'Parcourir le catalogue';
+
+  @override
+  String bookingCreatedOn(String date) {
+    return 'Créée le $date';
+  }
+
+  @override
+  String bookingShootOn(String date) {
+    return 'Prestation le $date';
+  }
+
+  @override
+  String bookingMemberCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count créateurs',
+      one: '1 créateur',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bookingPlatformFee(String amount) {
+    return 'Frais de plateforme : $amount';
+  }
+
+  @override
+  String bookingMemberYou(String name) {
+    return '$name (vous)';
+  }
+
+  @override
+  String get bookingMemberReplaced => 'remplacé';
+
+  @override
+  String get bookingOpenChat => 'Ouvrir la discussion';
+
+  @override
+  String get bookingHistory => 'Historique';
+
+  @override
+  String get bookingHistoryEmpty =>
+      'Aucun changement de statut pour l\'instant.';
+
+  @override
+  String bookingHistoryChange(String from, String to) {
+    return '$from → $to';
+  }
+
+  @override
+  String get bookingCancel => 'Annuler la réservation';
+
+  @override
+  String get bookingCancelTitle => 'Annuler cette réservation ?';
+
+  @override
+  String get bookingCancelBody =>
+      'Les invitations en attente seront annulées. Cette action est définitive.';
+
+  @override
+  String get bookingCancelReason => 'Motif (facultatif)';
+
+  @override
+  String get bookingCancelKeep => 'Conserver';
+
+  @override
+  String get bookingCancelConfirm => 'Oui, annuler';
+
+  @override
+  String get bookingNotePendingBrand =>
+      'Certains rôles ne sont pas encore pourvus : un remplaçant est recherché.';
+
+  @override
+  String get bookingNoteWaiting =>
+      'En attente de la réponse des créateurs invités.';
+
+  @override
+  String get bookingNoteAllAccepted =>
+      'Tous les créateurs ont accepté. Vous pouvez maintenant payer : les fonds restent en séquestre jusqu\'à la validation de la livraison.';
+
+  @override
+  String get bookingNotePendingCreator =>
+      'Vous avez déjà répondu à cette invitation.';
+
+  @override
+  String get bookingNoteConfirmed =>
+      'Réservation confirmée : la discussion est ouverte.';
+
+  @override
+  String get bookingNoteCancelled => 'Cette réservation a été annulée.';
+
+  @override
+  String get bookingNoteDisputed =>
+      'Un litige est en cours sur cette réservation.';
+
+  @override
+  String get invitationsTitle => 'Invitations';
+
+  @override
+  String get invitationsEmpty => 'Aucune invitation en attente';
+
+  @override
+  String get invitationsEmptyHint =>
+      'Vous serez prévenu quand une marque vous invitera.';
+
+  @override
+  String invitationsPending(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count invitations en attente',
+      one: '1 invitation en attente',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get invitationsSeeAll => 'Voir mes invitations';
+
+  @override
+  String get invitationReceived => 'Invitation reçue';
+
+  @override
+  String get invitationAccept => 'Accepter';
+
+  @override
+  String get invitationDecline => 'Refuser';
+
+  @override
+  String get invitationAcceptTitle => 'Accepter l\'invitation ?';
+
+  @override
+  String invitationAcceptBody(String role) {
+    return 'Vous vous engagez à intervenir comme $role. La marque en sera informée.';
+  }
+
+  @override
+  String get invitationDeclineTitle => 'Refuser l\'invitation ?';
+
+  @override
+  String invitationDeclineBody(String role) {
+    return 'Vous renoncez à intervenir comme $role. Un autre créateur sera recherché pour cette place.';
+  }
+
+  @override
+  String get chatListTitle => 'Messages';
+
+  @override
+  String get chatListEmpty => 'Aucune conversation';
+
+  @override
+  String get chatListEmptyHint =>
+      'La discussion s\'ouvre quand une réservation est confirmée.';
+
+  @override
+  String get chatTitle => 'Discussion';
+
+  @override
+  String get chatTitleBooking => 'Réservation';
+
+  @override
+  String get chatTitleCampaign => 'Campagne';
+
+  @override
+  String get chatNoMessageYet => 'Aucun message pour l\'instant';
+
+  @override
+  String chatUnreadCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count messages non lus',
+      one: '1 message non lu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get chatEmpty => 'Aucun message';
+
+  @override
+  String get chatEmptyHint => 'Écrivez le premier message.';
+
+  @override
+  String get chatMessageHint => 'Votre message';
+
+  @override
+  String get chatSend => 'Envoyer';
+
+  @override
+  String get chatSending => 'Envoi en cours…';
+
+  @override
+  String get chatAttach => 'Joindre un fichier';
+
+  @override
+  String get chatAttachment => 'Pièce jointe';
+
+  @override
+  String get chatAttachmentOpen => 'Ouvrir la pièce jointe';
+
+  @override
+  String get chatAttachmentScanning => 'Analyse du fichier en cours…';
+
+  @override
+  String get chatAttachmentBlocked =>
+      'Fichier bloqué par l\'analyse de sécurité';
+
+  @override
+  String get chatMessageRemoved => 'Message retiré par la modération';
+
+  @override
+  String get chatRead => 'Lu';
+
+  @override
+  String get chatReportMessage => 'Signaler ce message';
+
+  @override
+  String get chatDiscard => 'Supprimer';
+
+  @override
+  String get chatLoadOlder => 'Voir les messages précédents';
+
+  @override
+  String get chatConnecting => 'Connexion en cours…';
+
+  @override
+  String get chatOffline =>
+      'Hors connexion : reconnexion en cours. Les messages manqués seront rechargés.';
+
+  @override
+  String get chatNotAvailable =>
+      'La discussion n\'est pas encore ouverte pour cette réservation.';
+
+  @override
+  String get notificationsTitle => 'Notifications';
+
+  @override
+  String get notificationsEmpty => 'Aucune notification';
+
+  @override
+  String get notificationsEmptyHint =>
+      'Les invitations, messages et mises à jour de vos réservations apparaissent ici.';
+
+  @override
+  String get notificationsMarkAllRead => 'Tout marquer comme lu';
+
+  @override
+  String notificationsBellUnread(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Notifications, $count non lues',
+      one: 'Notifications, 1 non lue',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notificationUnread => 'Non lue';
+
+  @override
+  String get notificationUntitled => 'Notification';
+
+  @override
+  String get errorInviteExpired => 'Cette invitation a expiré.';
+
+  @override
+  String get errorBookingNotPending =>
+      'Cette réservation n\'attend plus de réponse.';
+
+  @override
+  String get errorFileNotScanned =>
+      'Ce fichier est en cours d\'analyse ; réessayez dans un instant.';
+
+  @override
+  String get errorFileRejected =>
+      'Ce fichier a été refusé par l\'analyse de sécurité.';
+
+  @override
+  String get payTitle => 'Paiement sécurisé';
+
+  @override
+  String get payEscrowExplain =>
+      'Votre paiement est placé en séquestre : les créateurs ne sont payés qu\'après validation de la livraison.';
+
+  @override
+  String payAction(String total) {
+    return 'Payer $total';
+  }
+
+  @override
+  String get payActionNoAmount => 'Payer en séquestre';
+
+  @override
+  String get payResume => 'Reprendre le paiement';
+
+  @override
+  String get payRecheck => 'Vérifier le paiement';
+
+  @override
+  String get payConfirming => 'Paiement en cours de confirmation…';
+
+  @override
+  String get payCanceled => 'Paiement annulé. Aucun montant n\'a été débité.';
+
+  @override
+  String get payFailed => 'Le paiement a échoué. Vous pouvez réessayer.';
+
+  @override
+  String get payTimedOut =>
+      'La confirmation prend plus de temps que prévu. Vérifiez à nouveau dans un instant : ne payez pas une seconde fois.';
+
+  @override
+  String get payUnsupported =>
+      'Le paiement n\'est pas disponible sur le web. Payez depuis l\'application mobile.';
+
+  @override
+  String get payConfirmTitle => 'Confirmer le paiement';
+
+  @override
+  String payConfirmAmount(String total) {
+    return 'Total : $total';
+  }
+
+  @override
+  String payConfirmFee(String fee) {
+    return 'Dont frais de service : $fee';
+  }
+
+  @override
+  String get payConfirmBody =>
+      'Les fonds sont conservés en séquestre et libérés aux créateurs après la validation de la livraison.';
+
+  @override
+  String get payConfirmAction => 'Payer';
+
+  @override
+  String get paymentTitle => 'Paiement';
+
+  @override
+  String get paymentAmount => 'Montant payé';
+
+  @override
+  String get paymentFee => 'Frais de service';
+
+  @override
+  String get paymentEscrowBalance => 'Solde en séquestre';
+
+  @override
+  String get paymentPaidOn => 'Payé le';
+
+  @override
+  String get paymentShares => 'Parts des créateurs';
+
+  @override
+  String get paymentYourShare => 'Votre part';
+
+  @override
+  String paymentReleasedOn(String date) {
+    return 'Libérée le $date';
+  }
+
+  @override
+  String get paymentRefunds => 'Remboursements';
+
+  @override
+  String get paymentStatusPending => 'En attente';
+
+  @override
+  String get paymentStatusEscrowed => 'En séquestre';
+
+  @override
+  String get paymentStatusPartiallyReleased => 'Partiellement libéré';
+
+  @override
+  String get paymentStatusReleased => 'Libéré';
+
+  @override
+  String get paymentStatusRefunded => 'Remboursé';
+
+  @override
+  String get paymentStatusFailed => 'Échoué';
+
+  @override
+  String get paymentStatusUnknown => 'Statut inconnu';
+
+  @override
+  String get splitStatusPending => 'En séquestre';
+
+  @override
+  String get splitStatusReleased => 'Libérée';
+
+  @override
+  String get splitStatusRefunded => 'Remboursée';
+
+  @override
+  String get refundStatusPending => 'En cours';
+
+  @override
+  String get refundStatusSucceeded => 'Effectué';
+
+  @override
+  String get refundStatusFailed => 'Échoué';
+
+  @override
+  String get payoutTitle => 'Compte de paiement';
+
+  @override
+  String get payoutHeadline => 'Recevoir vos paiements';
+
+  @override
+  String get payoutReadyBody =>
+      'Votre compte est prêt : vos gains peuvent être versés.';
+
+  @override
+  String get payoutNotReadyBody =>
+      'Configurez votre compte de paiement pour être invité sur des productions et recevoir vos gains.';
+
+  @override
+  String get payoutCheckDetails => 'Informations transmises';
+
+  @override
+  String get payoutCheckCharges => 'Compte vérifié';
+
+  @override
+  String get payoutCheckPayouts => 'Versements activés';
+
+  @override
+  String get payoutStart => 'Configurer mon compte';
+
+  @override
+  String get payoutContinue => 'Continuer la configuration';
+
+  @override
+  String get payoutRefresh => 'Actualiser';
+
+  @override
+  String get payoutOpened =>
+      'La page de configuration s\'est ouverte. Revenez ici ensuite pour actualiser l\'état.';
+
+  @override
+  String get payoutStatusNotStarted => 'Non configuré';
+
+  @override
+  String get payoutStatusPending => 'En cours';
+
+  @override
+  String get payoutStatusComplete => 'Actif';
+
+  @override
+  String get payoutStatusRestricted => 'Restreint';
+
+  @override
+  String get payoutBannerTitle => 'Compte de paiement à configurer';
+
+  @override
+  String get payoutBannerBody =>
+      'Sans compte de paiement actif, vous ne pouvez pas être invité ni payé.';
+
+  @override
+  String get payoutBannerAction => 'Configurer';
+
+  @override
+  String get errorPaymentAlreadyProcessed => 'Ce paiement a déjà été effectué.';
+
+  @override
+  String get errorBookingNotReadyForPayment =>
+      'Tous les créateurs doivent avoir accepté avant de payer.';
+
+  @override
+  String get errorPaymentsNotConfigured =>
+      'Les paiements ne sont pas encore configurés. Réessayez plus tard.';
+
+  @override
+  String get errorPaymentProviderUnavailable =>
+      'Le service de paiement est momentanément indisponible. Réessayez dans un instant.';
+
+  @override
+  String get errorPaymentRejected =>
+      'Le paiement a été refusé. Vérifiez votre moyen de paiement.';
+
+  @override
+  String get errorPayoutAccountNotReady =>
+      'Le compte de paiement d\'un créateur n\'est pas prêt.';
+
+  @override
+  String get errorNoPayment =>
+      'Aucun paiement n\'existe pour cette réservation.';
+
+  @override
+  String get errorFundsFrozen => 'Les fonds sont gelés pendant le litige.';
+
+  @override
+  String get deliveryTitle => 'Livraisons';
+
+  @override
+  String get deliveryNone => 'Aucune livraison pour l\'instant.';
+
+  @override
+  String get deliveryStatusPending => 'À livrer';
+
+  @override
+  String get deliveryStatusUnderReview => 'En relecture';
+
+  @override
+  String get deliveryStatusApproved => 'Approuvée';
+
+  @override
+  String get deliveryStatusRevision => 'Révision demandée';
+
+  @override
+  String get deliveryStatusUnknown => 'Statut inconnu';
+
+  @override
+  String get deliverableDraft => 'Brouillon';
+
+  @override
+  String get deliverableFinal => 'Final';
+
+  @override
+  String get deliverableRaw => 'Brut';
+
+  @override
+  String get deliverableUnknown => 'Fichier';
+
+  @override
+  String deliverySummaryBrand(int approved, int total) {
+    return '$approved sur $total livraisons approuvées';
+  }
+
+  @override
+  String deliverySummaryToReview(int count) {
+    return '$count à relire';
+  }
+
+  @override
+  String get deliveryViewAll => 'Voir les livraisons';
+
+  @override
+  String deliverySubmittedOn(String date) {
+    return 'Livrée le $date';
+  }
+
+  @override
+  String deliveryRevisionCount(int used, int max) {
+    return 'Révisions utilisées : $used sur $max';
+  }
+
+  @override
+  String deliveryYourComment(String comment) {
+    return 'Votre demande : $comment';
+  }
+
+  @override
+  String get deliveryNoVisibleFile => 'Aucun fichier visible pour l\'instant.';
+
+  @override
+  String get deliveryWaitingCreator =>
+      'En attente de la livraison du créateur.';
+
+  @override
+  String get deliveryScanPending =>
+      'Les fichiers sont en cours d\'analyse : l\'approbation sera possible dès qu\'ils seront sains.';
+
+  @override
+  String get deliveryRevisionLimit =>
+      'Plafond de révisions atteint : approuvez, négociez avec le créateur ou signalez un problème.';
+
+  @override
+  String get deliveryApprove => 'Approuver';
+
+  @override
+  String get deliveryApproveTitle => 'Approuver cette livraison ?';
+
+  @override
+  String deliveryApproveBody(String name) {
+    return 'Vous validez le travail de $name. Sa part du paiement lui sera libérée et cette action est définitive.';
+  }
+
+  @override
+  String get deliveryRequestRevision => 'Demander une révision';
+
+  @override
+  String get deliveryRevisionTitle => 'Demander une révision';
+
+  @override
+  String get deliveryRevisionHint => 'Ce qui doit être modifié';
+
+  @override
+  String get deliveryRevisionRequired => 'Expliquez ce qui doit être modifié.';
+
+  @override
+  String get deliveryRevisionSend => 'Envoyer la demande';
+
+  @override
+  String deliveryFileOpen(String type) {
+    return 'Ouvrir le fichier $type';
+  }
+
+  @override
+  String get deliveryFileScanning => 'Analyse du fichier en cours…';
+
+  @override
+  String get deliveryFileBlocked =>
+      'Fichier bloqué : il n\'a pas passé l\'analyse.';
+
+  @override
+  String get deliverTitle => 'Ma livraison';
+
+  @override
+  String get deliverMyDelivery => 'Livraison';
+
+  @override
+  String get deliverNone => 'Aucune livraison n\'est attendue pour l\'instant.';
+
+  @override
+  String get deliverAction => 'Livrer mes fichiers';
+
+  @override
+  String get deliverViewMine => 'Voir ma livraison';
+
+  @override
+  String get deliverTypesHelp =>
+      'Brouillon : pour avis. Final : rendu définitif. Brut : fichiers sources, visibles par la marque une fois votre part libérée. Ajoutez au moins un brouillon ou un final.';
+
+  @override
+  String get deliverAddFiles => 'Ajouter des fichiers';
+
+  @override
+  String get deliverRemove => 'Retirer le fichier';
+
+  @override
+  String get deliverUploaded => 'Envoyé';
+
+  @override
+  String get deliverWaitUploads =>
+      'Attendez la fin des envois avant de soumettre.';
+
+  @override
+  String get deliverNeedsReviewable =>
+      'Ajoutez au moins un fichier Brouillon ou Final : des fichiers bruts seuls ne peuvent pas être relus.';
+
+  @override
+  String deliverTooMany(int max) {
+    return 'Au plus $max fichiers par livraison.';
+  }
+
+  @override
+  String get deliverSubmit => 'Soumettre la livraison';
+
+  @override
+  String get deliverSubmitTitle => 'Soumettre la livraison ?';
+
+  @override
+  String get deliverSubmitBody =>
+      'La marque pourra relire vos fichiers. Vous ne pourrez plus en ajouter tant qu\'elle n\'a pas répondu.';
+
+  @override
+  String get deliverUnderReview =>
+      'Votre livraison est en cours de relecture par la marque.';
+
+  @override
+  String get deliverApproved => 'Votre livraison est approuvée.';
+
+  @override
+  String get deliverRevisionAsked => 'La marque demande une révision';
+
+  @override
+  String get reviewTitle => 'Donner un avis';
+
+  @override
+  String get reviewOpenAction => 'Donner un avis';
+
+  @override
+  String get reviewBrand => 'La marque';
+
+  @override
+  String get reviewBrandIntro => 'Notez les créateurs de cette production.';
+
+  @override
+  String get reviewCreatorIntro => 'Notez votre collaboration avec la marque.';
+
+  @override
+  String reviewStars(int count) {
+    return '$count sur 5';
+  }
+
+  @override
+  String get reviewRatingRequired => 'Choisissez une note de 1 à 5.';
+
+  @override
+  String get reviewComment => 'Commentaire (facultatif)';
+
+  @override
+  String get reviewSend => 'Envoyer l\'avis';
+
+  @override
+  String get reviewDone => 'Avis envoyé, merci.';
+
+  @override
+  String get reviewAlready => 'Vous avez déjà donné votre avis.';
+
+  @override
+  String get disputeOpenAction => 'Signaler un problème';
+
+  @override
+  String get disputeTitle => 'Ouvrir un litige';
+
+  @override
+  String get disputeBody =>
+      'Un litige gèle les fonds jusqu\'à la décision de l\'équipe YouGC. Essayez d\'abord d\'en parler dans la discussion.';
+
+  @override
+  String get disputeReason => 'Décrivez le problème';
+
+  @override
+  String get disputeReasonRequired =>
+      'Décrivez le problème pour ouvrir un litige.';
+
+  @override
+  String get disputeSubmit => 'Ouvrir le litige';
+
+  @override
+  String get disputeBack => 'Retour';
+
+  @override
+  String get errorDeliveryNotOpen =>
+      'Cette livraison n\'accepte plus de fichiers.';
+
+  @override
+  String get errorBookingNotActive => 'Cette réservation n\'est plus active.';
+
+  @override
+  String get errorNothingToReview =>
+      'Ajoutez au moins un fichier Brouillon ou Final.';
+
+  @override
+  String get errorRevisionLimit =>
+      'Le nombre de révisions incluses est atteint.';
+
+  @override
+  String get errorFileAlreadySubmitted => 'Ce fichier a déjà été envoyé.';
+
+  @override
+  String get errorDisputeAlreadyOpen =>
+      'Un litige est déjà ouvert sur cette réservation.';
+
+  @override
+  String get errorBookingNotCompleted =>
+      'Les avis ouvrent quand la réservation est terminée.';
+
+  @override
+  String get errorReviewAlreadyPosted => 'Vous avez déjà donné votre avis.';
+
+  @override
+  String get ugcObjectiveAwareness => 'Notoriété';
+
+  @override
+  String get ugcObjectiveAwarenessHint =>
+      'Faire connaître la marque au plus grand nombre.';
+
+  @override
+  String get ugcObjectiveUgcCreation => 'Création de contenu';
+
+  @override
+  String get ugcObjectiveUgcCreationHint =>
+      'Obtenir des vidéos authentiques à réutiliser dans vos publicités.';
+
+  @override
+  String get ugcObjectiveConversions => 'Ventes';
+
+  @override
+  String get ugcObjectiveConversionsHint =>
+      'Générer des visites et des achats.';
+
+  @override
+  String get ugcObjectiveEvent => 'Événement';
+
+  @override
+  String get ugcObjectiveEventHint =>
+      'Annoncer ou couvrir un lancement, une ouverture, un évènement.';
+
+  @override
+  String get ugcObjectiveSeeding => 'Envoi de produits';
+
+  @override
+  String get ugcObjectiveSeedingHint =>
+      'Envoyer vos produits à des créateurs qui en parlent.';
+
+  @override
+  String get ugcObjectiveUnknown => 'Objectif inconnu';
+
+  @override
+  String get ugcStatusSetup => 'Préparation';
+
+  @override
+  String get ugcStatusMatching => 'Sélection des créateurs';
+
+  @override
+  String get ugcStatusActive => 'En cours';
+
+  @override
+  String get ugcStatusReviewing => 'Validation des contenus';
+
+  @override
+  String get ugcStatusCompleted => 'Terminée';
+
+  @override
+  String get ugcStatusCancelled => 'Annulée';
+
+  @override
+  String get ugcStatusUnknown => 'Statut inconnu';
+
+  @override
+  String get ugcCreatorPending => 'Offre envoyée';
+
+  @override
+  String get ugcCreatorAccepted => 'Accepté';
+
+  @override
+  String get ugcCreatorDeclined => 'Refusé';
+
+  @override
+  String get ugcCreatorReplaced => 'Remplacé';
+
+  @override
+  String get ugcCreatorDelivered => 'Contenus livrés';
+
+  @override
+  String get ugcCreatorPaid => 'Payé';
+
+  @override
+  String get ugcCreatorRemoved => 'Retiré';
+
+  @override
+  String get ugcCreatorUnknown => 'Statut inconnu';
+
+  @override
+  String get ugcDeliverablePending => 'À valider';
+
+  @override
+  String get ugcDeliverableRevision => 'Révision demandée';
+
+  @override
+  String get ugcDeliverableApproved => 'Approuvé';
+
+  @override
+  String get ugcWizardTitleNew => 'Nouvelle campagne UGC';
+
+  @override
+  String get ugcWizardTitleEdit => 'Modifier la campagne';
+
+  @override
+  String get ugcWizardExit => 'Quitter l\'assistant';
+
+  @override
+  String ugcWizardProgress(int step, int total) {
+    return 'Étape $step sur $total';
+  }
+
+  @override
+  String get ugcWizardBack => 'Retour';
+
+  @override
+  String get ugcWizardContinue => 'Continuer';
+
+  @override
+  String get ugcCreate => 'Créer la campagne';
+
+  @override
+  String get ugcSave => 'Enregistrer';
+
+  @override
+  String get ugcAdd => 'Ajouter';
+
+  @override
+  String get ugcStepObjectiveTitle => 'Quel est votre objectif ?';
+
+  @override
+  String get ugcStepObjectiveHint =>
+      'Donnez un nom à la campagne et choisissez ce que vous voulez obtenir.';
+
+  @override
+  String get ugcFieldName => 'Nom de la campagne';
+
+  @override
+  String get ugcStepProductTitle => 'Quel produit mettez-vous en avant ?';
+
+  @override
+  String get ugcStepProductHint => 'Les créateurs liront cette description.';
+
+  @override
+  String get ugcFieldProductType => 'Type de produit';
+
+  @override
+  String get ugcFieldProductDescription => 'Description (facultatif)';
+
+  @override
+  String get ugcFieldShips => 'J\'envoie le produit aux créateurs';
+
+  @override
+  String get ugcFieldShipsHint =>
+      'Active le suivi de l\'expédition et de la réception.';
+
+  @override
+  String get ugcStepPlatformsTitle => 'Où publier ?';
+
+  @override
+  String get ugcStepPlatformsHint => 'Choisissez au moins un réseau.';
+
+  @override
+  String get ugcFieldFormats => 'Formats';
+
+  @override
+  String get ugcFormatAdd => 'Ajouter un format';
+
+  @override
+  String get ugcStepToneTitle => 'Ton et pays ciblés';
+
+  @override
+  String get ugcStepToneHint =>
+      'Facultatif : aide à trouver les bons créateurs.';
+
+  @override
+  String get ugcFieldTone => 'Ton';
+
+  @override
+  String get ugcFieldCountries => 'Pays ciblés';
+
+  @override
+  String get ugcStepDatesTitle => 'Dates';
+
+  @override
+  String get ugcStepDatesHint =>
+      'Facultatif : la période de publication souhaitée.';
+
+  @override
+  String ugcDatesRange(String start, String end) {
+    return 'Du $start au $end';
+  }
+
+  @override
+  String get ugcDatesNone => 'Pas de dates';
+
+  @override
+  String get ugcDatesPick => 'Choisir la période';
+
+  @override
+  String get ugcDatesClear => 'Retirer les dates';
+
+  @override
+  String get ugcStepSizeTitle => 'Quelle taille de campagne ?';
+
+  @override
+  String get ugcStepSizeHint =>
+      'Indiquez une seule grandeur : le serveur calcule les deux autres.';
+
+  @override
+  String get ugcSizeCreators => 'Nombre de créateurs';
+
+  @override
+  String get ugcSizeBudget => 'Budget total';
+
+  @override
+  String get ugcSizeReach => 'Portée visée';
+
+  @override
+  String get ugcEstimate => 'Estimer';
+
+  @override
+  String get ugcPlanTitle => 'Plan estimé';
+
+  @override
+  String get ugcPlanCreators => 'Créateurs';
+
+  @override
+  String get ugcPlanBudget => 'Budget';
+
+  @override
+  String get ugcPlanReach => 'Portée estimée';
+
+  @override
+  String get ugcPlanAvgPrice => 'Prix moyen par vidéo';
+
+  @override
+  String get ugcPlanAvgViews => 'Vues moyennes par vidéo';
+
+  @override
+  String get ugcPlanPool =>
+      'Estimation fondée sur les créateurs de la plateforme.';
+
+  @override
+  String get ugcPlanDefault =>
+      'Estimation indicative : peu de créateurs correspondent encore.';
+
+  @override
+  String get ugcStepRecapTitle => 'Récapitulatif';
+
+  @override
+  String get ugcStepRecapHint =>
+      'Vérifiez avant de créer. Vous pourrez encore modifier tant que la campagne n\'est pas lancée.';
+
+  @override
+  String get ugcRecapObjective => 'Objectif';
+
+  @override
+  String get ugcCampaignsTitle => 'Mes campagnes UGC';
+
+  @override
+  String get ugcCampaignNew => 'Nouvelle campagne UGC';
+
+  @override
+  String get ugcCampaignsEmpty => 'Aucune campagne';
+
+  @override
+  String get ugcCampaignsEmptyHint =>
+      'Lancez une campagne pour recevoir des vidéos de créateurs.';
+
+  @override
+  String get ugcCampaignUnnamed => 'Campagne sans nom';
+
+  @override
+  String get ugcCampaignTitle => 'Campagne';
+
+  @override
+  String get ugcCampaignOpen => 'Voir la campagne';
+
+  @override
+  String ugcCreatorsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count créateurs',
+      one: '1 créateur',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ugcStepEditAnswers => 'Modifier mes réponses';
+
+  @override
+  String get ugcStatCommitted => 'Montant engagé';
+
+  @override
+  String get ugcStatEscrowed => 'Fonds en séquestre';
+
+  @override
+  String get ugcStatReleased => 'Libéré aux créateurs';
+
+  @override
+  String get ugcStatTargetReach => 'Portée visée';
+
+  @override
+  String get ugcStatOffersQueued => 'Offres en attente d\'envoi';
+
+  @override
+  String get ugcStatOffersSent => 'Offres envoyées';
+
+  @override
+  String get ugcStatToReview => 'Contenus à valider';
+
+  @override
+  String ugcStatProgress(int percent) {
+    return '$percent %';
+  }
+
+  @override
+  String get ugcCreatorsTitle => 'Créateurs';
+
+  @override
+  String get ugcCreatorsEmpty => 'Aucun créateur pour le moment.';
+
+  @override
+  String ugcDeadline(String date) {
+    return 'Échéance : $date';
+  }
+
+  @override
+  String get ugcHistoryTitle => 'Historique';
+
+  @override
+  String ugcHistoryChange(String from, String to) {
+    return '$from → $to';
+  }
+
+  @override
+  String get ugcCancel => 'Annuler la campagne';
+
+  @override
+  String get ugcCancelTitle => 'Annuler cette campagne ?';
+
+  @override
+  String get ugcCancelBody =>
+      'Les offres en cours sont retirées. Le dépôt éventuel est remboursé par le serveur, moins les frais de traitement.';
+
+  @override
+  String get ugcCancelReason => 'Motif (facultatif)';
+
+  @override
+  String get ugcCancelConfirm => 'Annuler la campagne';
+
+  @override
+  String get ugcOffersTitle => 'Envoyer les offres';
+
+  @override
+  String get ugcOffersBody =>
+      'Les créateurs choisis reçoivent leur offre ; elles partent par vagues pour ne pas surcharger les créateurs.';
+
+  @override
+  String ugcOffersQueued(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count offres en attente d\'envoi',
+      one: '1 offre en attente d\'envoi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ugcOffersSend => 'Envoyer les offres';
+
+  @override
+  String get ugcPayWaiting =>
+      'Le paiement sera possible dès qu\'au moins un créateur aura accepté son offre.';
+
+  @override
+  String get ugcBriefTitle => 'Brief de campagne';
+
+  @override
+  String get ugcBriefIntro =>
+      'Le brief est ce que les créateurs lisent avant d\'accepter. Laissez l\'IA le rédiger à partir de vos réponses, puis ajustez-le.';
+
+  @override
+  String get ugcBriefGenerate => 'Générer avec l\'IA';
+
+  @override
+  String get ugcBriefWrite => 'Écrire moi-même';
+
+  @override
+  String get ugcBriefRegenerate => 'Régénérer avec l\'IA';
+
+  @override
+  String get ugcBriefRegenerateTitle => 'Régénérer le brief ?';
+
+  @override
+  String get ugcBriefRegenerateBody =>
+      'Le brief actuel sera remplacé par une nouvelle version.';
+
+  @override
+  String get ugcBriefByAi => 'Rédigé par l\'IA, modifiable.';
+
+  @override
+  String get ugcBriefManual => 'Rédigé par vous.';
+
+  @override
+  String get ugcBriefLocked =>
+      'Les offres sont parties : le brief n\'est plus modifiable.';
+
+  @override
+  String get ugcBriefText => 'Texte du brief';
+
+  @override
+  String get ugcBriefGuidelines => 'Consignes';
+
+  @override
+  String get ugcBriefDeliverables => 'Contenus attendus';
+
+  @override
+  String get ugcBriefAddDeliverable => 'Ajouter un contenu';
+
+  @override
+  String get ugcBriefRemoveDeliverable => 'Retirer ce contenu';
+
+  @override
+  String get ugcBriefFormat => 'Format (ex. vidéo verticale)';
+
+  @override
+  String get ugcBriefCount => 'Nombre';
+
+  @override
+  String get ugcBriefDuration => 'Durée (secondes)';
+
+  @override
+  String get ugcBriefSaved => 'Brief enregistré.';
+
+  @override
+  String get ugcBriefContinue => 'Continuer vers la sélection';
+
+  @override
+  String get ugcShortlistTitle => 'Sélection des créateurs';
+
+  @override
+  String ugcShortlistTarget(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count créateurs',
+      one: '1 créateur',
+    );
+    return 'Objectif : $_temp0';
+  }
+
+  @override
+  String get ugcShortlistByAi =>
+      'Classement par l\'IA selon l\'adéquation avec votre marque.';
+
+  @override
+  String get ugcShortlistByRules =>
+      'Classement selon l\'adéquation avec votre marque.';
+
+  @override
+  String get ugcShortlistDone => 'La sélection est déjà confirmée.';
+
+  @override
+  String get ugcShortlistEmpty => 'Aucun créateur disponible';
+
+  @override
+  String get ugcShortlistEmptyHint =>
+      'Modifiez vos critères (réseaux, pays) pour élargir la recherche.';
+
+  @override
+  String ugcShortlistConfirm(int count) {
+    return 'Confirmer ma sélection ($count)';
+  }
+
+  @override
+  String get ugcShortlistAuto => 'Choisir automatiquement les meilleurs';
+
+  @override
+  String ugcAvgViews(String views) {
+    return '$views vues en moyenne';
+  }
+
+  @override
+  String ugcEngagement(String rate) {
+    return '$rate d\'engagement';
+  }
+
+  @override
+  String ugcPricePerVideo(String price) {
+    return '$price par vidéo';
+  }
+
+  @override
+  String ugcBrandFit(String score) {
+    return 'Adéquation avec la marque : $score';
+  }
+
+  @override
+  String get ugcContentsTitle => 'Contenus';
+
+  @override
+  String get ugcContentsNone => 'Aucun contenu déposé pour le moment.';
+
+  @override
+  String get ugcContentsNoneYet => 'Vous n\'avez encore rien déposé.';
+
+  @override
+  String get ugcApproveTitle => 'Approuver ce contenu ?';
+
+  @override
+  String get ugcApproveDraftBody =>
+      'Le créateur pourra déposer la version finale. Rien n\'est payé à cette étape.';
+
+  @override
+  String get ugcUploadTitle => 'Déposer un contenu';
+
+  @override
+  String get ugcUploadHint =>
+      'Brouillon pour validation, puis version finale. Les fichiers bruts restent cachés à la marque jusqu\'à la libération de votre part.';
+
+  @override
+  String get ugcUploadPick => 'Choisir un fichier';
+
+  @override
+  String get ugcUploading => 'Envoi en cours';
+
+  @override
+  String get ugcUploadDone => 'Contenu déposé.';
+
+  @override
+  String get ugcInsightsTitle => 'Résultats';
+
+  @override
+  String get ugcInsightsOverview => 'Vue d\'ensemble';
+
+  @override
+  String get ugcInsightsEmpty => 'Aucune statistique saisie pour le moment.';
+
+  @override
+  String get ugcInsightsEstimated =>
+      'CPM, valeur média et ROI sont des estimations du serveur.';
+
+  @override
+  String get ugcInsightsRanking => 'Classement des créateurs';
+
+  @override
+  String get ugcInsightReporting => 'Créateurs ayant saisi leurs résultats';
+
+  @override
+  String ugcInsightReportingValue(int reporting, int total) {
+    return '$reporting sur $total';
+  }
+
+  @override
+  String get ugcInsightViews => 'Vues';
+
+  @override
+  String get ugcInsightLikes => 'J\'aime';
+
+  @override
+  String get ugcInsightComments => 'Commentaires';
+
+  @override
+  String get ugcInsightShares => 'Partages';
+
+  @override
+  String get ugcInsightSaves => 'Enregistrements';
+
+  @override
+  String get ugcInsightEngagement => 'Engagement';
+
+  @override
+  String get ugcInsightSpend => 'Dépense déclarée';
+
+  @override
+  String get ugcInsightCpm => 'CPM';
+
+  @override
+  String get ugcInsightBenchmarkCpm => 'CPM de référence';
+
+  @override
+  String get ugcInsightMediaValue => 'Valeur média estimée';
+
+  @override
+  String get ugcInsightRoi => 'ROI estimé';
+
+  @override
+  String get ugcInsightReachAchieved => 'Portée atteinte';
+
+  @override
+  String ugcInsightViewsCount(String count) {
+    return '$count vues';
+  }
+
+  @override
+  String ugcInsightCpmValue(String value) {
+    return 'CPM $value';
+  }
+
+  @override
+  String get ugcInsightRecord => 'Saisir les statistiques';
+
+  @override
+  String get ugcInsightHistory => 'Historique des statistiques';
+
+  @override
+  String get ugcInsightFormTitle => 'Statistiques du contenu publié';
+
+  @override
+  String get ugcInsightFormHint =>
+      'Indiquez le lien de la publication et ses chiffres actuels.';
+
+  @override
+  String get ugcInsightPostUrl => 'Lien de la publication';
+
+  @override
+  String get ugcInsightSave => 'Enregistrer';
+
+  @override
+  String get ugcReportTitle => 'Rapport de campagne';
+
+  @override
+  String get ugcReportPdf => 'Télécharger le PDF';
+
+  @override
+  String get ugcReportCsv => 'Télécharger le CSV';
+
+  @override
+  String get ugcReportSaved => 'Rapport enregistré.';
+
+  @override
+  String get ugcOffersMineTitle => 'Mes offres de campagne';
+
+  @override
+  String get ugcOffersEmpty => 'Aucune offre';
+
+  @override
+  String get ugcOffersEmptyHint =>
+      'Complétez votre profil UGC pour recevoir des offres de marques.';
+
+  @override
+  String get ugcOfferTitle => 'Offre de campagne';
+
+  @override
+  String get ugcOfferNotFound => 'Cette offre est introuvable.';
+
+  @override
+  String get ugcOfferBrand => 'Marque';
+
+  @override
+  String get ugcOfferPrice => 'Votre rémunération';
+
+  @override
+  String get ugcOfferDeadline => 'Livraison avant le';
+
+  @override
+  String get ugcOfferExpires => 'Offre valable jusqu\'au';
+
+  @override
+  String ugcOfferExpiresOn(String date) {
+    return 'Valable jusqu\'au $date';
+  }
+
+  @override
+  String get ugcOfferShips => 'Le produit vous sera envoyé par la marque.';
+
+  @override
+  String get ugcOfferAccept => 'Accepter l\'offre';
+
+  @override
+  String get ugcOfferDecline => 'Refuser';
+
+  @override
+  String get ugcOfferDeclineTitle => 'Refuser cette offre ?';
+
+  @override
+  String get ugcOfferDeclineBody =>
+      'Cette décision est définitive : la marque proposera la place à un autre créateur.';
+
+  @override
+  String get ugcProfileTitle => 'Profil UGC';
+
+  @override
+  String get ugcProfileLinkHint => 'Réseau, audience et tarif par vidéo';
+
+  @override
+  String get ugcProfileIntro =>
+      'Ces informations servent à vous proposer les bonnes campagnes. Votre palier et vos scores sont calculés par la plateforme.';
+
+  @override
+  String get ugcProfileHandle => 'Identifiant du compte';
+
+  @override
+  String get ugcProfileAvgViews => 'Vues moyennes par vidéo';
+
+  @override
+  String get ugcProfileEngagement => 'Taux d\'engagement (%)';
+
+  @override
+  String get ugcProfileEngagementHint => 'Par exemple 4,5';
+
+  @override
+  String get ugcProfileFrequency => 'Publications par semaine (facultatif)';
+
+  @override
+  String get ugcProfilePrice => 'Tarif par vidéo';
+
+  @override
+  String get ugcProfileAcceptsPaid => 'J\'accepte les missions rémunérées';
+
+  @override
+  String get ugcProfileAcceptsGifted => 'J\'accepte les produits offerts';
+
+  @override
+  String get ugcProfileAcceptsGiftedHint =>
+      'Envoi de produit en échange d\'un contenu.';
+
+  @override
+  String get ugcProfileCategories => 'Catégories (5 au plus)';
+
+  @override
+  String get ugcProfileTags => 'Styles et formats (15 au plus)';
+
+  @override
+  String get ugcProfileSaved => 'Profil UGC enregistré.';
+
+  @override
+  String ugcProfileTier(String tier) {
+    return 'Palier : $tier';
+  }
+
+  @override
+  String ugcProfileScore(String score) {
+    return 'Score de performance : $score';
+  }
+
+  @override
+  String ugcProfileReliability(String score) {
+    return 'Fiabilité : $score';
+  }
+
+  @override
+  String ugcProfileDeliveryDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days jours',
+      one: '1 jour',
+    );
+    return 'Délai moyen de livraison : $_temp0';
+  }
+
+  @override
+  String get errorCampaignNotEditable => 'La campagne n\'est plus modifiable.';
+
+  @override
+  String get errorCampaignNotMatching =>
+      'La campagne n\'est pas à l\'étape de sélection des créateurs.';
+
+  @override
+  String get errorCampaignNotActive => 'La campagne n\'est pas active.';
+
+  @override
+  String get errorCampaignNotReadyForPayment =>
+      'Aucun créateur n\'a encore accepté : le paiement n\'est pas possible.';
+
+  @override
+  String get errorCreatorsOutOfRange =>
+      'Le nombre de créateurs est hors des limites autorisées.';
+
+  @override
+  String get errorUgcBudgetExceeded => 'Le budget serait dépassé.';
+
+  @override
+  String get errorBriefRequired =>
+      'Écrivez ou générez le brief avant de continuer.';
+
+  @override
+  String get errorShortlistInvalid =>
+      'Cette sélection n\'est plus valable : un créateur n\'est plus disponible.';
+
+  @override
+  String get errorShortlistAlreadyComplete =>
+      'La sélection est déjà confirmée.';
+
+  @override
+  String get errorNotEnoughCreators =>
+      'Pas assez de créateurs disponibles pour cette campagne.';
+
+  @override
+  String get errorOfferNotOpen => 'Cette offre n\'est plus ouverte.';
+
+  @override
+  String get errorOfferExpired => 'Cette offre a expiré.';
+
+  @override
+  String get errorNotDeliverable =>
+      'Cette offre n\'accepte pas de contenu pour le moment.';
+
+  @override
+  String get errorDraftAfterFinal =>
+      'Un brouillon ne peut plus être déposé après la version finale.';
+
+  @override
+  String get errorDraftNotApproved =>
+      'Le brouillon doit être approuvé avant la version finale.';
+
+  @override
+  String get errorDeliverableNotOpen =>
+      'Ce contenu n\'attend pas de nouvelle version.';
+
+  @override
+  String get errorRawNotReviewed => 'Les fichiers bruts ne se valident pas.';
+
+  @override
+  String get errorProductNotReceived =>
+      'Vous pourrez livrer après réception du produit.';
+
+  @override
+  String get errorInconsistentMetrics =>
+      'Ces chiffres sont incohérents : vérifiez-les.';
+
+  @override
+  String get errorContentNotPublished => 'Le contenu n\'est pas encore publié.';
+
+  @override
+  String get errorUgcProfileInvalid =>
+      'Profil invalide : catégorie, style ou audience inconnus.';
+
+  @override
+  String get shippingTitle => 'Envoi du produit';
+
+  @override
+  String get shippingStatusToShip => 'À expédier';
+
+  @override
+  String get shippingStatusShipped => 'Expédié';
+
+  @override
+  String get shippingStatusDelivered => 'Livré';
+
+  @override
+  String get shippingStatusReceived => 'Reçu';
+
+  @override
+  String get shippingStatusLost => 'Perdu';
+
+  @override
+  String get shippingAddressLabel => 'Adresse de livraison';
+
+  @override
+  String get shippingAddressHint => 'Nom, rue, code postal, ville, pays';
+
+  @override
+  String get shippingAddressPrivacy =>
+      'Votre adresse n\'est visible que de la marque.';
+
+  @override
+  String get shippingAddressSave => 'Enregistrer mon adresse';
+
+  @override
+  String get shippingAddressSaved => 'Adresse enregistrée.';
+
+  @override
+  String get shippingAddressRequired => 'Saisissez votre adresse.';
+
+  @override
+  String get shippingWaitingAddress =>
+      'Le créateur n\'a pas encore indiqué son adresse.';
+
+  @override
+  String get shippingWaitingProduct => 'La marque va vous envoyer le produit.';
+
+  @override
+  String get shippingCarrier => 'Transporteur';
+
+  @override
+  String get shippingTracking => 'Numéro de suivi';
+
+  @override
+  String get shippingFieldsRequired =>
+      'Renseignez le transporteur et le numéro de suivi.';
+
+  @override
+  String get shippingShipAction => 'Marquer comme expédié';
+
+  @override
+  String get shippingMarkDelivered => 'Marquer comme livré';
+
+  @override
+  String get shippingMarkLost => 'Signaler comme perdu';
+
+  @override
+  String get shippingLostTitle => 'Signaler le colis perdu ?';
+
+  @override
+  String get shippingLostBody =>
+      'Le colis sera marqué comme perdu pour ce créateur.';
+
+  @override
+  String get shippingReceivedAction => 'J\'ai reçu le produit';
+
+  @override
+  String get shippingReceivedHint =>
+      'Le délai de livraison démarre à la confirmation de réception.';
+
+  @override
+  String get shippingLostCreator =>
+      'Le colis est signalé perdu. Écrivez à la marque par la messagerie.';
+
+  @override
+  String shippingTrackingLine(String carrier, String tracking) {
+    return '$carrier · suivi $tracking';
+  }
+
+  @override
+  String shippingShippedOn(String date) {
+    return 'Expédié le $date';
+  }
+
+  @override
+  String shippingReceivedOn(String date) {
+    return 'Reçu le $date';
+  }
+
+  @override
+  String get shippingUploadLocked =>
+      'Le dépôt de contenu s\'ouvre après réception du produit.';
+
+  @override
+  String get errorAddressMissing =>
+      'Le créateur n\'a pas encore indiqué son adresse.';
+
+  @override
+  String get errorShippingClosed =>
+      'L\'envoi est clôturé : il ne peut plus être modifié.';
+
+  @override
+  String get errorShippingNotAvailable =>
+      'Cette étape d\'envoi n\'est pas possible pour le moment.';
+
+  @override
+  String get errorNoShippingRequired =>
+      'Cette campagne n\'implique pas d\'envoi de produit.';
+
+  @override
+  String get navAdminPayments => 'Paiements';
+
+  @override
+  String get navAdminDisputes => 'Litiges';
+
+  @override
+  String get navAdminMore => 'Plus';
+
+  @override
+  String get adminFilterAll => 'Tous';
+
+  @override
+  String get adminReasonRequired => 'Indiquez un motif.';
+
+  @override
+  String get adminDashboardUsers => 'Utilisateurs';
+
+  @override
+  String get adminDashboardPendingCreators => 'Créateurs à valider';
+
+  @override
+  String get adminDashboardOpenDisputes => 'Litiges ouverts';
+
+  @override
+  String get adminDashboardEscrowed => 'Fonds en séquestre';
+
+  @override
+  String get adminDashboardReleased => 'Fonds versés';
+
+  @override
+  String get adminDashboardRevenue => 'Revenus de la plateforme';
+
+  @override
+  String get adminDashboardRefunded => 'Montants remboursés';
+
+  @override
+  String get adminDashboardBookings => 'Réservations par statut';
+
+  @override
+  String get adminDashboardPayments => 'Paiements par statut';
+
+  @override
+  String adminCount(String label, int count) {
+    return '$label : $count';
+  }
+
+  @override
+  String get adminCreatorsEmpty => 'Aucun créateur dans cet état.';
+
+  @override
+  String get adminCreatorApprove => 'Valider';
+
+  @override
+  String get adminCreatorReject => 'Refuser';
+
+  @override
+  String get adminCreatorApproveTitle => 'Valider ce créateur ?';
+
+  @override
+  String get adminCreatorApproveBody =>
+      'Il pourra recevoir des invitations et des offres.';
+
+  @override
+  String get adminCreatorRejectTitle => 'Refuser ce créateur ?';
+
+  @override
+  String get adminCreatorRejectReason => 'Motif du refus';
+
+  @override
+  String adminCreatorSubtitle(String username, String role) {
+    return '@$username · $role';
+  }
+
+  @override
+  String get adminPaymentsEmpty => 'Aucun paiement.';
+
+  @override
+  String adminPaymentBooking(String id) {
+    return 'Réservation $id';
+  }
+
+  @override
+  String get adminPaymentAmount => 'Montant';
+
+  @override
+  String get adminPaymentFee => 'Frais de plateforme';
+
+  @override
+  String get adminPaymentBalance => 'Reste en séquestre';
+
+  @override
+  String adminPaymentPaidOn(String date) {
+    return 'Payé le $date';
+  }
+
+  @override
+  String get adminRefundAction => 'Rembourser';
+
+  @override
+  String get adminRefundTitle => 'Rembourser la marque';
+
+  @override
+  String get adminRefundBody =>
+      'Sans montant, tout ce qui reste en séquestre est remboursé. Le serveur vérifie le solde.';
+
+  @override
+  String get adminRefundAmount => 'Montant (facultatif)';
+
+  @override
+  String get adminRefundAmountInvalid => 'Montant invalide.';
+
+  @override
+  String get adminRefundReason => 'Motif (facultatif)';
+
+  @override
+  String get adminRefundConfirm => 'Confirmer le remboursement';
+
+  @override
+  String adminRefundResult(String status, String amount) {
+    return 'Remboursement $status : $amount';
+  }
+
+  @override
+  String get adminDisputesEmpty => 'Aucun litige.';
+
+  @override
+  String get adminDisputeFilterOpen => 'En cours';
+
+  @override
+  String get adminDisputeFilterResolved => 'Tranchés';
+
+  @override
+  String get adminDisputeStatusOpen => 'Ouvert';
+
+  @override
+  String get adminDisputeStatusReview => 'En examen';
+
+  @override
+  String get adminDisputeStatusBrand => 'Tranché : marque';
+
+  @override
+  String get adminDisputeStatusCreator => 'Tranché : créateur';
+
+  @override
+  String get adminDisputeStatusSplit => 'Partagé';
+
+  @override
+  String get adminDisputeTake => 'Prendre en charge';
+
+  @override
+  String get adminDisputeResolve => 'Trancher';
+
+  @override
+  String get adminDisputeResolveTitle => 'Trancher le litige';
+
+  @override
+  String get adminDisputeDecisionBrand => 'Rembourser la marque';
+
+  @override
+  String get adminDisputeDecisionCreator => 'Libérer au créateur';
+
+  @override
+  String get adminDisputeDecisionSplit => 'Partager entre les deux';
+
+  @override
+  String get adminDisputeShare => 'Part de la marque (%)';
+
+  @override
+  String get adminDisputeShareHint =>
+      'Entre 0,01 et 99,99 ; le reste va au créateur.';
+
+  @override
+  String get adminDisputeShareInvalid => 'Part invalide (de 0,01 à 99,99).';
+
+  @override
+  String get adminDisputeResolution => 'Décision motivée';
+
+  @override
+  String get adminDisputeWarning =>
+      'Décision définitive : le serveur rembourse ou libère les fonds.';
+
+  @override
+  String get adminDisputeConfirm => 'Confirmer la décision';
+
+  @override
+  String adminDisputeReasonLine(String reason) {
+    return 'Motif : $reason';
+  }
+
+  @override
+  String adminDisputeResolutionLine(String text) {
+    return 'Décision : $text';
+  }
+
+  @override
+  String get adminDisputeTargetCampaign => 'Campagne UGC';
+
+  @override
+  String get adminRemoveCreator => 'Retirer le créateur et rembourser';
+
+  @override
+  String get adminRemoveTitle => 'Retirer ce créateur de la campagne ?';
+
+  @override
+  String get adminRemoveBody =>
+      'Sa part est remboursée en totalité à la marque, sans frais. Action définitive.';
+
+  @override
+  String get adminRemoveReason => 'Motif du retrait';
+
+  @override
+  String get adminRemoveConfirm => 'Retirer et rembourser';
+
+  @override
+  String adminRemoveResult(String status, String amount) {
+    return 'Créateur retiré. Remboursement $status : $amount';
+  }
+
+  @override
+  String get adminMoreTitle => 'Plus';
+
+  @override
+  String get adminMoreCurated => 'Briefs sur mesure';
+
+  @override
+  String get adminMoreCuratedHint =>
+      'Composer une équipe pour un brief en mode sur mesure.';
+
+  @override
+  String get adminMoreCatalog => 'Fourchettes de tarifs';
+
+  @override
+  String get adminMoreCatalogHint => 'Tarifs par rôle et par palier de budget.';
+
+  @override
+  String get adminMoreSettings => 'Paramètres métier';
+
+  @override
+  String get adminMoreSettingsHint => 'Commission, délais, plafonds…';
+
+  @override
+  String get adminMoreReports => 'Signalements';
+
+  @override
+  String get adminMoreReportsHint => 'Messages et portfolios signalés.';
+
+  @override
+  String get adminMoreFiles => 'Fichiers';
+
+  @override
+  String get adminMoreFilesHint => 'Statut de l\'analyse antivirus.';
+
+  @override
+  String get adminMoreAudit => 'Journal d\'audit';
+
+  @override
+  String get adminMoreAuditHint => 'Actions sensibles, en lecture seule.';
+
+  @override
+  String get adminCuratedTitle => 'Briefs sur mesure';
+
+  @override
+  String get adminCuratedEmpty => 'Aucun brief à traiter.';
+
+  @override
+  String get adminCuratedCreate => 'Créer une équipe';
+
+  @override
+  String get adminTeamTitle => 'Équipe sur mesure';
+
+  @override
+  String get adminTeamName => 'Nom de l\'équipe';
+
+  @override
+  String get adminTeamNameRequired => 'Donnez un nom à l\'équipe.';
+
+  @override
+  String get adminTeamDescription => 'Description';
+
+  @override
+  String get adminTeamMoodboard => 'Lien du moodboard';
+
+  @override
+  String get adminTeamMembers => 'Membres';
+
+  @override
+  String get adminTeamNoMembers => 'Aucun membre pour le moment.';
+
+  @override
+  String get adminTeamNeedMembers => 'Ajoutez au moins un créateur.';
+
+  @override
+  String get adminTeamAddMember => 'Ajouter un créateur';
+
+  @override
+  String get adminTeamPickTitle => 'Choisir un créateur';
+
+  @override
+  String get adminTeamPickEmpty => 'Aucun créateur validé.';
+
+  @override
+  String get adminTeamRemoveMember => 'Retirer ce membre';
+
+  @override
+  String get adminTeamSave => 'Créer l\'équipe';
+
+  @override
+  String get adminTeamCreated => 'Équipe créée.';
+
+  @override
+  String get adminCatalogTitle => 'Fourchettes de tarifs';
+
+  @override
+  String get adminCatalogHint =>
+      'Une fourchette par rôle et par palier de budget.';
+
+  @override
+  String get adminCatalogMin => 'Minimum';
+
+  @override
+  String get adminCatalogMax => 'Maximum';
+
+  @override
+  String get adminCatalogSave => 'Enregistrer ce rôle';
+
+  @override
+  String get adminCatalogSaved => 'Fourchettes enregistrées.';
+
+  @override
+  String get adminCatalogInvalid =>
+      'Vérifiez les montants : le minimum ne dépasse pas le maximum.';
+
+  @override
+  String get adminSettingsTitle => 'Paramètres métier';
+
+  @override
+  String get adminSettingsHint =>
+      'Le serveur n\'expose pas les valeurs actuelles : saisissez la nouvelle valeur. Chaque modification est auditée.';
+
+  @override
+  String get adminSettingKey => 'Paramètre';
+
+  @override
+  String get adminSettingOther => 'Autre paramètre (clé exacte)';
+
+  @override
+  String get adminSettingOtherKey => 'Clé du paramètre';
+
+  @override
+  String get adminSettingValue => 'Nouvelle valeur';
+
+  @override
+  String get adminSettingValueRequired => 'Saisissez une valeur.';
+
+  @override
+  String get adminSettingKeyRequired => 'Saisissez la clé du paramètre.';
+
+  @override
+  String get adminSettingSave => 'Enregistrer le paramètre';
+
+  @override
+  String adminSettingSaved(String key, String value) {
+    return 'Paramètre « $key » enregistré : $value.';
+  }
+
+  @override
+  String get adminSettingInviteExpiry => 'Validité d\'une invitation (heures)';
+
+  @override
+  String get adminSettingMaxRevisions => 'Révisions maximum par livrable';
+
+  @override
+  String get adminSettingAutoApprove => 'Approbation automatique (jours)';
+
+  @override
+  String get adminSettingPlatformFee => 'Commission de la plateforme (%)';
+
+  @override
+  String get adminSettingCancellationFee =>
+      'Frais de traitement d\'une annulation (%)';
+
+  @override
+  String get adminSettingDeadlineReminder => 'Rappel avant échéance (heures)';
+
+  @override
+  String get adminSettingLoginAttempts =>
+      'Tentatives de connexion avant blocage';
+
+  @override
+  String get adminSettingLoginLock => 'Durée du blocage (minutes)';
+
+  @override
+  String get adminSettingBulkOffers => 'Offres envoyées par minute';
+
+  @override
+  String get adminSettingAiEnabled => 'Assistant IA activé (true ou false)';
+
+  @override
+  String get adminReportsTitle => 'Signalements';
+
+  @override
+  String get adminReportsEmpty => 'Aucun signalement.';
+
+  @override
+  String get adminReportStatusOpen => 'Ouvert';
+
+  @override
+  String get adminReportStatusActioned => 'Traité';
+
+  @override
+  String get adminReportStatusDismissed => 'Rejeté';
+
+  @override
+  String get adminReportTargetMessage => 'Message';
+
+  @override
+  String get adminReportTargetPortfolio => 'Élément de portfolio';
+
+  @override
+  String get adminReportDismiss => 'Rejeter';
+
+  @override
+  String get adminReportRemove => 'Retirer le contenu';
+
+  @override
+  String get adminReportDismissTitle => 'Rejeter ce signalement ?';
+
+  @override
+  String get adminReportRemoveTitle => 'Retirer le contenu signalé ?';
+
+  @override
+  String get adminReportNote => 'Note';
+
+  @override
+  String get adminReportNoteRequired =>
+      'Un motif est obligatoire pour retirer un contenu.';
+
+  @override
+  String adminReportNoteLine(String note) {
+    return 'Note : $note';
+  }
+
+  @override
+  String get adminFilesTitle => 'Fichiers';
+
+  @override
+  String get adminFilesEmpty => 'Aucun fichier.';
+
+  @override
+  String get adminFileScanPending => 'En attente';
+
+  @override
+  String get adminFileScanClean => 'Sain';
+
+  @override
+  String get adminFileScanInfected => 'Infecté';
+
+  @override
+  String get adminFileScanError => 'Erreur d\'analyse';
+
+  @override
+  String get adminFileRescan => 'Relancer l\'analyse';
+
+  @override
+  String get adminFilePurposePortfolio => 'Portfolio';
+
+  @override
+  String get adminFilePurposeDelivery => 'Livraison';
+
+  @override
+  String get adminFilePurposeUgc => 'Contenu UGC';
+
+  @override
+  String get adminFilePurposeChat => 'Messagerie';
+
+  @override
+  String adminFileSizeKb(String value) {
+    return '$value Ko';
+  }
+
+  @override
+  String adminFileSizeMb(String value) {
+    return '$value Mo';
+  }
+
+  @override
+  String adminFileAttempts(int count) {
+    return 'Analyses tentées : $count';
+  }
+
+  @override
+  String get adminAuditTitle => 'Journal d\'audit';
+
+  @override
+  String get adminAuditEmpty => 'Aucune entrée.';
+
+  @override
+  String get adminAuditEntityType => 'Type d\'entité';
+
+  @override
+  String get adminAuditEntityId => 'Identifiant de l\'entité';
+
+  @override
+  String get adminAuditFilter => 'Filtrer';
+
+  @override
+  String get adminAuditClear => 'Effacer le filtre';
+
+  @override
+  String get adminAuditBefore => 'Avant';
+
+  @override
+  String get adminAuditAfter => 'Après';
+
+  @override
+  String adminAuditActor(String id) {
+    return 'Acteur $id';
+  }
+
+  @override
+  String get errorNothingInEscrow =>
+      'Il ne reste rien en séquestre à rembourser.';
+
+  @override
+  String get errorRefundExceedsBalance =>
+      'Le montant dépasse ce qui reste en séquestre.';
+
+  @override
+  String get errorRefundFailed =>
+      'Le remboursement a échoué auprès du prestataire de paiement.';
+
+  @override
+  String get errorPaymentNotRefundable =>
+      'Ce paiement ne peut pas être remboursé.';
+
+  @override
+  String get errorPaymentRefunded => 'Ce paiement est déjà remboursé.';
+
+  @override
+  String get errorDisputeResolved => 'Ce litige est déjà tranché.';
+
+  @override
+  String get errorDisputeUnderReview => 'Ce litige est déjà pris en charge.';
+
+  @override
+  String get errorReportAlreadyResolved => 'Ce signalement est déjà traité.';
+
+  @override
+  String get errorContentRemoved => 'Ce contenu a déjà été retiré.';
+
+  @override
+  String get errorUgcCreatorRefunded => 'Ce créateur a déjà été remboursé.';
+
+  @override
+  String get errorAlreadyRemoved =>
+      'Ce créateur est déjà retiré de la campagne.';
+
+  @override
+  String get errorInvalidArgument => 'La demande est invalide.';
+
+  @override
+  String get settingsPreferences => 'Affichage';
+
+  @override
+  String get settingsLanguage => 'Langue';
+
+  @override
+  String get settingsLanguageSystem => 'Langue du système';
+
+  @override
+  String get settingsLanguageFr => 'Français';
+
+  @override
+  String get settingsLanguageEn => 'English';
+
+  @override
+  String get settingsTheme => 'Thème';
+
+  @override
+  String get settingsThemeSystem => 'Système';
+
+  @override
+  String get settingsThemeLight => 'Clair';
+
+  @override
+  String get settingsThemeDark => 'Sombre';
+
+  @override
+  String get settingsMyAccount => 'Mes informations';
+
+  @override
+  String get settingsMyAccountHint => 'Prénom, nom et téléphone.';
+
+  @override
+  String get settingsData => 'Mes données';
+
+  @override
+  String get settingsExport => 'Télécharger mes données';
+
+  @override
+  String get settingsExportHint =>
+      'Un fichier JSON avec toutes vos données personnelles.';
+
+  @override
+  String get settingsExportDone => 'Fichier enregistré.';
+
+  @override
+  String get settingsDanger => 'Zone sensible';
+
+  @override
+  String get settingsDelete => 'Supprimer mon compte';
+
+  @override
+  String get settingsDeleteTitle => 'Supprimer votre compte ?';
+
+  @override
+  String get settingsDeleteBody =>
+      'Votre compte sera anonymisé : action définitive. Elle est refusée tant que des réservations, des campagnes ou des fonds sont en cours.';
+
+  @override
+  String get settingsDeletePassword => 'Mot de passe pour confirmer';
+
+  @override
+  String get settingsDeleteConfirm => 'Supprimer définitivement';
+
+  @override
+  String get settingsDeleteBlocked => 'Suppression impossible pour le moment :';
+
+  @override
+  String get accountObligationBookings => 'Des réservations sont en cours.';
+
+  @override
+  String get accountObligationCampaigns => 'Des campagnes sont en cours.';
+
+  @override
+  String get accountObligationFunds => 'Des fonds sont encore en séquestre.';
+
+  @override
+  String get accountObligationUnknown => 'Un engagement est en cours.';
+
+  @override
+  String get accountTitle => 'Mes informations';
+
+  @override
+  String get accountFirstName => 'Prénom';
+
+  @override
+  String get accountLastName => 'Nom';
+
+  @override
+  String get accountPhone => 'Téléphone';
+
+  @override
+  String get accountSaved => 'Informations enregistrées.';
+
+  @override
+  String get errorInvalidPassword => 'Mot de passe incorrect.';
+
+  @override
+  String get notifPrefsTitle => 'Notifications';
+
+  @override
+  String get notifPrefsIntro =>
+      'Choisissez comment être prévenu pour chaque type d’événement. Les e-mails et les notifications push arrivent même quand l’app est fermée.';
+
+  @override
+  String get notifGroupMessages => 'Messages';
+
+  @override
+  String get notifGroupMessagesHint => 'Nouveau message dans une conversation.';
+
+  @override
+  String get notifGroupBookings => 'Réservations';
+
+  @override
+  String get notifGroupBookingsHint =>
+      'Invitations, réponses de l’équipe, confirmation, annulation et rappels d’échéance.';
+
+  @override
+  String get notifGroupDeliveries => 'Livraisons';
+
+  @override
+  String get notifGroupDeliveriesHint =>
+      'Fichiers à relire, approuvés ou à reprendre.';
+
+  @override
+  String get notifGroupPayments => 'Paiements';
+
+  @override
+  String get notifGroupPaymentsHint => 'Fonds libérés ou remboursés.';
+
+  @override
+  String get notifGroupCampaigns => 'Campagnes UGC';
+
+  @override
+  String get notifGroupCampaignsHint =>
+      'Offres, activation, envoi du produit et contenus à relire.';
+
+  @override
+  String get notifGroupDisputes => 'Litiges et avis';
+
+  @override
+  String get notifGroupDisputesHint =>
+      'Ouverture et décision d’un litige, avis reçus.';
+
+  @override
+  String get notifGroupAccount => 'Compte et modération';
+
+  @override
+  String get notifGroupAccountHint =>
+      'Vérification du profil, fichiers refusés, signalements traités, réseau social à reconnecter.';
+
+  @override
+  String get notifChannelInApp => 'Dans l’app';
+
+  @override
+  String get notifChannelEmail => 'Par e-mail';
+
+  @override
+  String get notifChannelPush => 'Notification push';
+
+  @override
+  String get settingsNotifications => 'Notifications';
+
+  @override
+  String get settingsNotificationsHint =>
+      'Choisir quoi recevoir, dans l’app, par e-mail ou en push.';
+
+  @override
+  String get disputeCampaignBody =>
+      'Un litige gèle la part de ce créateur jusqu’à la décision de l’équipe YouGC. Les autres créateurs de la campagne continuent. Essayez d’abord d’en parler dans la discussion.';
+
+  @override
+  String get disputeOpened => 'Litige ouvert. L’équipe YouGC va l’examiner.';
+
+  @override
+  String get myReportsTitle => 'Mes signalements';
+
+  @override
+  String get myReportsIntro =>
+      'Les contenus que vous avez signalés. L’équipe de modération les examine et décide.';
+
+  @override
+  String get myReportsEmpty => 'Vous n’avez rien signalé.';
+
+  @override
+  String myReportsSentOn(String date) {
+    return 'Envoyé le $date';
+  }
+
+  @override
+  String get myReportsStatusOpen => 'En cours d’examen';
+
+  @override
+  String get myReportsStatusActioned => 'Suite donnée';
+
+  @override
+  String get myReportsStatusDismissed => 'Sans suite';
+
+  @override
+  String get settingsMyReports => 'Mes signalements';
+
+  @override
+  String get settingsMyReportsHint =>
+      'Voir où en sont les contenus que vous avez signalés.';
+
+  @override
+  String get earningsTitle => 'Mes gains';
+
+  @override
+  String get earningsLinkHint =>
+      'Montant reçu, en séquestre et commission, mission par mission.';
+
+  @override
+  String get earningsIntro =>
+      'Une part est bloquée dès que la marque a payé, puis versée quand son contenu est approuvé. Les montants viennent du serveur.';
+
+  @override
+  String get earningsEmpty =>
+      'Aucun gain pour l’instant : une part apparaît dès qu’une marque a payé une mission.';
+
+  @override
+  String get earningsTotalReleased => 'Déjà reçu (net)';
+
+  @override
+  String get earningsTotalInEscrow => 'Bloqué, à venir';
+
+  @override
+  String get earningsTotalFees => 'Commission retenue';
+
+  @override
+  String get earningsTotalRefunded => 'Rendu à la marque';
+
+  @override
+  String get earningsShares => 'Mes parts';
+
+  @override
+  String get earningsMission => 'Mission';
+
+  @override
+  String earningsCampaign(String name) {
+    return 'Campagne : $name';
+  }
+
+  @override
+  String earningsShareAmount(String amount) {
+    return 'Part : $amount';
+  }
+
+  @override
+  String earningsShareFee(String amount) {
+    return 'Commission : $amount';
+  }
+
+  @override
+  String earningsShareNet(String amount) {
+    return 'Net reçu : $amount';
+  }
+
+  @override
+  String earningsReleasedOn(String date) {
+    return 'Versée le $date';
+  }
+
+  @override
+  String get disputeHistoryTitle => 'Litiges';
+
+  @override
+  String get disputeInProgress =>
+      'Un litige est en cours : les fonds restent gelés jusqu’à la décision de l’équipe YouGC.';
+
+  @override
+  String disputeOpenedOn(String date) {
+    return 'Litige ouvert le $date';
+  }
+
+  @override
+  String disputeDecision(String text) {
+    return 'Décision : $text';
+  }
+
+  @override
+  String get reviewsGivenTitle => 'Avis que vous avez donnés';
+
+  @override
+  String get reviewsReceivedTitle => 'Avis reçus';
+
+  @override
+  String reviewsRating(int rating) {
+    return '$rating/5';
+  }
+
+  @override
+  String get brandHeroSubtitle =>
+      'Briefs, équipes de créateurs et campagnes UGC : lancez votre prochain contenu en quelques minutes.';
+
+  @override
+  String get brandHomeUgcHint =>
+      'Faites créer des contenus par 10 à 120 créateurs';
+
+  @override
+  String get brandHomeCatalogHint =>
+      'Découvrez les types de production et leurs tarifs';
+
+  @override
+  String get creatorHeroSubtitle =>
+      'Vos invitations, vos missions et vos gains, au même endroit.';
+
+  @override
+  String get creatorHomeEarningsHint =>
+      'Suivez ce qui est payé, en attente et libéré';
+
+  @override
+  String get creatorHomeMissionsHint => 'Vos réservations en cours et passées';
+
+  @override
+  String get creatorHomeOffersHint => 'Les campagnes qui vous ont choisi';
+
+  @override
+  String get settingsLanguageAr => 'العربية';
+
+  @override
+  String get adminHeroSubtitle =>
+      'Vue d’ensemble : créateurs à valider, litiges et flux d’argent de la plateforme.';
+
+  @override
+  String get marketUnknownStatus => 'Inconnu';
+
+  @override
+  String get marketFilterAll => 'Tous';
+
+  @override
+  String get marketAnyRole => 'Tous les métiers';
+
+  @override
+  String get marketSearchHint => 'Rechercher par mot-clé';
+
+  @override
+  String get marketSearchAction => 'Lancer la recherche';
+
+  @override
+  String get marketDateClear => 'Effacer la date';
+
+  @override
+  String get marketOpenBooking => 'Voir la réservation';
+
+  @override
+  String marketFromPrice(String price) {
+    return 'À partir de $price';
+  }
+
+  @override
+  String marketDeliveryDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Livraison en $days jours',
+      one: 'Livraison en 1 jour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String marketRevisions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count révisions',
+      one: '1 révision',
+      zero: 'Sans révision',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get jobStatusOpen => 'Ouverte';
+
+  @override
+  String get jobStatusClosed => 'Fermée aux candidatures';
+
+  @override
+  String get jobStatusFilled => 'Pourvue';
+
+  @override
+  String get jobStatusCancelled => 'Annulée';
+
+  @override
+  String get brandJobsTitle => 'Mes missions';
+
+  @override
+  String get brandHomeJobsHint =>
+      'Publiez une mission et choisissez parmi les candidatures.';
+
+  @override
+  String get brandJobsEmpty => 'Aucune mission publiée';
+
+  @override
+  String get brandJobsEmptyHint =>
+      'Décrivez votre besoin : les créateurs vous proposent leur prix et leur délai.';
+
+  @override
+  String get jobNew => 'Publier une mission';
+
+  @override
+  String get jobFormNewTitle => 'Nouvelle mission';
+
+  @override
+  String get jobFormEditTitle => 'Modifier la mission';
+
+  @override
+  String get jobFieldTitle => 'Titre de la mission';
+
+  @override
+  String get jobFieldDescription => 'Description du besoin';
+
+  @override
+  String get jobFieldDescriptionHint =>
+      'Livrables attendus, ton, références, contraintes…';
+
+  @override
+  String get jobFieldRole => 'Métier recherché';
+
+  @override
+  String get jobFieldCategory => 'Type de production';
+
+  @override
+  String get jobFieldBudgetMin => 'Budget minimum';
+
+  @override
+  String get jobFieldBudgetMax => 'Budget maximum';
+
+  @override
+  String get jobFieldLocation => 'Lieu';
+
+  @override
+  String get jobFieldRemote => 'Possible à distance';
+
+  @override
+  String get jobFieldApplyUntil => 'Candidatures jusqu\'au';
+
+  @override
+  String get jobFieldDueDate => 'Livraison souhaitée le';
+
+  @override
+  String get jobPublish => 'Publier';
+
+  @override
+  String get jobSaved => 'Mission enregistrée.';
+
+  @override
+  String get jobDetailTitle => 'Mission';
+
+  @override
+  String get jobNotFound => 'Cette mission est introuvable.';
+
+  @override
+  String get jobNotOpen => 'Cette mission n\'accepte plus de candidatures.';
+
+  @override
+  String jobBudgetLine(String range) {
+    return 'Budget : $range';
+  }
+
+  @override
+  String jobApplyUntilLine(String date) {
+    return 'Candidatures jusqu\'au $date';
+  }
+
+  @override
+  String get jobRemote => 'À distance possible';
+
+  @override
+  String jobApplicationCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count candidatures',
+      one: '1 candidature',
+      zero: 'Aucune candidature',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String jobApplicationsTitle(int count) {
+    return 'Candidatures ($count)';
+  }
+
+  @override
+  String get jobApplicationsEmpty => 'Aucune candidature pour l\'instant.';
+
+  @override
+  String get jobEdit => 'Modifier';
+
+  @override
+  String get jobClose => 'Fermer aux candidatures';
+
+  @override
+  String get jobReopen => 'Rouvrir';
+
+  @override
+  String get jobCancel => 'Annuler la mission';
+
+  @override
+  String get jobCloseConfirmTitle => 'Fermer aux candidatures ?';
+
+  @override
+  String get jobCloseConfirmBody =>
+      'Plus aucun créateur ne pourra postuler. Vous pourrez la rouvrir.';
+
+  @override
+  String get jobCancelConfirmTitle => 'Annuler la mission ?';
+
+  @override
+  String get jobCancelConfirmBody =>
+      'La mission disparaît des recherches et les candidats en sont informés. Cette action est définitive.';
+
+  @override
+  String get jobBoardTitle => 'Missions à pourvoir';
+
+  @override
+  String get creatorHomeJobsHint =>
+      'Postulez aux missions publiées par les marques.';
+
+  @override
+  String get jobBoardEmpty => 'Aucune mission ne correspond';
+
+  @override
+  String get jobBoardEmptyHint =>
+      'Changez de métier ou de mot-clé, ou revenez plus tard.';
+
+  @override
+  String get applicationStatusSubmitted => 'Envoyée';
+
+  @override
+  String get applicationStatusShortlisted => 'Présélectionnée';
+
+  @override
+  String get applicationStatusAccepted => 'Retenue';
+
+  @override
+  String get applicationStatusRejected => 'Non retenue';
+
+  @override
+  String get applicationStatusWithdrawn => 'Retirée';
+
+  @override
+  String get applicationSortReceived => 'Plus récentes';
+
+  @override
+  String get applicationSortPrice => 'Prix croissant';
+
+  @override
+  String get applicationSortDelay => 'Délai le plus court';
+
+  @override
+  String get applicationShortlist => 'Présélectionner';
+
+  @override
+  String get applicationReject => 'Refuser';
+
+  @override
+  String get applicationHire => 'Retenir';
+
+  @override
+  String get applicationHireConfirmTitle => 'Retenir ce créateur ?';
+
+  @override
+  String get applicationHireConfirmBody =>
+      'Une réservation est créée au prix proposé, que vous réglez ensuite en séquestre. La mission est fermée et les autres candidats sont refusés.';
+
+  @override
+  String get applicationRejectConfirmTitle => 'Refuser cette candidature ?';
+
+  @override
+  String get applicationRejectConfirmBody =>
+      'Le créateur en est informé. Cette action est définitive.';
+
+  @override
+  String get applicationMine => 'Ma candidature';
+
+  @override
+  String get applicationWithdraw => 'Retirer ma candidature';
+
+  @override
+  String get applicationWithdrawConfirmTitle => 'Retirer votre candidature ?';
+
+  @override
+  String get applicationWithdrawConfirmBody =>
+      'La marque ne la verra plus. Vous ne pourrez pas postuler de nouveau à cette mission.';
+
+  @override
+  String get applyTitle => 'Postuler';
+
+  @override
+  String get applyHint =>
+      'Proposez votre prix, votre délai et dites pourquoi vous êtes la bonne personne.';
+
+  @override
+  String get applyFieldPrice => 'Votre prix';
+
+  @override
+  String get applyFieldDays => 'Délai (jours)';
+
+  @override
+  String get applyFieldMessage => 'Message à la marque';
+
+  @override
+  String get applySubmit => 'Envoyer ma candidature';
+
+  @override
+  String get applySent => 'Candidature envoyée.';
+
+  @override
+  String get myApplicationsTitle => 'Mes candidatures';
+
+  @override
+  String get myApplicationsEmpty => 'Aucune candidature';
+
+  @override
+  String get myApplicationsEmptyHint =>
+      'Les missions auxquelles vous postulez apparaissent ici.';
+
+  @override
+  String get gigStatusDraft => 'Brouillon';
+
+  @override
+  String get gigStatusActive => 'En ligne';
+
+  @override
+  String get gigStatusPaused => 'En pause';
+
+  @override
+  String get gigStatusArchived => 'Archivé';
+
+  @override
+  String get gigTierBasic => 'Basique';
+
+  @override
+  String get gigTierStandard => 'Standard';
+
+  @override
+  String get gigTierPremium => 'Premium';
+
+  @override
+  String get gigsBrowseTitle => 'Services au forfait';
+
+  @override
+  String get brandHomeGigsHint =>
+      'Commandez en un clic une prestation à prix fixe.';
+
+  @override
+  String get gigsBrowseEmpty => 'Aucun service pour l\'instant';
+
+  @override
+  String get gigsBrowseEmptyHint =>
+      'Changez de métier ou de mot-clé, ou revenez plus tard.';
+
+  @override
+  String get gigsMineTitle => 'Mes services';
+
+  @override
+  String get creatorHomeGigsHint =>
+      'Proposez des prestations à prix fixe, avec leurs formules.';
+
+  @override
+  String get gigsMineEmpty => 'Aucun service';
+
+  @override
+  String get gigsMineEmptyHint =>
+      'Créez un service : les marques le commandent sans négocier.';
+
+  @override
+  String get gigNew => 'Nouveau service';
+
+  @override
+  String get gigDetailTitle => 'Service';
+
+  @override
+  String get gigNotFound => 'Ce service est introuvable.';
+
+  @override
+  String gigOrdersCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count commandes',
+      one: '1 commande',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get gigFormNewTitle => 'Nouveau service';
+
+  @override
+  String get gigFormEditTitle => 'Modifier le service';
+
+  @override
+  String get gigFieldTitle => 'Titre du service';
+
+  @override
+  String get gigFieldDescription => 'Description';
+
+  @override
+  String get gigFieldDescriptionHint =>
+      'Ce que vous livrez, votre méthode, ce qui est inclus.';
+
+  @override
+  String get gigFieldRole => 'Métier';
+
+  @override
+  String get gigFieldCategory => 'Type de production';
+
+  @override
+  String get gigPackagesTitle => 'Formules';
+
+  @override
+  String get gigPackagesHint =>
+      'Proposez de une à trois formules. Chacune a son prix, son délai et son nombre de révisions.';
+
+  @override
+  String get gigPackagesRequired => 'Activez au moins une formule.';
+
+  @override
+  String get gigPackageName => 'Nom de la formule';
+
+  @override
+  String get gigPackageDescription => 'Ce qui est inclus';
+
+  @override
+  String get gigPackagePrice => 'Prix';
+
+  @override
+  String get gigPackageDays => 'Délai (jours)';
+
+  @override
+  String get gigPackageRevisions => 'Révisions';
+
+  @override
+  String get gigSaved => 'Service enregistré.';
+
+  @override
+  String get gigEdit => 'Modifier';
+
+  @override
+  String get gigPublish => 'Publier';
+
+  @override
+  String get gigPause => 'Mettre en pause';
+
+  @override
+  String get gigArchive => 'Archiver';
+
+  @override
+  String get gigArchiveConfirmTitle => 'Archiver ce service ?';
+
+  @override
+  String get gigArchiveConfirmBody =>
+      'Il n\'est plus proposé et ne peut plus être modifié. Les commandes en cours ne changent pas.';
+
+  @override
+  String get gigNotOrderable =>
+      'Ce service n\'est pas disponible à la commande.';
+
+  @override
+  String get gigChoosePackage => 'Choisissez une formule pour commander.';
+
+  @override
+  String get gigOrder => 'Commander';
+
+  @override
+  String get gigOrderRequirements => 'Vos consignes';
+
+  @override
+  String get gigOrderRequirementsHint =>
+      'Produit, ton, références, délais particuliers…';
+
+  @override
+  String get gigOrderConfirmTitle => 'Commander cette formule ?';
+
+  @override
+  String gigOrderConfirmBody(String name, String price) {
+    return 'La formule « $name » est commandée pour $price. Une réservation est créée : vous la réglez ensuite en séquestre.';
+  }
+
+  @override
+  String get creatorPublicGigs => 'Services au forfait';
+
+  @override
+  String get quoteStatusRequested => 'Demandé';
+
+  @override
+  String get quoteStatusOffered => 'Offre reçue';
+
+  @override
+  String get quoteStatusAccepted => 'Accepté';
+
+  @override
+  String get quoteStatusDeclined => 'Refusé';
+
+  @override
+  String get quoteStatusWithdrawn => 'Retiré';
+
+  @override
+  String get quoteStatusExpired => 'Offre expirée';
+
+  @override
+  String get quotesTitle => 'Devis';
+
+  @override
+  String get brandHomeQuotesHint =>
+      'Demandez une offre sur mesure à un créateur et négociez dans le chat.';
+
+  @override
+  String get creatorHomeQuotesHint =>
+      'Répondez aux demandes de devis des marques.';
+
+  @override
+  String get quotesEmpty => 'Aucun devis';
+
+  @override
+  String get quotesEmptyHintBrand =>
+      'Ouvrez le profil d\'un créateur et demandez-lui un devis.';
+
+  @override
+  String get quotesEmptyHintCreator =>
+      'Les demandes de devis des marques apparaissent ici.';
+
+  @override
+  String quoteValidUntil(String date) {
+    return 'Offre valable jusqu\'au $date';
+  }
+
+  @override
+  String get quoteDetailTitle => 'Devis';
+
+  @override
+  String get quoteNotFound => 'Ce devis est introuvable.';
+
+  @override
+  String get quoteRequestAction => 'Demander un devis';
+
+  @override
+  String get quoteRequestTitle => 'Demande de devis';
+
+  @override
+  String quoteRequestFor(String name) {
+    return 'Demande de devis à $name';
+  }
+
+  @override
+  String get quoteRequestHint =>
+      'Décrivez votre besoin. Le créateur répond par une offre ; vous pouvez en discuter dans le chat.';
+
+  @override
+  String get quoteFieldTitle => 'Objet';
+
+  @override
+  String get quoteFieldDescription => 'Votre besoin';
+
+  @override
+  String get quoteFieldBudget => 'Budget indicatif';
+
+  @override
+  String get quoteFieldBudgetHint => 'Aide le créateur à calibrer son offre.';
+
+  @override
+  String get quoteRequestSend => 'Envoyer la demande';
+
+  @override
+  String get quoteRequestSent => 'Demande envoyée.';
+
+  @override
+  String quoteBudgetHintLine(String budget) {
+    return 'Budget indicatif : $budget';
+  }
+
+  @override
+  String get quoteOfferTitle => 'Offre du créateur';
+
+  @override
+  String get quoteExpiredNote =>
+      'Cette offre a expiré : demandez une nouvelle offre.';
+
+  @override
+  String get quoteWaitingForOffer =>
+      'En attente de l\'offre du créateur. Vous serez prévenu dès qu\'elle arrive.';
+
+  @override
+  String get quoteOpenChat => 'Discuter';
+
+  @override
+  String get quoteAccept => 'Accepter l\'offre';
+
+  @override
+  String get quoteAcceptConfirmTitle => 'Accepter cette offre ?';
+
+  @override
+  String quoteAcceptConfirmBody(String price) {
+    return 'Une réservation est créée au prix de $price. Vous la réglez ensuite en séquestre.';
+  }
+
+  @override
+  String get quoteDecline => 'Refuser';
+
+  @override
+  String get quoteDeclineConfirmTitle => 'Refuser ce devis ?';
+
+  @override
+  String get quoteDeclineConfirmBody =>
+      'L\'autre partie en est informée. Cette action est définitive.';
+
+  @override
+  String get quoteDeclineCreatorConfirmBody =>
+      'La marque en est informée. Cette action est définitive.';
+
+  @override
+  String get quoteWithdraw => 'Retirer la demande';
+
+  @override
+  String get quoteWithdrawConfirmTitle => 'Retirer cette demande ?';
+
+  @override
+  String get quoteWithdrawConfirmBody =>
+      'Le créateur en est informé. Cette action est définitive.';
+
+  @override
+  String get quoteOfferFormTitle => 'Votre offre';
+
+  @override
+  String get quoteOfferEditTitle => 'Modifier votre offre';
+
+  @override
+  String get quoteOfferMessage => 'Message';
+
+  @override
+  String get quoteOfferValidDays => 'Validité de l\'offre (jours)';
+
+  @override
+  String get quoteOfferValidDaysHint => 'De 1 à 30 jours.';
+
+  @override
+  String get quoteOfferSend => 'Envoyer l\'offre';
+
+  @override
+  String get quoteOfferResend => 'Envoyer la nouvelle offre';
+
+  @override
+  String get quoteOfferSent => 'Offre envoyée.';
+
+  @override
+  String get chatTitleQuote => 'Devis';
+
+  @override
+  String get notifGroupMarketplace => 'Missions, services et devis';
+
+  @override
+  String get notifGroupMarketplaceHint =>
+      'Candidatures, commandes de services et échanges de devis.';
+
+  @override
+  String get errorJobNotOpen =>
+      'Cette mission n\'accepte plus de candidatures.';
+
+  @override
+  String get errorJobNotEditable => 'Cette mission ne peut plus être modifiée.';
+
+  @override
+  String get errorJobNotHiring => 'Cette mission est déjà pourvue ou annulée.';
+
+  @override
+  String get errorAlreadyApplied => 'Vous avez déjà postulé à cette mission.';
+
+  @override
+  String get errorApplicationNotOpen =>
+      'Cette candidature n\'est plus en cours.';
+
+  @override
+  String get errorRoleMismatch =>
+      'Votre profil ne comprend pas le métier demandé par cette mission.';
+
+  @override
+  String get errorGigNotAvailable =>
+      'Ce service n\'est plus disponible à la commande.';
+
+  @override
+  String get errorGigArchived =>
+      'Un service archivé ne peut plus être modifié.';
+
+  @override
+  String get errorQuoteExpired =>
+      'Cette offre a expiré : demandez-en une nouvelle au créateur.';
+
+  @override
+  String get errorQuoteNotOffered =>
+      'Il n\'y a pas d\'offre à accepter pour ce devis.';
+
+  @override
+  String get agencyTitle => 'Mon agence';
+
+  @override
+  String get creatorHomeAgencyHint => 'Équipe, parts de revenus, invitations';
+
+  @override
+  String get agencyNoneTitle => 'Vous n\'avez pas d\'agence';
+
+  @override
+  String get agencyNoneBody =>
+      'Créez une agence pour réunir d\'autres créateurs. Vous restez réservé sous votre nom ; chaque membre est payé séparément, selon la part que vous fixez.';
+
+  @override
+  String get agencyFieldName => 'Nom de l\'agence';
+
+  @override
+  String get agencyFieldDescription => 'Présentation';
+
+  @override
+  String get agencyCreate => 'Créer mon agence';
+
+  @override
+  String get agencyCreated => 'Agence créée';
+
+  @override
+  String get agencyInvitationsTitle => 'Invitations reçues';
+
+  @override
+  String agencyInvitationBy(String name) {
+    return 'Agence de $name';
+  }
+
+  @override
+  String get agencyAccept => 'Rejoindre';
+
+  @override
+  String get agencyDecline => 'Refuser';
+
+  @override
+  String get agencyJoined => 'Vous avez rejoint l\'agence';
+
+  @override
+  String agencyYourShare(String share) {
+    return 'Votre part des revenus : $share';
+  }
+
+  @override
+  String get agencyOwnerBadge => 'Propriétaire';
+
+  @override
+  String get agencyManagerBadge => 'Responsable de compte';
+
+  @override
+  String get agencyInvitedBadge => 'Invité';
+
+  @override
+  String get agencyMembersTitle => 'Membres';
+
+  @override
+  String agencyMemberShare(String share) {
+    return '$share des revenus';
+  }
+
+  @override
+  String get agencyInviteMember => 'Inviter un créateur';
+
+  @override
+  String get agencyInviteTitle => 'Inviter dans l\'agence';
+
+  @override
+  String get agencyInviteAction => 'Inviter';
+
+  @override
+  String get agencyInviteSent => 'Invitation envoyée';
+
+  @override
+  String get agencyEditProfile => 'Modifier le profil';
+
+  @override
+  String get agencyEditTitle => 'Profil de l\'agence';
+
+  @override
+  String get agencyFieldManager => 'Responsable de compte';
+
+  @override
+  String get agencyNoManager => 'Aucun';
+
+  @override
+  String get agencySaved => 'Agence enregistrée';
+
+  @override
+  String get agencySharesTitle => 'Répartition des revenus';
+
+  @override
+  String get agencySharesEdit => 'Modifier la répartition';
+
+  @override
+  String get agencySharesHint =>
+      'Chaque membre est payé séparément sur son compte de paiement, avec la commission calculée sur sa propre part. Un changement ne concerne que les réservations futures : celles déjà faites gardent leurs pourcentages.';
+
+  @override
+  String agencyShareField(String name) {
+    return 'Part de $name (%)';
+  }
+
+  @override
+  String agencySharesTotal(String total) {
+    return 'Total : $total';
+  }
+
+  @override
+  String get agencySharesNeedFull => 'Le total doit faire exactement 100 %.';
+
+  @override
+  String get agencySharesInvalid =>
+      'Saisissez un pourcentage valide (deux décimales au plus).';
+
+  @override
+  String get agencySharesSaved => 'Répartition enregistrée';
+
+  @override
+  String get agencyRemoveMember => 'Retirer';
+
+  @override
+  String get agencyRemoveConfirmTitle => 'Retirer ce membre ?';
+
+  @override
+  String get agencyRemoveConfirmBody =>
+      'Sa part revient au propriétaire. Les réservations déjà faites gardent ses pourcentages.';
+
+  @override
+  String get agencyCancelInvite => 'Annuler l\'invitation';
+
+  @override
+  String get agencyLeave => 'Quitter l\'agence';
+
+  @override
+  String get agencyLeaveConfirmTitle => 'Quitter l\'agence ?';
+
+  @override
+  String get agencyLeaveConfirmBody =>
+      'Votre part revient au propriétaire. Les réservations déjà faites vous paieront quand même votre part d\'origine.';
+
+  @override
+  String get agencyLeft => 'Vous avez quitté l\'agence';
+
+  @override
+  String get agencyPayoutsTitle => 'Versements d\'agence';
+
+  @override
+  String get agencyPayoutsLink => 'Voir mes versements d\'agence';
+
+  @override
+  String get agencyPayoutsEmpty => 'Aucun versement pour l\'instant';
+
+  @override
+  String get agencyPayoutsEmptyHint =>
+      'Vous verrez ici ce que vous recevez quand une réservation de l\'agence est libérée.';
+
+  @override
+  String agencyPayoutNet(String amount) {
+    return 'Reçu : $amount';
+  }
+
+  @override
+  String agencyPayoutGross(String amount) {
+    return 'Part brute : $amount';
+  }
+
+  @override
+  String agencyPayoutFee(String amount) {
+    return 'Commission : $amount';
+  }
+
+  @override
+  String get agencyPublicTitle => 'Agence';
+
+  @override
+  String agencyManagerLabel(String name) {
+    return 'Responsable de compte : $name';
+  }
+
+  @override
+  String get agencyOwnerOnlyHint => 'Seul le propriétaire modifie l\'agence.';
+
+  @override
+  String get errorAlreadyInAgency =>
+      'Ce créateur appartient déjà à une agence (ou vous en avez déjà une).';
+
+  @override
+  String get errorAlreadyInvited => 'Ce créateur est déjà invité.';
+
+  @override
+  String get errorAgencySharesInvalid =>
+      'La répartition doit couvrir tous les membres actifs et faire 100 %.';
+
+  @override
+  String get errorAgencyMemberNotPayable =>
+      'Un membre qui a une part n\'a pas terminé son compte de paiement.';
+
+  @override
+  String get errorAgencyOwnerCannotLeave =>
+      'Le propriétaire ne peut pas quitter l\'agence.';
+
+  @override
+  String get errorCurrencyNotSupported =>
+      'Cette devise n\'est pas prise en charge (dinar tunisien ou euro).';
+
+  @override
+  String get errorAmountPrecisionInvalid =>
+      'Ce montant a trop de décimales pour sa devise (3 pour le dinar, 2 pour l\'euro).';
+
+  @override
+  String get errorAccountManagerNotMember =>
+      'Le responsable de compte doit être un membre actif de l\'agence.';
+
+  @override
+  String get agencyInvitationsEmpty => 'Aucune invitation pour l\'instant';
+}

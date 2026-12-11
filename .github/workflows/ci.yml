@@ -1,0 +1,78 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Analyse, tests, contrat d'API
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Dépendances
+        run: flutter pub get
+
+      - name: Traductions (gen-l10n) — aucune dérive
+        run: |
+          flutter gen-l10n
+          git diff --exit-code -- lib/l10n/gen
+
+      - name: Client d'API — régénération sans dérive
+        run: |
+          ./openapi/generate.sh
+          git diff --exit-code -- packages/yougc_api
+
+      - name: Analyse statique
+        run: flutter analyze --fatal-infos
+
+      - name: Tests
+        run: flutter test --coverage
+
+  build-web:
+    name: Build web
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: >
+          flutter build web --release -t lib/main_staging.dart
+          --dart-define=API_BASE_URL=https://staging.example.invalid/api/v1
+
+  build-android:
+    name: Build Android (dev)
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - run: flutter pub get
+      - run: flutter build apk --debug --flavor dev -t lib/main_dev.dart

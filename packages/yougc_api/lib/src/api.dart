@@ -1,0 +1,229 @@
+//
+// AUTO-GENERATED FILE, DO NOT MODIFY!
+//
+
+import 'package:dio/dio.dart';
+import 'package:yougc_api/src/auth/api_key_auth.dart';
+import 'package:yougc_api/src/auth/basic_auth.dart';
+import 'package:yougc_api/src/auth/bearer_auth.dart';
+import 'package:yougc_api/src/auth/oauth.dart';
+import 'package:yougc_api/src/api/admin_api.dart';
+import 'package:yougc_api/src/api/agencies_api.dart';
+import 'package:yougc_api/src/api/analytics_api.dart';
+import 'package:yougc_api/src/api/auth_api.dart';
+import 'package:yougc_api/src/api/booking_api.dart';
+import 'package:yougc_api/src/api/brand_profile_api.dart';
+import 'package:yougc_api/src/api/brief_api.dart';
+import 'package:yougc_api/src/api/catalog_api.dart';
+import 'package:yougc_api/src/api/chat_api.dart';
+import 'package:yougc_api/src/api/creator_profile_api.dart';
+import 'package:yougc_api/src/api/delivery_api.dart';
+import 'package:yougc_api/src/api/gigs_api.dart';
+import 'package:yougc_api/src/api/health_api.dart';
+import 'package:yougc_api/src/api/jobs_api.dart';
+import 'package:yougc_api/src/api/matching_api.dart';
+import 'package:yougc_api/src/api/me_api.dart';
+import 'package:yougc_api/src/api/moderation_api.dart';
+import 'package:yougc_api/src/api/notification_api.dart';
+import 'package:yougc_api/src/api/payment_api.dart';
+import 'package:yougc_api/src/api/payout_account_api.dart';
+import 'package:yougc_api/src/api/privacy_api.dart';
+import 'package:yougc_api/src/api/quotes_api.dart';
+import 'package:yougc_api/src/api/review_dispute_api.dart';
+import 'package:yougc_api/src/api/ugc_api.dart';
+
+class YougcApi {
+  static const String basePath = r'http://localhost';
+
+  final Dio dio;
+  YougcApi({
+    Dio? dio,
+    String? basePathOverride,
+    List<Interceptor>? interceptors,
+  })  : 
+        this.dio = dio ??
+            Dio(BaseOptions(
+              baseUrl: basePathOverride ?? basePath,
+              connectTimeout: const Duration(milliseconds: 5000),
+              receiveTimeout: const Duration(milliseconds: 3000),
+            )) {
+    if (interceptors == null) {
+      this.dio.interceptors.addAll([
+        OAuthInterceptor(),
+        BasicAuthInterceptor(),
+        BearerAuthInterceptor(),
+        ApiKeyAuthInterceptor(),
+      ]);
+    } else {
+      this.dio.interceptors.addAll(interceptors);
+    }
+  }
+
+  void setOAuthToken(String name, String token) {
+    if (this.dio.interceptors.any((i) => i is OAuthInterceptor)) {
+      (this.dio.interceptors.firstWhere((i) => i is OAuthInterceptor) as OAuthInterceptor).tokens[name] = token;
+    }
+  }
+
+  void setBearerAuth(String name, String token) {
+    if (this.dio.interceptors.any((i) => i is BearerAuthInterceptor)) {
+      (this.dio.interceptors.firstWhere((i) => i is BearerAuthInterceptor) as BearerAuthInterceptor).tokens[name] = token;
+    }
+  }
+
+  void setBasicAuth(String name, String username, String password) {
+    if (this.dio.interceptors.any((i) => i is BasicAuthInterceptor)) {
+      (this.dio.interceptors.firstWhere((i) => i is BasicAuthInterceptor) as BasicAuthInterceptor).authInfo[name] = BasicAuthInfo(username, password);
+    }
+  }
+
+  void setApiKey(String name, String apiKey) {
+    if (this.dio.interceptors.any((i) => i is ApiKeyAuthInterceptor)) {
+      (this.dio.interceptors.firstWhere((element) => element is ApiKeyAuthInterceptor) as ApiKeyAuthInterceptor).apiKeys[name] = apiKey;
+    }
+  }
+
+  /// Get AdminApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  AdminApi getAdminApi() {
+    return AdminApi(dio);
+  }
+
+  /// Get AgenciesApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  AgenciesApi getAgenciesApi() {
+    return AgenciesApi(dio);
+  }
+
+  /// Get AnalyticsApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  AnalyticsApi getAnalyticsApi() {
+    return AnalyticsApi(dio);
+  }
+
+  /// Get AuthApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  AuthApi getAuthApi() {
+    return AuthApi(dio);
+  }
+
+  /// Get BookingApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  BookingApi getBookingApi() {
+    return BookingApi(dio);
+  }
+
+  /// Get BrandProfileApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  BrandProfileApi getBrandProfileApi() {
+    return BrandProfileApi(dio);
+  }
+
+  /// Get BriefApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  BriefApi getBriefApi() {
+    return BriefApi(dio);
+  }
+
+  /// Get CatalogApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  CatalogApi getCatalogApi() {
+    return CatalogApi(dio);
+  }
+
+  /// Get ChatApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  ChatApi getChatApi() {
+    return ChatApi(dio);
+  }
+
+  /// Get CreatorProfileApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  CreatorProfileApi getCreatorProfileApi() {
+    return CreatorProfileApi(dio);
+  }
+
+  /// Get DeliveryApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  DeliveryApi getDeliveryApi() {
+    return DeliveryApi(dio);
+  }
+
+  /// Get GigsApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  GigsApi getGigsApi() {
+    return GigsApi(dio);
+  }
+
+  /// Get HealthApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  HealthApi getHealthApi() {
+    return HealthApi(dio);
+  }
+
+  /// Get JobsApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  JobsApi getJobsApi() {
+    return JobsApi(dio);
+  }
+
+  /// Get MatchingApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  MatchingApi getMatchingApi() {
+    return MatchingApi(dio);
+  }
+
+  /// Get MeApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  MeApi getMeApi() {
+    return MeApi(dio);
+  }
+
+  /// Get ModerationApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  ModerationApi getModerationApi() {
+    return ModerationApi(dio);
+  }
+
+  /// Get NotificationApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  NotificationApi getNotificationApi() {
+    return NotificationApi(dio);
+  }
+
+  /// Get PaymentApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  PaymentApi getPaymentApi() {
+    return PaymentApi(dio);
+  }
+
+  /// Get PayoutAccountApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  PayoutAccountApi getPayoutAccountApi() {
+    return PayoutAccountApi(dio);
+  }
+
+  /// Get PrivacyApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  PrivacyApi getPrivacyApi() {
+    return PrivacyApi(dio);
+  }
+
+  /// Get QuotesApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  QuotesApi getQuotesApi() {
+    return QuotesApi(dio);
+  }
+
+  /// Get ReviewDisputeApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  ReviewDisputeApi getReviewDisputeApi() {
+    return ReviewDisputeApi(dio);
+  }
+
+  /// Get UgcApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  UgcApi getUgcApi() {
+    return UgcApi(dio);
+  }
+}

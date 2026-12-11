@@ -1,0 +1,35 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "YouGC dev (Android)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main_dev.dart",
+      "args": ["--flavor", "dev", "--dart-define=API_BASE_URL=http://10.0.2.2:8080/api/v1"]
+    },
+    {
+      "name": "YouGC dev (Chrome, port 3000 requis par le CORS)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main_dev.dart",
+      "deviceId": "chrome",
+      "args": ["--web-port", "3000", "--dart-define=API_BASE_URL=http://localhost:8080/api/v1"]
+    },
+    {
+      "name": "YouGC staging (Android)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main_staging.dart",
+      "args": ["--flavor", "staging", "--dart-define-from-file=env/staging.json"]
+    },
+    {
+      "name": "YouGC prod (Android)",
+      "request": "launch",
+      "type": "dart",
+      "flutterMode": "release",
+      "program": "lib/main_prod.dart",
+      "args": ["--flavor", "prod", "--dart-define-from-file=env/prod.json"]
+    }
+  ]
+}

@@ -1,0 +1,168 @@
+import 'package:yougc/core/auth/app_user.dart';
+
+/// Chemins des routes (section 5 du spec).
+abstract final class AppRoutes {
+  static const String splash = '/';
+  static const String login = '/login';
+  static const String register = '/register';
+  static const String verifyEmail = '/verify-email';
+  static const String forgotPassword = '/forgot-password';
+  static const String resetPassword = '/reset-password';
+
+  static const String brand = '/brand';
+  static const String creator = '/creator';
+  static const String admin = '/admin';
+  static const String settings = '/settings';
+  static const String settingsAccount = '/settings/account';
+  static const String settingsNotifications = '/settings/notifications';
+  static const String settingsReports = '/settings/reports';
+
+  // Admin (web)
+  static const String adminCreators = '/admin/creators';
+  static const String adminPayments = '/admin/payments';
+  static const String adminDisputes = '/admin/disputes';
+  static const String adminMore = '/admin/more';
+  static const String adminCurated = '/admin/curated';
+  static const String adminCuratedTeamPattern = '/admin/curated/:briefId';
+  static String adminCuratedTeam(String briefId) => '/admin/curated/$briefId';
+  static const String adminCatalog = '/admin/catalog';
+  static const String adminSettings = '/admin/settings';
+  static const String adminReports = '/admin/reports';
+  static const String adminFiles = '/admin/files';
+  static const String adminAudit = '/admin/audit';
+
+  // Marque
+  static const String brandProfile = '/brand/profile';
+  static const String brandCatalog = '/brand/catalog';
+  static const String brandCreators = '/brand/creators';
+
+  // Marque : production (brief, propositions, équipe, réservation)
+  static const String brandBriefNew = '/brand/brief/new';
+  static String brandBriefNewWithType(String typeId) =>
+      '/brand/brief/new?type=$typeId';
+  static const String brandBriefEditPattern = '/brand/brief/:id/edit';
+  static String brandBriefEdit(String id) => '/brand/brief/$id/edit';
+  static const String brandBriefProposalsPattern = '/brand/brief/:id/teams';
+  static String brandBriefProposals(String id) => '/brand/brief/$id/teams';
+  static const String brandBriefBuildPattern = '/brand/brief/:id/build';
+  static String brandBriefBuild(String id) => '/brand/brief/$id/build';
+  static const String brandBookings = '/brand/bookings';
+  static const String brandBookingPattern = '/brand/bookings/:id';
+  static String brandBooking(String id) => '/brand/bookings/$id';
+
+  // Marque : campagnes UGC
+  static const String brandUgc = '/brand/ugc';
+  static const String brandUgcNew = '/brand/ugc/new';
+  static const String brandUgcCampaignPattern = '/brand/ugc/:id';
+  static String brandUgcCampaign(String id) => '/brand/ugc/$id';
+  static const String brandUgcEditPattern = '/brand/ugc/:id/edit';
+  static String brandUgcEdit(String id) => '/brand/ugc/$id/edit';
+  static const String brandUgcBriefPattern = '/brand/ugc/:id/brief';
+  static String brandUgcBrief(String id) => '/brand/ugc/$id/brief';
+  static const String brandUgcShortlistPattern = '/brand/ugc/:id/shortlist';
+  static String brandUgcShortlist(String id) => '/brand/ugc/$id/shortlist';
+  static const String brandUgcInsightsPattern = '/brand/ugc/:id/insights';
+  static String brandUgcInsights(String id) => '/brand/ugc/$id/insights';
+  static const String brandUgcContentsPattern = '/brand/ugc/:id/creators/:ccId';
+  static String brandUgcContents(String id, String ccId) =>
+      '/brand/ugc/$id/creators/$ccId';
+
+  // Créateur : profil UGC, offres de campagne et contenus
+  static const String creatorUgcProfile = '/creator/me/ugc';
+  static const String creatorOffers = '/creator/offers';
+  static const String creatorOfferPattern = '/creator/offers/:id';
+  static String creatorOffer(String ccId) => '/creator/offers/$ccId';
+
+  // Créateur (espace personnel)
+  static const String creatorProfile = '/creator/me';
+  static const String creatorProfileEdit = '/creator/me/edit';
+  static const String creatorPortfolio = '/creator/me/portfolio';
+  static const String creatorAvailability = '/creator/me/availability';
+  static const String creatorPayout = '/creator/me/payout';
+  static const String creatorEarnings = '/creator/me/earnings';
+
+  // Créateur : réservations (missions) et invitations
+  static const String creatorBookings = '/creator/bookings';
+  static const String creatorBookingPattern = '/creator/bookings/:id';
+  static String creatorBooking(String id) => '/creator/bookings/$id';
+
+  // Livraison, avis et litige d'une réservation
+  static const String brandBookingDeliveriesPattern =
+      '/brand/bookings/:id/deliveries';
+  static String brandBookingDeliveries(String id) =>
+      '/brand/bookings/$id/deliveries';
+  static const String creatorBookingDeliverPattern =
+      '/creator/bookings/:id/deliver';
+  static String creatorBookingDeliver(String id) =>
+      '/creator/bookings/$id/deliver';
+  static const String brandBookingReviewPattern = '/brand/bookings/:id/review';
+  static String brandBookingReview(String id) => '/brand/bookings/$id/review';
+  static const String creatorBookingReviewPattern =
+      '/creator/bookings/:id/review';
+  static String creatorBookingReview(String id) =>
+      '/creator/bookings/$id/review';
+  static const String creatorInvitations = '/creator/invitations';
+
+  // Place de marché : missions, services au forfait, devis
+  static const String brandJobs = '/brand/jobs';
+  static const String brandJobNew = '/brand/jobs/new';
+  static const String brandJobPattern = '/brand/jobs/:id';
+  static String brandJob(String id) => '/brand/jobs/$id';
+  static const String brandJobEditPattern = '/brand/jobs/:id/edit';
+  static String brandJobEdit(String id) => '/brand/jobs/$id/edit';
+  static const String brandGigs = '/brand/gigs';
+  static const String brandGigPattern = '/brand/gigs/:id';
+  static String brandGig(String id) => '/brand/gigs/$id';
+  static const String brandQuotes = '/brand/quotes';
+  static const String brandQuoteNew = '/brand/quotes/new';
+  static String brandQuoteNewFor(String creatorId) =>
+      '/brand/quotes/new?creator=$creatorId';
+  static const String brandQuotePattern = '/brand/quotes/:id';
+  static String brandQuote(String id) => '/brand/quotes/$id';
+
+  static const String creatorJobs = '/creator/jobs';
+  static const String creatorJobPattern = '/creator/jobs/:id';
+  static String creatorJob(String id) => '/creator/jobs/$id';
+  static const String creatorApplications = '/creator/applications';
+  static const String creatorGigs = '/creator/gigs';
+  static const String creatorGigNew = '/creator/gigs/new';
+  static const String creatorGigPattern = '/creator/gigs/:id';
+  static String creatorGig(String id) => '/creator/gigs/$id';
+  static const String creatorGigEditPattern = '/creator/gigs/:id/edit';
+  static String creatorGigEdit(String id) => '/creator/gigs/$id/edit';
+  static const String creatorAgency = '/creator/agency';
+  static const String creatorAgencyInvite = '/creator/agency/invite';
+  static const String creatorAgencyShares = '/creator/agency/shares';
+  static const String creatorAgencyEdit = '/creator/agency/edit';
+  static const String creatorAgencyPayouts = '/creator/agency/payouts';
+  static const String creatorQuotes = '/creator/quotes';
+  static const String creatorQuotePattern = '/creator/quotes/:id';
+  static String creatorQuote(String id) => '/creator/quotes/$id';
+
+  // Commun : messagerie et notifications
+  static const String chat = '/chat';
+  static const String chatPattern = '/chat/:id';
+  static String chatOf(String conversationId) => '/chat/$conversationId';
+  static const String notifications = '/notifications';
+
+  /// Profil public d'un créateur. `/creators/:id` (pluriel) et non
+  /// `/creator/:id` : le préfixe `/creator` est réservé à l'espace créateur.
+  static const String creatorPublicPattern = '/creators/:id';
+  static String creatorPublic(String id) => '/creators/$id';
+
+  /// Routes accessibles sans session.
+  static const Set<String> public = {
+    login,
+    register,
+    verifyEmail,
+    forgotPassword,
+    resetPassword,
+  };
+
+  /// Accueil d'un rôle.
+  static String homeFor(AppRole role) => switch (role) {
+    AppRole.brand => brand,
+    AppRole.creator => creator,
+    AppRole.admin => admin,
+  };
+}
