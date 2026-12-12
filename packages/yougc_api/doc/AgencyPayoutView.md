@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **bookingId** | **String** |  | [optional] 
 **gross** | **num** |  | [optional] 
 **platformFee** | **num** |  | [optional] 
+**withholdingAmount** | **num** |  | [optional] 
 **net** | **num** |  | [optional] 
 **currency** | **String** |  | [optional] 
 **releasedAt** | [**DateTime**](DateTime.md) |  | [optional] 

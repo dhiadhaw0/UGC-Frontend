@@ -7,6 +7,7 @@ import 'package:yougc/core/errors/failure_messages.dart';
 import 'package:yougc/core/forms/validators.dart';
 import 'package:yougc/design_system/components/app_button.dart';
 import 'package:yougc/design_system/components/app_text_field.dart';
+import 'package:yougc/design_system/components/form_layout.dart';
 import 'package:yougc/design_system/components/form_widgets.dart';
 import 'package:yougc/design_system/components/state_views.dart';
 import 'package:yougc/design_system/theme/app_theme.dart';
@@ -35,19 +36,9 @@ class UgcProfilePage extends ConsumerWidget {
         value: profile,
         onRetry: () => ref.invalidate(ugcProfileProvider),
         errorMessage: (e) => errorMessageOf(l10n, e),
-        data: (view) => SingleChildScrollView(
-          padding: const EdgeInsets.all(AppSpacing.lg),
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(
-                maxWidth: AppBreakpoints.contentMax,
-              ),
-              child: _ProfileForm(
-                key: const ValueKey('ugc-profile-form'),
-                profile: view,
-              ),
-            ),
-          ),
+        data: (view) => _ProfileForm(
+          key: const ValueKey('ugc-profile-form'),
+          profile: view,
         ),
       ),
     );
@@ -174,166 +165,210 @@ class _ProfileFormState extends ConsumerState<_ProfileForm> {
 
     String? error(bool bad) => _checked && bad ? l10n.fieldInvalid : null;
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+    return FormLayout(
+      header: Padding(
+        padding: const EdgeInsets.only(bottom: AppSpacing.lg),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(l10n.ugcProfileIntro),
+            if (profile?.tier != null) ...[
+              const SizedBox(height: AppSpacing.lg),
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(AppSpacing.lg),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Text(
+                        l10n.ugcProfileTier(
+                          creatorTierLabel(l10n, profile!.tier!),
+                        ),
+                        style: context.text.titleSmall,
+                      ),
+                      if (profile.performanceScore != null)
+                        Text(
+                          l10n.ugcProfileScore(
+                            number.format(profile.performanceScore),
+                          ),
+                        ),
+                      if (profile.reliabilityScore != null)
+                        Text(
+                          l10n.ugcProfileReliability(
+                            number.format(profile.reliabilityScore),
+                          ),
+                        ),
+                      if (profile.deliveryTimeDays != null)
+                        Text(
+                          l10n.ugcProfileDeliveryDays(
+                            profile.deliveryTimeDays!,
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ],
+        ),
+      ),
+      footer: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          FailureBanner(failure: action.failure),
+          if (_saved && action.failure == null)
+            SuccessBanner(message: l10n.ugcProfileSaved),
+          const SizedBox(height: AppSpacing.sm),
+          AppButton(
+            label: l10n.ugcSave,
+            expand: true,
+            isLoading: action.isSubmitting,
+            onPressed: () => unawaited(_save()),
+          ),
+        ],
+      ),
       children: [
-        Text(l10n.ugcProfileIntro),
-        const SizedBox(height: AppSpacing.lg),
-        if (profile?.tier != null)
-          Padding(
-            padding: const EdgeInsets.only(bottom: AppSpacing.lg),
-            child: Card(
-              child: Padding(
-                padding: const EdgeInsets.all(AppSpacing.lg),
-                child: Column(
+        FormSection(
+          title: l10n.ugcSectionAudience,
+          icon: Icons.groups_outlined,
+          children: [
+            Wrap(
+              spacing: AppSpacing.sm,
+              children: [
+                for (final p in const [
+                  SocialPlatform.INSTAGRAM,
+                  SocialPlatform.TIKTOK,
+                  SocialPlatform.YOUTUBE,
+                ])
+                  ChoiceChip(
+                    label: Text(socialPlatformLabel(p)),
+                    selected: _platform == p,
+                    onSelected: (_) => setState(() => _platform = p),
+                  ),
+              ],
+            ),
+            AppTextField(
+              label: l10n.ugcProfileHandle,
+              controller: _handle,
+              maxLength: 100,
+              errorText: _checked && _handle.text.trim().isEmpty
+                  ? l10n.fieldRequired
+                  : null,
+            ),
+            AppTextField(
+              label: l10n.ugcProfileAvgViews,
+              controller: _views,
+              keyboardType: TextInputType.number,
+              errorText: error(_viewsValue == null || _viewsValue! < 0),
+            ),
+            AppTextField(
+              label: l10n.ugcProfileEngagement,
+              controller: _engagement,
+              helperText: l10n.ugcProfileEngagementHint,
+              keyboardType: const TextInputType.numberWithOptions(
+                decimal: true,
+              ),
+              errorText: error(_engagementValue == null),
+            ),
+            AppTextField(
+              label: l10n.ugcProfileFrequency,
+              controller: _frequency,
+              keyboardType: const TextInputType.numberWithOptions(
+                decimal: true,
+              ),
+              errorText: error(!_frequencyOk),
+            ),
+          ],
+        ),
+        FormSection(
+          title: l10n.ugcSectionOffer,
+          icon: Icons.sell_outlined,
+          children: [
+            AppTextField(
+              label: l10n.ugcProfilePrice,
+              controller: _price,
+              keyboardType: const TextInputType.numberWithOptions(
+                decimal: true,
+              ),
+              errorText: error(_priceValue == null),
+            ),
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              title: Text(l10n.ugcProfileAcceptsPaid),
+              value: _paid,
+              onChanged: (v) => setState(() => _paid = v),
+            ),
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              title: Text(l10n.ugcProfileAcceptsGifted),
+              subtitle: Text(l10n.ugcProfileAcceptsGiftedHint),
+              value: _gifted,
+              onChanged: (v) => setState(() => _gifted = v),
+            ),
+          ],
+        ),
+        if (categories.isNotEmpty || tags.isNotEmpty)
+          FormSection(
+            title: l10n.ugcSectionTopics,
+            icon: Icons.interests_outlined,
+            children: [
+              if (categories.isNotEmpty)
+                Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Text(
-                      l10n.ugcProfileTier(
-                        creatorTierLabel(l10n, profile!.tier!),
-                      ),
+                      l10n.ugcProfileCategories,
                       style: context.text.titleSmall,
                     ),
-                    if (profile.performanceScore != null)
-                      Text(
-                        l10n.ugcProfileScore(
-                          number.format(profile.performanceScore),
-                        ),
-                      ),
-                    if (profile.reliabilityScore != null)
-                      Text(
-                        l10n.ugcProfileReliability(
-                          number.format(profile.reliabilityScore),
-                        ),
-                      ),
-                    if (profile.deliveryTimeDays != null)
-                      Text(
-                        l10n.ugcProfileDeliveryDays(profile.deliveryTimeDays!),
-                      ),
+                    const SizedBox(height: AppSpacing.sm),
+                    Wrap(
+                      spacing: AppSpacing.sm,
+                      children: [
+                        for (final c in categories)
+                          if (c.id != null)
+                            FilterChip(
+                              label: Text(c.name ?? ''),
+                              selected: _categories.contains(c.id),
+                              onSelected: (on) => setState(() {
+                                if (on && _categories.length < 5) {
+                                  _categories.add(c.id!);
+                                } else {
+                                  _categories.remove(c.id);
+                                }
+                              }),
+                            ),
+                      ],
+                    ),
                   ],
                 ),
-              ),
-            ),
-          ),
-        Wrap(
-          spacing: AppSpacing.sm,
-          children: [
-            for (final p in const [
-              SocialPlatform.INSTAGRAM,
-              SocialPlatform.TIKTOK,
-              SocialPlatform.YOUTUBE,
-            ])
-              ChoiceChip(
-                label: Text(socialPlatformLabel(p)),
-                selected: _platform == p,
-                onSelected: (_) => setState(() => _platform = p),
-              ),
-          ],
-        ),
-        const SizedBox(height: AppSpacing.md),
-        AppTextField(
-          label: l10n.ugcProfileHandle,
-          controller: _handle,
-          maxLength: 100,
-          errorText: _checked && _handle.text.trim().isEmpty
-              ? l10n.fieldRequired
-              : null,
-        ),
-        AppTextField(
-          label: l10n.ugcProfileAvgViews,
-          controller: _views,
-          keyboardType: TextInputType.number,
-          errorText: error(_viewsValue == null || _viewsValue! < 0),
-        ),
-        AppTextField(
-          label: l10n.ugcProfileEngagement,
-          controller: _engagement,
-          helperText: l10n.ugcProfileEngagementHint,
-          keyboardType: const TextInputType.numberWithOptions(decimal: true),
-          errorText: error(_engagementValue == null),
-        ),
-        const SizedBox(height: AppSpacing.md),
-        AppTextField(
-          label: l10n.ugcProfileFrequency,
-          controller: _frequency,
-          keyboardType: const TextInputType.numberWithOptions(decimal: true),
-          errorText: error(!_frequencyOk),
-        ),
-        AppTextField(
-          label: l10n.ugcProfilePrice,
-          controller: _price,
-          keyboardType: const TextInputType.numberWithOptions(decimal: true),
-          errorText: error(_priceValue == null),
-        ),
-        SwitchListTile(
-          contentPadding: EdgeInsets.zero,
-          title: Text(l10n.ugcProfileAcceptsPaid),
-          value: _paid,
-          onChanged: (v) => setState(() => _paid = v),
-        ),
-        SwitchListTile(
-          contentPadding: EdgeInsets.zero,
-          title: Text(l10n.ugcProfileAcceptsGifted),
-          subtitle: Text(l10n.ugcProfileAcceptsGiftedHint),
-          value: _gifted,
-          onChanged: (v) => setState(() => _gifted = v),
-        ),
-        if (categories.isNotEmpty) ...[
-          const SizedBox(height: AppSpacing.md),
-          Text(l10n.ugcProfileCategories, style: context.text.titleSmall),
-          const SizedBox(height: AppSpacing.sm),
-          Wrap(
-            spacing: AppSpacing.sm,
-            children: [
-              for (final c in categories)
-                if (c.id != null)
-                  FilterChip(
-                    label: Text(c.name ?? ''),
-                    selected: _categories.contains(c.id),
-                    onSelected: (on) => setState(() {
-                      if (on && _categories.length < 5) {
-                        _categories.add(c.id!);
-                      } else {
-                        _categories.remove(c.id);
-                      }
-                    }),
-                  ),
-            ],
-          ),
-        ],
-        if (tags.isNotEmpty) ...[
-          const SizedBox(height: AppSpacing.md),
-          Text(l10n.ugcProfileTags, style: context.text.titleSmall),
-          const SizedBox(height: AppSpacing.sm),
-          Wrap(
-            spacing: AppSpacing.sm,
-            children: [
-              for (final t in tags)
-                FilterChip(
-                  label: Text(t.value!),
-                  selected: _tags.contains(t.id),
-                  onSelected: (on) => setState(() {
-                    if (on && _tags.length < 15) {
-                      _tags.add(t.id!);
-                    } else {
-                      _tags.remove(t.id);
-                    }
-                  }),
+              if (tags.isNotEmpty)
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text(l10n.ugcProfileTags, style: context.text.titleSmall),
+                    const SizedBox(height: AppSpacing.sm),
+                    Wrap(
+                      spacing: AppSpacing.sm,
+                      children: [
+                        for (final t in tags)
+                          FilterChip(
+                            label: Text(t.value!),
+                            selected: _tags.contains(t.id),
+                            onSelected: (on) => setState(() {
+                              if (on && _tags.length < 15) {
+                                _tags.add(t.id!);
+                              } else {
+                                _tags.remove(t.id);
+                              }
+                            }),
+                          ),
+                      ],
+                    ),
+                  ],
                 ),
             ],
           ),
-        ],
-        const SizedBox(height: AppSpacing.xl),
-        FailureBanner(failure: action.failure),
-        if (_saved && action.failure == null)
-          SuccessBanner(message: l10n.ugcProfileSaved),
-        const SizedBox(height: AppSpacing.md),
-        AppButton(
-          label: l10n.ugcSave,
-          expand: true,
-          isLoading: action.isSubmitting,
-          onPressed: () => unawaited(_save()),
-        ),
       ],
     );
   }

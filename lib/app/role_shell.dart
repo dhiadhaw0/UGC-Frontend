@@ -6,6 +6,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:yougc/app/routes.dart';
 import 'package:yougc/core/auth/app_user.dart';
 import 'package:yougc/design_system/components/brand_widgets.dart';
+import 'package:yougc/design_system/components/floating_nav_bar.dart';
+import 'package:yougc/design_system/components/photo_widgets.dart';
 import 'package:yougc/design_system/tokens/app_spacing.dart';
 import 'package:yougc/features/chat/application/conversations_providers.dart';
 import 'package:yougc/l10n/gen/app_localizations.dart';
@@ -229,7 +231,7 @@ class _RoleShellState extends ConsumerState<RoleShell> {
                 ],
               ),
               const VerticalDivider(width: 1),
-              Expanded(child: child),
+              Expanded(child: GlowBackdrop(child: child)),
             ],
           ),
         ),
@@ -237,8 +239,10 @@ class _RoleShellState extends ConsumerState<RoleShell> {
     }
 
     return Scaffold(
-      body: SafeArea(child: child),
-      bottomNavigationBar: NavigationBar(
+      // La feuille de l'écran passe sous la barre flottante.
+      extendBody: true,
+      body: GlowBackdrop(child: SafeArea(child: child)),
+      bottomNavigationBar: FloatingNavBar(
         selectedIndex: selected,
         onDestinationSelected: go,
         destinations: [

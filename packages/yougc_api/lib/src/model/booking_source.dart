@@ -15,6 +15,8 @@ enum BookingSource {
       GIG(r'GIG'),
       @JsonValue(r'QUOTE')
       QUOTE(r'QUOTE'),
+      @JsonValue(r'RETAINER')
+      RETAINER(r'RETAINER'),
       @JsonValue(r'unknown_default_open_api')
       unknownDefaultOpenApi(r'unknown_default_open_api');
 

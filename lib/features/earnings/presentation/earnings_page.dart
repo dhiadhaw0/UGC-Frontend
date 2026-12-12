@@ -168,6 +168,12 @@ class _TotalCard extends StatelessWidget {
                 value: money(total.platformFees),
                 onDark: true,
               ),
+              if ((total.withheld ?? 0) > 0)
+                _Line(
+                  label: l10n.earningsTotalWithheld,
+                  value: money(total.withheld),
+                  onDark: true,
+                ),
               _Line(
                 label: l10n.earningsTotalRefunded,
                 value: money(total.refunded),
@@ -230,11 +236,14 @@ class _ShareCard extends StatelessWidget {
     final status = item.status ?? SplitStatus.unknownDefaultOpenApi;
     final fee = item.platformFee;
     final net = item.netAmount;
+    final withheld = item.withholdingAmount;
     final released = item.releasedAt;
     final bookingId = item.bookingId;
-    final title = item.source_ == EarningSource.CAMPAIGN
-        ? l10n.earningsCampaign(item.campaignName ?? '')
-        : l10n.earningsMission;
+    final title = switch (item.source_) {
+      EarningSource.CAMPAIGN => l10n.earningsCampaign(item.campaignName ?? ''),
+      EarningSource.GRATUITY => l10n.earningsGratuity,
+      _ => l10n.earningsMission,
+    };
     return Card(
       margin: const EdgeInsets.only(bottom: AppSpacing.md),
       child: InkWell(
@@ -260,6 +269,8 @@ class _ShareCard extends StatelessWidget {
               if (item.amount != null)
                 Text(l10n.earningsShareAmount(money(item.amount!))),
               if (fee != null) Text(l10n.earningsShareFee(money(fee))),
+              if (withheld != null && withheld > 0)
+                Text(l10n.earningsShareWithheld(money(withheld))),
               if (net != null) Text(l10n.earningsShareNet(money(net))),
               if (released != null)
                 Text(

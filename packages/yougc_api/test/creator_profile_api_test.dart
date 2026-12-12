@@ -58,7 +58,7 @@ void main() {
 
     // Recherche de créateurs vérifiés (rôle, pays, palier, tarif, disponibilité) — paginée
     //
-    //Future<PageResponseCreatorSummaryView> search({ CreativeRole role, String country, BudgetTier budgetTier, num minRate, num maxRate, bool available, DateTime availableFrom, DateTime availableTo, String q, int page, int size, List<String> sort }) async
+    //Future<PageResponseCreatorSummaryView> search({ CreativeRole role, String country, BudgetTier budgetTier, num minRate, num maxRate, bool available, DateTime availableFrom, DateTime availableTo, String q, String skill, String language, Sector sector, int maxTurnaroundDays, num minRating, CreatorBadge badge, int page, int size, List<String> sort }) async
     test('test search', () async {
       // TODO
     });

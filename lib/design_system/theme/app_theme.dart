@@ -1,4 +1,6 @@
+import 'package:flutter/services.dart' show SystemUiOverlayStyle;
 import 'package:material_ui/material_ui.dart';
+import 'package:yougc/design_system/components/wall.dart';
 import 'package:yougc/design_system/tokens/app_colors.dart';
 import 'package:yougc/design_system/tokens/app_spacing.dart';
 
@@ -25,11 +27,11 @@ abstract final class AppTheme {
     onTertiaryContainer: AppPalette.ink,
     error: AppPalette.criticalLight,
     onError: AppPalette.cream,
-    surface: AppPalette.linen,
+    surface: AppPalette.cream,
     onSurface: AppPalette.ink,
     onSurfaceVariant: AppPalette.taupe,
-    surfaceContainerLowest: AppPalette.cream,
-    surfaceContainerLow: AppPalette.cream,
+    surfaceContainerLowest: AppPalette.white,
+    surfaceContainerLow: AppPalette.white,
     surfaceContainer: AppPalette.oat,
     surfaceContainerHigh: AppPalette.sand,
     surfaceContainerHighest: AppPalette.tan,
@@ -77,10 +79,15 @@ abstract final class AppTheme {
     surfaceTint: Colors.transparent,
   );
 
+  /// Police géométrique embarquée (assets/fonts, licence OFL) ; le latin
+  /// seulement : le texte arabe retombe sur la police du système.
+  static const String _fontFamily = 'PlusJakartaSans';
+
   static ThemeData _build(Brightness brightness, SemanticColors semantic) {
     final scheme = brightness == Brightness.light ? _lightScheme : _darkScheme;
     final base = ThemeData(
       useMaterial3: true,
+      fontFamily: _fontFamily,
       colorScheme: scheme,
       brightness: brightness,
       extensions: <ThemeExtension<dynamic>>[semantic],
@@ -94,7 +101,7 @@ abstract final class AppTheme {
           borderSide: BorderSide(color: color, width: width),
         );
 
-    const minSize = Size(AppSpacing.minTapTarget, AppSpacing.minTapTarget);
+    const minSize = Size(AppSpacing.minTapTarget, AppSpacing.minTapTarget + 4);
     final buttonShape = RoundedRectangleBorder(borderRadius: pill);
     final buttonLabel = base.textTheme.labelLarge?.copyWith(
       fontWeight: FontWeight.w800,
@@ -132,26 +139,52 @@ abstract final class AppTheme {
     );
 
     return base.copyWith(
-      scaffoldBackgroundColor: scheme.surface,
+      scaffoldBackgroundColor: Colors.transparent,
+      pageTransitionsTheme: PageTransitionsTheme(
+        builders: {
+          for (final p in TargetPlatform.values)
+            p: const WallTransitionsBuilder(),
+        },
+      ),
       textTheme: textTheme,
+      // En-tête « capsule » : noir (nuit en sombre), coins du bas très arrondis,
+      // titre crème, retour dans un disque translucide.
       appBarTheme: AppBarTheme(
-        backgroundColor: scheme.surface,
-        foregroundColor: scheme.onSurface,
+        backgroundColor: brightness == Brightness.dark
+            ? AppPalette.night3
+            : AppPalette.ink,
+        foregroundColor: AppPalette.cream,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         scrolledUnderElevation: 0,
+        toolbarHeight: 68,
+        centerTitle: false,
+        systemOverlayStyle: SystemUiOverlayStyle.light,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(
+            bottom: Radius.circular(AppRadii.xl),
+          ),
+        ),
+        iconTheme: const IconThemeData(color: AppPalette.cream),
+        actionsIconTheme: const IconThemeData(color: AppPalette.cream),
         titleTextStyle: textTheme.titleLarge?.copyWith(
           fontWeight: FontWeight.w800,
-          color: scheme.onSurface,
+          color: AppPalette.cream,
         ),
       ),
+      actionIconTheme: ActionIconThemeData(
+        backButtonIconBuilder: (context) => const _BackDisc(),
+      ),
       cardTheme: CardThemeData(
-        elevation: 0,
+        elevation: brightness == Brightness.dark ? 0 : 5,
+        shadowColor: AppPalette.ink.withValues(alpha: 0.10),
         color: scheme.surfaceContainerLow,
         surfaceTintColor: Colors.transparent,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppRadii.lg),
-          side: BorderSide(color: scheme.outlineVariant),
+          side: brightness == Brightness.dark
+              ? BorderSide(color: scheme.outlineVariant)
+              : BorderSide.none,
         ),
         margin: EdgeInsets.zero,
       ),
@@ -171,12 +204,39 @@ abstract final class AppTheme {
         focusedErrorBorder: border(scheme.error, width: 2),
       ),
       filledButtonTheme: FilledButtonThemeData(
-        style: FilledButton.styleFrom(
-          minimumSize: minSize,
-          shape: buttonShape,
-          textStyle: buttonLabel,
-          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
-        ),
+        style:
+            FilledButton.styleFrom(
+              minimumSize: minSize,
+              shape: buttonShape,
+              textStyle: buttonLabel,
+              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
+              elevation: 0,
+            ).copyWith(
+              // Jaune « soleil » en dégradé quand le bouton est actif.
+              backgroundBuilder: (context, states, child) {
+                if (states.contains(WidgetState.disabled)) return child!;
+                return DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: AppGradients.sun,
+                    borderRadius: pill,
+                    boxShadow: [
+                      BoxShadow(
+                        color: AppPalette.honey.withValues(alpha: 0.35),
+                        blurRadius: 16,
+                        offset: const Offset(0, 6),
+                      ),
+                    ],
+                  ),
+                  child: child,
+                );
+              },
+              backgroundColor: WidgetStateProperty.resolveWith(
+                (states) => states.contains(WidgetState.disabled)
+                    ? scheme.onSurface.withValues(alpha: 0.12)
+                    : Colors.transparent,
+              ),
+              shadowColor: const WidgetStatePropertyAll(Colors.transparent),
+            ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
@@ -243,10 +303,11 @@ abstract final class AppTheme {
       // Onglets : texte noir (ou crème en sombre), soulignement jaune. Un texte
       // jaune sur du beige ne se lirait pas.
       tabBarTheme: TabBarThemeData(
-        labelColor: scheme.onSurface,
-        unselectedLabelColor: scheme.onSurfaceVariant,
-        indicatorColor: scheme.primary,
-        dividerColor: scheme.outlineVariant,
+        labelColor: AppPalette.ink,
+        unselectedLabelColor: AppPalette.cream.withValues(alpha: 0.78),
+        indicatorSize: TabBarIndicatorSize.tab,
+        indicator: _PillIndicator(scheme.primary),
+        dividerColor: Colors.transparent,
         labelStyle: textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w800),
         unselectedLabelStyle: textTheme.titleSmall,
       ),
@@ -269,6 +330,12 @@ abstract final class AppTheme {
       dialogTheme: DialogThemeData(
         backgroundColor: scheme.surfaceContainerLowest,
         surfaceTintColor: Colors.transparent,
+        elevation: 12,
+        shadowColor: AppPalette.ink.withValues(alpha: 0.35),
+        titleTextStyle: textTheme.titleLarge?.copyWith(
+          color: scheme.onSurface,
+          fontWeight: FontWeight.w800,
+        ),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppRadii.xl),
         ),
@@ -276,9 +343,12 @@ abstract final class AppTheme {
       bottomSheetTheme: BottomSheetThemeData(
         backgroundColor: scheme.surfaceContainerLowest,
         surfaceTintColor: Colors.transparent,
+        showDragHandle: true,
+        dragHandleColor: scheme.outlineVariant,
+        modalBarrierColor: AppPalette.ink.withValues(alpha: 0.55),
         shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.vertical(
-            top: Radius.circular(AppRadii.xl),
+            top: Radius.circular(AppRadii.xl + AppSpacing.sm),
           ),
         ),
       ),
@@ -288,7 +358,7 @@ abstract final class AppTheme {
       ),
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(borderRadius: radius),
+        shape: RoundedRectangleBorder(borderRadius: pill),
         backgroundColor: scheme.inverseSurface,
         contentTextStyle: textTheme.bodyMedium?.copyWith(
           color: scheme.onInverseSurface,
@@ -305,4 +375,54 @@ extension ThemeContext on BuildContext {
   ColorScheme get colors => Theme.of(this).colorScheme;
   TextTheme get text => Theme.of(this).textTheme;
   SemanticColors get semantic => Theme.of(this).extension<SemanticColors>()!;
+}
+
+/// Flèche de retour dans un disque translucide (en-tête sombre).
+class _BackDisc extends StatelessWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context) {
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: AppPalette.cream.withValues(alpha: 0.16),
+        shape: BoxShape.circle,
+      ),
+      child: const Padding(
+        padding: EdgeInsets.all(AppSpacing.sm),
+        child: Icon(
+          Icons.arrow_back_rounded,
+          color: AppPalette.cream,
+          size: AppSpacing.xl - AppSpacing.xs,
+        ),
+      ),
+    );
+  }
+}
+
+/// Indicateur d'onglet : pastille pleine, légèrement rentrée.
+class _PillIndicator extends Decoration {
+  const new(this.color);
+
+  final Color color;
+
+  @override
+  BoxPainter createBoxPainter([VoidCallback? onChanged]) => _PillPainter(color);
+}
+
+class _PillPainter extends BoxPainter {
+  new(this.color);
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Offset offset, ImageConfiguration configuration) {
+    final size = configuration.size;
+    if (size == null) return;
+    final rect = (offset & size).deflate(AppSpacing.xs);
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(rect, const Radius.circular(AppRadii.pill)),
+      Paint()..color = color,
+    );
+  }
 }

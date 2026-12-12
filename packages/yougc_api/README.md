@@ -85,6 +85,7 @@ Class | Method | HTTP request | Description
 [*AdminApi*](doc/AdminApi.md) | [**resolve**](doc/AdminApi.md#resolve) | **POST** /api/v1/admin/reports/{id}/resolve | Rejette le signalement (DISMISS) ou retire le contenu (REMOVE_CONTENT, motif obligatoire)
 [*AdminApi*](doc/AdminApi.md) | [**resolve1**](doc/AdminApi.md#resolve1) | **POST** /api/v1/admin/disputes/{id}/resolve | Tranche le litige : BRAND (remboursement), CREATOR (libération) ou SPLIT (partage en %) — audité
 [*AdminApi*](doc/AdminApi.md) | [**review1**](doc/AdminApi.md#review1) | **POST** /api/v1/admin/disputes/{id}/review | Prend le litige en charge (OPEN → UNDER_REVIEW)
+[*AdminApi*](doc/AdminApi.md) | [**setWithholdingExemption**](doc/AdminApi.md#setwithholdingexemption) | **PUT** /api/v1/admin/creators/{id}/withholding-exemption | Exonère un créateur de la retenue à la source (ou la rétablit)
 [*AdminApi*](doc/AdminApi.md) | [**setting**](doc/AdminApi.md#setting) | **PUT** /api/v1/admin/settings/{key} | Modifie un paramètre métier de platform_settings (commission, délais, plafond de révisions…) — audité
 [*AdminApi*](doc/AdminApi.md) | [**verify**](doc/AdminApi.md#verify) | **POST** /api/v1/admin/creators/{id}/verify | Valide (VERIFIED) ou rejette (REJECTED) un créateur
 [*AgenciesApi*](doc/AgenciesApi.md) | [**acceptAgencyInvitation**](doc/AgenciesApi.md#acceptagencyinvitation) | **POST** /api/v1/agency-invitations/{id}/accept | Accepte une invitation : je rejoins l&#39;agence avec une part de 0 % jusqu&#39;à ce que le propriétaire la fixe
@@ -121,8 +122,24 @@ Class | Method | HTTP request | Description
 [*BookingApi*](doc/BookingApi.md) | [**get2**](doc/BookingApi.md#get2) | **GET** /api/v1/bookings/{id} | Détail d&#39;un booking (le créateur ne voit que son propre tarif)
 [*BookingApi*](doc/BookingApi.md) | [**history2**](doc/BookingApi.md#history2) | **GET** /api/v1/bookings/{id}/history | Historique des changements de statut
 [*BookingApi*](doc/BookingApi.md) | [**list2**](doc/BookingApi.md#list2) | **GET** /api/v1/bookings | Mes bookings (marque : les siens ; créateur : ceux où il est membre ; admin : tous) — paginés
+[*BrandCollectionsApi*](doc/BrandCollectionsApi.md) | [**addCreatorToList**](doc/BrandCollectionsApi.md#addcreatortolist) | **PUT** /api/v1/brands/me/creator-lists/{listId}/creators/{creatorId} | Ajoute un créateur vérifié à une de mes listes (sans effet s&#39;il y est ; 422 LIST_FULL à 200)
+[*BrandCollectionsApi*](doc/BrandCollectionsApi.md) | [**addFavoriteCreator**](doc/BrandCollectionsApi.md#addfavoritecreator) | **PUT** /api/v1/brands/me/favorites/{creatorId} | Ajoute un créateur vérifié aux favoris (sans effet s&#39;il y est déjà ; 422 FAVORITE_LIMIT_REACHED à 500)
+[*BrandCollectionsApi*](doc/BrandCollectionsApi.md) | [**createCreatorList**](doc/BrandCollectionsApi.md#createcreatorlist) | **POST** /api/v1/brands/me/creator-lists | Crée une liste (409 LIST_NAME_TAKEN ; 422 LIST_LIMIT_REACHED à 20 listes)
+[*BrandCollectionsApi*](doc/BrandCollectionsApi.md) | [**creatorsOfList**](doc/BrandCollectionsApi.md#creatorsoflist) | **GET** /api/v1/brands/me/creator-lists/{listId}/creators | Créateurs d&#39;une de mes listes, du plus récemment ajouté au plus ancien
+[*BrandCollectionsApi*](doc/BrandCollectionsApi.md) | [**deleteCreatorList**](doc/BrandCollectionsApi.md#deletecreatorlist) | **DELETE** /api/v1/brands/me/creator-lists/{listId} | Supprime une de mes listes (404 si elle n&#39;est pas à moi)
+[*BrandCollectionsApi*](doc/BrandCollectionsApi.md) | [**myCreatorLists**](doc/BrandCollectionsApi.md#mycreatorlists) | **GET** /api/v1/brands/me/creator-lists | Mes listes de créateurs, avec le nombre de créateurs de chacune
+[*BrandCollectionsApi*](doc/BrandCollectionsApi.md) | [**myFavoriteCreators**](doc/BrandCollectionsApi.md#myfavoritecreators) | **GET** /api/v1/brands/me/favorites | Mes créateurs favoris, du plus récent au plus ancien
+[*BrandCollectionsApi*](doc/BrandCollectionsApi.md) | [**myFavoriteIds**](doc/BrandCollectionsApi.md#myfavoriteids) | **GET** /api/v1/brands/me/favorite-ids | Identifiants de mes créateurs favoris (pour afficher le cœur)
+[*BrandCollectionsApi*](doc/BrandCollectionsApi.md) | [**recentlyViewedCreators**](doc/BrandCollectionsApi.md#recentlyviewedcreators) | **GET** /api/v1/brands/me/recently-viewed | Créateurs que j&#39;ai consultés récemment, du plus récent au plus ancien (20 au plus)
+[*BrandCollectionsApi*](doc/BrandCollectionsApi.md) | [**recommendedCreators**](doc/BrandCollectionsApi.md#recommendedcreators) | **GET** /api/v1/brands/me/recommended-creators | Créateurs recommandés (10 au plus) : mêmes métiers que mes favoris, consultations et réservations, les mieux notés
+[*BrandCollectionsApi*](doc/BrandCollectionsApi.md) | [**recordCreatorView**](doc/BrandCollectionsApi.md#recordcreatorview) | **POST** /api/v1/brands/me/recently-viewed/{creatorId} | Note qu&#39;un créateur vérifié vient d&#39;être consulté (les 20 derniers sont gardés)
+[*BrandCollectionsApi*](doc/BrandCollectionsApi.md) | [**removeCreatorFromList**](doc/BrandCollectionsApi.md#removecreatorfromlist) | **DELETE** /api/v1/brands/me/creator-lists/{listId}/creators/{creatorId} | Retire un créateur d&#39;une de mes listes (sans effet s&#39;il n&#39;y est pas)
+[*BrandCollectionsApi*](doc/BrandCollectionsApi.md) | [**removeFavoriteCreator**](doc/BrandCollectionsApi.md#removefavoritecreator) | **DELETE** /api/v1/brands/me/favorites/{creatorId} | Retire un créateur des favoris (sans effet s&#39;il n&#39;y est pas)
+[*BrandCollectionsApi*](doc/BrandCollectionsApi.md) | [**renameCreatorList**](doc/BrandCollectionsApi.md#renamecreatorlist) | **PUT** /api/v1/brands/me/creator-lists/{listId} | Renomme une de mes listes (404 si elle n&#39;est pas à moi)
 [*BrandProfileApi*](doc/BrandProfileApi.md) | [**me2**](doc/BrandProfileApi.md#me2) | **GET** /api/v1/brands/me | Profil de la marque connectée
 [*BrandProfileApi*](doc/BrandProfileApi.md) | [**update4**](doc/BrandProfileApi.md#update4) | **PUT** /api/v1/brands/me | Met à jour le profil de la marque connectée
+[*BrandPublicPageApi*](doc/BrandPublicPageApi.md) | [**brandPublicJobs**](doc/BrandPublicPageApi.md#brandpublicjobs) | **GET** /api/v1/brands/{brandId}/jobs | Historique public des missions d&#39;une marque (ouvertes et pourvues), de la plus récente à la plus ancienne
+[*BrandPublicPageApi*](doc/BrandPublicPageApi.md) | [**brandPublicPage**](doc/BrandPublicPageApi.md#brandpublicpage) | **GET** /api/v1/brands/{brandId}/public | Page publique d&#39;une marque : identité, note, missions publiées et délai moyen de paiement
 [*BriefApi*](doc/BriefApi.md) | [**create1**](doc/BriefApi.md#create1) | **POST** /api/v1/briefs | Crée un brief en brouillon (les réponses peuvent être partielles)
 [*BriefApi*](doc/BriefApi.md) | [**get1**](doc/BriefApi.md#get1) | **GET** /api/v1/briefs/{id} | Un brief de la marque connectée
 [*BriefApi*](doc/BriefApi.md) | [**list1**](doc/BriefApi.md#list1) | **GET** /api/v1/briefs | Briefs de la marque connectée, filtrables par statut — paginés
@@ -137,6 +154,18 @@ Class | Method | HTTP request | Description
 [*ChatApi*](doc/ChatApi.md) | [**presign2**](doc/ChatApi.md#presign2) | **POST** /api/v1/conversations/{id}/uploads/presign | URL pré-signée pour téléverser une pièce jointe (puis envoyer un message FILE avec la storageKey)
 [*ChatApi*](doc/ChatApi.md) | [**read**](doc/ChatApi.md#read) | **POST** /api/v1/conversations/{id}/read | Accusé de lecture : marque la conversation comme lue
 [*ChatApi*](doc/ChatApi.md) | [**send**](doc/ChatApi.md#send) | **POST** /api/v1/conversations/{id}/messages | Envoie un message TEXT ou FILE (diffusé en temps réel aux abonnés du WebSocket)
+[*ContractTemplatesApi*](doc/ContractTemplatesApi.md) | [**activeContractTemplates**](doc/ContractTemplatesApi.md#activecontracttemplates) | **GET** /api/v1/contract-templates | Modèles de contrat actifs (texte avec variables), par code et langue
+[*ContractTemplatesApi*](doc/ContractTemplatesApi.md) | [**adminContractTemplates**](doc/ContractTemplatesApi.md#admincontracttemplates) | **GET** /api/v1/admin/contract-templates | Tous les modèles de contrat, actifs ou non
+[*ContractTemplatesApi*](doc/ContractTemplatesApi.md) | [**createContractTemplate**](doc/ContractTemplatesApi.md#createcontracttemplate) | **POST** /api/v1/admin/contract-templates | Crée un modèle (422 TEMPLATE_UNKNOWN_VARIABLE si une variable {{...}} est inconnue)
+[*ContractTemplatesApi*](doc/ContractTemplatesApi.md) | [**deleteContractTemplate**](doc/ContractTemplatesApi.md#deletecontracttemplate) | **DELETE** /api/v1/admin/contract-templates/{templateId} | Supprime un modèle (les contrats existants ne sont pas touchés)
+[*ContractTemplatesApi*](doc/ContractTemplatesApi.md) | [**updateContractTemplate**](doc/ContractTemplatesApi.md#updatecontracttemplate) | **PUT** /api/v1/admin/contract-templates/{templateId} | Modifie un modèle : les contrats déjà proposés ou signés gardent leur texte gelé
+[*CreatorEnrichmentApi*](doc/CreatorEnrichmentApi.md) | [**addCaseStudy**](doc/CreatorEnrichmentApi.md#addcasestudy) | **POST** /api/v1/creators/me/case-studies | Ajoute une étude de cas (10 au plus ; 422 CASE_STUDY_LIMIT_REACHED ensuite)
+[*CreatorEnrichmentApi*](doc/CreatorEnrichmentApi.md) | [**addCertification**](doc/CreatorEnrichmentApi.md#addcertification) | **POST** /api/v1/creators/me/certifications | Ajoute une certification (10 au plus ; 422 CERTIFICATION_LIMIT_REACHED ensuite)
+[*CreatorEnrichmentApi*](doc/CreatorEnrichmentApi.md) | [**creatorEnrichment**](doc/CreatorEnrichmentApi.md#creatorenrichment) | **GET** /api/v1/creators/{creatorId}/enrichment | Profil enrichi d&#39;un créateur (compétences, langues, certifications, études de cas) avec taux de réussite, temps de réponse et badges calculés par le serveur ; profil visible seulement
+[*CreatorEnrichmentApi*](doc/CreatorEnrichmentApi.md) | [**deleteCaseStudy**](doc/CreatorEnrichmentApi.md#deletecasestudy) | **DELETE** /api/v1/creators/me/case-studies/{caseStudyId} | Retire une de mes études de cas (404 si elle n&#39;est pas à moi)
+[*CreatorEnrichmentApi*](doc/CreatorEnrichmentApi.md) | [**deleteCertification**](doc/CreatorEnrichmentApi.md#deletecertification) | **DELETE** /api/v1/creators/me/certifications/{certificationId} | Retire une de mes certifications (404 si elle n&#39;est pas à moi)
+[*CreatorEnrichmentApi*](doc/CreatorEnrichmentApi.md) | [**updateCaseStudy**](doc/CreatorEnrichmentApi.md#updatecasestudy) | **PUT** /api/v1/creators/me/case-studies/{caseStudyId} | Modifie une de mes études de cas (404 si elle n&#39;est pas à moi)
+[*CreatorEnrichmentApi*](doc/CreatorEnrichmentApi.md) | [**updateEnrichment**](doc/CreatorEnrichmentApi.md#updateenrichment) | **PUT** /api/v1/creators/me/enrichment | Remplace compétences, langues, secteurs, vidéo de présentation et délai habituel
 [*CreatorProfileApi*](doc/CreatorProfileApi.md) | [**addPortfolioItem**](doc/CreatorProfileApi.md#addportfolioitem) | **POST** /api/v1/creators/me/portfolio | Ajoute au portfolio un fichier déjà envoyé via l&#39;URL pré-signée
 [*CreatorProfileApi*](doc/CreatorProfileApi.md) | [**byId**](doc/CreatorProfileApi.md#byid) | **GET** /api/v1/creators/{id} | Profil d&#39;un créateur (visible s&#39;il est vérifié, ou pour son propriétaire / un admin)
 [*CreatorProfileApi*](doc/CreatorProfileApi.md) | [**deletePortfolioItem**](doc/CreatorProfileApi.md#deleteportfolioitem) | **DELETE** /api/v1/creators/me/portfolio/{itemId} | Retire un élément du portfolio (suppression logique)
@@ -160,7 +189,15 @@ Class | Method | HTTP request | Description
 [*GigsApi*](doc/GigsApi.md) | [**pauseGig**](doc/GigsApi.md#pausegig) | **POST** /api/v1/gigs/{id}/pause | Met un service en pause : plus de nouvelles commandes
 [*GigsApi*](doc/GigsApi.md) | [**publishGig**](doc/GigsApi.md#publishgig) | **POST** /api/v1/gigs/{id}/publish | Publie (ou republie après une pause) un service : créateur vérifié
 [*GigsApi*](doc/GigsApi.md) | [**updateGig**](doc/GigsApi.md#updategig) | **PUT** /api/v1/gigs/{id} | Modifie un service et ses formules
+[*GratuitiesApi*](doc/GratuitiesApi.md) | [**bookingGratuities**](doc/GratuitiesApi.md#bookinggratuities) | **GET** /api/v1/bookings/{bookingId}/gratuities | Les pourboires et bonus d&#39;une réservation (la marque les voit tous, un créateur seulement les siens)
+[*GratuitiesApi*](doc/GratuitiesApi.md) | [**gratuity**](doc/GratuitiesApi.md#gratuity) | **GET** /api/v1/gratuities/{gratuityId} | Un pourboire ou un bonus : statut du paiement (PAID quand il est versé) ; 404 pour un tiers
+[*GratuitiesApi*](doc/GratuitiesApi.md) | [**payGratuity**](doc/GratuitiesApi.md#paygratuity) | **POST** /api/v1/bookings/{bookingId}/gratuities | Crée un pourboire ou un bonus pour un créateur d&#39;une réservation terminée et renvoie le client_secret — Idempotency-Key obligatoire
 [*HealthApi*](doc/HealthApi.md) | [**health**](doc/HealthApi.md#health) | **GET** /api/v1/health | Liveness probe (public)
+[*InvoicesApi*](doc/InvoicesApi.md) | [**adminInvoices**](doc/InvoicesApi.md#admininvoices) | **GET** /api/v1/admin/invoices | Tous les documents émis, filtrés par type et par année
+[*InvoicesApi*](doc/InvoicesApi.md) | [**invoicePdf**](doc/InvoicesApi.md#invoicepdf) | **GET** /api/v1/invoices/{invoiceId}/pdf | Un document en PDF (destinataire ou admin ; 404 pour un tiers)
+[*InvoicesApi*](doc/InvoicesApi.md) | [**myBillingProfile**](doc/InvoicesApi.md#mybillingprofile) | **GET** /api/v1/me/billing-profile | Mon identité de facturation (nom légal, matricule fiscal, adresse) ; 404 tant qu&#39;elle n&#39;est pas saisie
+[*InvoicesApi*](doc/InvoicesApi.md) | [**myInvoices**](doc/InvoicesApi.md#myinvoices) | **GET** /api/v1/invoices | Mes factures de commission et relevés de paiement (du plus récent au plus ancien)
+[*InvoicesApi*](doc/InvoicesApi.md) | [**saveBillingProfile**](doc/InvoicesApi.md#savebillingprofile) | **PUT** /api/v1/me/billing-profile | Enregistre mon identité de facturation (copiée sur les prochains documents ; les anciens ne changent pas)
 [*JobsApi*](doc/JobsApi.md) | [**acceptJobApplication**](doc/JobsApi.md#acceptjobapplication) | **POST** /api/v1/job-applications/{id}/accept | Retient une candidature : crée la réservation directe, ferme la mission, refuse les autres (en-tête Idempotency-Key obligatoire)
 [*JobsApi*](doc/JobsApi.md) | [**applyToJob**](doc/JobsApi.md#applytojob) | **POST** /api/v1/jobs/{id}/applications | Postule à une mission avec un prix, un délai et un message (créateur vérifié)
 [*JobsApi*](doc/JobsApi.md) | [**cancelJob**](doc/JobsApi.md#canceljob) | **POST** /api/v1/jobs/{id}/cancel | Annule la mission : les candidatures en cours sont refusées
@@ -199,6 +236,53 @@ Class | Method | HTTP request | Description
 [*PayoutAccountApi*](doc/PayoutAccountApi.md) | [**status**](doc/PayoutAccountApi.md#status) | **GET** /api/v1/creators/me/payout-account | État du compte de paiement (rafraîchi depuis Stripe) : sans payoutsEnabled, le créateur ne peut pas être invité
 [*PrivacyApi*](doc/PrivacyApi.md) | [**callExport**](doc/PrivacyApi.md#callexport) | **GET** /api/v1/me/export | Droit d&#39;accès : toutes mes données personnelles en JSON (profil, scores, messages, adresses, historique...)
 [*PrivacyApi*](doc/PrivacyApi.md) | [**erase**](doc/PrivacyApi.md#erase) | **POST** /api/v1/me/erasure | Droit à l&#39;effacement : anonymise mon compte (refusé tant qu&#39;un engagement est en cours) ; mot de passe requis
+[*ProjectBoardApi*](doc/ProjectBoardApi.md) | [**approveMilestone**](doc/ProjectBoardApi.md#approvemilestone) | **POST** /api/v1/bookings/{bookingId}/project/milestones/{milestoneId}/approve | La marque approuve un jalon soumis : il est ensuite verrouillé
+[*ProjectBoardApi*](doc/ProjectBoardApi.md) | [**commentMilestone**](doc/ProjectBoardApi.md#commentmilestone) | **POST** /api/v1/bookings/{bookingId}/project/milestones/{milestoneId}/comments | Ajoute un commentaire au fil d&#39;un jalon
+[*ProjectBoardApi*](doc/ProjectBoardApi.md) | [**createMilestone**](doc/ProjectBoardApi.md#createmilestone) | **POST** /api/v1/bookings/{bookingId}/project/milestones | Crée un jalon (marque ; 30 au plus ; 409 PROJECT_CLOSED si la réservation est close)
+[*ProjectBoardApi*](doc/ProjectBoardApi.md) | [**createProjectTask**](doc/ProjectBoardApi.md#createprojecttask) | **POST** /api/v1/bookings/{bookingId}/project/tasks | Crée une tâche (la marque l&#39;assigne à un membre de l&#39;équipe ; un créateur ne crée que les siennes ; 200 au plus)
+[*ProjectBoardApi*](doc/ProjectBoardApi.md) | [**deleteMilestone**](doc/ProjectBoardApi.md#deletemilestone) | **DELETE** /api/v1/bookings/{bookingId}/project/milestones/{milestoneId} | Supprime un jalon non approuvé (ses tâches restent, détachées)
+[*ProjectBoardApi*](doc/ProjectBoardApi.md) | [**deleteProjectTask**](doc/ProjectBoardApi.md#deleteprojecttask) | **DELETE** /api/v1/bookings/{bookingId}/project/tasks/{taskId} | Supprime une tâche (marque, ou créateur qui l&#39;a créée)
+[*ProjectBoardApi*](doc/ProjectBoardApi.md) | [**milestoneEvents**](doc/ProjectBoardApi.md#milestoneevents) | **GET** /api/v1/bookings/{bookingId}/project/milestones/{milestoneId}/events | Fil de validation d&#39;un jalon : soumissions, décisions et commentaires, dans l&#39;ordre
+[*ProjectBoardApi*](doc/ProjectBoardApi.md) | [**projectBoard**](doc/ProjectBoardApi.md#projectboard) | **GET** /api/v1/bookings/{bookingId}/project | Tableau de projet : jalons, tâches et si la réservation est encore modifiable (404 pour un tiers)
+[*ProjectBoardApi*](doc/ProjectBoardApi.md) | [**requestMilestoneChanges**](doc/ProjectBoardApi.md#requestmilestonechanges) | **POST** /api/v1/bookings/{bookingId}/project/milestones/{milestoneId}/request-changes | La marque demande des changements sur un jalon soumis (message obligatoire)
+[*ProjectBoardApi*](doc/ProjectBoardApi.md) | [**setProjectTaskStatus**](doc/ProjectBoardApi.md#setprojecttaskstatus) | **POST** /api/v1/bookings/{bookingId}/project/tasks/{taskId}/status | Change l&#39;état d&#39;une tâche (marque, ou créateur à qui elle est assignée)
+[*ProjectBoardApi*](doc/ProjectBoardApi.md) | [**startMilestone**](doc/ProjectBoardApi.md#startmilestone) | **POST** /api/v1/bookings/{bookingId}/project/milestones/{milestoneId}/start | Démarre un jalon prévu (PLANNED → IN_PROGRESS)
+[*ProjectBoardApi*](doc/ProjectBoardApi.md) | [**submitMilestone**](doc/ProjectBoardApi.md#submitmilestone) | **POST** /api/v1/bookings/{bookingId}/project/milestones/{milestoneId}/submit | Un créateur de l&#39;équipe soumet le jalon à la marque (message facultatif)
+[*ProjectBoardApi*](doc/ProjectBoardApi.md) | [**updateMilestone**](doc/ProjectBoardApi.md#updatemilestone) | **PUT** /api/v1/bookings/{bookingId}/project/milestones/{milestoneId} | Modifie un jalon (marque ; 409 MILESTONE_LOCKED une fois approuvé)
+[*ProjectBoardApi*](doc/ProjectBoardApi.md) | [**updateProjectTask**](doc/ProjectBoardApi.md#updateprojecttask) | **PUT** /api/v1/bookings/{bookingId}/project/tasks/{taskId} | Modifie une tâche (marque)
+[*ProjectContractsApi*](doc/ProjectContractsApi.md) | [**createProjectContract**](doc/ProjectContractsApi.md#createprojectcontract) | **POST** /api/v1/bookings/{bookingId}/project/contracts | Prépare un brouillon pour un créateur de l&#39;équipe, depuis un modèle actif (409 s&#39;il existe déjà un contrat vivant)
+[*ProjectContractsApi*](doc/ProjectContractsApi.md) | [**declineProjectContract**](doc/ProjectContractsApi.md#declineprojectcontract) | **POST** /api/v1/bookings/{bookingId}/project/contracts/{contractId}/decline | Le créateur refuse son contrat avec un motif
+[*ProjectContractsApi*](doc/ProjectContractsApi.md) | [**deleteProjectContract**](doc/ProjectContractsApi.md#deleteprojectcontract) | **DELETE** /api/v1/bookings/{bookingId}/project/contracts/{contractId} | Supprime un brouillon
+[*ProjectContractsApi*](doc/ProjectContractsApi.md) | [**projectContract**](doc/ProjectContractsApi.md#projectcontract) | **GET** /api/v1/bookings/{bookingId}/project/contracts/{contractId} | Un contrat : texte, conditions, signatures et empreinte (404 pour le contrat d&#39;un autre créateur)
+[*ProjectContractsApi*](doc/ProjectContractsApi.md) | [**projectContractPdf**](doc/ProjectContractsApi.md#projectcontractpdf) | **GET** /api/v1/bookings/{bookingId}/project/contracts/{contractId}/pdf | Le contrat en PDF (texte, signatures, empreinte)
+[*ProjectContractsApi*](doc/ProjectContractsApi.md) | [**projectContracts**](doc/ProjectContractsApi.md#projectcontracts) | **GET** /api/v1/bookings/{bookingId}/project/contracts | Contrats de la réservation (un créateur ne voit que les siens)
+[*ProjectContractsApi*](doc/ProjectContractsApi.md) | [**proposeProjectContract**](doc/ProjectContractsApi.md#proposeprojectcontract) | **POST** /api/v1/bookings/{bookingId}/project/contracts/{contractId}/propose | La marque signe et propose le contrat : le contenu est gelé avec son empreinte SHA-256
+[*ProjectContractsApi*](doc/ProjectContractsApi.md) | [**signProjectContract**](doc/ProjectContractsApi.md#signprojectcontract) | **POST** /api/v1/bookings/{bookingId}/project/contracts/{contractId}/sign | Le créateur signe son contrat (nom saisi et acceptation explicite) ; 409 CONTRACT_TAMPERED si le contenu a changé
+[*ProjectContractsApi*](doc/ProjectContractsApi.md) | [**updateProjectContract**](doc/ProjectContractsApi.md#updateprojectcontract) | **PUT** /api/v1/bookings/{bookingId}/project/contracts/{contractId} | Modifie les conditions d&#39;un brouillon (le texte est rendu à nouveau depuis le modèle)
+[*ProjectContractsApi*](doc/ProjectContractsApi.md) | [**withdrawProjectContract**](doc/ProjectContractsApi.md#withdrawprojectcontract) | **POST** /api/v1/bookings/{bookingId}/project/contracts/{contractId}/withdraw | Retire une proposition non encore signée : on peut en préparer une nouvelle version
+[*ProjectFilesApi*](doc/ProjectFilesApi.md) | [**addProjectFileVersion**](doc/ProjectFilesApi.md#addprojectfileversion) | **POST** /api/v1/bookings/{bookingId}/project/files/{fileId}/versions | Dépose une nouvelle version d&#39;un fichier (50 au plus) ; les anciennes restent consultables
+[*ProjectFilesApi*](doc/ProjectFilesApi.md) | [**commentFileVersion**](doc/ProjectFilesApi.md#commentfileversion) | **POST** /api/v1/bookings/{bookingId}/project/files/{fileId}/versions/{versionId}/comments | Commente une version, avec une position : milliseconde d&#39;une vidéo ou d&#39;un son, page d&#39;un PDF, ou point d&#39;une image (une seule ; 422 *_NOT_APPLICABLE sinon)
+[*ProjectFilesApi*](doc/ProjectFilesApi.md) | [**createProjectFile**](doc/ProjectFilesApi.md#createprojectfile) | **POST** /api/v1/bookings/{bookingId}/project/files | Crée un fichier de projet (version 1) ; 409 PROJECT_FILE_NAME_TAKEN si le nom existe : ajouter une version
+[*ProjectFilesApi*](doc/ProjectFilesApi.md) | [**deleteFileComment**](doc/ProjectFilesApi.md#deletefilecomment) | **DELETE** /api/v1/bookings/{bookingId}/project/files/{fileId}/versions/{versionId}/comments/{commentId} | Supprime un commentaire (la marque, ou son auteur)
+[*ProjectFilesApi*](doc/ProjectFilesApi.md) | [**deleteProjectFile**](doc/ProjectFilesApi.md#deleteprojectfile) | **DELETE** /api/v1/bookings/{bookingId}/project/files/{fileId} | Supprime un fichier de projet avec ses versions et commentaires (la marque, ou son auteur)
+[*ProjectFilesApi*](doc/ProjectFilesApi.md) | [**deleteProjectFileVersion**](doc/ProjectFilesApi.md#deleteprojectfileversion) | **DELETE** /api/v1/bookings/{bookingId}/project/files/{fileId}/versions/{versionId} | Supprime une version et ses commentaires (la marque, ou celui qui l&#39;a déposée) ; 409 LAST_VERSION pour la dernière
+[*ProjectFilesApi*](doc/ProjectFilesApi.md) | [**fileVersionComments**](doc/ProjectFilesApi.md#fileversioncomments) | **GET** /api/v1/bookings/{bookingId}/project/files/{fileId}/versions/{versionId}/comments | Commentaires d&#39;une version, dans l&#39;ordre de lecture (position dans la vidéo, puis date)
+[*ProjectFilesApi*](doc/ProjectFilesApi.md) | [**presignProjectUpload**](doc/ProjectFilesApi.md#presignprojectupload) | **POST** /api/v1/bookings/{bookingId}/project/files/presign | URL pré-signée pour envoyer un fichier du projet directement dans le stockage
+[*ProjectFilesApi*](doc/ProjectFilesApi.md) | [**projectFileVersions**](doc/ProjectFilesApi.md#projectfileversions) | **GET** /api/v1/bookings/{bookingId}/project/files/{fileId}/versions | Historique des versions d&#39;un fichier, de la plus récente à la plus ancienne
+[*ProjectFilesApi*](doc/ProjectFilesApi.md) | [**projectFiles**](doc/ProjectFilesApi.md#projectfiles) | **GET** /api/v1/bookings/{bookingId}/project/files | Fichiers du projet avec leur version courante (lien de téléchargement seulement si l&#39;analyse antivirus est saine)
+[*ProjectFilesApi*](doc/ProjectFilesApi.md) | [**reopenFileComment**](doc/ProjectFilesApi.md#reopenfilecomment) | **POST** /api/v1/bookings/{bookingId}/project/files/{fileId}/versions/{versionId}/comments/{commentId}/reopen | Rouvre un commentaire résolu
+[*ProjectFilesApi*](doc/ProjectFilesApi.md) | [**resolveFileComment**](doc/ProjectFilesApi.md#resolvefilecomment) | **POST** /api/v1/bookings/{bookingId}/project/files/{fileId}/versions/{versionId}/comments/{commentId}/resolve | Marque un commentaire comme résolu
+[*ProjectMeetingsApi*](doc/ProjectMeetingsApi.md) | [**cancelProjectMeeting**](doc/ProjectMeetingsApi.md#cancelprojectmeeting) | **POST** /api/v1/bookings/{bookingId}/project/meetings/{meetingId}/cancel | Annule un rendez-vous (organisateur ou marque) ; les invités sont prévenus
+[*ProjectMeetingsApi*](doc/ProjectMeetingsApi.md) | [**createProjectMeeting**](doc/ProjectMeetingsApi.md#createprojectmeeting) | **POST** /api/v1/bookings/{bookingId}/project/meetings | Planifie un rendez-vous (la marque est toujours invitée) ; sans lien fourni, une salle de visio est générée
+[*ProjectMeetingsApi*](doc/ProjectMeetingsApi.md) | [**myCalendar**](doc/ProjectMeetingsApi.md#mycalendar) | **GET** /api/v1/calendar | Mon agenda sur [from, to[ (62 jours au plus), tous projets confondus
+[*ProjectMeetingsApi*](doc/ProjectMeetingsApi.md) | [**projectCalendar**](doc/ProjectMeetingsApi.md#projectcalendar) | **GET** /api/v1/bookings/{bookingId}/project/calendar | Calendrier du projet sur [from, to[ (62 jours au plus) : rendez-vous, échéances de jalons et de tâches, tournage ; tzOffsetMinutes &#x3D; décalage du fuseau de l&#39;utilisateur par rapport à UTC
+[*ProjectMeetingsApi*](doc/ProjectMeetingsApi.md) | [**projectMeetingIcs**](doc/ProjectMeetingsApi.md#projectmeetingics) | **GET** /api/v1/bookings/{bookingId}/project/meetings/{meetingId}/ics | Le rendez-vous au format iCalendar (.ics), à ajouter à l&#39;agenda du téléphone
+[*ProjectMeetingsApi*](doc/ProjectMeetingsApi.md) | [**projectMeetings**](doc/ProjectMeetingsApi.md#projectmeetings) | **GET** /api/v1/bookings/{bookingId}/project/meetings | Rendez-vous du projet, par date (un créateur ne voit que ceux où il est invité)
+[*ProjectMeetingsApi*](doc/ProjectMeetingsApi.md) | [**respondToProjectMeeting**](doc/ProjectMeetingsApi.md#respondtoprojectmeeting) | **POST** /api/v1/bookings/{bookingId}/project/meetings/{meetingId}/respond | Accepte ou refuse un rendez-vous auquel on est invité
+[*ProjectMeetingsApi*](doc/ProjectMeetingsApi.md) | [**updateProjectMeeting**](doc/ProjectMeetingsApi.md#updateprojectmeeting) | **PUT** /api/v1/bookings/{bookingId}/project/meetings/{meetingId} | Modifie un rendez-vous (organisateur ou marque) ; un nouvel horaire redemande la réponse de chacun
+[*PublicReviewsApi*](doc/PublicReviewsApi.md) | [**brandReviews**](doc/PublicReviewsApi.md#brandreviews) | **GET** /api/v1/brands/{brandId}/reviews | Avis reçus par une marque (donnés par les créateurs), du plus récent au plus ancien, avec sa réponse
+[*PublicReviewsApi*](doc/PublicReviewsApi.md) | [**creatorReviews**](doc/PublicReviewsApi.md#creatorreviews) | **GET** /api/v1/creators/{creatorId}/reviews | Avis reçus par un créateur (profil visible seulement), du plus récent au plus ancien, avec sa réponse
+[*PublicReviewsApi*](doc/PublicReviewsApi.md) | [**replyToReview**](doc/PublicReviewsApi.md#replytoreview) | **POST** /api/v1/reviews/{reviewId}/reply | Répond une fois à un avis reçu (créateur ou marque évalué ; 409 REVIEW_ALREADY_REPLIED ensuite)
 [*QuotesApi*](doc/QuotesApi.md) | [**acceptQuote**](doc/QuotesApi.md#acceptquote) | **POST** /api/v1/quotes/{id}/accept | La marque accepte l&#39;offre : crée la réservation directe (en-tête Idempotency-Key obligatoire)
 [*QuotesApi*](doc/QuotesApi.md) | [**declineQuote**](doc/QuotesApi.md#declinequote) | **POST** /api/v1/quotes/{id}/decline | Le créateur décline la demande ou l&#39;offre ; la marque décline l&#39;offre reçue
 [*QuotesApi*](doc/QuotesApi.md) | [**getQuote**](doc/QuotesApi.md#getquote) | **GET** /api/v1/quotes/{id} | Détail d&#39;un devis (la marque et le créateur concernés)
@@ -206,10 +290,24 @@ Class | Method | HTTP request | Description
 [*QuotesApi*](doc/QuotesApi.md) | [**offerQuote**](doc/QuotesApi.md#offerquote) | **POST** /api/v1/quotes/{id}/offer | Le créateur chiffre sa réponse (prix, délai, validité), ou la révise après discussion
 [*QuotesApi*](doc/QuotesApi.md) | [**requestQuote**](doc/QuotesApi.md#requestquote) | **POST** /api/v1/quotes | Demande un devis à un créateur vérifié : une conversation s&#39;ouvre pour négocier
 [*QuotesApi*](doc/QuotesApi.md) | [**withdrawQuote**](doc/QuotesApi.md#withdrawquote) | **POST** /api/v1/quotes/{id}/withdraw | La marque retire sa demande
+[*RetainersApi*](doc/RetainersApi.md) | [**acceptRetainer**](doc/RetainersApi.md#acceptretainer) | **POST** /api/v1/retainers/{retainerId}/accept | Le créateur accepte : l&#39;engagement devient actif et la réservation du premier mois est créée si elle est due
+[*RetainersApi*](doc/RetainersApi.md) | [**declineRetainer**](doc/RetainersApi.md#declineretainer) | **POST** /api/v1/retainers/{retainerId}/decline | Le créateur refuse la proposition
+[*RetainersApi*](doc/RetainersApi.md) | [**endRetainer**](doc/RetainersApi.md#endretainer) | **POST** /api/v1/retainers/{retainerId}/end | Met fin à l&#39;engagement (marque ou créateur) : plus aucune réservation ne sera créée, l&#39;existant reste
+[*RetainersApi*](doc/RetainersApi.md) | [**myRetainers**](doc/RetainersApi.md#myretainers) | **GET** /api/v1/retainers | Mes engagements mensuels (ceux de ma marque, ou ceux qui me concernent), du plus récent au plus ancien
+[*RetainersApi*](doc/RetainersApi.md) | [**proposeRetainer**](doc/RetainersApi.md#proposeretainer) | **POST** /api/v1/retainers | Propose un engagement mensuel à un créateur vérifié
+[*RetainersApi*](doc/RetainersApi.md) | [**retainer**](doc/RetainersApi.md#retainer) | **GET** /api/v1/retainers/{retainerId} | Un engagement et ses mensualités (404 pour un tiers)
 [*ReviewDisputeApi*](doc/ReviewDisputeApi.md) | [**bookingDisputes**](doc/ReviewDisputeApi.md#bookingdisputes) | **GET** /api/v1/bookings/{bookingId}/disputes | Litiges de ce booking, du plus récent au plus ancien (marque, créateurs de l&#39;équipe, admin)
 [*ReviewDisputeApi*](doc/ReviewDisputeApi.md) | [**bookingReviews**](doc/ReviewDisputeApi.md#bookingreviews) | **GET** /api/v1/bookings/{bookingId}/reviews | Avis de ce booking écrits ou reçus par l&#39;appelant (l&#39;admin voit tout)
 [*ReviewDisputeApi*](doc/ReviewDisputeApi.md) | [**openDispute**](doc/ReviewDisputeApi.md#opendispute) | **POST** /api/v1/bookings/{bookingId}/disputes | Ouvre un litige (depuis IN_PROGRESS ou DELIVERED) : le booking passe DISPUTED et les fonds sont gelés
 [*ReviewDisputeApi*](doc/ReviewDisputeApi.md) | [**review**](doc/ReviewDisputeApi.md#review) | **POST** /api/v1/bookings/{bookingId}/reviews | Avis après COMPLETED : la marque note un créateur (creatorId), un créateur note la marque
+[*SubscriptionsApi*](doc/SubscriptionsApi.md) | [**adminPlans**](doc/SubscriptionsApi.md#adminplans) | **GET** /api/v1/admin/subscription-plans | Toutes les formules, y compris désactivées
+[*SubscriptionsApi*](doc/SubscriptionsApi.md) | [**brandSubscriptions**](doc/SubscriptionsApi.md#brandsubscriptions) | **GET** /api/v1/admin/brand-subscriptions | Les abonnements des marques, du plus récent au plus ancien (filtre par statut)
+[*SubscriptionsApi*](doc/SubscriptionsApi.md) | [**createSubscriptionPlan**](doc/SubscriptionsApi.md#createsubscriptionplan) | **POST** /api/v1/admin/subscription-plans | Crée une formule (code unique, prix mensuel, taux de commission appliqué aux paiements de la marque abonnée)
+[*SubscriptionsApi*](doc/SubscriptionsApi.md) | [**mySubscription**](doc/SubscriptionsApi.md#mysubscription) | **GET** /api/v1/brands/me/subscription | Ma formule en cours, la période déjà payée d&#39;avance et le taux de commission réellement appliqué (comparé au taux standard)
+[*SubscriptionsApi*](doc/SubscriptionsApi.md) | [**offeredPlans**](doc/SubscriptionsApi.md#offeredplans) | **GET** /api/v1/subscription-plans | Les formules proposées aux marques (actives seulement) : prix mensuel et taux de commission appliqué
+[*SubscriptionsApi*](doc/SubscriptionsApi.md) | [**subscribeToPlan**](doc/SubscriptionsApi.md#subscribetoplan) | **POST** /api/v1/brands/me/subscription | Souscrit ou renouvelle une formule pour un mois et renvoie le client_secret — Idempotency-Key obligatoire
+[*SubscriptionsApi*](doc/SubscriptionsApi.md) | [**subscriptionPeriod**](doc/SubscriptionsApi.md#subscriptionperiod) | **GET** /api/v1/subscriptions/{subscriptionId} | Une période d&#39;abonnement : statut (ACTIVE quand le paiement est reçu) ; 404 pour une autre marque
+[*SubscriptionsApi*](doc/SubscriptionsApi.md) | [**updateSubscriptionPlan**](doc/SubscriptionsApi.md#updatesubscriptionplan) | **PUT** /api/v1/admin/subscription-plans/{planId} | Modifie ou désactive une formule ; les périodes déjà payées gardent leur prix et leur taux
 [*UgcApi*](doc/UgcApi.md) | [**accept**](doc/UgcApi.md#accept) | **POST** /api/v1/ugc/offers/{id}/accept | Accepte l&#39;offre de campagne (id &#x3D; créateur de campagne)
 [*UgcApi*](doc/UgcApi.md) | [**approve**](doc/UgcApi.md#approve) | **POST** /api/v1/ugc/deliverables/{id}/approve | Approuve un contenu ; l&#39;approbation du FINAL libère la part du créateur
 [*UgcApi*](doc/UgcApi.md) | [**brief**](doc/UgcApi.md#brief) | **GET** /api/v1/ugc/campaigns/{id}/brief | Brief de la campagne
@@ -244,6 +342,16 @@ Class | Method | HTTP request | Description
 [*UgcApi*](doc/UgcApi.md) | [**updateBrief**](doc/UgcApi.md#updatebrief) | **PUT** /api/v1/ugc/campaigns/{id}/brief | Écrit ou corrige le brief (avant l&#39;envoi des premières offres)
 [*UgcApi*](doc/UgcApi.md) | [**updateProfile**](doc/UgcApi.md#updateprofile) | **PUT** /api/v1/creators/me/ugc-profile | Crée ou met à jour mon profil UGC ; le tier (NANO à CELEB) est déduit des vues moyennes
 [*UgcApi*](doc/UgcApi.md) | [**updateShipping**](doc/UgcApi.md#updateshipping) | **PUT** /api/v1/ugc/campaign-creators/{id}/shipping | Créateur : renseigne son adresse (chiffrée). Marque : renseigne transporteur et suivi (envoi), ou signale DELIVERED / LOST
+[*WalletApi*](doc/WalletApi.md) | [**adminWithdrawals**](doc/WalletApi.md#adminwithdrawals) | **GET** /api/v1/admin/withdrawals | File des retraits (les demandes ouvertes d&#39;abord) avec le compte bancaire en clair pour faire le virement
+[*WalletApi*](doc/WalletApi.md) | [**cancelWithdrawal**](doc/WalletApi.md#cancelwithdrawal) | **POST** /api/v1/creators/me/wallet/withdrawals/{withdrawalId}/cancel | Retire ma demande tant qu&#39;elle n&#39;est pas traitée : le montant revient sur mon solde
+[*WalletApi*](doc/WalletApi.md) | [**markWithdrawalPaid**](doc/WalletApi.md#markwithdrawalpaid) | **POST** /api/v1/admin/withdrawals/{withdrawalId}/paid | Le virement a été fait : le marque payé avec sa référence bancaire (audité)
+[*WalletApi*](doc/WalletApi.md) | [**myWallet**](doc/WalletApi.md#mywallet) | **GET** /api/v1/creators/me/wallet | Mon portefeuille : mode de versement, soldes par devise, compte bancaire (4 derniers caractères), retrait ouvert
+[*WalletApi*](doc/WalletApi.md) | [**myWithdrawals**](doc/WalletApi.md#mywithdrawals) | **GET** /api/v1/creators/me/wallet/withdrawals | Mes demandes de retrait, de la plus récente à la plus ancienne
+[*WalletApi*](doc/WalletApi.md) | [**rejectWithdrawal**](doc/WalletApi.md#rejectwithdrawal) | **POST** /api/v1/admin/withdrawals/{withdrawalId}/reject | Refuse le retrait : le montant retourne au solde du créateur, qui reçoit le motif (audité)
+[*WalletApi*](doc/WalletApi.md) | [**requestWithdrawal**](doc/WalletApi.md#requestwithdrawal) | **POST** /api/v1/creators/me/wallet/withdrawals | Demande un retrait (une seule demande ouverte à la fois ; le montant est retenu aussitôt) — Idempotency-Key obligatoire
+[*WalletApi*](doc/WalletApi.md) | [**saveWalletBankAccount**](doc/WalletApi.md#savewalletbankaccount) | **PUT** /api/v1/creators/me/wallet/bank-account | Enregistre mon compte bancaire (RIB ou IBAN, chiffré ; seuls les 4 derniers caractères sont relus)
+[*WalletApi*](doc/WalletApi.md) | [**setPayoutMode**](doc/WalletApi.md#setpayoutmode) | **PUT** /api/v1/creators/me/wallet/payout-mode | Choisit STRIPE (transfert automatique, exige un compte prêt) ou WALLET (portefeuille + retrait manuel)
+[*WalletApi*](doc/WalletApi.md) | [**walletEntries**](doc/WalletApi.md#walletentries) | **GET** /api/v1/creators/me/wallet/entries | Le registre de mon solde (crédits, retraits retenus et rendus), du plus récent au plus ancien
 
 
 ## Documentation For Models
@@ -274,12 +382,17 @@ Class | Method | HTTP request | Description
  - [AvailabilityView](doc/AvailabilityView.md)
  - [BasketRequest](doc/BasketRequest.md)
  - [BasketView](doc/BasketView.md)
+ - [BillingProfileRequest](doc/BillingProfileRequest.md)
+ - [BillingProfileView](doc/BillingProfileView.md)
  - [BookingMemberView](doc/BookingMemberView.md)
  - [BookingMode](doc/BookingMode.md)
  - [BookingSource](doc/BookingSource.md)
  - [BookingStatus](doc/BookingStatus.md)
  - [BookingSummaryView](doc/BookingSummaryView.md)
  - [BookingView](doc/BookingView.md)
+ - [BrandPublicView](doc/BrandPublicView.md)
+ - [BrandStatsView](doc/BrandStatsView.md)
+ - [BrandSubscriptionRow](doc/BrandSubscriptionRow.md)
  - [BrandUpdate](doc/BrandUpdate.md)
  - [BrandView](doc/BrandView.md)
  - [BriefDeliverable](doc/BriefDeliverable.md)
@@ -288,6 +401,8 @@ Class | Method | HTTP request | Description
  - [BriefUpdate](doc/BriefUpdate.md)
  - [BriefView](doc/BriefView.md)
  - [BudgetTier](doc/BudgetTier.md)
+ - [CalendarItemKind](doc/CalendarItemKind.md)
+ - [CalendarItemView](doc/CalendarItemView.md)
  - [CampaignCreatorView](doc/CampaignCreatorView.md)
  - [CampaignDashboardView](doc/CampaignDashboardView.md)
  - [CampaignHistoryView](doc/CampaignHistoryView.md)
@@ -304,14 +419,33 @@ Class | Method | HTTP request | Description
  - [CampaignView](doc/CampaignView.md)
  - [CancelBookingRequest](doc/CancelBookingRequest.md)
  - [CancelCampaignRequest](doc/CancelCampaignRequest.md)
+ - [CaseStudyRequest](doc/CaseStudyRequest.md)
+ - [CaseStudyView](doc/CaseStudyView.md)
+ - [CertificationRequest](doc/CertificationRequest.md)
+ - [CertificationView](doc/CertificationView.md)
  - [ConfirmShortlistRequest](doc/ConfirmShortlistRequest.md)
  - [ConnectSocialRequest](doc/ConnectSocialRequest.md)
  - [ConnectionStatus](doc/ConnectionStatus.md)
+ - [ContractCreateRequest](doc/ContractCreateRequest.md)
+ - [ContractDeclineRequest](doc/ContractDeclineRequest.md)
+ - [ContractSignRequest](doc/ContractSignRequest.md)
+ - [ContractSignatureView](doc/ContractSignatureView.md)
+ - [ContractStatus](doc/ContractStatus.md)
+ - [ContractSummaryView](doc/ContractSummaryView.md)
+ - [ContractTemplateRequest](doc/ContractTemplateRequest.md)
+ - [ContractTemplateView](doc/ContractTemplateView.md)
+ - [ContractTerms](doc/ContractTerms.md)
+ - [ContractView](doc/ContractView.md)
  - [ConversationView](doc/ConversationView.md)
  - [CreateBookingRequest](doc/CreateBookingRequest.md)
  - [CreativeRole](doc/CreativeRole.md)
+ - [CreatorBadge](doc/CreatorBadge.md)
  - [CreatorCampaignStatus](doc/CreatorCampaignStatus.md)
+ - [CreatorEnrichmentView](doc/CreatorEnrichmentView.md)
  - [CreatorInsightRow](doc/CreatorInsightRow.md)
+ - [CreatorListRequest](doc/CreatorListRequest.md)
+ - [CreatorListView](doc/CreatorListView.md)
+ - [CreatorStatsView](doc/CreatorStatsView.md)
  - [CreatorSummaryView](doc/CreatorSummaryView.md)
  - [CreatorTier](doc/CreatorTier.md)
  - [CreatorUpdate](doc/CreatorUpdate.md)
@@ -334,7 +468,11 @@ Class | Method | HTTP request | Description
  - [EarningsTotal](doc/EarningsTotal.md)
  - [EarningsView](doc/EarningsView.md)
  - [EmailRequest](doc/EmailRequest.md)
+ - [EnrichmentUpdate](doc/EnrichmentUpdate.md)
  - [ErasureRequest](doc/ErasureRequest.md)
+ - [FavoriteIdsView](doc/FavoriteIdsView.md)
+ - [FileCommentRequest](doc/FileCommentRequest.md)
+ - [FileCommentView](doc/FileCommentView.md)
  - [FilePurpose](doc/FilePurpose.md)
  - [FileScanStatus](doc/FileScanStatus.md)
  - [FileView](doc/FileView.md)
@@ -343,10 +481,17 @@ Class | Method | HTTP request | Description
  - [GigRequest](doc/GigRequest.md)
  - [GigStatus](doc/GigStatus.md)
  - [GigView](doc/GigView.md)
+ - [GratuityCreateRequest](doc/GratuityCreateRequest.md)
+ - [GratuityKind](doc/GratuityKind.md)
+ - [GratuityPayView](doc/GratuityPayView.md)
+ - [GratuityStatus](doc/GratuityStatus.md)
+ - [GratuityView](doc/GratuityView.md)
  - [HealthResponse](doc/HealthResponse.md)
  - [InsightRequest](doc/InsightRequest.md)
  - [InsightSource](doc/InsightSource.md)
  - [InsightView](doc/InsightView.md)
+ - [InvoiceKind](doc/InvoiceKind.md)
+ - [InvoiceView](doc/InvoiceView.md)
  - [JobRequest](doc/JobRequest.md)
  - [JobStatus](doc/JobStatus.md)
  - [JobView](doc/JobView.md)
@@ -354,11 +499,25 @@ Class | Method | HTTP request | Description
  - [LogoutRequest](doc/LogoutRequest.md)
  - [MarketplaceCreatorView](doc/MarketplaceCreatorView.md)
  - [MediaType](doc/MediaType.md)
+ - [MeetingAttendeeView](doc/MeetingAttendeeView.md)
+ - [MeetingRequest](doc/MeetingRequest.md)
+ - [MeetingResponse](doc/MeetingResponse.md)
+ - [MeetingResponseRequest](doc/MeetingResponseRequest.md)
+ - [MeetingStatus](doc/MeetingStatus.md)
+ - [MeetingView](doc/MeetingView.md)
  - [MemberInviteStatus](doc/MemberInviteStatus.md)
  - [MemberSelection](doc/MemberSelection.md)
  - [MessageType](doc/MessageType.md)
  - [MessageView](doc/MessageView.md)
+ - [MilestoneEventKind](doc/MilestoneEventKind.md)
+ - [MilestoneEventView](doc/MilestoneEventView.md)
+ - [MilestoneNoteRequest](doc/MilestoneNoteRequest.md)
+ - [MilestoneRequest](doc/MilestoneRequest.md)
+ - [MilestoneRequiredNoteRequest](doc/MilestoneRequiredNoteRequest.md)
+ - [MilestoneStatus](doc/MilestoneStatus.md)
+ - [MilestoneView](doc/MilestoneView.md)
  - [ModerationAction](doc/ModerationAction.md)
+ - [MySubscriptionView](doc/MySubscriptionView.md)
  - [NamedRef](doc/NamedRef.md)
  - [NotificationChannel](doc/NotificationChannel.md)
  - [NotificationView](doc/NotificationView.md)
@@ -378,6 +537,7 @@ Class | Method | HTTP request | Description
  - [PageResponseApplicationView](doc/PageResponseApplicationView.md)
  - [PageResponseAuditLogView](doc/PageResponseAuditLogView.md)
  - [PageResponseBookingSummaryView](doc/PageResponseBookingSummaryView.md)
+ - [PageResponseBrandSubscriptionRow](doc/PageResponseBrandSubscriptionRow.md)
  - [PageResponseBriefView](doc/PageResponseBriefView.md)
  - [PageResponseCampaignCreatorView](doc/PageResponseCampaignCreatorView.md)
  - [PageResponseCampaignSummaryView](doc/PageResponseCampaignSummaryView.md)
@@ -386,15 +546,22 @@ Class | Method | HTTP request | Description
  - [PageResponseEarningItem](doc/PageResponseEarningItem.md)
  - [PageResponseFileView](doc/PageResponseFileView.md)
  - [PageResponseGigView](doc/PageResponseGigView.md)
+ - [PageResponseInvoiceView](doc/PageResponseInvoiceView.md)
  - [PageResponseJobView](doc/PageResponseJobView.md)
  - [PageResponseMessageView](doc/PageResponseMessageView.md)
  - [PageResponseNotificationView](doc/PageResponseNotificationView.md)
  - [PageResponseOfferView](doc/PageResponseOfferView.md)
+ - [PageResponsePublicReviewView](doc/PageResponsePublicReviewView.md)
  - [PageResponseQuoteView](doc/PageResponseQuoteView.md)
+ - [PageResponseRetainerView](doc/PageResponseRetainerView.md)
+ - [PageResponseWalletEntryView](doc/PageResponseWalletEntryView.md)
+ - [PageResponseWithdrawalView](doc/PageResponseWithdrawalView.md)
  - [PayIntentView](doc/PayIntentView.md)
  - [PaymentStatus](doc/PaymentStatus.md)
  - [PaymentView](doc/PaymentView.md)
  - [PayoutAccountView](doc/PayoutAccountView.md)
+ - [PayoutMode](doc/PayoutMode.md)
+ - [PayoutModeRequest](doc/PayoutModeRequest.md)
  - [PayoutOnboardingStatus](doc/PayoutOnboardingStatus.md)
  - [PlanRequest](doc/PlanRequest.md)
  - [PlanView](doc/PlanView.md)
@@ -408,8 +575,18 @@ Class | Method | HTTP request | Description
  - [ProductionCategory](doc/ProductionCategory.md)
  - [ProductionComplexity](doc/ProductionComplexity.md)
  - [ProductionTypeView](doc/ProductionTypeView.md)
+ - [ProjectBoardView](doc/ProjectBoardView.md)
+ - [ProjectFileRequest](doc/ProjectFileRequest.md)
+ - [ProjectFileVersionRequest](doc/ProjectFileVersionRequest.md)
+ - [ProjectFileVersionView](doc/ProjectFileVersionView.md)
+ - [ProjectFileView](doc/ProjectFileView.md)
+ - [ProjectTaskRequest](doc/ProjectTaskRequest.md)
+ - [ProjectTaskStatus](doc/ProjectTaskStatus.md)
+ - [ProjectTaskStatusRequest](doc/ProjectTaskStatusRequest.md)
+ - [ProjectTaskView](doc/ProjectTaskView.md)
  - [ProposalSource](doc/ProposalSource.md)
  - [ProposalStatus](doc/ProposalStatus.md)
+ - [PublicReviewView](doc/PublicReviewView.md)
  - [QuoteOfferRequest](doc/QuoteOfferRequest.md)
  - [QuoteRequest](doc/QuoteRequest.md)
  - [QuoteStatus](doc/QuoteStatus.md)
@@ -433,9 +610,16 @@ Class | Method | HTTP request | Description
  - [ResetPasswordRequest](doc/ResetPasswordRequest.md)
  - [ResolveDisputeRequest](doc/ResolveDisputeRequest.md)
  - [ResolveReportRequest](doc/ResolveReportRequest.md)
+ - [RetainerCycleView](doc/RetainerCycleView.md)
+ - [RetainerEndRequest](doc/RetainerEndRequest.md)
+ - [RetainerProposeRequest](doc/RetainerProposeRequest.md)
+ - [RetainerStatus](doc/RetainerStatus.md)
+ - [RetainerView](doc/RetainerView.md)
+ - [ReviewReplyRequest](doc/ReviewReplyRequest.md)
  - [ReviewRequest](doc/ReviewRequest.md)
  - [ReviewView](doc/ReviewView.md)
  - [RevisionRequest](doc/RevisionRequest.md)
+ - [Sector](doc/Sector.md)
  - [SendMessageRequest](doc/SendMessageRequest.md)
  - [SettingUpdate](doc/SettingUpdate.md)
  - [SettingView](doc/SettingView.md)
@@ -451,6 +635,13 @@ Class | Method | HTTP request | Description
  - [SplitView](doc/SplitView.md)
  - [StatusHistoryView](doc/StatusHistoryView.md)
  - [SubmitDeliveryRequest](doc/SubmitDeliveryRequest.md)
+ - [SubscribeRequest](doc/SubscribeRequest.md)
+ - [SubscriptionPayView](doc/SubscriptionPayView.md)
+ - [SubscriptionPlanCreateRequest](doc/SubscriptionPlanCreateRequest.md)
+ - [SubscriptionPlanUpdateRequest](doc/SubscriptionPlanUpdateRequest.md)
+ - [SubscriptionPlanView](doc/SubscriptionPlanView.md)
+ - [SubscriptionStatus](doc/SubscriptionStatus.md)
+ - [SubscriptionView](doc/SubscriptionView.md)
  - [TagType](doc/TagType.md)
  - [TagView](doc/TagView.md)
  - [TaxonomyView](doc/TaxonomyView.md)
@@ -465,11 +656,24 @@ Class | Method | HTTP request | Description
  - [UgcProfileView](doc/UgcProfileView.md)
  - [UnreadCountView](doc/UnreadCountView.md)
  - [UpdateMeRequest](doc/UpdateMeRequest.md)
+ - [UsageScope](doc/UsageScope.md)
  - [UserType](doc/UserType.md)
  - [UserView](doc/UserView.md)
  - [VerificationStatus](doc/VerificationStatus.md)
  - [VerifyCreatorRequest](doc/VerifyCreatorRequest.md)
  - [VerifyEmailRequest](doc/VerifyEmailRequest.md)
+ - [WalletBalance](doc/WalletBalance.md)
+ - [WalletBankAccountRequest](doc/WalletBankAccountRequest.md)
+ - [WalletBankAccountView](doc/WalletBankAccountView.md)
+ - [WalletEntryKind](doc/WalletEntryKind.md)
+ - [WalletEntryView](doc/WalletEntryView.md)
+ - [WalletView](doc/WalletView.md)
+ - [WithdrawalCreateRequest](doc/WithdrawalCreateRequest.md)
+ - [WithdrawalPaidRequest](doc/WithdrawalPaidRequest.md)
+ - [WithdrawalRejectRequest](doc/WithdrawalRejectRequest.md)
+ - [WithdrawalStatus](doc/WithdrawalStatus.md)
+ - [WithdrawalView](doc/WithdrawalView.md)
+ - [WithholdingExemptionRequest](doc/WithholdingExemptionRequest.md)
 
 
 ## Documentation For Authorization

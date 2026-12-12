@@ -47,6 +47,11 @@ void main() {
       // TODO
     });
 
+    // num withholdingAmount
+    test('to test the property `withholdingAmount`', () async {
+      // TODO
+    });
+
     // num netAmount
     test('to test the property `netAmount`', () async {
       // TODO

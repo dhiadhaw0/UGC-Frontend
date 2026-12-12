@@ -30,9 +30,8 @@ class AgencyActions extends ActionNotifier {
   }
 
   Future<bool> create({required String name, String? description}) => _act(
-    () => _repo.create(
-      AgencyCreateRequest(name: name, description: description),
-    ),
+    () =>
+        _repo.create(AgencyCreateRequest(name: name, description: description)),
   );
 
   Future<bool> update({
@@ -71,6 +70,4 @@ class AgencyActions extends ActionNotifier {
 }
 
 final NotifierProvider<AgencyActions, ActionState> agencyActionsProvider =
-    NotifierProvider.autoDispose<AgencyActions, ActionState>(
-      AgencyActions.new,
-    );
+    NotifierProvider.autoDispose<AgencyActions, ActionState>(AgencyActions.new);

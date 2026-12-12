@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:yougc/app/routes.dart';
 import 'package:yougc/core/errors/failure_messages.dart';
 import 'package:yougc/design_system/components/app_button.dart';
+import 'package:yougc/design_system/components/form_layout.dart';
 import 'package:yougc/design_system/components/form_widgets.dart';
 import 'package:yougc/design_system/components/state_views.dart';
 import 'package:yougc/design_system/theme/app_theme.dart';
@@ -103,107 +104,101 @@ class _WizardBody extends ConsumerWidget {
       CampaignStep.total,
     );
 
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(AppSpacing.lg),
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(
-            maxWidth: AppBreakpoints.contentMax,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Semantics(
-                label: progress,
-                child: ExcludeSemantics(
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: LinearProgressIndicator(
-                          value: state.step.number / CampaignStep.total,
-                          minHeight: AppSpacing.sm,
-                          borderRadius: BorderRadius.circular(AppRadii.pill),
-                        ),
-                      ),
-                      const SizedBox(width: AppSpacing.md),
-                      Text(progress, style: context.text.labelLarge),
-                    ],
+    return FormLayout(
+      header: Padding(
+        padding: const EdgeInsets.only(bottom: AppSpacing.xl),
+        child: Semantics(
+          label: progress,
+          child: ExcludeSemantics(
+            child: Row(
+              children: [
+                Expanded(
+                  child: LinearProgressIndicator(
+                    value: state.step.number / CampaignStep.total,
+                    minHeight: AppSpacing.sm,
+                    borderRadius: BorderRadius.circular(AppRadii.pill),
                   ),
                 ),
-              ),
-              const SizedBox(height: AppSpacing.xl),
-              AnimatedSwitcher(
-                duration: AppDurations.normal,
-                child: KeyedSubtree(
-                  key: ValueKey(state.step),
-                  child: switch (state.step) {
-                    CampaignStep.objective => ObjectiveStep(
-                      state: state,
-                      controller: controller,
-                    ),
-                    CampaignStep.product => ProductStep(
-                      state: state,
-                      controller: controller,
-                    ),
-                    CampaignStep.platforms => PlatformsStep(
-                      state: state,
-                      controller: controller,
-                    ),
-                    CampaignStep.tone => ToneStep(
-                      state: state,
-                      controller: controller,
-                    ),
-                    CampaignStep.dates => DatesStep(
-                      state: state,
-                      controller: controller,
-                    ),
-                    CampaignStep.size => SizeStep(
-                      state: state,
-                      controller: controller,
-                    ),
-                    CampaignStep.recap => RecapStep(state: state),
-                  },
-                ),
-              ),
-              if (state.failure != null) ...[
-                const SizedBox(height: AppSpacing.lg),
-                FailureBannerMessage(
-                  message: failureMessage(l10n, state.failure!),
-                ),
+                const SizedBox(width: AppSpacing.md),
+                Text(progress, style: context.text.labelLarge),
               ],
-              const SizedBox(height: AppSpacing.xl),
-              Row(
-                children: [
-                  if (state.step != CampaignStep.objective) ...[
-                    Expanded(
-                      child: AppButton(
-                        label: l10n.ugcWizardBack,
-                        variant: AppButtonVariant.secondary,
-                        onPressed: state.submitting ? null : controller.back,
-                      ),
-                    ),
-                    const SizedBox(width: AppSpacing.md),
-                  ],
-                  Expanded(
-                    flex: 2,
-                    child: AppButton(
-                      label: last
-                          ? (campaignId == null ? l10n.ugcCreate : l10n.ugcSave)
-                          : l10n.ugcWizardContinue,
-                      isLoading: state.submitting,
-                      onPressed: !state.canContinue
-                          ? null
-                          : last
-                          ? () => unawaited(controller.submit())
-                          : controller.next,
-                    ),
-                  ),
-                ],
-              ),
-            ],
+            ),
           ),
         ),
       ),
+      footer: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (state.failure != null) ...[
+            FailureBannerMessage(message: failureMessage(l10n, state.failure!)),
+            const SizedBox(height: AppSpacing.sm),
+          ],
+          Row(
+            children: [
+              if (state.step != CampaignStep.objective) ...[
+                Expanded(
+                  child: AppButton(
+                    label: l10n.ugcWizardBack,
+                    variant: AppButtonVariant.secondary,
+                    onPressed: state.submitting ? null : controller.back,
+                  ),
+                ),
+                const SizedBox(width: AppSpacing.md),
+              ],
+              Expanded(
+                flex: 2,
+                child: AppButton(
+                  label: last
+                      ? (campaignId == null ? l10n.ugcCreate : l10n.ugcSave)
+                      : l10n.ugcWizardContinue,
+                  isLoading: state.submitting,
+                  onPressed: !state.canContinue
+                      ? null
+                      : last
+                      ? () => unawaited(controller.submit())
+                      : controller.next,
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+      children: [
+        AnimatedSwitcher(
+          duration: AppDurations.normal,
+          child: KeyedSubtree(
+            key: ValueKey(state.step),
+            child: switch (state.step) {
+              CampaignStep.objective => ObjectiveStep(
+                state: state,
+                controller: controller,
+              ),
+              CampaignStep.product => ProductStep(
+                state: state,
+                controller: controller,
+              ),
+              CampaignStep.platforms => PlatformsStep(
+                state: state,
+                controller: controller,
+              ),
+              CampaignStep.tone => ToneStep(
+                state: state,
+                controller: controller,
+              ),
+              CampaignStep.dates => DatesStep(
+                state: state,
+                controller: controller,
+              ),
+              CampaignStep.size => SizeStep(
+                state: state,
+                controller: controller,
+              ),
+              CampaignStep.recap => RecapStep(state: state),
+            },
+          ),
+        ),
+      ],
     );
   }
 }

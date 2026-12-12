@@ -48,7 +48,7 @@ void main() {
     });
 
     test('le fond clair est beige, le fond sombre est noir chaud', () {
-      expect(AppTheme.light.colorScheme.surface, AppPalette.linen);
+      expect(AppTheme.light.colorScheme.surface, AppPalette.cream);
       expect(AppTheme.dark.colorScheme.surface, AppPalette.night);
       expect(AppTheme.light.colorScheme.primary, AppPalette.sun);
     });

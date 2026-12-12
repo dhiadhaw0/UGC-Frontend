@@ -313,7 +313,7 @@ void main() {
       await _openTab(h, 'Créateurs');
       expect(find.text('45 créateurs'), findsOneWidget);
 
-      for (var i = 0; i < 6; i++) {
+      for (var i = 0; i < 12; i++) {
         await tester.drag(find.byType(ListView), const Offset(0, -1500));
         await tester.pumpAndSettle();
       }
@@ -344,7 +344,7 @@ void main() {
           );
         });
       final h = await _brand(tester, server: server);
-      tester.view.physicalSize = const Size(800, 9000);
+      tester.view.physicalSize = const Size(800, 16000);
       await _openTab(h, 'Créateurs');
       await tester.pumpAndSettle();
 

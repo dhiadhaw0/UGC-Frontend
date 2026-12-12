@@ -14,6 +14,7 @@ EarningsTotal _$EarningsTotalFromJson(Map<String, dynamic> json) =>
         released: $checkedConvert('released', (v) => v as num?),
         platformFees: $checkedConvert('platformFees', (v) => v as num?),
         refunded: $checkedConvert('refunded', (v) => v as num?),
+        withheld: $checkedConvert('withheld', (v) => v as num?),
       );
       return val;
     });
@@ -25,4 +26,5 @@ Map<String, dynamic> _$EarningsTotalToJson(EarningsTotal instance) =>
       'released': ?instance.released,
       'platformFees': ?instance.platformFees,
       'refunded': ?instance.refunded,
+      'withheld': ?instance.withheld,
     };

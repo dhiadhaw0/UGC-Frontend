@@ -164,6 +164,7 @@ class FakeMarketBackend {
   final List<Map<String, Object?>> jobs = [
     {
       'id': 'j1',
+      'brandId': 'b1',
       'brandName': 'Acme',
       'title': 'Shooting lookbook printemps',
       'description': 'Douze looks en studio, retouches comprises.',

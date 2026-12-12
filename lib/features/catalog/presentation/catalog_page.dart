@@ -9,6 +9,7 @@ import 'package:yougc/core/errors/failure_messages.dart';
 import 'package:yougc/core/format/money.dart';
 import 'package:yougc/design_system/components/app_button.dart';
 import 'package:yougc/design_system/components/motion.dart';
+import 'package:yougc/design_system/components/photo_widgets.dart';
 import 'package:yougc/design_system/components/state_views.dart';
 import 'package:yougc/design_system/components/status_badge.dart';
 import 'package:yougc/design_system/theme/app_theme.dart';
@@ -83,13 +84,14 @@ class _ProductionsTab extends ConsumerWidget {
               Padding(
                 padding: const EdgeInsets.only(
                   top: AppSpacing.md,
-                  bottom: AppSpacing.sm,
+                  bottom: AppSpacing.md,
                 ),
                 child: Semantics(
                   header: true,
-                  child: Text(
-                    productionCategoryLabel(l10n, entry.key),
-                    style: context.text.titleMedium,
+                  child: PhotoCard(
+                    image: productionCategoryImage(entry.key),
+                    title: productionCategoryLabel(l10n, entry.key),
+                    aspectRatio: 21 / 9,
                   ),
                 ),
               ),

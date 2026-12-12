@@ -9,6 +9,7 @@ import 'package:yougc/core/format/money.dart';
 import 'package:yougc/core/forms/validators.dart';
 import 'package:yougc/design_system/components/app_button.dart';
 import 'package:yougc/design_system/components/app_text_field.dart';
+import 'package:yougc/design_system/components/form_layout.dart';
 import 'package:yougc/design_system/components/form_widgets.dart';
 import 'package:yougc/design_system/components/state_views.dart';
 import 'package:yougc/design_system/tokens/app_spacing.dart';
@@ -128,159 +129,165 @@ class _JobFormState extends ConsumerState<_JobForm>
     final failure = state.failure;
     String? server(String field) => serverFieldError(l10n, failure, field);
 
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(AppSpacing.lg),
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(
-            maxWidth: AppBreakpoints.contentMax,
-          ),
-          child: Form(
-            key: _formKey,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                AppTextField(
-                  label: l10n.jobFieldTitle,
-                  controller: _title,
-                  maxLength: 160,
-                  textInputAction: TextInputAction.next,
-                  validator: validatorFor(
-                    l10n,
-                    (v) => FormValidators.requiredText(v, maxLength: 160),
-                  ),
-                  errorText: server('title'),
-                ),
-                const SizedBox(height: AppSpacing.md),
-                AppTextField(
-                  label: l10n.jobFieldDescription,
-                  helperText: l10n.jobFieldDescriptionHint,
-                  controller: _description,
-                  maxLines: 6,
-                  maxLength: 4000,
-                  keyboardType: TextInputType.multiline,
-                  validator: validatorFor(
-                    l10n,
-                    (v) => FormValidators.requiredText(v, maxLength: 4000),
-                  ),
-                  errorText: server('description'),
-                ),
-                const SizedBox(height: AppSpacing.md),
-                DropdownButtonFormField<CreativeRole?>(
-                  initialValue: _role,
-                  isExpanded: true,
-                  decoration: InputDecoration(
-                    labelText: l10n.fieldOptional(l10n.jobFieldRole),
-                  ),
-                  items: [
-                    DropdownMenuItem<CreativeRole?>(
-                      child: Text(l10n.marketAnyRole),
-                    ),
-                    for (final role in selectableCreativeRoles)
-                      DropdownMenuItem<CreativeRole?>(
-                        value: role,
-                        child: Text(creativeRoleLabel(l10n, role)),
-                      ),
-                  ],
-                  onChanged: (value) => setState(() => _role = value),
-                ),
-                const SizedBox(height: AppSpacing.md),
-                DropdownButtonFormField<ProductionCategory?>(
-                  initialValue: _category,
-                  isExpanded: true,
-                  decoration: InputDecoration(
-                    labelText: l10n.fieldOptional(l10n.jobFieldCategory),
-                  ),
-                  items: [
-                    DropdownMenuItem<ProductionCategory?>(
-                      child: Text(l10n.commonNone),
-                    ),
-                    for (final c in ProductionCategory.values)
-                      if (c != ProductionCategory.unknownDefaultOpenApi)
-                        DropdownMenuItem<ProductionCategory?>(
-                          value: c,
-                          child: Text(productionCategoryLabel(l10n, c)),
-                        ),
-                  ],
-                  onChanged: (value) => setState(() => _category = value),
-                ),
-                const SizedBox(height: AppSpacing.md),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(
-                      child: AppTextField(
-                        label: l10n.fieldOptional(l10n.jobFieldBudgetMin),
-                        controller: _budgetMin,
-                        keyboardType: const TextInputType.numberWithOptions(
-                          decimal: true,
-                        ),
-                        validator: validatorFor(
-                          l10n,
-                          FormValidators.optionalPositiveMoney,
-                        ),
-                        errorText: server('budgetMin'),
-                      ),
-                    ),
-                    const SizedBox(width: AppSpacing.md),
-                    Expanded(
-                      child: AppTextField(
-                        label: l10n.fieldOptional(l10n.jobFieldBudgetMax),
-                        controller: _budgetMax,
-                        keyboardType: const TextInputType.numberWithOptions(
-                          decimal: true,
-                        ),
-                        validator: validatorFor(l10n, (v) {
-                          final issue = FormValidators.optionalPositiveMoney(v);
-                          if (issue != null) return issue;
-                          return FormValidators.rateOrder(_budgetMin.text, v);
-                        }),
-                        errorText: server('budgetMax'),
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: AppSpacing.md),
-                AppTextField(
-                  label: l10n.fieldOptional(l10n.jobFieldLocation),
-                  controller: _location,
-                  maxLength: 120,
-                  validator: validatorFor(
-                    l10n,
-                    (v) => FormValidators.optionalText(v, maxLength: 120),
-                  ),
-                  errorText: server('location'),
-                ),
-                SwitchListTile(
-                  contentPadding: EdgeInsets.zero,
-                  title: Text(l10n.jobFieldRemote),
-                  value: _remote,
-                  onChanged: (value) => setState(() => _remote = value),
-                ),
-                OptionalDateField(
-                  label: l10n.jobFieldApplyUntil,
-                  value: _applyUntil,
-                  onChanged: (d) => setState(() => _applyUntil = d),
-                ),
-                const SizedBox(height: AppSpacing.sm),
-                OptionalDateField(
-                  label: l10n.jobFieldDueDate,
-                  value: _dueDate,
-                  onChanged: (d) => setState(() => _dueDate = d),
-                ),
-                const SizedBox(height: AppSpacing.lg),
-                FailureBanner(failure: failure),
-                if (failure != null) const SizedBox(height: AppSpacing.lg),
-                AppButton(
-                  label: widget.job == null ? l10n.jobPublish : l10n.commonSave,
-                  isLoading: state.isSubmitting,
-                  expand: true,
-                  onPressed: () => unawaited(_save()),
-                ),
-              ],
+    return Form(
+      key: _formKey,
+      child: FormLayout(
+        footer: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            FailureBanner(failure: failure),
+            if (failure != null) const SizedBox(height: AppSpacing.md),
+            AppButton(
+              label: widget.job == null ? l10n.jobPublish : l10n.commonSave,
+              isLoading: state.isSubmitting,
+              expand: true,
+              onPressed: () => unawaited(_save()),
             ),
-          ),
+          ],
         ),
+        children: [
+          FormSection(
+            title: l10n.jobSectionNeed,
+            icon: Icons.edit_note_rounded,
+            children: [
+              AppTextField(
+                label: l10n.jobFieldTitle,
+                controller: _title,
+                maxLength: 160,
+                textInputAction: TextInputAction.next,
+                validator: validatorFor(
+                  l10n,
+                  (v) => FormValidators.requiredText(v, maxLength: 160),
+                ),
+                errorText: server('title'),
+              ),
+              AppTextField(
+                label: l10n.jobFieldDescription,
+                helperText: l10n.jobFieldDescriptionHint,
+                controller: _description,
+                maxLines: 6,
+                maxLength: 4000,
+                keyboardType: TextInputType.multiline,
+                validator: validatorFor(
+                  l10n,
+                  (v) => FormValidators.requiredText(v, maxLength: 4000),
+                ),
+                errorText: server('description'),
+              ),
+              DropdownButtonFormField<CreativeRole?>(
+                initialValue: _role,
+                isExpanded: true,
+                decoration: InputDecoration(
+                  labelText: l10n.fieldOptional(l10n.jobFieldRole),
+                ),
+                items: [
+                  DropdownMenuItem<CreativeRole?>(
+                    child: Text(l10n.marketAnyRole),
+                  ),
+                  for (final role in selectableCreativeRoles)
+                    DropdownMenuItem<CreativeRole?>(
+                      value: role,
+                      child: Text(creativeRoleLabel(l10n, role)),
+                    ),
+                ],
+                onChanged: (value) => setState(() => _role = value),
+              ),
+              DropdownButtonFormField<ProductionCategory?>(
+                initialValue: _category,
+                isExpanded: true,
+                decoration: InputDecoration(
+                  labelText: l10n.fieldOptional(l10n.jobFieldCategory),
+                ),
+                items: [
+                  DropdownMenuItem<ProductionCategory?>(
+                    child: Text(l10n.commonNone),
+                  ),
+                  for (final c in ProductionCategory.values)
+                    if (c != ProductionCategory.unknownDefaultOpenApi)
+                      DropdownMenuItem<ProductionCategory?>(
+                        value: c,
+                        child: Text(productionCategoryLabel(l10n, c)),
+                      ),
+                ],
+                onChanged: (value) => setState(() => _category = value),
+              ),
+            ],
+          ),
+          FormSection(
+            title: l10n.jobSectionBudget,
+            icon: Icons.payments_outlined,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: AppTextField(
+                      label: l10n.fieldOptional(l10n.jobFieldBudgetMin),
+                      controller: _budgetMin,
+                      keyboardType: const TextInputType.numberWithOptions(
+                        decimal: true,
+                      ),
+                      validator: validatorFor(
+                        l10n,
+                        FormValidators.optionalPositiveMoney,
+                      ),
+                      errorText: server('budgetMin'),
+                    ),
+                  ),
+                  const SizedBox(width: AppSpacing.md),
+                  Expanded(
+                    child: AppTextField(
+                      label: l10n.fieldOptional(l10n.jobFieldBudgetMax),
+                      controller: _budgetMax,
+                      keyboardType: const TextInputType.numberWithOptions(
+                        decimal: true,
+                      ),
+                      validator: validatorFor(l10n, (v) {
+                        final issue = FormValidators.optionalPositiveMoney(v);
+                        if (issue != null) return issue;
+                        return FormValidators.rateOrder(_budgetMin.text, v);
+                      }),
+                      errorText: server('budgetMax'),
+                    ),
+                  ),
+                ],
+              ),
+              AppTextField(
+                label: l10n.fieldOptional(l10n.jobFieldLocation),
+                controller: _location,
+                maxLength: 120,
+                validator: validatorFor(
+                  l10n,
+                  (v) => FormValidators.optionalText(v, maxLength: 120),
+                ),
+                errorText: server('location'),
+              ),
+              SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text(l10n.jobFieldRemote),
+                value: _remote,
+                onChanged: (value) => setState(() => _remote = value),
+              ),
+            ],
+          ),
+          FormSection(
+            title: l10n.jobSectionSchedule,
+            icon: Icons.event_outlined,
+            children: [
+              OptionalDateField(
+                label: l10n.jobFieldApplyUntil,
+                value: _applyUntil,
+                onChanged: (d) => setState(() => _applyUntil = d),
+              ),
+              OptionalDateField(
+                label: l10n.jobFieldDueDate,
+                value: _dueDate,
+                onChanged: (d) => setState(() => _dueDate = d),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }

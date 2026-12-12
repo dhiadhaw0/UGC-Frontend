@@ -46,7 +46,91 @@ String? routeForNotification({
     };
   }
 
+  String? retainer() {
+    final retainerId = id('retainerId');
+    if (retainerId == null) return null;
+    return switch (role) {
+      AppRole.brand => AppRoutes.brandRetainer(retainerId),
+      AppRole.creator => AppRoutes.creatorRetainer(retainerId),
+      AppRole.admin => null,
+    };
+  }
+
+  String? project() {
+    final bookingId = id('bookingId');
+    if (bookingId == null) return null;
+    final milestoneId = id('milestoneId');
+    return switch (role) {
+      AppRole.brand =>
+        milestoneId == null
+            ? AppRoutes.brandBookingProject(bookingId)
+            : AppRoutes.brandMilestone(bookingId, milestoneId),
+      AppRole.creator =>
+        milestoneId == null
+            ? AppRoutes.creatorBookingProject(bookingId)
+            : AppRoutes.creatorMilestone(bookingId, milestoneId),
+      AppRole.admin => null,
+    };
+  }
+
+  String? projectFile() {
+    final bookingId = id('bookingId');
+    if (bookingId == null) return null;
+    final fileId = id('fileId');
+    return switch (role) {
+      AppRole.brand =>
+        fileId == null
+            ? AppRoutes.brandProjectFiles(bookingId)
+            : AppRoutes.brandProjectFile(bookingId, fileId),
+      AppRole.creator =>
+        fileId == null
+            ? AppRoutes.creatorProjectFiles(bookingId)
+            : AppRoutes.creatorProjectFile(bookingId, fileId),
+      AppRole.admin => null,
+    };
+  }
+
+  String? contract() {
+    final bookingId = id('bookingId');
+    if (bookingId == null) return null;
+    final contractId = id('contractId');
+    return switch (role) {
+      AppRole.brand =>
+        contractId == null
+            ? AppRoutes.brandContracts(bookingId)
+            : AppRoutes.brandContract(bookingId, contractId),
+      AppRole.creator =>
+        contractId == null
+            ? AppRoutes.creatorContracts(bookingId)
+            : AppRoutes.creatorContract(bookingId, contractId),
+      AppRole.admin => null,
+    };
+  }
+
+  String? meetings() {
+    final bookingId = id('bookingId');
+    if (bookingId == null) return null;
+    return switch (role) {
+      AppRole.brand => AppRoutes.brandMeetings(bookingId),
+      AppRole.creator => AppRoutes.creatorMeetings(bookingId),
+      AppRole.admin => null,
+    };
+  }
+
   return switch (type) {
+    'MEETING_INVITED' ||
+    'MEETING_UPDATED' ||
+    'MEETING_CANCELLED' ||
+    'MEETING_REMINDER' => meetings(),
+    'CONTRACT_PROPOSED' ||
+    'CONTRACT_SIGNED' ||
+    'CONTRACT_DECLINED' => contract(),
+    'PROJECT_FILE_UPLOADED' || 'FILE_COMMENT' => projectFile(),
+    'MILESTONE_SUBMITTED' ||
+    'MILESTONE_APPROVED' ||
+    'MILESTONE_CHANGES_REQUESTED' ||
+    'TASK_ASSIGNED' ||
+    'PROJECT_REMINDER' => project(),
     'NEW_MESSAGE' =>
       id('conversationId') == null
           ? booking()
@@ -80,6 +164,18 @@ String? routeForNotification({
     'QUOTE_OFFERED' ||
     'QUOTE_ACCEPTED' ||
     'QUOTE_DECLINED' => quote(),
+    'WITHDRAWAL_PAID' || 'WITHDRAWAL_REJECTED' =>
+      role == AppRole.creator ? AppRoutes.creatorWalletHistory : null,
+    'GRATUITY_RECEIVED' => booking(),
+    'SUBSCRIPTION_ACTIVATED' ||
+    'SUBSCRIPTION_EXPIRING' ||
+    'SUBSCRIPTION_EXPIRED' =>
+      role == AppRole.brand ? AppRoutes.brandSubscription : null,
+    'RETAINER_PROPOSED' ||
+    'RETAINER_ACCEPTED' ||
+    'RETAINER_DECLINED' ||
+    'RETAINER_ENDED' => retainer(),
+    'RETAINER_CYCLE_DUE' => booking() ?? retainer(),
     _ => null,
   };
 }

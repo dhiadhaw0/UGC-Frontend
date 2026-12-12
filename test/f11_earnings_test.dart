@@ -94,6 +94,24 @@ void main() {
     },
   );
 
+  testWidgets('un pourboire est nommé comme tel', (tester) async {
+    final server = creatorServer()
+      ..on(
+        'GET /api/v1/creators/me/earnings',
+        (_) => jsonResponse(
+          200,
+          view([
+            share('s1', source: 'GRATUITY')..['bookingId'] = 'b-s1',
+          ]),
+        ),
+      );
+
+    await open(tester, server, '/creator/me/earnings');
+
+    expect(text('Pourboire ou bonus'), findsOneWidget);
+    expect(find.text('Mission'), findsNothing);
+  });
+
   testWidgets('aucun gain : message vide', (tester) async {
     final server = creatorServer()
       ..on(

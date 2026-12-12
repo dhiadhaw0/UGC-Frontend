@@ -1092,7 +1092,7 @@
   "errorRevisionLimit": "Le nombre de révisions incluses est atteint.",
   "errorFileAlreadySubmitted": "Ce fichier a déjà été envoyé.",
   "errorDisputeAlreadyOpen": "Un litige est déjà ouvert sur cette réservation.",
-  "errorBookingNotCompleted": "Les avis ouvrent quand la réservation est terminée.",
+  "errorBookingNotCompleted": "Cette action n’est possible qu’une fois la réservation terminée (avis, pourboire).",
   "errorReviewAlreadyPosted": "Vous avez déjà donné votre avis.",
   "ugcObjectiveAwareness": "Notoriété",
   "ugcObjectiveAwarenessHint": "Faire connaître la marque au plus grand nombre.",
@@ -1782,6 +1782,7 @@
   "adminFilePurposeDelivery": "Livraison",
   "adminFilePurposeUgc": "Contenu UGC",
   "adminFilePurposeChat": "Messagerie",
+  "adminFilePurposeProject": "Projet",
   "adminFileSizeKb": "{value} Ko",
   "@adminFileSizeKb": {
     "placeholders": {
@@ -2290,18 +2291,36 @@
   "agencyCreated": "Agence créée",
   "agencyInvitationsTitle": "Invitations reçues",
   "agencyInvitationBy": "Agence de {name}",
-  "@agencyInvitationBy": {"placeholders": {"name": {"type": "String"}}},
+  "@agencyInvitationBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "agencyAccept": "Rejoindre",
   "agencyDecline": "Refuser",
   "agencyJoined": "Vous avez rejoint l'agence",
   "agencyYourShare": "Votre part des revenus : {share}",
-  "@agencyYourShare": {"placeholders": {"share": {"type": "String"}}},
+  "@agencyYourShare": {
+    "placeholders": {
+      "share": {
+        "type": "String"
+      }
+    }
+  },
   "agencyOwnerBadge": "Propriétaire",
   "agencyManagerBadge": "Responsable de compte",
   "agencyInvitedBadge": "Invité",
   "agencyMembersTitle": "Membres",
   "agencyMemberShare": "{share} des revenus",
-  "@agencyMemberShare": {"placeholders": {"share": {"type": "String"}}},
+  "@agencyMemberShare": {
+    "placeholders": {
+      "share": {
+        "type": "String"
+      }
+    }
+  },
   "agencyInviteMember": "Inviter un créateur",
   "agencyInviteTitle": "Inviter dans l'agence",
   "agencyInviteAction": "Inviter",
@@ -2315,9 +2334,21 @@
   "agencySharesEdit": "Modifier la répartition",
   "agencySharesHint": "Chaque membre est payé séparément sur son compte de paiement, avec la commission calculée sur sa propre part. Un changement ne concerne que les réservations futures : celles déjà faites gardent leurs pourcentages.",
   "agencyShareField": "Part de {name} (%)",
-  "@agencyShareField": {"placeholders": {"name": {"type": "String"}}},
+  "@agencyShareField": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "agencySharesTotal": "Total : {total}",
-  "@agencySharesTotal": {"placeholders": {"total": {"type": "String"}}},
+  "@agencySharesTotal": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
   "agencySharesNeedFull": "Le total doit faire exactement 100 %.",
   "agencySharesInvalid": "Saisissez un pourcentage valide (deux décimales au plus).",
   "agencySharesSaved": "Répartition enregistrée",
@@ -2334,14 +2365,38 @@
   "agencyPayoutsEmpty": "Aucun versement pour l'instant",
   "agencyPayoutsEmptyHint": "Vous verrez ici ce que vous recevez quand une réservation de l'agence est libérée.",
   "agencyPayoutNet": "Reçu : {amount}",
-  "@agencyPayoutNet": {"placeholders": {"amount": {"type": "String"}}},
+  "@agencyPayoutNet": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "agencyPayoutGross": "Part brute : {amount}",
-  "@agencyPayoutGross": {"placeholders": {"amount": {"type": "String"}}},
+  "@agencyPayoutGross": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "agencyPayoutFee": "Commission : {amount}",
-  "@agencyPayoutFee": {"placeholders": {"amount": {"type": "String"}}},
+  "@agencyPayoutFee": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "agencyPublicTitle": "Agence",
   "agencyManagerLabel": "Responsable de compte : {name}",
-  "@agencyManagerLabel": {"placeholders": {"name": {"type": "String"}}},
+  "@agencyManagerLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "agencyOwnerOnlyHint": "Seul le propriétaire modifie l'agence.",
   "errorAlreadyInAgency": "Ce créateur appartient déjà à une agence (ou vous en avez déjà une).",
   "errorAlreadyInvited": "Ce créateur est déjà invité.",
@@ -2351,5 +2406,1279 @@
   "errorCurrencyNotSupported": "Cette devise n'est pas prise en charge (dinar tunisien ou euro).",
   "errorAmountPrecisionInvalid": "Ce montant a trop de décimales pour sa devise (3 pour le dinar, 2 pour l'euro).",
   "errorAccountManagerNotMember": "Le responsable de compte doit être un membre actif de l'agence.",
-  "agencyInvitationsEmpty": "Aucune invitation pour l'instant"
+  "agencyInvitationsEmpty": "Aucune invitation pour l'instant",
+  "reviewsTitle": "Avis",
+  "reviewsEmpty": "Aucun avis pour l'instant",
+  "reviewsLoadMore": "Voir plus d'avis",
+  "reviewsLoadMoreFailed": "Impossible de charger la suite des avis.",
+  "reviewStarsLabel": "{rating} étoiles sur 5",
+  "@reviewStarsLabel": {
+    "placeholders": {
+      "rating": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewReplyHeading": "Réponse",
+  "reviewReplyAction": "Répondre",
+  "reviewReplyTitle": "Répondre à cet avis",
+  "reviewReplyBody": "Votre réponse sera publique et ne pourra plus être modifiée.",
+  "reviewReplyLabel": "Votre réponse",
+  "reviewReplySend": "Publier la réponse",
+  "reviewReplyRequired": "Écrivez votre réponse.",
+  "reviewReplied": "Réponse publiée.",
+  "errorReviewAlreadyReplied": "Vous avez déjà répondu à cet avis.",
+  "badgeVerified": "Vérifié",
+  "badgeTopCreator": "Top créateur",
+  "badgeFastResponder": "Répond vite",
+  "badgeReliable": "Fiable",
+  "badgeVerifiedHint": "Identité et profil vérifiés par l'équipe.",
+  "badgeTopCreatorHint": "Très bien noté, avec plusieurs missions terminées.",
+  "badgeFastResponderHint": "Répond aux invitations en moins d'un jour en moyenne.",
+  "badgeReliableHint": "Presque toutes ses missions se terminent sans litige.",
+  "enrichSkills": "Compétences",
+  "enrichLanguages": "Langues parlées",
+  "enrichSectors": "Secteurs d'expérience",
+  "enrichIntroVideo": "Voir la vidéo de présentation",
+  "enrichTurnaround": "Délai habituel : {days, plural, =1{1 jour} other{{days} jours}}",
+  "@enrichTurnaround": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "enrichReliability": "Fiabilité",
+  "enrichReliabilityNone": "Pas encore d'historique de missions.",
+  "enrichSuccessRate": "Taux de réussite : {percent} %",
+  "@enrichSuccessRate": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "enrichResponseTime": "Temps de réponse moyen : {hours, plural, =0{moins d'une heure} =1{1 heure} other{{hours} heures}}",
+  "@enrichResponseTime": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "enrichCompleted": "{count, plural, =1{1 mission terminée} other{{count} missions terminées}}",
+  "@enrichCompleted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "enrichCertifications": "Certifications",
+  "enrichCaseStudies": "Études de cas",
+  "enrichClient": "Client : {name}",
+  "@enrichClient": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "enrichChallenge": "Contexte",
+  "enrichSolution": "Démarche",
+  "enrichResult": "Résultat",
+  "enrichCaseLink": "Voir le projet",
+  "enrichLink": "Compétences et références",
+  "enrichLinkHint": "Compétences, langues, certifications, études de cas",
+  "enrichEditTitle": "Compétences et références",
+  "enrichBasicsTitle": "Présentation",
+  "enrichSkillsField": "Compétences",
+  "enrichSkillsHelp": "Séparées par des virgules (20 au plus)",
+  "enrichLanguagesField": "Langues parlées",
+  "enrichSectorsField": "Secteurs (8 au plus)",
+  "enrichVideoField": "Vidéo de présentation (lien)",
+  "enrichTurnaroundField": "Délai habituel (jours)",
+  "enrichCertAdd": "Ajouter une certification",
+  "enrichCertName": "Nom de la certification",
+  "enrichCertIssuer": "Organisme",
+  "enrichCertYear": "Année",
+  "enrichCertUrl": "Lien de la certification",
+  "enrichCertsEmpty": "Aucune certification pour le moment.",
+  "enrichCaseAdd": "Ajouter une étude de cas",
+  "enrichCaseEdit": "Modifier l'étude de cas",
+  "enrichCaseTitleField": "Titre",
+  "enrichCaseClientField": "Client",
+  "enrichCaseChallengeField": "Contexte et enjeu",
+  "enrichCaseSolutionField": "Ce que vous avez fait",
+  "enrichCaseResultField": "Résultat obtenu",
+  "enrichCaseLinkField": "Lien vers le projet",
+  "enrichCasesEmpty": "Aucune étude de cas pour le moment.",
+  "enrichDeleteTitle": "Retirer cet élément ?",
+  "enrichDeleteBody": "Il disparaîtra de votre profil public.",
+  "errorCertificationLimitReached": "Vous avez atteint le maximum de 10 certifications.",
+  "errorCaseStudyLimitReached": "Vous avez atteint le maximum de 10 études de cas.",
+  "sectorFashion": "Mode",
+  "sectorBeauty": "Beauté",
+  "sectorFood": "Alimentation",
+  "sectorTech": "Technologie",
+  "sectorTravel": "Voyage et tourisme",
+  "sectorSport": "Sport",
+  "sectorHealth": "Santé et bien-être",
+  "sectorHome": "Maison et déco",
+  "sectorAutomotive": "Automobile",
+  "sectorFinance": "Finance",
+  "sectorEducation": "Éducation",
+  "sectorEntertainment": "Divertissement",
+  "sectorRealEstate": "Immobilier",
+  "sectorNonprofit": "Associations",
+  "sectorOther": "Autre",
+  "spokenLanguageFr": "Français",
+  "spokenLanguageAr": "Arabe",
+  "spokenLanguageEn": "Anglais",
+  "spokenLanguageEs": "Espagnol",
+  "spokenLanguageDe": "Allemand",
+  "spokenLanguageIt": "Italien",
+  "spokenLanguageTr": "Turc",
+  "spokenLanguagePt": "Portugais",
+  "spokenLanguageRu": "Russe",
+  "spokenLanguageZh": "Chinois",
+  "brandPublicTitle": "Profil de la marque",
+  "brandPublicStats": "En chiffres",
+  "brandPublicPublishedJobs": "{count, plural, =1{1 mission publiée} other{{count} missions publiées}}",
+  "@brandPublicPublishedJobs": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "brandPublicFilledJobs": "{count, plural, =1{1 mission pourvue} other{{count} missions pourvues}}",
+  "@brandPublicFilledJobs": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "brandPublicCompleted": "{count, plural, =1{1 réservation terminée} other{{count} réservations terminées}}",
+  "@brandPublicCompleted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "brandPublicPaymentDelay": "Paie en moyenne {hours, plural, =0{en moins d'une heure} =1{en 1 heure} other{en {hours} heures}} après la réservation",
+  "@brandPublicPaymentDelay": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "brandPublicNoPayment": "Pas encore de paiement : aucun délai à afficher.",
+  "brandPublicJobs": "Missions publiées",
+  "brandPublicJobsEmpty": "Aucune mission publique pour le moment.",
+  "brandPublicJobsMore": "Voir plus de missions",
+  "brandPublicNotFound": "Marque introuvable.",
+  "brandPublicLink": "Voir la marque",
+  "creatorsFilterSkill": "Compétence ou mot-clé",
+  "creatorsFilterLanguage": "Langue parlée",
+  "creatorsFilterSector": "Secteur d'expérience",
+  "creatorsFilterTurnaround": "Délai habituel maximal (jours)",
+  "creatorsFilterMinRating": "Note minimale",
+  "creatorsFilterRatingAtLeast": "{rating} et plus",
+  "@creatorsFilterRatingAtLeast": {
+    "placeholders": {
+      "rating": {
+        "type": "String"
+      }
+    }
+  },
+  "collectionsTitle": "Mes créateurs",
+  "collectionsLinkHint": "Favoris, listes, récemment vus, recommandations",
+  "collectionsTabForYou": "Pour vous",
+  "collectionsTabFavorites": "Favoris",
+  "collectionsTabLists": "Listes",
+  "collectionsTabRecent": "Récents",
+  "collectionsForYouHint": "Des créateurs vérifiés, disponibles et bien notés, dans les métiers qui vous intéressent.",
+  "collectionsForYouEmpty": "Pas encore de recommandation.",
+  "collectionsFavoritesEmpty": "Aucun favori. Touchez le cœur sur un profil pour l'ajouter.",
+  "collectionsRecentEmpty": "Vous n'avez consulté aucun profil récemment.",
+  "collectionsListsEmpty": "Aucune liste. Créez-en une pour regrouper des créateurs.",
+  "collectionsListEmptyMembers": "Cette liste est vide.",
+  "collectionsNewList": "Nouvelle liste",
+  "collectionsListName": "Nom de la liste",
+  "collectionsCreate": "Créer",
+  "collectionsRename": "Renommer",
+  "collectionsDeleteListTitle": "Supprimer cette liste ?",
+  "collectionsDeleteListBody": "Seule la liste est supprimée, pas les créateurs.",
+  "collectionsListCount": "{count, plural, =0{Aucun créateur} =1{1 créateur} other{{count} créateurs}}",
+  "@collectionsListCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "favoriteAdd": "Ajouter aux favoris",
+  "favoriteRemove": "Retirer des favoris",
+  "favoriteAdded": "Ajouté aux favoris.",
+  "favoriteRemoved": "Retiré des favoris.",
+  "listAddTo": "Ajouter à une liste",
+  "listAddToTitle": "Choisir une liste",
+  "listAdded": "Ajouté à « {name} ».",
+  "@listAdded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "listRemoveCreator": "Retirer de la liste",
+  "listPickEmpty": "Aucune liste pour l'instant : créez-en une.",
+  "errorFavoriteLimitReached": "Vous avez atteint le maximum de 500 favoris.",
+  "errorListLimitReached": "Vous avez atteint le maximum de 20 listes.",
+  "errorListNameTaken": "Vous avez déjà une liste de ce nom.",
+  "errorListFull": "Cette liste contient déjà 200 créateurs (maximum).",
+  "errorListNameRequired": "Donnez un nom à la liste.",
+  "creatorsFilterBadge": "Badge de confiance",
+  "projectTitle": "Tableau du projet",
+  "projectOpenAction": "Tableau du projet",
+  "projectOpenHint": "Jalons, tâches et validation",
+  "projectClosedNotice": "La réservation est close : le tableau est en lecture seule.",
+  "projectMilestones": "Jalons",
+  "projectTasks": "Tâches",
+  "projectMilestonesEmptyBrand": "Aucun jalon. Ajoutez-en pour cadrer le projet et suivre sa validation.",
+  "projectMilestonesEmptyCreator": "La marque n'a pas encore ajouté de jalon.",
+  "projectTasksEmpty": "Aucune tâche pour l'instant.",
+  "projectApprovedCount": "{approved} sur {total} jalons approuvés",
+  "@projectApprovedCount": {
+    "placeholders": {
+      "approved": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "projectAddMilestone": "Ajouter un jalon",
+  "projectEditMilestone": "Modifier le jalon",
+  "projectMilestoneTitleField": "Titre du jalon",
+  "projectDescriptionField": "Description",
+  "projectDueDateField": "Échéance",
+  "projectDueOn": "Échéance : {date}",
+  "@projectDueOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "projectNoDueDate": "Sans échéance",
+  "projectOverdue": "En retard",
+  "projectStatusPlanned": "Prévu",
+  "projectStatusInProgress": "En cours",
+  "projectStatusSubmitted": "À valider",
+  "projectStatusChangesRequested": "Changements demandés",
+  "projectStatusApproved": "Approuvé",
+  "projectStart": "Démarrer",
+  "projectSubmit": "Soumettre pour validation",
+  "projectSubmitTitle": "Soumettre ce jalon",
+  "projectNoteOptional": "Message (facultatif)",
+  "projectApprove": "Approuver",
+  "projectApproveTitle": "Approuver ce jalon ?",
+  "projectApproveBody": "Il sera verrouillé : plus aucune modification ensuite.",
+  "projectRequestChanges": "Demander des changements",
+  "projectChangesLabel": "Ce qui doit changer",
+  "projectChangesRequired": "Expliquez ce qui doit changer.",
+  "projectDeleteMilestoneTitle": "Supprimer ce jalon ?",
+  "projectDeleteMilestoneBody": "Ses tâches sont conservées, sans jalon.",
+  "projectThread": "Fil de validation",
+  "projectThreadEmpty": "Aucun message pour l'instant.",
+  "projectCommentLabel": "Votre commentaire",
+  "projectCommentSend": "Envoyer",
+  "projectEventSubmitted": "{name} a soumis le jalon",
+  "@projectEventSubmitted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "projectEventApproved": "{name} a approuvé le jalon",
+  "@projectEventApproved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "projectEventChanges": "{name} a demandé des changements",
+  "@projectEventChanges": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "projectEventComment": "{name} a commenté",
+  "@projectEventComment": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "projectAddTask": "Ajouter une tâche",
+  "projectEditTask": "Modifier la tâche",
+  "projectTaskTitleField": "Titre de la tâche",
+  "projectTaskAssignee": "Responsable",
+  "projectTaskNobody": "Personne",
+  "projectTaskMilestone": "Jalon",
+  "projectTaskNoMilestone": "Aucun jalon",
+  "projectTaskTodo": "À faire",
+  "projectTaskDoing": "En cours",
+  "projectTaskDone": "Terminée",
+  "projectTaskStatus": "État de la tâche",
+  "projectTaskAssignedTo": "Assignée à {name}",
+  "@projectTaskAssignedTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "projectTaskUnassigned": "Sans responsable",
+  "projectTaskProgress": "{done} sur {total} tâches terminées",
+  "@projectTaskProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "projectDeleteTaskTitle": "Supprimer cette tâche ?",
+  "errorProjectClosed": "La réservation est close : le tableau ne peut plus être modifié.",
+  "errorMilestoneLocked": "Ce jalon est approuvé : il ne peut plus être modifié.",
+  "errorInvalidMilestoneState": "Cette action ne s'applique plus à l'état actuel du jalon. Rechargez la page.",
+  "errorProjectForbidden": "Vous n'avez pas le droit de faire cela sur ce projet.",
+  "errorAssigneeNotInTeam": "Une tâche ne peut être assignée qu'à un membre accepté de l'équipe.",
+  "errorMilestoneLimitReached": "Maximum de 30 jalons atteint.",
+  "errorTaskLimitReached": "Maximum de 200 tâches atteint.",
+  "notifGroupProject": "Projet",
+  "notifGroupProjectHint": "Jalons soumis ou validés, tâches assignées et rappels d'échéance.",
+  "projectFilesTitle": "Fichiers du projet",
+  "projectFilesOpen": "Fichiers partagés",
+  "projectFilesOpenHint": "Versions et commentaires sur la vidéo",
+  "projectFilesEmpty": "Aucun fichier partagé pour l'instant.",
+  "projectFileAdd": "Ajouter un fichier",
+  "projectFileNameField": "Nom du fichier",
+  "projectFileNoteField": "Note sur cette version (facultatif)",
+  "projectFileUploading": "Envoi en cours…",
+  "projectFileVersionLabel": "Version {n}",
+  "@projectFileVersionLabel": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "projectFileVersionsCount": "{count, plural, =1{1 version} other{{count} versions}}",
+  "@projectFileVersionsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "projectFileUploadedBy": "Déposé par {name}",
+  "@projectFileUploadedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "projectFileAddVersion": "Ajouter une version",
+  "projectFileDelete": "Supprimer le fichier",
+  "projectFileDeleteTitle": "Supprimer ce fichier ?",
+  "projectFileDeleteBody": "Toutes ses versions et leurs commentaires seront supprimés.",
+  "projectFileScanPending": "Analyse antivirus en cours : le fichier n'est pas encore disponible.",
+  "projectFileScanRejected": "Ce fichier a été refusé par l'analyse antivirus.",
+  "projectFileOpenExternal": "Ouvrir le fichier",
+  "projectFileOpenComments": "{count, plural, =0{Aucun commentaire à traiter} =1{1 commentaire à traiter} other{{count} commentaires à traiter}}",
+  "@projectFileOpenComments": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fileCommentsTitle": "Commentaires",
+  "fileCommentsEmpty": "Aucun commentaire sur cette version.",
+  "fileCommentLabel": "Votre commentaire",
+  "fileCommentSend": "Publier",
+  "fileCommentAtTime": "Joindre la position actuelle ({time})",
+  "@fileCommentAtTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "fileCommentJump": "Aller à {time}",
+  "@fileCommentJump": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "fileCommentResolve": "Marquer comme résolu",
+  "fileCommentReopen": "Rouvrir",
+  "fileCommentResolved": "Résolu",
+  "fileCommentDelete": "Supprimer le commentaire",
+  "mediaPlayerPlay": "Lecture",
+  "mediaPlayerPause": "Pause",
+  "mediaPlayerPosition": "Position de lecture",
+  "errorProjectFileNameTaken": "Un fichier porte déjà ce nom : ajoutez-lui plutôt une version.",
+  "errorProjectFileLimitReached": "Maximum de 100 fichiers atteint.",
+  "errorProjectFileVersionLimitReached": "Maximum de 50 versions pour ce fichier.",
+  "errorTimecodeNotApplicable": "Une position ne s'ajoute que sur une vidéo ou un son.",
+  "errorCommentLimitReached": "Maximum de 200 commentaires pour cette version.",
+  "errorForeignStorageKey": "Ce fichier n'a pas été envoyé par vous pour ce projet.",
+  "contractsTitle": "Contrats",
+  "contractsOpen": "Contrats",
+  "contractsOpenHint": "Cession des droits d'utilisation",
+  "contractsEmptyBrand": "Aucun contrat. Préparez-en un pour chaque créateur dont vous utiliserez les contenus.",
+  "contractsEmptyCreator": "La marque ne vous a pas encore proposé de contrat.",
+  "contractNew": "Nouveau contrat",
+  "contractVersion": "Version {n}",
+  "@contractVersion": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "contractStatusDraft": "Brouillon",
+  "contractStatusProposed": "À signer",
+  "contractStatusSigned": "Signé",
+  "contractStatusDeclined": "Refusé",
+  "contractStatusWithdrawn": "Retiré",
+  "contractSignedByBrand": "Signé par la marque",
+  "contractSignedByCreator": "Signé par le créateur",
+  "contractSignaturesTitle": "Signatures",
+  "contractNoSignature": "Aucune signature pour l'instant.",
+  "contractRoleBrand": "Marque",
+  "contractRoleCreator": "Créateur",
+  "contractSignatureLine": "{role} : {name}, le {date}",
+  "@contractSignatureLine": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "contractFingerprint": "Empreinte du contenu signé (SHA-256)",
+  "contractFingerprintHelp": "Elle prouve que le texte n'a pas changé depuis la signature.",
+  "contractTerms": "Conditions",
+  "contractScopes": "Supports",
+  "contractTerritory": "Territoire",
+  "contractWorldwide": "Monde entier",
+  "contractDuration": "Durée d'utilisation",
+  "contractPerpetual": "Sans limite de durée",
+  "contractMonths": "{n, plural, =1{1 mois} other{{n} mois}}",
+  "@contractMonths": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "contractExclusivity": "Exclusivité",
+  "contractNoExclusivity": "Aucune",
+  "contractFee": "Rémunération",
+  "contractText": "Texte du contrat",
+  "contractEdit": "Modifier",
+  "contractDelete": "Supprimer le brouillon",
+  "contractDeleteTitle": "Supprimer ce brouillon ?",
+  "contractSignAndPropose": "Signer et proposer",
+  "contractProposeTitle": "Signer et proposer ce contrat",
+  "contractProposeBody": "Le texte sera gelé : toute modification passera par une nouvelle version.",
+  "contractWithdraw": "Retirer la proposition",
+  "contractWithdrawTitle": "Retirer cette proposition ?",
+  "contractWithdrawBody": "Le créateur ne pourra plus la signer ; vous pourrez en préparer une nouvelle version.",
+  "contractSign": "Signer le contrat",
+  "contractSignTitle": "Signer ce contrat",
+  "contractSignBody": "Votre nom, la date et l'empreinte du texte seront enregistrés. C'est une acceptation électronique simple, pas une signature électronique qualifiée.",
+  "contractSignedNameField": "Votre nom complet",
+  "contractAcceptCheckbox": "J'ai lu le contrat et je l'accepte.",
+  "contractAcceptRequired": "Cochez la case pour accepter.",
+  "contractDecline": "Refuser",
+  "contractDeclineTitle": "Refuser ce contrat",
+  "contractDeclineReason": "Motif du refus",
+  "contractDeclineRequired": "Expliquez pourquoi vous refusez.",
+  "contractDeclinedReason": "Motif du refus : {reason}",
+  "@contractDeclinedReason": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "contractPdf": "Télécharger le PDF",
+  "contractPdfSaved": "PDF enregistré.",
+  "contractFormNewTitle": "Nouveau contrat",
+  "contractFormEditTitle": "Modifier le brouillon",
+  "contractFieldCreator": "Créateur",
+  "contractFieldTemplate": "Modèle",
+  "contractFieldScopes": "Supports d'utilisation",
+  "contractFieldTerritory": "Pays concernés (codes à 2 lettres, séparés par des virgules)",
+  "contractWorldwideSwitch": "Monde entier",
+  "contractPerpetualSwitch": "Sans limite de durée",
+  "contractFieldMonths": "Durée (mois)",
+  "contractFieldExclusivityMonths": "Exclusivité (mois, 0 = aucune)",
+  "contractFieldExclusivityNote": "Précision sur l'exclusivité",
+  "contractScopesRequired": "Choisissez au moins un support.",
+  "contractCountryInvalid": "Codes pays invalides : deux lettres majuscules, séparés par des virgules.",
+  "contractNoTemplates": "Aucun modèle de contrat disponible pour l'instant.",
+  "contractNoCreators": "Aucun créateur de l'équipe n'a encore accepté.",
+  "contractCreateDraft": "Créer le brouillon",
+  "contractScopeSocial": "Réseaux sociaux",
+  "contractScopeWebsite": "Site web",
+  "contractScopePaidAds": "Publicité payante en ligne",
+  "contractScopePrint": "Supports imprimés",
+  "contractScopeTv": "Télévision et cinéma",
+  "contractScopeEmail": "E-mailing",
+  "contractScopeInStore": "Points de vente",
+  "errorContractAlreadyExists": "Un contrat est déjà en cours pour ce créateur : retirez-le ou terminez-le d'abord.",
+  "errorContractAlreadySigned": "Le contrat de ce créateur est déjà signé.",
+  "errorInvalidContractState": "Cette action ne s'applique plus à l'état du contrat. Rechargez la page.",
+  "errorContractTampered": "Le contenu du contrat a changé depuis sa proposition : il ne peut pas être signé.",
+  "errorAcceptanceRequired": "Vous devez accepter explicitement le contrat pour le signer.",
+  "errorCreatorNotInTeam": "Un contrat ne peut être fait qu'avec un créateur de l'équipe ayant accepté.",
+  "errorUsageDurationRequired": "Indiquez une durée en mois, ou choisissez « sans limite de durée ».",
+  "errorDuplicateTerritory": "Un pays est indiqué deux fois.",
+  "meetingsTitle": "Rendez-vous",
+  "meetingsOpen": "Rendez-vous",
+  "meetingsEmpty": "Aucun rendez-vous prévu.",
+  "meetingAdd": "Planifier un rendez-vous",
+  "meetingEditTitle": "Modifier le rendez-vous",
+  "meetingFieldTitle": "Titre",
+  "meetingFieldDescription": "Description",
+  "meetingFieldDate": "Date",
+  "meetingFieldTime": "Heure",
+  "meetingFieldDuration": "Durée (minutes)",
+  "meetingFieldGuests": "Invités",
+  "meetingFieldLink": "Lien de visio (facultatif)",
+  "meetingLinkHelp": "Sans lien, une salle de visio est créée pour vous.",
+  "meetingBrandAlwaysInvited": "La marque est toujours invitée.",
+  "meetingPickDate": "Choisir la date",
+  "meetingPickTime": "Choisir l'heure",
+  "meetingJoin": "Rejoindre la visio",
+  "meetingAddToCalendar": "Ajouter à mon agenda",
+  "meetingIcsSaved": "Fichier d'agenda enregistré.",
+  "meetingAccept": "Accepter",
+  "meetingDecline": "Refuser",
+  "meetingCancel": "Annuler le rendez-vous",
+  "meetingCancelTitle": "Annuler ce rendez-vous ?",
+  "meetingCancelBody": "Les invités seront prévenus.",
+  "meetingCancelled": "Annulé",
+  "meetingMyResponse": "Votre réponse : {response}",
+  "@meetingMyResponse": {
+    "placeholders": {
+      "response": {
+        "type": "String"
+      }
+    }
+  },
+  "meetingResponseInvited": "Pas encore répondu",
+  "meetingResponseAccepted": "Présent",
+  "meetingResponseDeclined": "Absent",
+  "meetingOrganizedBy": "Organisé par {name}",
+  "@meetingOrganizedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "meetingWhen": "{date} à {time} · {minutes} min",
+  "@meetingWhen": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "meetingUpcoming": "À venir",
+  "meetingPast": "Passés",
+  "errorMeetingInThePast": "Le rendez-vous doit commencer dans le futur.",
+  "errorMeetingTooFar": "Un rendez-vous ne peut pas être planifié plus d'un an à l'avance.",
+  "errorAttendeeNotInTeam": "Seuls les membres de l'équipe qui ont accepté peuvent être invités.",
+  "errorMeetingNeedsGuests": "Invitez au moins un autre participant.",
+  "errorMeetingCancelled": "Ce rendez-vous est annulé.",
+  "errorMeetingLimitReached": "Maximum de 100 rendez-vous atteint.",
+  "calendarTitle": "Calendrier",
+  "calendarOpen": "Calendrier du projet",
+  "agendaTitle": "Mon agenda",
+  "agendaHint": "Rendez-vous, échéances et tournages de tous vos projets",
+  "calendarEmpty": "Rien de prévu ce mois-ci.",
+  "calendarPrevious": "Mois précédent",
+  "calendarNext": "Mois suivant",
+  "calendarKindMeeting": "Rendez-vous",
+  "calendarKindMilestone": "Échéance de jalon",
+  "calendarKindTask": "Échéance de tâche",
+  "calendarKindShoot": "Tournage",
+  "calendarAllDay": "Toute la journée",
+  "calendarItemTime": "{time} · {minutes} min",
+  "@calendarItemTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "calendarDayHeader": "{date}",
+  "@calendarDayHeader": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "fileVersionDelete": "Supprimer cette version",
+  "fileVersionDeleteTitle": "Supprimer la version {n} ?",
+  "@fileVersionDeleteTitle": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "fileVersionDeleteBody": "Ses commentaires seront supprimés. Les autres versions restent.",
+  "fileCommentPageField": "Page du PDF (facultatif)",
+  "fileCommentPageChip": "Page {n}",
+  "@fileCommentPageChip": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "fileCommentPinChip": "Repère sur l'image",
+  "fileCommentPinHint": "Touchez l'image pour placer un repère.",
+  "fileCommentPinClear": "Retirer le repère",
+  "fileCommentPinPlaced": "Le commentaire sera placé sur le repère.",
+  "fileImageLoadError": "L'image n'a pas pu être chargée.",
+  "errorLastVersion": "C'est la seule version : supprimez plutôt le fichier.",
+  "errorPageNotApplicable": "Une page ne s'ajoute que sur un PDF.",
+  "errorPinNotApplicable": "Un repère ne se place que sur une image.",
+  "errorPinIncomplete": "Le repère est incomplet : touchez à nouveau l'image.",
+  "errorOnePositionOnly": "Un commentaire n'a qu'une position : une seconde, une page ou un repère.",
+  "meetingConflicts": "Déjà pris à cette heure : {names}",
+  "@meetingConflicts": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarViewMonth": "Mois",
+  "calendarViewWeek": "Semaine",
+  "calendarPreviousWeek": "Semaine précédente",
+  "calendarNextWeek": "Semaine suivante",
+  "calendarWeekRange": "{start} – {end}",
+  "@calendarWeekRange": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarEmptyWeek": "Rien de prévu cette semaine.",
+  "projectViewList": "Liste",
+  "projectViewBoard": "Tableau",
+  "projectBoardDropHint": "Glissez une tâche d'une colonne à l'autre pour changer son état, ou touchez son état.",
+  "adminTemplatesTitle": "Modèles de contrat",
+  "adminTemplatesHint": "Texte des contrats de cession",
+  "adminTemplatesEmpty": "Aucun modèle de contrat.",
+  "adminTemplateNew": "Nouveau modèle",
+  "adminTemplateEdit": "Modifier le modèle",
+  "adminTemplateCode": "Code (lettres majuscules et _)",
+  "adminTemplateLanguage": "Langue",
+  "adminTemplateTitleField": "Titre du contrat",
+  "adminTemplateBody": "Texte du contrat",
+  "adminTemplateActive": "Proposé aux marques",
+  "adminTemplateInactive": "Inactif",
+  "adminTemplateVariables": "Variables disponibles (à écrire entre doubles accolades)",
+  "adminTemplateDeleteTitle": "Supprimer ce modèle ?",
+  "adminTemplateDeleteBody": "Les contrats déjà proposés ou signés gardent leur texte.",
+  "errorTemplateUnknownVariable": "Le texte contient une variable inconnue : vérifiez les variables entre doubles accolades.",
+  "errorTemplateAlreadyExists": "Un modèle existe déjà avec ce code dans cette langue.",
+  "projectBoardColumnEmpty": "Aucune tâche",
+  "projectTaskDragHandle": "Glisser {title}",
+  "@projectTaskDragHandle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarDayFree": "Rien de prévu",
+  "fieldTooShort": "Texte trop court.",
+  "invoicesTitle": "Mes documents",
+  "invoicesLinkHint": "Factures de commission et relevés de paiement.",
+  "invoicesIntro": "Chaque paiement libéré produit un relevé ; quand la facturation est active, la commission de la plateforme fait l’objet d’une facture. Les montants sont ceux du serveur.",
+  "invoicesEmpty": "Aucun document pour le moment.",
+  "invoicesFilterAll": "Tous",
+  "invoicesFilterInvoices": "Factures",
+  "invoicesFilterStatements": "Relevés",
+  "invoiceKindInvoice": "Facture de commission",
+  "invoiceKindStatement": "Relevé de paiement",
+  "invoiceIssuedOn": "Émis le {date}",
+  "@invoiceIssuedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "invoiceGross": "Montant de la part",
+  "invoiceCommissionHt": "Commission hors taxe",
+  "invoiceVatLine": "TVA ({percent} %)",
+  "@invoiceVatLine": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "invoiceCommissionTtc": "Commission toutes taxes comprises",
+  "invoiceCommissionWithheld": "Commission retenue",
+  "invoiceNetPaid": "Net versé",
+  "invoiceRecipient": "Destinataire",
+  "invoiceStatementNote": "Ce relevé n’est pas un document fiscal.",
+  "invoicePdf": "Télécharger le PDF",
+  "invoicePdfSaved": "PDF enregistré.",
+  "billingTitle": "Identité de facturation",
+  "billingLinkHint": "Nom légal, matricule fiscal et adresse portés sur vos documents.",
+  "billingIntro": "Ces informations figurent sur vos relevés et factures. Un document déjà émis n’est jamais modifié.",
+  "billingMissing": "Renseignez votre identité de facturation pour qu’elle figure sur vos prochains documents.",
+  "billingLegalName": "Nom légal ou raison sociale",
+  "billingTaxId": "Matricule fiscal (facultatif)",
+  "billingAddress": "Adresse",
+  "billingCountry": "Pays (code à 2 lettres, ex. TN)",
+  "adminInvoicesTitle": "Factures et relevés",
+  "adminInvoicesHint": "Tous les documents émis, numérotation continue.",
+  "adminSettingInvoicingEnabled": "Facturation activée (true ou false)",
+  "adminSettingInvoiceVat": "TVA appliquée à la commission (%)",
+  "adminSettingInvoiceIssuerName": "Facturation : raison sociale de l’émetteur",
+  "adminSettingInvoiceIssuerTaxId": "Facturation : matricule fiscal de l’émetteur",
+  "adminSettingInvoiceIssuerAddress": "Facturation : adresse de l’émetteur",
+  "errorInvoicingNotConfigured": "Renseignez la raison sociale, le matricule fiscal et l’adresse de l’émetteur avant d’activer la facturation.",
+  "errorPayoutProviderMismatch": "Le compte de versement du créateur est chez un autre prestataire de paiement que celui qui a encaissé ce paiement. Les fonds restent en séquestre : contactez le support.",
+  "invoicesFilterCertificates": "Certificats",
+  "invoiceKindCertificate": "Certificat de retenue à la source",
+  "invoiceWithholdingLine": "Retenue à la source ({percent} %)",
+  "@invoiceWithholdingLine": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "invoiceCertificateNote": "Retenue opérée sur votre versement : la plateforme la reverse à l’administration fiscale.",
+  "earningsTotalWithheld": "Retenue à la source",
+  "earningsShareWithheld": "Retenue à la source : {amount}",
+  "@earningsShareWithheld": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "agencyPayoutWithheld": "Retenue à la source : {amount}",
+  "@agencyPayoutWithheld": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "adminCreatorExempt": "Exonérer de la retenue",
+  "adminCreatorExemptTitle": "Exonérer de la retenue à la source ?",
+  "adminCreatorExemptBody": "Ce créateur ne subira plus de retenue à la source sur ses prochains versements. Les parts déjà libérées ne changent pas. À n’accorder que sur justificatif.",
+  "adminCreatorUnexempt": "Rétablir la retenue",
+  "adminCreatorUnexemptTitle": "Rétablir la retenue à la source ?",
+  "adminCreatorUnexemptBody": "Les prochains versements de ce créateur subiront de nouveau la retenue à la source.",
+  "adminCreatorExemptBadge": "Exonéré de la retenue",
+  "adminSettingWithholdingEnabled": "Retenue à la source activée (true ou false)",
+  "adminSettingWithholdingPercent": "Retenue à la source : taux (%)",
+  "adminSettingWithholdingBase": "Retenue à la source : base (NET ou GROSS)",
+  "errorWithholdingNotConfigured": "Définissez d’abord un taux de retenue supérieur à 0 ; et désactivez la retenue avant de remettre le taux à 0.",
+  "errorWithholdingNeedsInvoicing": "La retenue à la source exige la facturation active : activez la facturation d’abord, et ne la désactivez pas tant que la retenue est active.",
+  "walletTitle": "Mon portefeuille",
+  "walletLinkHint": "Solde, compte bancaire et retraits",
+  "walletIntro": "Choisissez comment vous êtes payé : automatiquement sur votre compte Stripe, ou sur ce portefeuille que vous retirez par virement bancaire.",
+  "walletBalanceTitle": "Solde",
+  "walletNoBalance": "Aucun montant pour l’instant.",
+  "walletBalanceAvailable": "Disponible : {amount}",
+  "@walletBalanceAvailable": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "walletPending": "Dont {amount} en cours de retrait",
+  "@walletPending": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "walletModeTitle": "Mode de versement",
+  "walletModeStripe": "Compte Stripe",
+  "walletModeWallet": "Portefeuille",
+  "walletModeStripeHint": "Vos parts sont virées automatiquement sur votre compte Stripe dès leur libération.",
+  "walletModeWalletHint": "Vos parts sont ajoutées à votre solde. Vous demandez un retrait, puis l’équipe YouGC vous envoie un virement bancaire.",
+  "walletStripeNotReady": "Pour revenir au compte Stripe, activez d’abord votre compte de paiement.",
+  "walletBankTitle": "Compte bancaire",
+  "walletBankNone": "Aucun compte enregistré.",
+  "walletBankLast4": "Compte se terminant par {last4}",
+  "@walletBankLast4": {
+    "placeholders": {
+      "last4": {
+        "type": "String"
+      }
+    }
+  },
+  "walletBankAdd": "Ajouter mon compte",
+  "walletBankEdit": "Modifier mon compte",
+  "walletBankHolder": "Titulaire du compte",
+  "walletBankName": "Banque",
+  "walletBankNumber": "RIB ou IBAN",
+  "walletBankNumberHelp": "Chiffré chez nous ; seuls les 4 derniers chiffres restent visibles.",
+  "walletWithdrawTitle": "Retrait",
+  "walletWithdrawHelp": "Demandez le retrait de tout ou partie de votre solde. Une seule demande à la fois.",
+  "walletWithdrawMin": "Retrait minimum : {amount}",
+  "@walletWithdrawMin": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "walletWithdrawNeedsBank": "Enregistrez d’abord votre compte bancaire.",
+  "walletWithdrawAction": "Demander un retrait",
+  "walletWithdrawAmount": "Montant à retirer",
+  "walletWithdrawSent": "Demande envoyée. Vous serez prévenu dès le virement.",
+  "walletOpenBody": "Retrait de {amount} en attente de virement.",
+  "@walletOpenBody": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "walletCancel": "Annuler la demande",
+  "walletCancelTitle": "Annuler ce retrait ?",
+  "walletCancelBody": "Le montant retourne dans votre solde.",
+  "walletHistory": "Historique",
+  "walletHistoryEntries": "Mouvements",
+  "walletHistoryWithdrawals": "Retraits",
+  "walletHistoryEntriesEmpty": "Aucun mouvement pour l’instant.",
+  "walletHistoryWithdrawalsEmpty": "Aucun retrait pour l’instant.",
+  "walletEntryRelease": "Part libérée",
+  "walletEntryHold": "Retrait demandé",
+  "walletEntryReturn": "Montant rendu",
+  "walletEntryUnknown": "Mouvement",
+  "withdrawalStatusRequested": "En attente",
+  "withdrawalStatusPaid": "Viré",
+  "withdrawalStatusRejected": "Refusé",
+  "withdrawalStatusCancelled": "Annulé",
+  "withdrawalStatusUnknown": "Statut inconnu",
+  "withdrawalReference": "Référence du virement : {reference}",
+  "@withdrawalReference": {
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
+  "withdrawalNote": "Note : {note}",
+  "@withdrawalNote": {
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "adminWithdrawalsTitle": "Retraits",
+  "adminWithdrawalsHint": "Virements à effectuer vers les créateurs",
+  "adminWithdrawalsEmpty": "Aucun retrait dans cette liste.",
+  "adminWithdrawalHolder": "Titulaire : {name}",
+  "@adminWithdrawalHolder": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "adminWithdrawalBank": "Banque : {name}",
+  "@adminWithdrawalBank": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "adminWithdrawalAccount": "Compte : {number}",
+  "@adminWithdrawalAccount": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "adminWithdrawalMarkPaid": "Marquer comme viré",
+  "adminWithdrawalReject": "Refuser",
+  "adminWithdrawalPaidTitle": "Virement effectué ?",
+  "adminWithdrawalPaidBody": "Faites d’abord le virement depuis votre banque, puis notez sa référence. Le créateur sera prévenu.",
+  "adminWithdrawalPaidReference": "Référence du virement",
+  "adminWithdrawalPaidRequired": "Indiquez la référence du virement.",
+  "adminWithdrawalRejectTitle": "Refuser ce retrait ?",
+  "adminWithdrawalRejectBody": "Le montant retourne dans le solde du créateur, qui verra votre motif.",
+  "adminWithdrawalRejectReason": "Motif du refus",
+  "adminWithdrawalRejectRequired": "Indiquez le motif du refus.",
+  "earningsGratuity": "Pourboire ou bonus",
+  "gratuitySection": "Pourboire ou bonus",
+  "gratuityBrandHint": "Remerciez un créateur de l’équipe : il reçoit le montant tout de suite, sans séquestre.",
+  "gratuityCreatorHint": "Ce que la marque vous a offert en plus du prix convenu.",
+  "gratuityNone": "Rien pour l’instant.",
+  "gratuityAction": "Offrir un pourboire ou un bonus",
+  "gratuityTitle": "Pourboire ou bonus",
+  "gratuityIntro": "Ce paiement est séparé de la réservation et versé au créateur dès qu’il est confirmé. Il est définitif.",
+  "gratuityCreator": "Créateur",
+  "gratuityKind": "Type",
+  "gratuityKindTip": "Pourboire",
+  "gratuityKindBonus": "Bonus",
+  "gratuityAmount": "Montant",
+  "gratuityMessage": "Message au créateur",
+  "gratuityFinal": "Définitif : un pourboire ne se rembourse pas.",
+  "gratuityPay": "Payer",
+  "gratuityPaid": "Merci ! Le créateur a reçu son pourboire.",
+  "gratuityConfirmTitle": "Confirmer le paiement ?",
+  "gratuityConfirmBody": "Vous allez payer {amount}. Ce paiement est définitif.",
+  "@gratuityConfirmBody": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "gratuityConfirmAction": "Payer maintenant",
+  "gratuityStatusPending": "En attente",
+  "gratuityStatusPaid": "Payé",
+  "gratuityStatusFailed": "Échoué",
+  "retainersTitle": "Engagements mensuels",
+  "brandHomeRetainersHint": "Un forfait chaque mois avec un créateur",
+  "creatorHomeRetainersHint": "Vos forfaits mensuels avec des marques",
+  "retainersEmptyBrand": "Aucun engagement. Proposez-en un depuis le profil d’un créateur.",
+  "retainersEmptyCreator": "Aucun engagement pour l’instant.",
+  "retainersFilterAll": "Tous",
+  "retainerStatusProposed": "Proposé",
+  "retainerStatusActive": "Actif",
+  "retainerStatusDeclined": "Refusé",
+  "retainerStatusEnded": "Terminé",
+  "retainerStatusUnknown": "Statut inconnu",
+  "retainerMonthly": "{amount} par mois",
+  "@retainerMonthly": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "retainerFrom": "Dès le {date}",
+  "@retainerFrom": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "retainerUntil": "Jusqu’au {date}",
+  "@retainerUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "retainerNext": "Prochain mois à payer le {date}",
+  "@retainerNext": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "retainerDelivery": "{days, plural, =1{Livraison sous 1 jour} other{Livraison sous {days} jours}}",
+  "@retainerDelivery": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "retainerTitle": "Engagement mensuel",
+  "retainerWithCreator": "Avec {name}",
+  "@retainerWithCreator": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "retainerWithBrand": "Avec {name}",
+  "@retainerWithBrand": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "retainerEndedReason": "Terminé : {reason}",
+  "@retainerEndedReason": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "retainerManualPayBrand": "Chaque mois, une réservation est créée et vous la payez vous-même (paiement sécurisé en séquestre). Rien n’est prélevé automatiquement.",
+  "retainerManualPayCreator": "Chaque mois, la marque reçoit une réservation à payer ; vous êtes payé comme d’habitude, via le séquestre.",
+  "retainerAccept": "Accepter",
+  "retainerDecline": "Refuser",
+  "retainerDeclineTitle": "Refuser cet engagement ?",
+  "retainerDeclineBody": "La marque sera prévenue.",
+  "retainerWithdraw": "Retirer la proposition",
+  "retainerEndAction": "Mettre fin à l’engagement",
+  "retainerEndTitle": "Mettre fin à cet engagement ?",
+  "retainerEndBody": "Plus aucune réservation ne sera créée. Les mois déjà créés restent dus.",
+  "retainerEndReason": "Motif (facultatif)",
+  "retainerCycles": "Mois créés",
+  "retainerNoCycle": "Aucun mois créé pour l’instant.",
+  "retainerCycleBrand": "Réservation du mois à payer",
+  "retainerCycleCreator": "Réservation du mois",
+  "retainerProposeAction": "Proposer un engagement mensuel",
+  "retainerFormTitle": "Proposer un engagement",
+  "retainerFormFor": "Pour {name}",
+  "@retainerFormFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "retainerFormHint": "Le créateur accepte ou refuse. Une fois accepté, une réservation est créée chaque mois.",
+  "retainerFieldTitle": "Titre",
+  "retainerFieldDescription": "Ce qui est livré chaque mois",
+  "retainerFieldAmount": "Montant mensuel",
+  "retainerFieldDelivery": "Délai de livraison (jours)",
+  "retainerFieldStart": "Premier mois",
+  "retainerFieldEnd": "Fin de l’engagement",
+  "retainerStartRequired": "Choisissez la date de début.",
+  "retainerPropose": "Envoyer la proposition",
+  "adminSettingWalletMinWithdrawal": "Retrait minimum du portefeuille (0 = aucun)",
+  "adminSettingGratuityCommission": "Commission sur les pourboires et bonus (%)",
+  "errorStripeAccountNotReady": "Votre compte Stripe n’est pas encore actif : terminez son activation avant de le choisir.",
+  "errorBankAccountInvalid": "Ce numéro de compte n’est pas valide.",
+  "errorBankAccountRequired": "Enregistrez d’abord votre compte bancaire.",
+  "errorWithdrawalBelowMinimum": "Ce montant est inférieur au retrait minimum.",
+  "errorInsufficientBalance": "Votre solde est insuffisant pour ce montant.",
+  "errorWithdrawalAlreadyOpen": "Une demande de retrait est déjà en cours.",
+  "errorWithdrawalNotOpen": "Cette demande a déjà été traitée.",
+  "errorCreatorNotInBooking": "Ce créateur ne fait pas partie de l’équipe de cette réservation.",
+  "errorRetainerStartInThePast": "La date de début ne peut pas être passée.",
+  "errorRetainerEndInvalid": "La fin doit venir après le début.",
+  "errorRetainerNotEndable": "Cet engagement ne peut plus être terminé.",
+  "errorRetainerNotProposed": "Cette proposition a déjà reçu une réponse.",
+  "retainerProposed": "Proposition envoyée.",
+  "subscriptionTitle": "Mon abonnement",
+  "brandHomeSubscriptionHint": "Une formule pour réduire la commission",
+  "subscriptionIntro": "Une formule fixe la commission de la plateforme sur vos paiements pendant un mois. Vous payez un mois à la fois, sans prélèvement automatique.",
+  "subscriptionCurrentTitle": "Formule en cours",
+  "subscriptionNone": "Aucune formule en cours : la commission standard s’applique.",
+  "subscriptionPeriod": "Du {start} au {end}",
+  "@subscriptionPeriod": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "subscriptionNextPaid": "Mois suivant déjà payé : du {start} au {end}",
+  "@subscriptionNextPaid": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "subscriptionEffectiveRate": "Commission appliquée à vos paiements : {percent} %",
+  "@subscriptionEffectiveRate": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "subscriptionStandardRate": "Commission standard : {percent} %",
+  "@subscriptionStandardRate": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "subscriptionPlansTitle": "Formules",
+  "subscriptionPlansNone": "Aucune formule n’est proposée pour l’instant.",
+  "subscriptionPlanPrice": "{price} par mois",
+  "@subscriptionPlanPrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "subscriptionPlanRate": "Commission : {percent} %",
+  "@subscriptionPlanRate": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "subscriptionSubscribe": "Souscrire pour un mois",
+  "subscriptionRenew": "Renouveler pour un mois",
+  "subscriptionChangeLater": "Vous pourrez changer de formule à la fin de la période payée.",
+  "subscriptionConfirmTitle": "Confirmer le paiement ?",
+  "subscriptionConfirmBody": "Vous allez payer {amount} pour un mois de la formule {plan}. Aucun prélèvement automatique : à la fin du mois, vous renouvelez vous-même.",
+  "@subscriptionConfirmBody": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "subscriptionConfirmAction": "Payer maintenant",
+  "subscriptionPaid": "Merci ! Votre formule est active.",
+  "subscriptionStatusPending": "En attente de paiement",
+  "subscriptionStatusActive": "Active",
+  "subscriptionStatusFailed": "Échouée",
+  "subscriptionStatusExpired": "Terminée",
+  "subscriptionStatusUnknown": "Inconnu",
+  "adminPlansTitle": "Formules d’abonnement",
+  "adminPlansHint": "Prix mensuel et commission appliquée aux marques abonnées",
+  "adminPlansEmpty": "Aucune formule pour l’instant.",
+  "adminPlanNew": "Nouvelle formule",
+  "adminPlanEdit": "Modifier la formule",
+  "adminPlanCode": "Code",
+  "adminPlanCodeRule": "Lettres minuscules, chiffres, - et _ seulement.",
+  "adminPlanName": "Nom",
+  "adminPlanDescription": "Description",
+  "adminPlanPrice": "Prix mensuel",
+  "adminPlanCommission": "Commission (%)",
+  "adminPlanSort": "Ordre d’affichage",
+  "adminPlanActive": "Proposée aux marques",
+  "adminPlanInactive": "Désactivée",
+  "adminPlanSaved": "Formule enregistrée.",
+  "adminPlanFrozenHint": "Les périodes déjà payées gardent leur prix et leur taux ; seules les prochaines souscriptions changent.",
+  "adminSubscriptionsTitle": "Abonnements des marques",
+  "adminSubscriptionsHint": "Qui est abonné à quelle formule",
+  "adminSubscriptionsEmpty": "Aucun abonnement.",
+  "errorPlanCodeTaken": "Ce code est déjà utilisé par une autre formule.",
+  "errorPlanNotAvailable": "Cette formule n’est plus proposée.",
+  "errorSubscriptionActive": "Une formule est déjà en cours : vous pourrez en changer à la fin de la période payée.",
+  "errorSubscriptionAlreadyRenewed": "Le mois suivant est déjà payé.",
+  "homeGreeting": "Bonjour",
+  "commonSeeAll": "Tout voir",
+  "brandHeroTitle": "Lancez votre prochaine production",
+  "brandHomeShortcutsTitle": "Raccourcis",
+  "brandHomeCategoriesTitle": "Que voulez-vous produire ?",
+  "jobSectionNeed": "Le besoin",
+  "jobSectionBudget": "Budget et lieu",
+  "jobSectionSchedule": "Calendrier",
+  "quoteSectionProject": "Votre projet",
+  "quoteSectionBudget": "Budget indicatif",
+  "billingSectionIdentity": "Identité de facturation",
+  "billingSectionAddress": "Adresse et pays",
+  "gigSectionOffer": "Votre offre",
+  "profileSectionIdentity": "Identité",
+  "profileSectionRoles": "Métiers",
+  "profileSectionAbout": "Présentation",
+  "profileSectionRates": "Tarifs et expérience",
+  "brandSectionCompany": "Votre entreprise",
+  "brandSectionPresentation": "Présentation",
+  "brandSectionBudget": "Budget par défaut",
+  "adminSettingSection": "Modifier un paramètre",
+  "retainerSectionOffer": "L’engagement",
+  "retainerSectionTerms": "Forfait mensuel",
+  "retainerSectionSchedule": "Calendrier",
+  "contractSectionParties": "Créateur et modèle",
+  "contractSectionUsage": "Supports et territoire",
+  "contractSectionDuration": "Durée d’utilisation",
+  "contractSectionExclusivity": "Exclusivité",
+  "agencySectionIdentity": "Identité de l’agence",
+  "agencySectionManager": "Responsable de compte",
+  "ugcSectionAudience": "Réseau et audience",
+  "ugcSectionOffer": "Tarif et conditions",
+  "ugcSectionTopics": "Univers et thèmes",
+  "ugcBriefSectionContent": "Le brief",
+  "adminPlanSectionIdentity": "Formule",
+  "adminPlanSectionPricing": "Prix et commission",
+  "adminTemplateSectionIdentity": "Identification",
+  "adminTemplateSectionText": "Texte du contrat",
+  "adminTeamSectionIdentity": "Équipe",
+  "gratuitySectionWho": "Pour qui",
+  "gratuitySectionAmount": "Montant et message",
+  "creatorProfileGroupPublic": "Ma vitrine",
+  "creatorProfileGroupMoney": "Mon argent"
 }

@@ -55,6 +55,29 @@ class _AdminCreatorsPageState extends ConsumerState<AdminCreatorsPage> {
     await ref.read(adminActionsProvider.notifier).rejectCreator(c.id!, reason);
   }
 
+  Future<void> _toggleExemption(AdminCreatorView c) async {
+    final l10n = AppLocalizations.of(context);
+    final id = c.id;
+    if (id == null) return;
+    final exempt = c.withholdingExempt ?? false;
+    final ok = await showAdminConfirm(
+      context,
+      title: exempt
+          ? l10n.adminCreatorUnexemptTitle
+          : l10n.adminCreatorExemptTitle,
+      body: exempt
+          ? l10n.adminCreatorUnexemptBody
+          : l10n.adminCreatorExemptBody,
+      confirmLabel: exempt
+          ? l10n.adminCreatorUnexempt
+          : l10n.adminCreatorExempt,
+    );
+    if (!ok) return;
+    await ref
+        .read(adminActionsProvider.notifier)
+        .setWithholdingExempt(id, exempt: !exempt);
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -121,6 +144,8 @@ class _AdminCreatorsPageState extends ConsumerState<AdminCreatorsPage> {
                     if (c.budgetTier != null)
                       budgetTierLabel(l10n, c.budgetTier!),
                     ?range,
+                    if (c.withholdingExempt ?? false)
+                      l10n.adminCreatorExemptBadge,
                   ],
                   actions: [
                     if (status != VerificationStatus.VERIFIED)
@@ -134,6 +159,16 @@ class _AdminCreatorsPageState extends ConsumerState<AdminCreatorsPage> {
                         label: l10n.adminCreatorReject,
                         variant: AppButtonVariant.secondary,
                         onPressed: busy ? null : () => unawaited(_reject(c)),
+                      ),
+                    if (status == VerificationStatus.VERIFIED)
+                      AppButton(
+                        label: (c.withholdingExempt ?? false)
+                            ? l10n.adminCreatorUnexempt
+                            : l10n.adminCreatorExempt,
+                        variant: AppButtonVariant.text,
+                        onPressed: busy
+                            ? null
+                            : () => unawaited(_toggleExemption(c)),
                       ),
                   ],
                 );

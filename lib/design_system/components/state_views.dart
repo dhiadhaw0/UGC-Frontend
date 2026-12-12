@@ -97,9 +97,11 @@ class _MessageView extends StatelessWidget {
     required this.title,
     this.message,
     this.action,
+    this.image,
   });
 
   final IconData icon;
+  final String? image;
   final String title;
   final String? message;
   final Widget? action;
@@ -114,22 +116,39 @@ class _MessageView extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              ExcludeSemantics(
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    color: context.colors.primaryContainer,
-                    shape: BoxShape.circle,
+              if (image != null)
+                ExcludeSemantics(
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(AppRadii.lg),
+                    child: AspectRatio(
+                      aspectRatio: 16 / 10,
+                      child: Image.asset(
+                        image!,
+                        fit: BoxFit.cover,
+                        errorBuilder: (_, _, _) => ColoredBox(
+                          color: context.colors.surfaceContainerHigh,
+                        ),
+                      ),
+                    ),
                   ),
-                  child: Padding(
-                    padding: const EdgeInsets.all(AppSpacing.xl),
-                    child: Icon(
-                      icon,
-                      size: AppSpacing.xxl + AppSpacing.xs,
-                      color: context.colors.onPrimaryContainer,
+                )
+              else
+                ExcludeSemantics(
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: context.colors.primaryContainer,
+                      shape: BoxShape.circle,
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.all(AppSpacing.xl),
+                      child: Icon(
+                        icon,
+                        size: AppSpacing.xxl + AppSpacing.xs,
+                        color: context.colors.onPrimaryContainer,
+                      ),
                     ),
                   ),
                 ),
-              ),
               const SizedBox(height: AppSpacing.lg),
               Text(
                 title,
@@ -166,9 +185,12 @@ class EmptyView extends StatelessWidget {
     this.actionLabel,
     this.onAction,
     this.icon = Icons.inbox_outlined,
+    this.image,
     super.key,
   });
 
+  /// Photo d'illustration (asset) à la place du rond à icône.
+  final String? image;
   final String? title;
   final String? message;
   final String? actionLabel;
@@ -180,6 +202,7 @@ class EmptyView extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     return _MessageView(
       icon: icon,
+      image: image,
       title: title ?? l10n.emptyTitle,
       message: message,
       action: actionLabel != null && onAction != null

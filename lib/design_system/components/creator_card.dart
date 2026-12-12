@@ -151,7 +151,12 @@ class _Content extends StatelessWidget {
                     size: AppSpacing.xl - AppSpacing.xs,
                   ),
                   const SizedBox(width: AppSpacing.xs),
-                  Text(card.ratingLabel!, style: context.text.bodyMedium),
+                  Flexible(
+                    child: Text(
+                      card.ratingLabel!,
+                      style: context.text.bodyMedium,
+                    ),
+                  ),
                 ],
               ),
             if (card.rateLabel != null)

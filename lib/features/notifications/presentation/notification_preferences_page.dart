@@ -160,6 +160,7 @@ String notificationGroupLabel(AppLocalizations l10n, NotificationGroup g) =>
       NotificationGroup.payments => l10n.notifGroupPayments,
       NotificationGroup.campaigns => l10n.notifGroupCampaigns,
       NotificationGroup.marketplace => l10n.notifGroupMarketplace,
+      NotificationGroup.project => l10n.notifGroupProject,
       NotificationGroup.disputes => l10n.notifGroupDisputes,
       NotificationGroup.account => l10n.notifGroupAccount,
     };
@@ -172,6 +173,7 @@ String notificationGroupHint(AppLocalizations l10n, NotificationGroup g) =>
       NotificationGroup.payments => l10n.notifGroupPaymentsHint,
       NotificationGroup.campaigns => l10n.notifGroupCampaignsHint,
       NotificationGroup.marketplace => l10n.notifGroupMarketplaceHint,
+      NotificationGroup.project => l10n.notifGroupProjectHint,
       NotificationGroup.disputes => l10n.notifGroupDisputesHint,
       NotificationGroup.account => l10n.notifGroupAccountHint,
     };

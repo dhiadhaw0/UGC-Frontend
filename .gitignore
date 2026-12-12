@@ -63,3 +63,5 @@ packages/**/.dart_tool/
 packages/**/pubspec.lock
 packages/**/.packages
 build/
+tool/demo/.state.json
+tool/demo/_probe.mjs

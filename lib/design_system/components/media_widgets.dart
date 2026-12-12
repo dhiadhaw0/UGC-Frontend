@@ -44,6 +44,40 @@ Widget _cachedImage(
   );
 }
 
+/// Dimensions d'une image distante (`null` si elle est illisible) : sert à
+/// afficher l'image sans la déformer quand on y place un repère. Remplaçable
+/// dans les tests.
+// Le type d'un provider `family` n'est pas exporté : laissé inféré.
+// ignore: specify_nonobvious_property_types
+final imageSizeProvider = FutureProvider.autoDispose.family<Size?, String>((
+  ref,
+  url,
+) {
+  final completer = Completer<Size?>();
+  final stream = CachedNetworkImageProvider(
+    url,
+    cacheKey: imageCacheKey(url),
+  ).resolve(ImageConfiguration.empty);
+  late final ImageStreamListener listener;
+  listener = ImageStreamListener(
+    (info, _) {
+      if (!completer.isCompleted) {
+        completer.complete(
+          Size(info.image.width.toDouble(), info.image.height.toDouble()),
+        );
+      }
+      stream.removeListener(listener);
+    },
+    onError: (_, _) {
+      if (!completer.isCompleted) completer.complete(null);
+      stream.removeListener(listener);
+    },
+  );
+  stream.addListener(listener);
+  ref.onDispose(() => stream.removeListener(listener));
+  return completer.future;
+});
+
 final networkImageBuilderProvider = Provider<NetworkImageBuilder>(
   (ref) => _cachedImage,
 );

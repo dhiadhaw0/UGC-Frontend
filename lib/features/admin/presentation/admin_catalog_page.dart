@@ -6,9 +6,9 @@ import 'package:yougc/core/errors/failure_messages.dart';
 import 'package:yougc/core/forms/validators.dart';
 import 'package:yougc/design_system/components/app_button.dart';
 import 'package:yougc/design_system/components/app_text_field.dart';
+import 'package:yougc/design_system/components/form_layout.dart';
 import 'package:yougc/design_system/components/form_widgets.dart';
 import 'package:yougc/design_system/components/state_views.dart';
-import 'package:yougc/design_system/theme/app_theme.dart';
 import 'package:yougc/design_system/tokens/app_spacing.dart';
 import 'package:yougc/features/admin/application/admin_actions.dart';
 import 'package:yougc/features/catalog/application/catalog_providers.dart';
@@ -59,45 +59,35 @@ class _AdminCatalogPageState extends ConsumerState<AdminCatalogPage> {
         value: ranges,
         onRetry: () => ref.invalidate(rateRangesProvider),
         errorMessage: (e) => errorMessageOf(l10n, e),
-        data: (all) => ListView(
-          padding: const EdgeInsets.all(AppSpacing.lg),
-          children: [
-            Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(
-                  maxWidth: AppBreakpoints.contentMax,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
+        data: (all) => _RoleEditor(
+          key: ValueKey(_role),
+          role: _role,
+          current: [
+            for (final r in all)
+              if (r.role == _role) r,
+          ],
+          header: Padding(
+            padding: const EdgeInsets.only(bottom: AppSpacing.lg),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(l10n.adminCatalogHint),
+                const SizedBox(height: AppSpacing.md),
+                Wrap(
+                  spacing: AppSpacing.sm,
+                  runSpacing: AppSpacing.sm,
                   children: [
-                    Text(l10n.adminCatalogHint),
-                    const SizedBox(height: AppSpacing.md),
-                    Wrap(
-                      spacing: AppSpacing.sm,
-                      runSpacing: AppSpacing.sm,
-                      children: [
-                        for (final r in selectableCreativeRoles)
-                          ChoiceChip(
-                            label: Text(creativeRoleLabel(l10n, r)),
-                            selected: _role == r,
-                            onSelected: (_) => setState(() => _role = r),
-                          ),
-                      ],
-                    ),
-                    const SizedBox(height: AppSpacing.lg),
-                    _RoleEditor(
-                      key: ValueKey(_role),
-                      role: _role,
-                      current: [
-                        for (final r in all)
-                          if (r.role == _role) r,
-                      ],
-                    ),
+                    for (final r in selectableCreativeRoles)
+                      ChoiceChip(
+                        label: Text(creativeRoleLabel(l10n, r)),
+                        selected: _role == r,
+                        onSelected: (_) => setState(() => _role = r),
+                      ),
                   ],
                 ),
-              ),
+              ],
             ),
-          ],
+          ),
         ),
       ),
     );
@@ -105,9 +95,15 @@ class _AdminCatalogPageState extends ConsumerState<AdminCatalogPage> {
 }
 
 class _RoleEditor extends ConsumerStatefulWidget {
-  const new({required this.role, required this.current, super.key});
+  const new({
+    required this.role,
+    required this.current,
+    required this.header,
+    super.key,
+  });
 
   final CreativeRole role;
+  final Widget header;
   final List<RateRangeView> current;
 
   @override
@@ -175,50 +171,58 @@ class _RoleEditorState extends ConsumerState<_RoleEditor> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final action = ref.watch(adminActionsProvider);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+    return FormLayout(
+      header: widget.header,
+      footer: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (_invalid) FailureBannerMessage(message: l10n.adminCatalogInvalid),
+          FailureBanner(failure: action.failure),
+          if (_saved && action.failure == null)
+            SuccessBanner(message: l10n.adminCatalogSaved),
+          const SizedBox(height: AppSpacing.sm),
+          AppButton(
+            label: l10n.adminCatalogSave,
+            expand: true,
+            isLoading: action.isSubmitting,
+            onPressed: () => unawaited(_save()),
+          ),
+        ],
+      ),
       children: [
-        for (final tier in _tiers) ...[
-          Text(budgetTierLabel(l10n, tier), style: context.text.titleSmall),
-          const SizedBox(height: AppSpacing.xs),
-          Row(
+        for (final tier in _tiers)
+          FormSection(
+            title: budgetTierLabel(l10n, tier),
+            icon: Icons.price_change_outlined,
             children: [
-              Expanded(
-                child: AppTextField(
-                  label: l10n.adminCatalogMin,
-                  controller: _min[tier],
-                  enabled: !action.isSubmitting,
-                  keyboardType: const TextInputType.numberWithOptions(
-                    decimal: true,
+              Row(
+                children: [
+                  Expanded(
+                    child: AppTextField(
+                      label: l10n.adminCatalogMin,
+                      controller: _min[tier],
+                      enabled: !action.isSubmitting,
+                      keyboardType: const TextInputType.numberWithOptions(
+                        decimal: true,
+                      ),
+                    ),
                   ),
-                ),
-              ),
-              const SizedBox(width: AppSpacing.md),
-              Expanded(
-                child: AppTextField(
-                  label: l10n.adminCatalogMax,
-                  controller: _max[tier],
-                  enabled: !action.isSubmitting,
-                  keyboardType: const TextInputType.numberWithOptions(
-                    decimal: true,
+                  const SizedBox(width: AppSpacing.md),
+                  Expanded(
+                    child: AppTextField(
+                      label: l10n.adminCatalogMax,
+                      controller: _max[tier],
+                      enabled: !action.isSubmitting,
+                      keyboardType: const TextInputType.numberWithOptions(
+                        decimal: true,
+                      ),
+                    ),
                   ),
-                ),
+                ],
               ),
             ],
           ),
-          const SizedBox(height: AppSpacing.lg),
-        ],
-        if (_invalid) FailureBannerMessage(message: l10n.adminCatalogInvalid),
-        FailureBanner(failure: action.failure),
-        if (_saved && action.failure == null)
-          SuccessBanner(message: l10n.adminCatalogSaved),
-        const SizedBox(height: AppSpacing.md),
-        AppButton(
-          label: l10n.adminCatalogSave,
-          expand: true,
-          isLoading: action.isSubmitting,
-          onPressed: () => unawaited(_save()),
-        ),
       ],
     );
   }

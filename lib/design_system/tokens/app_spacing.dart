@@ -14,9 +14,9 @@ abstract final class AppSpacing {
 /// Rayons de bordure.
 abstract final class AppRadii {
   static const double sm = 8;
-  static const double md = 12;
-  static const double lg = 20;
-  static const double xl = 28;
+  static const double md = 16;
+  static const double lg = 24;
+  static const double xl = 32;
   static const double pill = 999;
 }
 
@@ -30,6 +30,9 @@ abstract final class AppBreakpoints {
 
   /// Largeur maximale d'un contenu de formulaire ou de page de lecture.
   static const double contentMax = 640;
+
+  /// Largeur d'une colonne du tableau Kanban des tâches.
+  static const double kanbanColumn = 300;
 
   /// Largeur d'une tuile d'indicateur (tableau de bord).
   static const double tileWidth = 200;

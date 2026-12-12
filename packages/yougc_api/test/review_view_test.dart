@@ -42,5 +42,15 @@ void main() {
       // TODO
     });
 
+    // String reply
+    test('to test the property `reply`', () async {
+      // TODO
+    });
+
+    // DateTime repliedAt
+    test('to test the property `repliedAt`', () async {
+      // TODO
+    });
+
   });
 }

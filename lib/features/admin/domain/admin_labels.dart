@@ -69,6 +69,7 @@ String filePurposeLabel(AppLocalizations l10n, FilePurpose p) => switch (p) {
   FilePurpose.DELIVERY => l10n.adminFilePurposeDelivery,
   FilePurpose.UGC_DELIVERABLE => l10n.adminFilePurposeUgc,
   FilePurpose.CHAT => l10n.adminFilePurposeChat,
+  FilePurpose.PROJECT => l10n.adminFilePurposeProject,
   FilePurpose.unknownDefaultOpenApi => l10n.verificationUnknown,
 };
 
@@ -99,6 +100,16 @@ const List<String> knownSettingKeys = [
   'login_lock_minutes',
   'bulk_offers_per_minute',
   'ai_enabled',
+  'invoicing_enabled',
+  'invoice_vat_percent',
+  'invoice_issuer_name',
+  'invoice_issuer_tax_id',
+  'invoice_issuer_address',
+  'withholding_enabled',
+  'withholding_percent',
+  'withholding_base',
+  'wallet_min_withdrawal',
+  'gratuity_commission_percent',
 ];
 
 String settingLabel(AppLocalizations l10n, String key) => switch (key) {
@@ -112,5 +123,15 @@ String settingLabel(AppLocalizations l10n, String key) => switch (key) {
   'login_lock_minutes' => l10n.adminSettingLoginLock,
   'bulk_offers_per_minute' => l10n.adminSettingBulkOffers,
   'ai_enabled' => l10n.adminSettingAiEnabled,
+  'invoicing_enabled' => l10n.adminSettingInvoicingEnabled,
+  'invoice_vat_percent' => l10n.adminSettingInvoiceVat,
+  'invoice_issuer_name' => l10n.adminSettingInvoiceIssuerName,
+  'invoice_issuer_tax_id' => l10n.adminSettingInvoiceIssuerTaxId,
+  'invoice_issuer_address' => l10n.adminSettingInvoiceIssuerAddress,
+  'withholding_enabled' => l10n.adminSettingWithholdingEnabled,
+  'withholding_percent' => l10n.adminSettingWithholdingPercent,
+  'withholding_base' => l10n.adminSettingWithholdingBase,
+  'wallet_min_withdrawal' => l10n.adminSettingWalletMinWithdrawal,
+  'gratuity_commission_percent' => l10n.adminSettingGratuityCommission,
   _ => key,
 };

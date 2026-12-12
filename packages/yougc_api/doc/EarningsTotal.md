@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **released** | **num** |  | [optional] 
 **platformFees** | **num** |  | [optional] 
 **refunded** | **num** |  | [optional] 
+**withheld** | **num** |  | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

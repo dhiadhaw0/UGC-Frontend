@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:yougc/core/errors/failure_messages.dart';
 import 'package:yougc/core/pagination/paged.dart';
 import 'package:yougc/design_system/components/app_button.dart';
+import 'package:yougc/design_system/components/brand_widgets.dart';
 import 'package:yougc/design_system/components/state_views.dart';
 import 'package:yougc/design_system/theme/app_theme.dart';
 import 'package:yougc/design_system/tokens/app_spacing.dart';
@@ -110,8 +111,8 @@ class AdminPagedList<T> extends StatelessWidget {
   }
 }
 
-/// Carte d'une ligne de liste admin : titre, sous-titre, pastille, détails et
-/// boutons.
+/// Carte d'une ligne de liste admin : pastille d'initiales, titre, sous-titre,
+/// statut, détails en puces et boutons.
 class AdminCard extends StatelessWidget {
   const new({
     required this.title,
@@ -137,23 +138,44 @@ class AdminCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Expanded(child: Text(title, style: context.text.titleMedium)),
-              ?badge,
+              ExcludeSemantics(child: InitialsAvatar(name: title)),
+              const SizedBox(width: AppSpacing.md),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      style: context.text.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    if (subtitle != null)
+                      Text(
+                        subtitle!,
+                        style: context.text.bodyMedium?.copyWith(
+                          color: context.colors.onSurfaceVariant,
+                        ),
+                      ),
+                    if (badge != null) ...[
+                      const SizedBox(height: AppSpacing.sm),
+                      badge!,
+                    ],
+                  ],
+                ),
+              ),
             ],
           ),
-          if (subtitle != null)
-            Text(
-              subtitle!,
-              style: context.text.bodyMedium?.copyWith(
-                color: context.colors.onSurfaceVariant,
-              ),
+          if (details.isNotEmpty) ...[
+            const SizedBox(height: AppSpacing.md),
+            Wrap(
+              spacing: AppSpacing.sm,
+              runSpacing: AppSpacing.sm,
+              children: [for (final d in details) _DetailPill(text: d)],
             ),
-          for (final d in details)
-            Padding(
-              padding: const EdgeInsets.only(top: AppSpacing.xs),
-              child: Text(d),
-            ),
+          ],
           if (actions.isNotEmpty) ...[
             const SizedBox(height: AppSpacing.md),
             Wrap(
@@ -164,6 +186,27 @@ class AdminCard extends StatelessWidget {
           ],
         ],
       ),
+    ),
+  );
+}
+
+class _DetailPill extends StatelessWidget {
+  const new({required this.text});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => DecoratedBox(
+    decoration: BoxDecoration(
+      color: context.colors.surfaceContainer,
+      borderRadius: BorderRadius.circular(AppRadii.pill),
+    ),
+    child: Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.md,
+        vertical: AppSpacing.xs + 2,
+      ),
+      child: Text(text, style: context.text.labelMedium),
     ),
   );
 }

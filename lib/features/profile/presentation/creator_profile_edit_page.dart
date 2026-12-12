@@ -9,6 +9,7 @@ import 'package:yougc/core/format/money.dart';
 import 'package:yougc/core/forms/validators.dart';
 import 'package:yougc/design_system/components/app_button.dart';
 import 'package:yougc/design_system/components/app_text_field.dart';
+import 'package:yougc/design_system/components/form_layout.dart';
 import 'package:yougc/design_system/components/form_widgets.dart';
 import 'package:yougc/design_system/components/state_views.dart';
 import 'package:yougc/design_system/theme/app_theme.dart';
@@ -146,203 +147,209 @@ class _EditFormState extends ConsumerState<_EditForm> {
         ? l10n.profileUsernameTaken
         : null;
 
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(AppSpacing.lg),
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(
-            maxWidth: AppBreakpoints.contentMax,
-          ),
-          child: Form(
-            key: _formKey,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                AppTextField(
-                  label: l10n.fieldDisplayName,
-                  controller: _displayName,
-                  textInputAction: TextInputAction.next,
-                  validator: validatorFor(
-                    l10n,
-                    (v) => FormValidators.requiredText(v, maxLength: 100),
-                  ),
-                  errorText: server('displayName'),
-                ),
-                const SizedBox(height: AppSpacing.lg),
-                AppTextField(
-                  label: l10n.fieldUsername,
-                  helperText: l10n.fieldUsernameHelp,
-                  controller: _username,
-                  textInputAction: TextInputAction.next,
-                  validator: validatorFor(l10n, FormValidators.username),
-                  errorText: usernameTaken ?? server('username'),
-                ),
-                const SizedBox(height: AppSpacing.lg),
-                DropdownButtonFormField<CreativeRole>(
-                  initialValue: _primaryRole,
-                  isExpanded: true,
-                  decoration: InputDecoration(
-                    labelText: l10n.fieldPrimaryRole,
-                    errorText: server('primaryRole'),
-                  ),
-                  items: [
-                    for (final role in selectableCreativeRoles)
-                      DropdownMenuItem(
-                        value: role,
-                        child: Text(creativeRoleLabel(l10n, role)),
-                      ),
-                  ],
-                  onChanged: (value) {
-                    if (value != null) setState(() => _primaryRole = value);
-                  },
-                ),
-                const SizedBox(height: AppSpacing.lg),
-                Text(l10n.fieldSecondaryRoles, style: context.text.titleSmall),
-                const SizedBox(height: AppSpacing.sm),
-                Wrap(
-                  spacing: AppSpacing.sm,
-                  runSpacing: AppSpacing.sm,
-                  children: [
-                    for (final role in selectableCreativeRoles)
-                      if (role != _primaryRole)
-                        FilterChip(
-                          label: Text(creativeRoleLabel(l10n, role)),
-                          selected: _secondaryRoles.contains(role),
-                          onSelected: (on) => setState(() {
-                            on
-                                ? _secondaryRoles.add(role)
-                                : _secondaryRoles.remove(role);
-                          }),
-                        ),
-                  ],
-                ),
-                const SizedBox(height: AppSpacing.lg),
-                AppTextField(
-                  label: l10n.fieldOptional(l10n.fieldBio),
-                  controller: _bio,
-                  maxLines: 5,
-                  validator: validatorFor(
-                    l10n,
-                    (v) => FormValidators.optionalText(v, maxLength: 2000),
-                  ),
-                  errorText: server('bio'),
-                ),
-                const SizedBox(height: AppSpacing.lg),
-                AppTextField(
-                  label: l10n.fieldOptional(l10n.fieldLocation),
-                  controller: _location,
-                  textInputAction: TextInputAction.next,
-                  validator: validatorFor(
-                    l10n,
-                    (v) => FormValidators.optionalText(v, maxLength: 200),
-                  ),
-                  errorText: server('location'),
-                ),
-                const SizedBox(height: AppSpacing.lg),
-                AppTextField(
-                  label: l10n.fieldOptional(l10n.fieldCountry),
-                  controller: _country,
-                  textInputAction: TextInputAction.next,
-                  validator: validatorFor(l10n, FormValidators.optionalCountry),
-                  errorText: server('country'),
-                ),
-                const SizedBox(height: AppSpacing.lg),
-                DropdownButtonFormField<BudgetTier?>(
-                  initialValue: _tier,
-                  isExpanded: true,
-                  decoration: InputDecoration(
-                    labelText: l10n.fieldOptional(l10n.fieldBudgetTier),
-                  ),
-                  items: [
-                    DropdownMenuItem<BudgetTier?>(child: Text(l10n.commonNone)),
-                    for (final tier in BudgetTier.values)
-                      if (tier != BudgetTier.unknownDefaultOpenApi)
-                        DropdownMenuItem<BudgetTier?>(
-                          value: tier,
-                          child: Text(budgetTierLabel(l10n, tier)),
-                        ),
-                  ],
-                  onChanged: (value) => setState(() => _tier = value),
-                ),
-                const SizedBox(height: AppSpacing.lg),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(
-                      child: AppTextField(
-                        label: l10n.fieldOptional(l10n.fieldRateMin),
-                        controller: _rateMin,
-                        keyboardType: const TextInputType.numberWithOptions(
-                          decimal: true,
-                        ),
-                        validator: validatorFor(
-                          l10n,
-                          FormValidators.optionalMoney,
-                        ),
-                        errorText: server('rateMin'),
-                      ),
-                    ),
-                    const SizedBox(width: AppSpacing.md),
-                    Expanded(
-                      child: AppTextField(
-                        label: l10n.fieldOptional(l10n.fieldRateMax),
-                        controller: _rateMax,
-                        keyboardType: const TextInputType.numberWithOptions(
-                          decimal: true,
-                        ),
-                        validator: validatorFor(
-                          l10n,
-                          (v) =>
-                              FormValidators.optionalMoney(v) ??
-                              FormValidators.rateOrder(_rateMin.text, v),
-                        ),
-                        errorText: server('rateMax'),
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: AppSpacing.lg),
-                AppTextField(
-                  label: l10n.fieldOptional(l10n.fieldExperienceYears),
-                  controller: _experience,
-                  keyboardType: TextInputType.number,
-                  validator: validatorFor(
-                    l10n,
-                    FormValidators.optionalExperience,
-                  ),
-                  errorText: server('experienceYears'),
-                ),
-                const SizedBox(height: AppSpacing.lg),
-                AppTextField(
-                  label: l10n.fieldOptional(l10n.fieldPortfolioUrl),
-                  controller: _portfolioUrl,
-                  keyboardType: TextInputType.url,
-                  validator: validatorFor(l10n, FormValidators.optionalUrl),
-                  errorText: server('portfolioUrl'),
-                ),
-                const SizedBox(height: AppSpacing.sm),
-                SwitchListTile(
-                  contentPadding: EdgeInsets.zero,
-                  title: Text(l10n.fieldAvailable),
-                  value: _available,
-                  onChanged: (value) => setState(() => _available = value),
-                ),
-                const SizedBox(height: AppSpacing.sm),
-                FailureBanner(
-                  failure: failure?.code == 'USERNAME_TAKEN' ? null : failure,
-                ),
-                if (failure != null && failure.code != 'USERNAME_TAKEN')
-                  const SizedBox(height: AppSpacing.lg),
-                AppButton(
-                  label: l10n.commonSave,
-                  isLoading: state.isSubmitting,
-                  expand: true,
-                  onPressed: () => unawaited(_save()),
-                ),
-              ],
+    return Form(
+      key: _formKey,
+      child: FormLayout(
+        footer: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            FailureBanner(
+              failure: failure?.code == 'USERNAME_TAKEN' ? null : failure,
             ),
-          ),
+            if (failure != null && failure.code != 'USERNAME_TAKEN')
+              const SizedBox(height: AppSpacing.md),
+            AppButton(
+              label: l10n.commonSave,
+              isLoading: state.isSubmitting,
+              expand: true,
+              onPressed: () => unawaited(_save()),
+            ),
+          ],
         ),
+        children: [
+          FormSection(
+            title: l10n.profileSectionIdentity,
+            icon: Icons.person_outline_rounded,
+            children: [
+              AppTextField(
+                label: l10n.fieldDisplayName,
+                controller: _displayName,
+                textInputAction: TextInputAction.next,
+                validator: validatorFor(
+                  l10n,
+                  (v) => FormValidators.requiredText(v, maxLength: 100),
+                ),
+                errorText: server('displayName'),
+              ),
+              AppTextField(
+                label: l10n.fieldUsername,
+                helperText: l10n.fieldUsernameHelp,
+                controller: _username,
+                textInputAction: TextInputAction.next,
+                validator: validatorFor(l10n, FormValidators.username),
+                errorText: usernameTaken ?? server('username'),
+              ),
+            ],
+          ),
+          FormSection(
+            title: l10n.profileSectionRoles,
+            icon: Icons.work_outline_rounded,
+            children: [
+              DropdownButtonFormField<CreativeRole>(
+                initialValue: _primaryRole,
+                isExpanded: true,
+                decoration: InputDecoration(
+                  labelText: l10n.fieldPrimaryRole,
+                  errorText: server('primaryRole'),
+                ),
+                items: [
+                  for (final role in selectableCreativeRoles)
+                    DropdownMenuItem(
+                      value: role,
+                      child: Text(creativeRoleLabel(l10n, role)),
+                    ),
+                ],
+                onChanged: (value) {
+                  if (value != null) setState(() => _primaryRole = value);
+                },
+              ),
+              Text(l10n.fieldSecondaryRoles, style: context.text.titleSmall),
+              Wrap(
+                spacing: AppSpacing.sm,
+                runSpacing: AppSpacing.sm,
+                children: [
+                  for (final role in selectableCreativeRoles)
+                    if (role != _primaryRole)
+                      FilterChip(
+                        label: Text(creativeRoleLabel(l10n, role)),
+                        selected: _secondaryRoles.contains(role),
+                        onSelected: (on) => setState(() {
+                          on
+                              ? _secondaryRoles.add(role)
+                              : _secondaryRoles.remove(role);
+                        }),
+                      ),
+                ],
+              ),
+            ],
+          ),
+          FormSection(
+            title: l10n.profileSectionAbout,
+            icon: Icons.chat_bubble_outline_rounded,
+            children: [
+              AppTextField(
+                label: l10n.fieldOptional(l10n.fieldBio),
+                controller: _bio,
+                maxLines: 5,
+                validator: validatorFor(
+                  l10n,
+                  (v) => FormValidators.optionalText(v, maxLength: 2000),
+                ),
+                errorText: server('bio'),
+              ),
+              AppTextField(
+                label: l10n.fieldOptional(l10n.fieldLocation),
+                controller: _location,
+                textInputAction: TextInputAction.next,
+                validator: validatorFor(
+                  l10n,
+                  (v) => FormValidators.optionalText(v, maxLength: 200),
+                ),
+                errorText: server('location'),
+              ),
+              AppTextField(
+                label: l10n.fieldOptional(l10n.fieldCountry),
+                controller: _country,
+                textInputAction: TextInputAction.next,
+                validator: validatorFor(l10n, FormValidators.optionalCountry),
+                errorText: server('country'),
+              ),
+            ],
+          ),
+          FormSection(
+            title: l10n.profileSectionRates,
+            icon: Icons.payments_outlined,
+            children: [
+              DropdownButtonFormField<BudgetTier?>(
+                initialValue: _tier,
+                isExpanded: true,
+                decoration: InputDecoration(
+                  labelText: l10n.fieldOptional(l10n.fieldBudgetTier),
+                ),
+                items: [
+                  DropdownMenuItem<BudgetTier?>(child: Text(l10n.commonNone)),
+                  for (final tier in BudgetTier.values)
+                    if (tier != BudgetTier.unknownDefaultOpenApi)
+                      DropdownMenuItem<BudgetTier?>(
+                        value: tier,
+                        child: Text(budgetTierLabel(l10n, tier)),
+                      ),
+                ],
+                onChanged: (value) => setState(() => _tier = value),
+              ),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: AppTextField(
+                      label: l10n.fieldOptional(l10n.fieldRateMin),
+                      controller: _rateMin,
+                      keyboardType: const TextInputType.numberWithOptions(
+                        decimal: true,
+                      ),
+                      validator: validatorFor(
+                        l10n,
+                        FormValidators.optionalMoney,
+                      ),
+                      errorText: server('rateMin'),
+                    ),
+                  ),
+                  const SizedBox(width: AppSpacing.md),
+                  Expanded(
+                    child: AppTextField(
+                      label: l10n.fieldOptional(l10n.fieldRateMax),
+                      controller: _rateMax,
+                      keyboardType: const TextInputType.numberWithOptions(
+                        decimal: true,
+                      ),
+                      validator: validatorFor(
+                        l10n,
+                        (v) =>
+                            FormValidators.optionalMoney(v) ??
+                            FormValidators.rateOrder(_rateMin.text, v),
+                      ),
+                      errorText: server('rateMax'),
+                    ),
+                  ),
+                ],
+              ),
+              AppTextField(
+                label: l10n.fieldOptional(l10n.fieldExperienceYears),
+                controller: _experience,
+                keyboardType: TextInputType.number,
+                validator: validatorFor(
+                  l10n,
+                  FormValidators.optionalExperience,
+                ),
+                errorText: server('experienceYears'),
+              ),
+              AppTextField(
+                label: l10n.fieldOptional(l10n.fieldPortfolioUrl),
+                controller: _portfolioUrl,
+                keyboardType: TextInputType.url,
+                validator: validatorFor(l10n, FormValidators.optionalUrl),
+                errorText: server('portfolioUrl'),
+              ),
+              SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text(l10n.fieldAvailable),
+                value: _available,
+                onChanged: (value) => setState(() => _available = value),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }

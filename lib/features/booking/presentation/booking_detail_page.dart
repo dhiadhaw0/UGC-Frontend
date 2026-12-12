@@ -23,6 +23,7 @@ import 'package:yougc/features/booking/domain/booking_labels.dart';
 import 'package:yougc/features/booking/domain/booking_permissions.dart';
 import 'package:yougc/features/chat/presentation/open_booking_chat.dart';
 import 'package:yougc/features/delivery/presentation/delivery_summary_card.dart';
+import 'package:yougc/features/gratuity/presentation/gratuity_section.dart';
 import 'package:yougc/features/matching/presentation/proposals_page.dart';
 import 'package:yougc/features/payment/application/pay_controller.dart';
 import 'package:yougc/features/payment/presentation/pay_card.dart';
@@ -214,6 +215,34 @@ class _Detail extends ConsumerWidget {
                   role: role,
                   permissions: permissions,
                 ),
+                if (permissions.canOpenProject) ...[
+                  const SizedBox(height: AppSpacing.lg),
+                  AppButton(
+                    label: l10n.projectOpenAction,
+                    icon: Icons.checklist_rtl,
+                    variant: AppButtonVariant.secondary,
+                    expand: true,
+                    onPressed: () => context.push(
+                      role == AppRole.brand
+                          ? AppRoutes.brandBookingProject(id)
+                          : AppRoutes.creatorBookingProject(id),
+                    ),
+                  ),
+                ],
+                if (permissions.canOpenProject) ...[
+                  const SizedBox(height: AppSpacing.sm),
+                  AppButton(
+                    label: l10n.contractsOpen,
+                    icon: Icons.gavel_outlined,
+                    variant: AppButtonVariant.secondary,
+                    expand: true,
+                    onPressed: () => context.push(
+                      role == AppRole.brand
+                          ? AppRoutes.brandContracts(id)
+                          : AppRoutes.creatorContracts(id),
+                    ),
+                  ),
+                ],
                 if (permissions.canReview) ...[
                   const SizedBox(height: AppSpacing.lg),
                   AppButton(
@@ -225,6 +254,14 @@ class _Detail extends ConsumerWidget {
                           ? AppRoutes.brandBookingReview(id)
                           : AppRoutes.creatorBookingReview(id),
                     ),
+                  ),
+                ],
+                if (permissions.showGratuities) ...[
+                  const SizedBox(height: AppSpacing.lg),
+                  GratuitySection(
+                    bookingId: id,
+                    canTip: permissions.canTip,
+                    brand: role == AppRole.brand,
                   ),
                 ],
                 if (permissions.canOpenChat) ...[

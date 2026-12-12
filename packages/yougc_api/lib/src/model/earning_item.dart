@@ -36,6 +36,8 @@ class EarningItem {
 
      this.platformFee,
 
+     this.withholdingAmount,
+
      this.netAmount,
 
      this.currency,
@@ -145,6 +147,18 @@ class EarningItem {
 
   @JsonKey(
     
+    name: r'withholdingAmount',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final num? withholdingAmount;
+
+
+
+  @JsonKey(
+    
     name: r'netAmount',
     required: false,
     includeIfNull: false,
@@ -203,6 +217,7 @@ class EarningItem {
       other.status == status &&
       other.amount == amount &&
       other.platformFee == platformFee &&
+      other.withholdingAmount == withholdingAmount &&
       other.netAmount == netAmount &&
       other.currency == currency &&
       other.releasedAt == releasedAt &&
@@ -218,6 +233,7 @@ class EarningItem {
         status.hashCode +
         amount.hashCode +
         platformFee.hashCode +
+        withholdingAmount.hashCode +
         netAmount.hashCode +
         currency.hashCode +
         releasedAt.hashCode +

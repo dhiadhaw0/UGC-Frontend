@@ -123,6 +123,12 @@ class FakeAdminBackend {
         creators[0]['verificationStatus'] = body['decision'];
         return jsonResponse(200, creators[0]);
       })
+      ..on('PUT /api/v1/admin/creators/c2/withholding-exemption', (r) {
+        final body = server.bodyOf(r);
+        exemptions.add(body);
+        creators[1]['withholdingExempt'] = body['exempt'];
+        return jsonResponse(200, creators[1]);
+      })
       ..on('GET /api/v1/admin/payments', (r) {
         final status = r.uri.queryParameters['status'];
         return jsonResponse(
@@ -252,6 +258,8 @@ class FakeAdminBackend {
     'refundedAmount': 150,
     'openDisputes': 2,
   };
+
+  final List<Map<String, dynamic>> exemptions = [];
 
   List<Map<String, Object?>> creators = [
     {

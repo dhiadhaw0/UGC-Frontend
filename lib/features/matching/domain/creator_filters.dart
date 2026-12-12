@@ -31,6 +31,22 @@ abstract class CreatorFilters with _$CreatorFilters {
     num? minRate,
     num? maxRate,
     @Default(false) bool availableOnly,
+
+    /// Compétence ou mot-clé (contient, sans tenir compte de la casse).
+    String? skill,
+
+    /// Langue parlée (code ISO 639-1 en minuscules).
+    String? language,
+    Sector? sector,
+
+    /// Badge de confiance (calculé par le serveur, rafraîchi chaque heure).
+    CreatorBadge? badge,
+
+    /// Délai habituel maximal, en jours.
+    int? maxTurnaroundDays,
+
+    /// Note minimale (un créateur sans avis n'y répond jamais).
+    num? minRating,
     DateTime? availableFrom,
     DateTime? availableTo,
     @Default(CreatorSort.bestRated) CreatorSort sort,
@@ -48,6 +64,12 @@ abstract class CreatorFilters with _$CreatorFilters {
         minRate,
         maxRate,
         availableFrom ?? availableTo,
+        skill,
+        language,
+        sector,
+        badge,
+        maxTurnaroundDays,
+        minRating,
       ].where((v) => v != null).length +
       (availableOnly ? 1 : 0);
 }

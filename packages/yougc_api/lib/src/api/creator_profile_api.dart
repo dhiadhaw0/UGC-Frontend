@@ -13,6 +13,7 @@ import 'package:yougc_api/src/model/availability_update.dart';
 import 'package:yougc_api/src/model/availability_view.dart';
 import 'package:yougc_api/src/model/budget_tier.dart';
 import 'package:yougc_api/src/model/creative_role.dart';
+import 'package:yougc_api/src/model/creator_badge.dart';
 import 'package:yougc_api/src/model/creator_update.dart';
 import 'package:yougc_api/src/model/creator_view.dart';
 import 'package:yougc_api/src/model/earnings_view.dart';
@@ -21,6 +22,7 @@ import 'package:yougc_api/src/model/portfolio_item_create.dart';
 import 'package:yougc_api/src/model/portfolio_item_view.dart';
 import 'package:yougc_api/src/model/presign_request.dart';
 import 'package:yougc_api/src/model/presigned_upload.dart';
+import 'package:yougc_api/src/model/sector.dart';
 
 class CreatorProfileApi {
 
@@ -619,6 +621,12 @@ _responseData = rawData == null ? null : deserialize<List<AvailabilityView>, Ava
   /// * [availableFrom] 
   /// * [availableTo] 
   /// * [q] 
+  /// * [skill] 
+  /// * [language] 
+  /// * [sector] 
+  /// * [maxTurnaroundDays] 
+  /// * [minRating] 
+  /// * [badge] 
   /// * [page] - Zero-based page index (0..N)
   /// * [size] - The size of the page to be returned
   /// * [sort] - Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported.
@@ -641,6 +649,12 @@ _responseData = rawData == null ? null : deserialize<List<AvailabilityView>, Ava
     DateTime? availableFrom,
     DateTime? availableTo,
     String? q,
+    String? skill,
+    String? language,
+    Sector? sector,
+    int? maxTurnaroundDays,
+    num? minRating,
+    CreatorBadge? badge,
     int? page = 0,
     int? size = 20,
     List<String>? sort,
@@ -680,6 +694,12 @@ _responseData = rawData == null ? null : deserialize<List<AvailabilityView>, Ava
       if (availableFrom != null) r'availableFrom': availableFrom,
       if (availableTo != null) r'availableTo': availableTo,
       if (q != null) r'q': q,
+      if (skill != null) r'skill': skill,
+      if (language != null) r'language': language,
+      if (sector != null) r'sector': sector,
+      if (maxTurnaroundDays != null) r'maxTurnaroundDays': maxTurnaroundDays,
+      if (minRating != null) r'minRating': minRating,
+      if (badge != null) r'badge': badge,
       if (page != null) r'page': page,
       if (size != null) r'size': size,
       if (sort != null) r'sort': sort,

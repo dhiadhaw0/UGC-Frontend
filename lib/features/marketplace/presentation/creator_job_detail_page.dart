@@ -72,6 +72,18 @@ class _Detail extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   JobSummaryCard(job: job),
+                  if (job.brandId != null)
+                    Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: AppButton(
+                        label: AppLocalizations.of(context).brandPublicLink,
+                        icon: Icons.storefront_outlined,
+                        variant: AppButtonVariant.text,
+                        onPressed: () => unawaited(
+                          context.push(AppRoutes.brandPublic(job.brandId!)),
+                        ),
+                      ),
+                    ),
                   if (application != null)
                     _MyApplication(job: job, application: application)
                   else if (open)

@@ -10,6 +10,7 @@ import 'package:yougc/core/format/money.dart';
 import 'package:yougc/core/forms/validators.dart';
 import 'package:yougc/design_system/components/app_button.dart';
 import 'package:yougc/design_system/components/app_text_field.dart';
+import 'package:yougc/design_system/components/form_layout.dart';
 import 'package:yougc/design_system/components/form_widgets.dart';
 import 'package:yougc/design_system/components/state_views.dart';
 import 'package:yougc/design_system/theme/app_theme.dart';
@@ -174,114 +175,113 @@ class _GigFormState extends ConsumerState<_GigForm>
     final failure = state.failure;
     String? server(String field) => serverFieldError(l10n, failure, field);
 
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(AppSpacing.lg),
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(
-            maxWidth: AppBreakpoints.contentMax,
-          ),
-          child: Form(
-            key: _formKey,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                AppTextField(
-                  label: l10n.gigFieldTitle,
-                  controller: _title,
-                  maxLength: 160,
-                  textInputAction: TextInputAction.next,
-                  validator: validatorFor(
-                    l10n,
-                    (v) => FormValidators.requiredText(v, maxLength: 160),
-                  ),
-                  errorText: server('title'),
-                ),
-                const SizedBox(height: AppSpacing.md),
-                AppTextField(
-                  label: l10n.gigFieldDescription,
-                  helperText: l10n.gigFieldDescriptionHint,
-                  controller: _description,
-                  maxLines: 6,
-                  maxLength: 4000,
-                  keyboardType: TextInputType.multiline,
-                  validator: validatorFor(
-                    l10n,
-                    (v) => FormValidators.requiredText(v, maxLength: 4000),
-                  ),
-                  errorText: server('description'),
-                ),
-                const SizedBox(height: AppSpacing.md),
-                DropdownButtonFormField<CreativeRole>(
-                  initialValue: _role,
-                  isExpanded: true,
-                  decoration: InputDecoration(
-                    labelText: l10n.gigFieldRole,
-                    errorText: server('role'),
-                  ),
-                  validator: (v) => v == null ? l10n.fieldRequired : null,
-                  items: [
-                    for (final role in selectableCreativeRoles)
-                      DropdownMenuItem(
-                        value: role,
-                        child: Text(creativeRoleLabel(l10n, role)),
-                      ),
-                  ],
-                  onChanged: (value) => setState(() => _role = value),
-                ),
-                const SizedBox(height: AppSpacing.md),
-                DropdownButtonFormField<ProductionCategory?>(
-                  initialValue: _category,
-                  isExpanded: true,
-                  decoration: InputDecoration(
-                    labelText: l10n.fieldOptional(l10n.gigFieldCategory),
-                  ),
-                  items: [
-                    DropdownMenuItem<ProductionCategory?>(
-                      child: Text(l10n.commonNone),
-                    ),
-                    for (final c in ProductionCategory.values)
-                      if (c != ProductionCategory.unknownDefaultOpenApi)
-                        DropdownMenuItem<ProductionCategory?>(
-                          value: c,
-                          child: Text(productionCategoryLabel(l10n, c)),
-                        ),
-                  ],
-                  onChanged: (value) => setState(() => _category = value),
-                ),
-                MarketSectionTitle(l10n.gigPackagesTitle),
-                Text(l10n.gigPackagesHint, style: context.text.bodyMedium),
-                const SizedBox(height: AppSpacing.md),
-                for (final p in _packages)
-                  _PackageEditor(
-                    draft: p,
-                    onToggle: (v) => setState(() {
-                      p.enabled = v;
-                      _noPackage = false;
-                    }),
-                  ),
-                if (_noPackage)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: AppSpacing.md),
-                    child: Text(
-                      l10n.gigPackagesRequired,
-                      style: context.text.bodyMedium?.copyWith(
-                        color: context.colors.error,
-                      ),
-                    ),
-                  ),
-                FailureBanner(failure: failure),
-                if (failure != null) const SizedBox(height: AppSpacing.md),
-                AppButton(
-                  label: l10n.commonSave,
-                  isLoading: state.isSubmitting,
-                  expand: true,
-                  onPressed: () => unawaited(_save()),
-                ),
-              ],
+    return Form(
+      key: _formKey,
+      child: FormLayout(
+        footer: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            FailureBanner(failure: failure),
+            if (failure != null) const SizedBox(height: AppSpacing.md),
+            AppButton(
+              label: l10n.commonSave,
+              isLoading: state.isSubmitting,
+              expand: true,
+              onPressed: () => unawaited(_save()),
             ),
-          ),
+          ],
         ),
+        children: [
+          FormSection(
+            title: l10n.gigSectionOffer,
+            icon: Icons.storefront_outlined,
+            children: [
+              AppTextField(
+                label: l10n.gigFieldTitle,
+                controller: _title,
+                maxLength: 160,
+                textInputAction: TextInputAction.next,
+                validator: validatorFor(
+                  l10n,
+                  (v) => FormValidators.requiredText(v, maxLength: 160),
+                ),
+                errorText: server('title'),
+              ),
+              AppTextField(
+                label: l10n.gigFieldDescription,
+                helperText: l10n.gigFieldDescriptionHint,
+                controller: _description,
+                maxLines: 6,
+                maxLength: 4000,
+                keyboardType: TextInputType.multiline,
+                validator: validatorFor(
+                  l10n,
+                  (v) => FormValidators.requiredText(v, maxLength: 4000),
+                ),
+                errorText: server('description'),
+              ),
+              DropdownButtonFormField<CreativeRole>(
+                initialValue: _role,
+                isExpanded: true,
+                decoration: InputDecoration(
+                  labelText: l10n.gigFieldRole,
+                  errorText: server('role'),
+                ),
+                validator: (v) => v == null ? l10n.fieldRequired : null,
+                items: [
+                  for (final role in selectableCreativeRoles)
+                    DropdownMenuItem(
+                      value: role,
+                      child: Text(creativeRoleLabel(l10n, role)),
+                    ),
+                ],
+                onChanged: (value) => setState(() => _role = value),
+              ),
+              DropdownButtonFormField<ProductionCategory?>(
+                initialValue: _category,
+                isExpanded: true,
+                decoration: InputDecoration(
+                  labelText: l10n.fieldOptional(l10n.gigFieldCategory),
+                ),
+                items: [
+                  DropdownMenuItem<ProductionCategory?>(
+                    child: Text(l10n.commonNone),
+                  ),
+                  for (final c in ProductionCategory.values)
+                    if (c != ProductionCategory.unknownDefaultOpenApi)
+                      DropdownMenuItem<ProductionCategory?>(
+                        value: c,
+                        child: Text(productionCategoryLabel(l10n, c)),
+                      ),
+                ],
+                onChanged: (value) => setState(() => _category = value),
+              ),
+            ],
+          ),
+          FormSection(
+            title: l10n.gigPackagesTitle,
+            subtitle: l10n.gigPackagesHint,
+            icon: Icons.layers_outlined,
+            children: [
+              for (final p in _packages)
+                _PackageEditor(
+                  draft: p,
+                  onToggle: (v) => setState(() {
+                    p.enabled = v;
+                    _noPackage = false;
+                  }),
+                ),
+              if (_noPackage)
+                Text(
+                  l10n.gigPackagesRequired,
+                  style: context.text.bodyMedium?.copyWith(
+                    color: context.colors.error,
+                  ),
+                ),
+            ],
+          ),
+        ],
       ),
     );
   }
@@ -296,10 +296,13 @@ class _PackageEditor extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return Card(
-      margin: const EdgeInsets.only(bottom: AppSpacing.md),
+    return Material(
+      color: draft.enabled
+          ? context.colors.surfaceContainerLow
+          : context.colors.surfaceContainer,
+      borderRadius: BorderRadius.circular(AppRadii.md),
       child: Padding(
-        padding: const EdgeInsets.all(AppSpacing.lg),
+        padding: const EdgeInsets.all(AppSpacing.md),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [

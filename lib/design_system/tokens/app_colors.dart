@@ -22,6 +22,9 @@ abstract final class AppPalette {
   /// Les jaunes « vifs », pour les décors et les avatars.
   static const List<Color> yellows = [banana, sun, honey, amber, butter];
 
+  /// Blanc franc des cartes sur fond crème (cartes qui « flottent »).
+  static const Color white = Color(0xFFFFFFFF);
+
   // --- Beiges ---------------------------------------------------------------
   static const Color cream = Color(0xFFFFFBEF);
   static const Color linen = Color(0xFFF7F0DF);

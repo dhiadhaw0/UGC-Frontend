@@ -49,6 +49,7 @@ Future<String?> showReasonDialog(
   required String confirmLabel,
   String? body,
   String? requiredMessage,
+  String? initialValue,
   bool destructive = false,
 }) => showDialog<String>(
   context: context,
@@ -58,6 +59,7 @@ Future<String?> showReasonDialog(
     confirmLabel: confirmLabel,
     body: body,
     requiredMessage: requiredMessage,
+    initialValue: initialValue,
     destructive: destructive,
   ),
 );
@@ -70,6 +72,7 @@ class _ReasonDialog extends StatefulWidget {
     required this.destructive,
     this.body,
     this.requiredMessage,
+    this.initialValue,
   });
 
   final String title;
@@ -81,12 +84,17 @@ class _ReasonDialog extends StatefulWidget {
   final String? requiredMessage;
   final bool destructive;
 
+  /// Texte déjà saisi à l'ouverture (ex. le nom actuel d'une liste à renommer).
+  final String? initialValue;
+
   @override
   State<_ReasonDialog> createState() => _ReasonDialogState();
 }
 
 class _ReasonDialogState extends State<_ReasonDialog> {
-  final TextEditingController _text = TextEditingController();
+  late final TextEditingController _text = TextEditingController(
+    text: widget.initialValue,
+  );
   String? _error;
 
   @override

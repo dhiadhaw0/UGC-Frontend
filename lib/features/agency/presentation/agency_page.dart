@@ -78,9 +78,9 @@ class _NoAgencyState extends ConsumerState<_NoAgency> with ResetAgencyActions {
           description: text.isEmpty ? null : text,
         );
     if (ok && mounted) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(AppLocalizations.of(context).agencyCreated)));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(AppLocalizations.of(context).agencyCreated)),
+      );
     }
   }
 
@@ -140,7 +140,8 @@ class _NoAgencyState extends ConsumerState<_NoAgency> with ResetAgencyActions {
                       ),
                       const SizedBox(height: AppSpacing.md),
                       FailureBanner(failure: failure),
-                      if (failure != null) const SizedBox(height: AppSpacing.md),
+                      if (failure != null)
+                        const SizedBox(height: AppSpacing.md),
                       AppButton(
                         label: l10n.agencyCreate,
                         isLoading: state.isSubmitting,
@@ -330,9 +331,8 @@ class _AgencyHome extends ConsumerWidget {
                     label: l10n.agencyPayoutsLink,
                     variant: AppButtonVariant.secondary,
                     expand: true,
-                    onPressed: () => unawaited(
-                      context.push(AppRoutes.creatorAgencyPayouts),
-                    ),
+                    onPressed: () =>
+                        unawaited(context.push(AppRoutes.creatorAgencyPayouts)),
                   ),
                   if (!owner) ...[
                     const SizedBox(height: AppSpacing.sm),

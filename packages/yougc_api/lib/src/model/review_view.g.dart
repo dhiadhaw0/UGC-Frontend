@@ -19,6 +19,11 @@ ReviewView _$ReviewViewFromJson(Map<String, dynamic> json) =>
           'createdAt',
           (v) => v == null ? null : DateTime.parse(v as String),
         ),
+        reply: $checkedConvert('reply', (v) => v as String?),
+        repliedAt: $checkedConvert(
+          'repliedAt',
+          (v) => v == null ? null : DateTime.parse(v as String),
+        ),
       );
       return val;
     });
@@ -32,4 +37,6 @@ Map<String, dynamic> _$ReviewViewToJson(ReviewView instance) =>
       'rating': ?instance.rating,
       'comment': ?instance.comment,
       'createdAt': ?instance.createdAt?.toIso8601String(),
+      'reply': ?instance.reply,
+      'repliedAt': ?instance.repliedAt?.toIso8601String(),
     };

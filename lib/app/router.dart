@@ -4,9 +4,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:yougc/app/role_shell.dart';
 import 'package:yougc/app/route_guard.dart';
 import 'package:yougc/app/routes.dart';
+import 'package:yougc/core/auth/app_user.dart';
 import 'package:yougc/core/auth/session_state.dart';
 import 'package:yougc/features/account/presentation/account_page.dart';
 import 'package:yougc/features/admin/presentation/admin_catalog_page.dart';
+import 'package:yougc/features/admin/presentation/admin_contract_templates_pages.dart';
 import 'package:yougc/features/admin/presentation/admin_creators_page.dart';
 import 'package:yougc/features/admin/presentation/admin_curated_pages.dart';
 import 'package:yougc/features/admin/presentation/admin_dashboard_page.dart';
@@ -31,15 +33,25 @@ import 'package:yougc/features/auth/presentation/verify_email_page.dart';
 import 'package:yougc/features/booking/presentation/booking_detail_page.dart';
 import 'package:yougc/features/booking/presentation/bookings_page.dart';
 import 'package:yougc/features/booking/presentation/invitations_page.dart';
+import 'package:yougc/features/brand_public/presentation/brand_public_page.dart';
 import 'package:yougc/features/brief/presentation/brief_wizard_page.dart';
 import 'package:yougc/features/catalog/presentation/catalog_page.dart';
 import 'package:yougc/features/chat/presentation/chat_list_page.dart';
 import 'package:yougc/features/chat/presentation/chat_page.dart';
+import 'package:yougc/features/collections/presentation/creator_collections_page.dart';
+import 'package:yougc/features/collections/presentation/creator_list_page.dart';
+import 'package:yougc/features/contracts/presentation/contract_form_page.dart';
+import 'package:yougc/features/contracts/presentation/contract_page.dart';
+import 'package:yougc/features/contracts/presentation/contracts_page.dart';
 import 'package:yougc/features/delivery/presentation/deliver_page.dart';
 import 'package:yougc/features/delivery/presentation/deliveries_page.dart';
 import 'package:yougc/features/earnings/presentation/earnings_page.dart';
+import 'package:yougc/features/enrichment/presentation/enrichment_edit_page.dart';
+import 'package:yougc/features/gratuity/presentation/gratuity_page.dart';
 import 'package:yougc/features/home/presentation/brand_home_page.dart';
 import 'package:yougc/features/home/presentation/creator_home_page.dart';
+import 'package:yougc/features/invoices/presentation/billing_profile_page.dart';
+import 'package:yougc/features/invoices/presentation/invoices_page.dart';
 import 'package:yougc/features/marketplace/presentation/brand_job_detail_page.dart';
 import 'package:yougc/features/marketplace/presentation/brand_jobs_page.dart';
 import 'package:yougc/features/marketplace/presentation/creator_job_detail_page.dart';
@@ -56,6 +68,8 @@ import 'package:yougc/features/marketplace/presentation/quotes_page.dart';
 import 'package:yougc/features/matching/presentation/creator_search_page.dart';
 import 'package:yougc/features/matching/presentation/proposals_page.dart';
 import 'package:yougc/features/matching/presentation/team_build_page.dart';
+import 'package:yougc/features/meetings/presentation/calendar_page.dart';
+import 'package:yougc/features/meetings/presentation/meetings_page.dart';
 import 'package:yougc/features/notifications/presentation/notification_preferences_page.dart';
 import 'package:yougc/features/notifications/presentation/notifications_page.dart';
 import 'package:yougc/features/payment/presentation/payout_page.dart';
@@ -66,7 +80,16 @@ import 'package:yougc/features/profile/presentation/creator_profile_page.dart';
 import 'package:yougc/features/profile/presentation/creator_public_page.dart';
 import 'package:yougc/features/profile/presentation/my_reports_page.dart';
 import 'package:yougc/features/profile/presentation/portfolio_page.dart';
+import 'package:yougc/features/project/presentation/milestone_page.dart';
+import 'package:yougc/features/project/presentation/project_board_page.dart';
+import 'package:yougc/features/project_files/presentation/project_file_page.dart';
+import 'package:yougc/features/project_files/presentation/project_files_page.dart';
+import 'package:yougc/features/retainer/presentation/retainer_detail_page.dart';
+import 'package:yougc/features/retainer/presentation/retainer_form_page.dart';
+import 'package:yougc/features/retainer/presentation/retainers_page.dart';
 import 'package:yougc/features/review/presentation/review_page.dart';
+import 'package:yougc/features/subscription/presentation/admin_subscription_pages.dart';
+import 'package:yougc/features/subscription/presentation/subscription_page.dart';
 import 'package:yougc/features/ugc/presentation/campaign_brief_page.dart';
 import 'package:yougc/features/ugc/presentation/campaign_contents_page.dart';
 import 'package:yougc/features/ugc/presentation/campaign_dashboard_page.dart';
@@ -77,6 +100,9 @@ import 'package:yougc/features/ugc/presentation/offer_detail_page.dart';
 import 'package:yougc/features/ugc/presentation/offers_page.dart';
 import 'package:yougc/features/ugc/presentation/shortlist_page.dart';
 import 'package:yougc/features/ugc/presentation/ugc_profile_page.dart';
+import 'package:yougc/features/wallet/presentation/admin_withdrawals_page.dart';
+import 'package:yougc/features/wallet/presentation/wallet_history_page.dart';
+import 'package:yougc/features/wallet/presentation/wallet_page.dart';
 
 /// Routeur de l'application, redirigé par la session et le rôle.
 final routerProvider = Provider<GoRouter>((ref) {
@@ -184,6 +210,45 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: AppRoutes.adminFiles,
             builder: (context, state) => const AdminFilesPage(),
+          ),
+          GoRoute(
+            path: AppRoutes.adminWithdrawals,
+            builder: (context, state) => const AdminWithdrawalsPage(),
+          ),
+          GoRoute(
+            path: AppRoutes.adminInvoices,
+            builder: (context, state) => const InvoicesPage(admin: true),
+          ),
+          GoRoute(
+            path: AppRoutes.adminContractTemplates,
+            builder: (context, state) => const AdminContractTemplatesPage(),
+          ),
+          GoRoute(
+            path: AppRoutes.adminContractTemplateNew,
+            builder: (context, state) => const AdminContractTemplateFormPage(),
+          ),
+          GoRoute(
+            path: AppRoutes.adminContractTemplatePattern,
+            builder: (context, state) => AdminContractTemplateFormPage(
+              templateId: state.pathParameters['templateId'],
+            ),
+          ),
+          GoRoute(
+            path: AppRoutes.adminPlans,
+            builder: (context, state) => const AdminPlansPage(),
+          ),
+          GoRoute(
+            path: AppRoutes.adminPlanNew,
+            builder: (context, state) => const AdminPlanFormPage(),
+          ),
+          GoRoute(
+            path: AppRoutes.adminPlanPattern,
+            builder: (context, state) =>
+                AdminPlanFormPage(planId: state.pathParameters['planId']),
+          ),
+          GoRoute(
+            path: AppRoutes.adminSubscriptions,
+            builder: (context, state) => const AdminSubscriptionsPage(),
           ),
           GoRoute(
             path: AppRoutes.adminAudit,
@@ -299,6 +364,36 @@ final routerProvider = Provider<GoRouter>((ref) {
                 GigDetailPage(gigId: state.pathParameters['id']!),
           ),
           GoRoute(
+            path: AppRoutes.brandSubscription,
+            builder: (context, state) => const SubscriptionPage(),
+          ),
+          GoRoute(
+            path: AppRoutes.brandRetainers,
+            builder: (context, state) =>
+                const RetainersPage(role: AppRole.brand),
+          ),
+          GoRoute(
+            path: AppRoutes.brandRetainerNew,
+            builder: (context, state) {
+              final creatorId = state.uri.queryParameters['creator'];
+              return creatorId == null || creatorId.isEmpty
+                  ? const RetainersPage(role: AppRole.brand)
+                  : RetainerFormPage(creatorId: creatorId);
+            },
+          ),
+          GoRoute(
+            path: AppRoutes.brandRetainerPattern,
+            builder: (context, state) => RetainerDetailPage(
+              retainerId: state.pathParameters['id']!,
+              role: AppRole.brand,
+            ),
+          ),
+          GoRoute(
+            path: AppRoutes.brandBookingTipPattern,
+            builder: (context, state) =>
+                GratuityPage(bookingId: state.pathParameters['id']!),
+          ),
+          GoRoute(
             path: AppRoutes.brandQuotes,
             builder: (context, state) => const QuotesPage(),
           ),
@@ -368,6 +463,26 @@ final routerProvider = Provider<GoRouter>((ref) {
             builder: (context, state) => const AgencyPayoutsPage(),
           ),
           GoRoute(
+            path: AppRoutes.creatorWallet,
+            builder: (context, state) => const WalletPage(),
+          ),
+          GoRoute(
+            path: AppRoutes.creatorWalletHistory,
+            builder: (context, state) => const WalletHistoryPage(),
+          ),
+          GoRoute(
+            path: AppRoutes.creatorRetainers,
+            builder: (context, state) =>
+                const RetainersPage(role: AppRole.creator),
+          ),
+          GoRoute(
+            path: AppRoutes.creatorRetainerPattern,
+            builder: (context, state) => RetainerDetailPage(
+              retainerId: state.pathParameters['id']!,
+              role: AppRole.creator,
+            ),
+          ),
+          GoRoute(
             path: AppRoutes.creatorQuotes,
             builder: (context, state) => const QuotesPage(),
           ),
@@ -389,6 +504,118 @@ final routerProvider = Provider<GoRouter>((ref) {
             path: AppRoutes.brandBookingDeliveriesPattern,
             builder: (context, state) =>
                 DeliveriesPage(bookingId: state.pathParameters['id']!),
+          ),
+          GoRoute(
+            path: AppRoutes.brandProjectFilesPattern,
+            builder: (context, state) =>
+                ProjectFilesPage(bookingId: state.pathParameters['id']!),
+          ),
+          GoRoute(
+            path: AppRoutes.brandProjectFilePattern,
+            builder: (context, state) => ProjectFilePage(
+              bookingId: state.pathParameters['id']!,
+              fileId: state.pathParameters['fileId']!,
+            ),
+          ),
+          GoRoute(
+            path: AppRoutes.creatorProjectFilesPattern,
+            builder: (context, state) =>
+                ProjectFilesPage(bookingId: state.pathParameters['id']!),
+          ),
+          GoRoute(
+            path: AppRoutes.creatorProjectFilePattern,
+            builder: (context, state) => ProjectFilePage(
+              bookingId: state.pathParameters['id']!,
+              fileId: state.pathParameters['fileId']!,
+            ),
+          ),
+          GoRoute(
+            path: AppRoutes.brandContractsPattern,
+            builder: (context, state) =>
+                ContractsPage(bookingId: state.pathParameters['id']!),
+          ),
+          GoRoute(
+            path: AppRoutes.brandContractNewPattern,
+            builder: (context, state) =>
+                ContractFormPage(bookingId: state.pathParameters['id']!),
+          ),
+          GoRoute(
+            path: AppRoutes.brandContractEditPattern,
+            builder: (context, state) => ContractFormPage(
+              bookingId: state.pathParameters['id']!,
+              contractId: state.pathParameters['contractId'],
+            ),
+          ),
+          GoRoute(
+            path: AppRoutes.brandContractPattern,
+            builder: (context, state) => ContractPage(
+              bookingId: state.pathParameters['id']!,
+              contractId: state.pathParameters['contractId']!,
+            ),
+          ),
+          GoRoute(
+            path: AppRoutes.creatorContractsPattern,
+            builder: (context, state) =>
+                ContractsPage(bookingId: state.pathParameters['id']!),
+          ),
+          GoRoute(
+            path: AppRoutes.creatorContractPattern,
+            builder: (context, state) => ContractPage(
+              bookingId: state.pathParameters['id']!,
+              contractId: state.pathParameters['contractId']!,
+            ),
+          ),
+          GoRoute(
+            path: AppRoutes.brandMeetingsPattern,
+            builder: (context, state) =>
+                MeetingsPage(bookingId: state.pathParameters['id']!),
+          ),
+          GoRoute(
+            path: AppRoutes.creatorMeetingsPattern,
+            builder: (context, state) =>
+                MeetingsPage(bookingId: state.pathParameters['id']!),
+          ),
+          GoRoute(
+            path: AppRoutes.brandCalendarPattern,
+            builder: (context, state) =>
+                CalendarPage(bookingId: state.pathParameters['id']),
+          ),
+          GoRoute(
+            path: AppRoutes.creatorCalendarPattern,
+            builder: (context, state) =>
+                CalendarPage(bookingId: state.pathParameters['id']),
+          ),
+          GoRoute(
+            path: AppRoutes.brandAgenda,
+            builder: (context, state) => const CalendarPage(),
+          ),
+          GoRoute(
+            path: AppRoutes.creatorAgenda,
+            builder: (context, state) => const CalendarPage(),
+          ),
+          GoRoute(
+            path: AppRoutes.brandBookingProjectPattern,
+            builder: (context, state) =>
+                ProjectBoardPage(bookingId: state.pathParameters['id']!),
+          ),
+          GoRoute(
+            path: AppRoutes.brandMilestonePattern,
+            builder: (context, state) => MilestonePage(
+              bookingId: state.pathParameters['id']!,
+              milestoneId: state.pathParameters['milestoneId']!,
+            ),
+          ),
+          GoRoute(
+            path: AppRoutes.creatorBookingProjectPattern,
+            builder: (context, state) =>
+                ProjectBoardPage(bookingId: state.pathParameters['id']!),
+          ),
+          GoRoute(
+            path: AppRoutes.creatorMilestonePattern,
+            builder: (context, state) => MilestonePage(
+              bookingId: state.pathParameters['id']!,
+              milestoneId: state.pathParameters['milestoneId']!,
+            ),
           ),
           GoRoute(
             path: AppRoutes.brandBookingReviewPattern,
@@ -458,6 +685,32 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: AppRoutes.creatorEarnings,
             builder: (context, state) => const EarningsPage(),
+          ),
+          GoRoute(
+            path: AppRoutes.creatorInvoices,
+            builder: (context, state) => const InvoicesPage(),
+          ),
+          GoRoute(
+            path: AppRoutes.creatorBilling,
+            builder: (context, state) => const BillingProfilePage(),
+          ),
+          GoRoute(
+            path: AppRoutes.creatorEnrichment,
+            builder: (context, state) => const EnrichmentEditPage(),
+          ),
+          GoRoute(
+            path: AppRoutes.brandCollections,
+            builder: (context, state) => const CreatorCollectionsPage(),
+          ),
+          GoRoute(
+            path: AppRoutes.brandCreatorListPattern,
+            builder: (context, state) =>
+                CreatorListPage(listId: state.pathParameters['id']!),
+          ),
+          GoRoute(
+            path: AppRoutes.brandPublicPattern,
+            builder: (context, state) =>
+                BrandPublicPage(brandId: state.pathParameters['id']!),
           ),
           GoRoute(
             path: AppRoutes.creatorPublicPattern,

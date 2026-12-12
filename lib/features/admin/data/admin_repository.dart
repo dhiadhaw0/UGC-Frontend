@@ -60,6 +60,21 @@ class AdminRepository {
     ),
   );
 
+  /// `PUT …/withholding-exemption` : exonère (ou rétablit la retenue à la source).
+  Future<AdminCreatorView> setWithholdingExemption(
+    String id, {
+    required bool exempt,
+  }) => guardApi(
+    () => _data(
+      _admin.setWithholdingExemption(
+        id: id,
+        withholdingExemptionRequest: WithholdingExemptionRequest(
+          exempt: exempt,
+        ),
+      ),
+    ),
+  );
+
   // ---------------------------------------------------------- paiements
 
   Future<PageChunk<AdminPaymentView>> payments({

@@ -11,6 +11,8 @@ enum EarningSource {
       BOOKING(r'BOOKING'),
       @JsonValue(r'CAMPAIGN')
       CAMPAIGN(r'CAMPAIGN'),
+      @JsonValue(r'GRATUITY')
+      GRATUITY(r'GRATUITY'),
       @JsonValue(r'unknown_default_open_api')
       unknownDefaultOpenApi(r'unknown_default_open_api');
 

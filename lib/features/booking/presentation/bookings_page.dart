@@ -9,9 +9,9 @@ import 'package:yougc/core/errors/api_failure.dart';
 import 'package:yougc/core/errors/failure_messages.dart';
 import 'package:yougc/core/pagination/paged.dart';
 import 'package:yougc/design_system/components/app_button.dart';
+import 'package:yougc/design_system/components/capsule_header.dart';
 import 'package:yougc/design_system/components/motion.dart';
 import 'package:yougc/design_system/components/state_views.dart';
-import 'package:yougc/design_system/theme/app_theme.dart';
 import 'package:yougc/design_system/tokens/app_spacing.dart';
 import 'package:yougc/features/auth/application/current_user.dart';
 import 'package:yougc/features/booking/application/booking_list_controller.dart';
@@ -52,63 +52,31 @@ class _BookingsPageState extends ConsumerState<BookingsPage> {
 
     return Column(
       children: [
-        Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(
-              maxWidth: AppBreakpoints.contentMax,
-            ),
-            child: Padding(
-              padding: const EdgeInsetsDirectional.fromSTEB(
-                AppSpacing.lg,
-                AppSpacing.lg,
-                AppSpacing.lg,
-                AppSpacing.sm,
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Semantics(
-                          header: true,
-                          child: Text(
-                            isCreator ? l10n.missionsTitle : l10n.bookingsTitle,
-                            style: context.text.headlineSmall,
-                          ),
-                        ),
-                      ),
-                      if (isCreator)
-                        AppButton(
-                          label: l10n.invitationsTitle,
-                          icon: Icons.mail_outline,
-                          variant: AppButtonVariant.secondary,
-                          onPressed: () =>
-                              context.push(AppRoutes.creatorInvitations),
-                        ),
-                    ],
+        CapsuleHeader(
+          title: isCreator ? l10n.missionsTitle : l10n.bookingsTitle,
+          trailing: isCreator
+              ? AppButton(
+                  label: l10n.invitationsTitle,
+                  icon: Icons.mail_outline,
+                  onPressed: () => context.push(AppRoutes.creatorInvitations),
+                )
+              : null,
+          bottom: SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              children: [
+                _FilterChip(
+                  label: l10n.bookingsFilterAll,
+                  selected: _status == null,
+                  onSelected: () => setState(() => _status = null),
+                ),
+                for (final s in _filters)
+                  _FilterChip(
+                    label: bookingStatusLabel(l10n, s),
+                    selected: _status == s,
+                    onSelected: () => setState(() => _status = s),
                   ),
-                  const SizedBox(height: AppSpacing.md),
-                  SingleChildScrollView(
-                    scrollDirection: Axis.horizontal,
-                    child: Row(
-                      children: [
-                        _FilterChip(
-                          label: l10n.bookingsFilterAll,
-                          selected: _status == null,
-                          onSelected: () => setState(() => _status = null),
-                        ),
-                        for (final s in _filters)
-                          _FilterChip(
-                            label: bookingStatusLabel(l10n, s),
-                            selected: _status == s,
-                            onSelected: () => setState(() => _status = s),
-                          ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
+              ],
             ),
           ),
         ),

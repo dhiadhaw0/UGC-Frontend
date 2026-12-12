@@ -3,12 +3,11 @@ import 'package:intl/intl.dart';
 /// Nombre de décimales d'une devise (norme ISO 4217) : 3 pour le dinar
 /// tunisien (millimes), 2 pour la plupart des autres. Le serveur reste
 /// l'autorité : l'app ne fait que l'affichage et la saisie.
-int currencyDecimals(String? currency) =>
-    switch (currency?.toUpperCase()) {
-      'TND' || 'BHD' || 'JOD' || 'KWD' || 'OMR' => 3,
-      'JPY' || 'KRW' || 'XOF' || 'XAF' => 0,
-      _ => 2,
-    };
+int currencyDecimals(String? currency) => switch (currency?.toUpperCase()) {
+  'TND' || 'BHD' || 'JOD' || 'KWD' || 'OMR' => 3,
+  'JPY' || 'KRW' || 'XOF' || 'XAF' => 0,
+  _ => 2,
+};
 
 /// Texte d'un montant à modifier dans un champ : toutes les décimales utiles
 /// (jamais d'arrondi à deux décimales qui fausserait 12,345 TND), au moins

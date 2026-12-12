@@ -12,7 +12,9 @@ import 'package:yougc/design_system/components/app_button.dart';
 import 'package:yougc/design_system/components/creator_card.dart';
 import 'package:yougc/design_system/components/state_views.dart';
 import 'package:yougc/design_system/theme/app_theme.dart';
+import 'package:yougc/design_system/tokens/app_effects.dart';
 import 'package:yougc/design_system/tokens/app_spacing.dart';
+import 'package:yougc/features/collections/presentation/collection_widgets.dart';
 import 'package:yougc/features/matching/application/creator_search_controller.dart';
 import 'package:yougc/features/matching/presentation/creator_filters_sheet.dart';
 import 'package:yougc/features/profile/domain/creative_role_label.dart';
@@ -34,6 +36,13 @@ class CreatorSearchPage extends StatelessWidget {
           final id = creator.id;
           if (id != null) unawaited(context.push(AppRoutes.creatorPublic(id)));
         },
+        // Le cœur est une action de la marque : la recherche de l'admin n'en a pas.
+        actionBuilder: (context, creator) => creator.id == null
+            ? const SizedBox.shrink()
+            : Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: FavoriteToggleButton(creatorId: creator.id!),
+              ),
       ),
     );
   }
@@ -79,6 +88,10 @@ class _CreatorSearchPaneState extends ConsumerState<CreatorSearchPane> {
     final l10n = AppLocalizations.of(context);
     final filters = ref.watch(creatorFiltersProvider);
     final results = ref.watch(creatorSearchControllerProvider);
+    final pill = OutlineInputBorder(
+      borderRadius: BorderRadius.circular(AppRadii.pill),
+      borderSide: BorderSide(color: context.colors.outlineVariant),
+    );
 
     return Column(
       children: [
@@ -99,6 +112,16 @@ class _CreatorSearchPaneState extends ConsumerState<CreatorSearchPane> {
                   decoration: InputDecoration(
                     hintText: l10n.creatorsSearchHint,
                     prefixIcon: const Icon(Icons.search),
+                    filled: true,
+                    fillColor: context.colors.surfaceContainerLowest,
+                    border: pill,
+                    enabledBorder: pill,
+                    focusedBorder: pill.copyWith(
+                      borderSide: BorderSide(
+                        color: context.semantic.accent,
+                        width: 2,
+                      ),
+                    ),
                   ),
                 ),
               ),
@@ -106,7 +129,7 @@ class _CreatorSearchPaneState extends ConsumerState<CreatorSearchPane> {
               Badge(
                 isLabelVisible: filters.activeCount > 0,
                 label: Text('${filters.activeCount}'),
-                child: IconButton.filledTonal(
+                child: IconButton.filled(
                   tooltip: filters.activeCount > 0
                       ? l10n.creatorsFiltersActive(filters.activeCount)
                       : l10n.creatorsFilters,
@@ -129,6 +152,7 @@ class _CreatorSearchPaneState extends ConsumerState<CreatorSearchPane> {
               title: l10n.creatorsEmptyTitle,
               message: l10n.creatorsEmptyHint,
               icon: Icons.person_search_outlined,
+              image: AppImages.portrait,
               actionLabel: filters.activeCount > 0
                   ? l10n.creatorsFiltersReset
                   : null,
@@ -230,7 +254,7 @@ class _ResultListState extends ConsumerState<_ResultList> {
           final creator = page.items[index - 1];
           return Padding(
             padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-            child: _CreatorResultCard(
+            child: CreatorResultCard(
               creator: creator,
               locale: locale,
               onOpen: widget.onOpen,
@@ -283,12 +307,13 @@ class _ListFooter extends ConsumerWidget {
   }
 }
 
-class _CreatorResultCard extends StatelessWidget {
+class CreatorResultCard extends StatelessWidget {
   const new({
     required this.creator,
     required this.locale,
     required this.onOpen,
     required this.actionBuilder,
+    super.key,
   });
 
   final CreatorSummaryView creator;

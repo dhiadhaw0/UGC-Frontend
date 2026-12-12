@@ -9,6 +9,7 @@ import 'package:yougc/core/format/money.dart';
 import 'package:yougc/core/pagination/paged.dart';
 import 'package:yougc/design_system/components/app_button.dart';
 import 'package:yougc/design_system/components/app_text_field.dart';
+import 'package:yougc/design_system/components/form_layout.dart';
 import 'package:yougc/design_system/components/form_widgets.dart';
 import 'package:yougc/design_system/components/state_views.dart';
 import 'package:yougc/design_system/components/status_badge.dart';
@@ -215,126 +216,121 @@ class _AdminCuratedTeamPageState extends ConsumerState<AdminCuratedTeamPage> {
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.adminTeamTitle)),
-      body: ListView(
-        padding: const EdgeInsets.all(AppSpacing.lg),
-        children: [
-          Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(
-                maxWidth: AppBreakpoints.contentMax,
+      body: FormLayout(
+        footer: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            FailureBanner(failure: action.failure),
+            if (_created) ...[
+              SuccessBanner(message: l10n.adminTeamCreated),
+              const SizedBox(height: AppSpacing.sm),
+              AppButton(
+                label: l10n.commonBack,
+                expand: true,
+                onPressed: () => context.pop(),
               ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  AppTextField(
-                    label: l10n.adminTeamName,
-                    controller: _name,
-                    errorText: _nameError,
-                    enabled: !_created,
-                  ),
-                  const SizedBox(height: AppSpacing.md),
-                  AppTextField(
-                    label: l10n.adminTeamDescription,
-                    controller: _description,
-                    maxLines: 3,
-                    enabled: !_created,
-                  ),
-                  const SizedBox(height: AppSpacing.md),
-                  AppTextField(
-                    label: l10n.adminTeamMoodboard,
-                    controller: _moodboard,
-                    keyboardType: TextInputType.url,
-                    enabled: !_created,
-                  ),
-                  const SizedBox(height: AppSpacing.xl),
-                  Text(l10n.adminTeamMembers, style: context.text.titleMedium),
-                  const SizedBox(height: AppSpacing.sm),
-                  if (_members.isEmpty)
-                    Text(l10n.adminTeamNoMembers)
-                  else
-                    for (final m in _members)
-                      Card(
-                        child: Padding(
-                          padding: const EdgeInsets.all(AppSpacing.md),
-                          child: Row(
-                            children: [
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      m.name,
-                                      style: context.text.titleSmall,
-                                    ),
-                                    DropdownButton<CreativeRole>(
-                                      value: m.role,
-                                      isExpanded: true,
-                                      onChanged: _created
-                                          ? null
-                                          : (r) => setState(
-                                              () => m.role = r ?? m.role,
-                                            ),
-                                      items: [
-                                        for (final r in selectableCreativeRoles)
-                                          DropdownMenuItem(
-                                            value: r,
-                                            child: Text(
-                                              creativeRoleLabel(l10n, r),
-                                            ),
-                                          ),
-                                      ],
-                                    ),
+            ] else ...[
+              const SizedBox(height: AppSpacing.sm),
+              AppButton(
+                label: l10n.adminTeamSave,
+                expand: true,
+                isLoading: action.isSubmitting,
+                onPressed: () => unawaited(_save()),
+              ),
+            ],
+          ],
+        ),
+        children: [
+          FormSection(
+            title: l10n.adminTeamSectionIdentity,
+            icon: Icons.groups_outlined,
+            children: [
+              AppTextField(
+                label: l10n.adminTeamName,
+                controller: _name,
+                errorText: _nameError,
+                enabled: !_created,
+              ),
+              AppTextField(
+                label: l10n.adminTeamDescription,
+                controller: _description,
+                maxLines: 3,
+                enabled: !_created,
+              ),
+              AppTextField(
+                label: l10n.adminTeamMoodboard,
+                controller: _moodboard,
+                keyboardType: TextInputType.url,
+                enabled: !_created,
+              ),
+            ],
+          ),
+          FormSection(
+            title: l10n.adminTeamMembers,
+            icon: Icons.person_add_alt_outlined,
+            children: [
+              if (_members.isEmpty)
+                Text(l10n.adminTeamNoMembers)
+              else
+                for (final m in _members)
+                  Card(
+                    margin: EdgeInsets.zero,
+                    child: Padding(
+                      padding: const EdgeInsets.all(AppSpacing.md),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(m.name, style: context.text.titleSmall),
+                                DropdownButton<CreativeRole>(
+                                  value: m.role,
+                                  isExpanded: true,
+                                  onChanged: _created
+                                      ? null
+                                      : (r) => setState(
+                                          () => m.role = r ?? m.role,
+                                        ),
+                                  items: [
+                                    for (final r in selectableCreativeRoles)
+                                      DropdownMenuItem(
+                                        value: r,
+                                        child: Text(
+                                          creativeRoleLabel(l10n, r),
+                                        ),
+                                      ),
                                   ],
                                 ),
-                              ),
-                              IconButton(
-                                tooltip: l10n.adminTeamRemoveMember,
-                                icon: const Icon(Icons.close),
-                                onPressed: _created
-                                    ? null
-                                    : () => setState(() => _members.remove(m)),
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
-                        ),
-                      ),
-                  if (_membersError != null)
-                    Padding(
-                      padding: const EdgeInsets.only(top: AppSpacing.xs),
-                      child: Text(
-                        _membersError!,
-                        style: context.text.bodySmall?.copyWith(
-                          color: context.colors.error,
-                        ),
+                          IconButton(
+                            tooltip: l10n.adminTeamRemoveMember,
+                            icon: const Icon(Icons.close),
+                            onPressed: _created
+                                ? null
+                                : () => setState(() => _members.remove(m)),
+                          ),
+                        ],
                       ),
                     ),
-                  const SizedBox(height: AppSpacing.sm),
-                  AppButton(
-                    label: l10n.adminTeamAddMember,
-                    icon: Icons.person_add_alt_outlined,
-                    variant: AppButtonVariant.secondary,
-                    onPressed: _created ? null : () => unawaited(_add()),
                   ),
-                  const SizedBox(height: AppSpacing.xl),
-                  FailureBanner(failure: action.failure),
-                  if (_created) ...[
-                    SuccessBanner(message: l10n.adminTeamCreated),
-                    const SizedBox(height: AppSpacing.md),
-                    AppButton(
-                      label: l10n.commonBack,
-                      expand: true,
-                      onPressed: () => context.pop(),
-                    ),
-                  ] else
-                    AppButton(
-                      label: l10n.adminTeamSave,
-                      expand: true,
-                      isLoading: action.isSubmitting,
-                      onPressed: () => unawaited(_save()),
-                    ),
-                ],
+              if (_membersError != null)
+                Text(
+                  _membersError!,
+                  style: context.text.bodySmall?.copyWith(
+                    color: context.colors.error,
+                  ),
+                ),
+              AppButton(
+                label: l10n.adminTeamAddMember,
+                icon: Icons.person_add_alt_outlined,
+                variant: AppButtonVariant.secondary,
+                onPressed: _created ? null : () => unawaited(_add()),
               ),
-            ),
+            ],
           ),
         ],
       ),

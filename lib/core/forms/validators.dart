@@ -79,6 +79,7 @@ abstract final class FormValidators {
   static final RegExp _url = RegExp(r'^https?://\S+$');
   static final RegExp _money = RegExp(r'^\d{1,10}([.,]\d{1,3})?$');
   static final RegExp _country = RegExp(r'^[A-Za-z]{2}$');
+
   /// Devises acceptées par le serveur : dinar tunisien et euro.
   static final RegExp _currency = RegExp(r'^(TND|EUR)$', caseSensitive: false);
   static final RegExp _username = RegExp(r'^[A-Za-z0-9_.]{3,30}$');
@@ -143,6 +144,22 @@ abstract final class FormValidators {
     return null;
   }
 
+  static final RegExp _percent = RegExp(r'^\d{1,3}([.,]\d{1,2})?$');
+
+  /// Lit un pourcentage saisi (`5`, `12,5`) ; `null` si vide, invalide ou hors de 0–100.
+  static num? parsePercent(String? value) {
+    final text = value?.trim() ?? '';
+    if (!_percent.hasMatch(text)) return null;
+    final percent = num.tryParse(text.replaceAll(',', '.'));
+    return percent != null && percent >= 0 && percent <= 100 ? percent : null;
+  }
+
+  /// Pourcentage obligatoire de 0 à 100 (deux décimales au plus).
+  static FieldIssue? requiredPercent(String? value) {
+    if ((value?.trim() ?? '').isEmpty) return FieldIssue.required;
+    return parsePercent(value) == null ? FieldIssue.numberInvalid : null;
+  }
+
   /// Montant facultatif, de 0,01 à 9 999 999,99 quand il est saisi.
   static FieldIssue? optionalPositiveMoney(String? value) =>
       (value?.trim() ?? '').isEmpty ? null : requiredMoney(value);
@@ -154,6 +171,12 @@ abstract final class FormValidators {
     final n = int.tryParse(text);
     return n != null && n >= min && n <= max ? null : FieldIssue.numberInvalid;
   }
+
+  /// Entier facultatif compris entre [min] et [max] quand il est saisi.
+  static FieldIssue? optionalInt(String? value, {int min = 1, int max = 365}) =>
+      (value?.trim() ?? '').isEmpty
+      ? null
+      : requiredInt(value, min: min, max: max);
 
   /// Années d'expérience facultatives, entre 0 et 80.
   static FieldIssue? optionalExperience(String? value) {

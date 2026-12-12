@@ -44,6 +44,19 @@ final List<RegExp> _allowed = [
   RegExp(r'^/brand/ugc/[A-Za-z0-9-]+$'),
   RegExp(r'^/creator/offers/[A-Za-z0-9-]+$'),
   RegExp(r'^/creator/me/payout$'),
+  // Projet d'une réservation : tableau, jalon, fichiers, contrats (jamais « new » ni « edit »), rendez-vous, calendrier.
+  RegExp(
+    r'^/(?:brand|creator)/bookings/[A-Za-z0-9-]+/project(?:/(?:files|contracts|meetings|calendar))?$',
+  ),
+  RegExp(
+    r'^/(?:brand|creator)/bookings/[A-Za-z0-9-]+/project/(?:files|contracts)/(?!new$)[A-Za-z0-9-]+$',
+  ),
+  RegExp(
+    r'^/(?:brand|creator)/bookings/[A-Za-z0-9-]+/project/(?!new$)[A-Za-z0-9-]+$',
+  ),
+  RegExp(r'^/(?:brand|creator)/agenda$'),
+  // Pages publiques d'une marque et d'un créateur.
+  RegExp(r'^/(?:brands|creators)/[A-Za-z0-9-]+$'),
 ];
 
 /// Source des liens entrants (système d'exploitation). Remplaçable en test.

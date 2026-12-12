@@ -7,6 +7,7 @@ import 'package:yougc/app/routes.dart';
 import 'package:yougc/core/errors/failure_messages.dart';
 import 'package:yougc/design_system/components/app_button.dart';
 import 'package:yougc/design_system/components/app_text_field.dart';
+import 'package:yougc/design_system/components/form_layout.dart';
 import 'package:yougc/design_system/components/form_widgets.dart';
 import 'package:yougc/design_system/components/state_views.dart';
 import 'package:yougc/design_system/theme/app_theme.dart';
@@ -50,28 +51,28 @@ class _CampaignBriefPageState extends ConsumerState<CampaignBriefPage> {
         value: brief,
         onRetry: () => ref.invalidate(campaignBriefProvider(campaignId)),
         errorMessage: (e) => errorMessageOf(l10n, e),
-        data: (view) => SingleChildScrollView(
-          padding: const EdgeInsets.all(AppSpacing.lg),
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(
-                maxWidth: AppBreakpoints.contentMax,
-              ),
-              child: view == null && !_manual
-                  ? _NoBrief(
+        data: (view) => view == null && !_manual
+            ? SingleChildScrollView(
+                padding: const EdgeInsets.all(AppSpacing.lg),
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(
+                      maxWidth: AppBreakpoints.contentMax,
+                    ),
+                    child: _NoBrief(
                       campaignId: campaignId,
                       onWrite: () => setState(() => _manual = true),
-                    )
-                  : _BriefForm(
-                      key: ValueKey(_version),
-                      campaignId: campaignId,
-                      onReplaced: () => setState(() => _version++),
-                      brief: view ?? UgcBriefView(),
-                      locked: campaign.value?.status != CampaignStatus.SETUP,
                     ),
-            ),
-          ),
-        ),
+                  ),
+                ),
+              )
+            : _BriefForm(
+                key: ValueKey(_version),
+                campaignId: campaignId,
+                onReplaced: () => setState(() => _version++),
+                brief: view ?? UgcBriefView(),
+                locked: campaign.value?.status != CampaignStatus.SETUP,
+              ),
       ),
     );
   }
@@ -278,114 +279,137 @@ class _BriefFormState extends ConsumerState<_BriefForm> {
     final generatedBy = widget.brief.generatedBy;
     final editable = !widget.locked;
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Semantics(
-          header: true,
-          child: Text(l10n.ugcBriefTitle, style: context.text.headlineSmall),
+    return FormLayout(
+      header: Padding(
+        padding: const EdgeInsets.only(bottom: AppSpacing.lg),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Semantics(
+              header: true,
+              child: Text(
+                l10n.ugcBriefTitle,
+                style: context.text.headlineSmall,
+              ),
+            ),
+            const SizedBox(height: AppSpacing.xs),
+            Text(
+              generatedBy == UgcBriefSource.AI
+                  ? l10n.ugcBriefByAi
+                  : l10n.ugcBriefManual,
+              style: context.text.bodyMedium?.copyWith(
+                color: context.colors.onSurfaceVariant,
+              ),
+            ),
+            if (!editable) ...[
+              const SizedBox(height: AppSpacing.md),
+              SuccessBanner(message: l10n.ugcBriefLocked),
+            ],
+          ],
         ),
-        const SizedBox(height: AppSpacing.xs),
-        Text(
-          generatedBy == UgcBriefSource.AI
-              ? l10n.ugcBriefByAi
-              : l10n.ugcBriefManual,
-          style: context.text.bodyMedium?.copyWith(
-            color: context.colors.onSurfaceVariant,
+      ),
+      footer: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          FailureBanner(failure: action.failure),
+          if (_saved && action.failure == null)
+            SuccessBanner(message: l10n.ugcBriefSaved),
+          const SizedBox(height: AppSpacing.sm),
+          if (editable) ...[
+            AppButton(
+              label: l10n.ugcSave,
+              variant: AppButtonVariant.secondary,
+              expand: true,
+              isLoading: busy,
+              onPressed: () => unawaited(_save()),
+            ),
+            const SizedBox(height: AppSpacing.sm),
+          ],
+          AppButton(
+            label: l10n.ugcBriefContinue,
+            expand: true,
+            onPressed: busy ? null : () => unawaited(_continue()),
           ),
-        ),
-        if (!editable) ...[
-          const SizedBox(height: AppSpacing.md),
-          SuccessBanner(message: l10n.ugcBriefLocked),
         ],
-        const SizedBox(height: AppSpacing.lg),
-        AppTextField(
-          label: l10n.ugcBriefText,
-          controller: _text,
-          maxLines: 8,
-          maxLength: 8000,
-          enabled: editable,
-          errorText: _textMissing ? l10n.fieldRequired : null,
-          onChanged: (_) => setState(() {
-            _textMissing = false;
-            _saved = false;
-          }),
+      ),
+      children: [
+        FormSection(
+          title: l10n.ugcBriefSectionContent,
+          icon: Icons.edit_note_outlined,
+          children: [
+            AppTextField(
+              label: l10n.ugcBriefText,
+              controller: _text,
+              maxLines: 8,
+              maxLength: 8000,
+              enabled: editable,
+              errorText: _textMissing ? l10n.fieldRequired : null,
+              onChanged: (_) => setState(() {
+                _textMissing = false;
+                _saved = false;
+              }),
+            ),
+            AppTextField(
+              label: l10n.ugcFieldTone,
+              controller: _tone,
+              maxLength: 50,
+              enabled: editable,
+              onChanged: (_) => setState(() => _saved = false),
+            ),
+            AppTextField(
+              label: l10n.ugcBriefGuidelines,
+              controller: _guidelines,
+              maxLines: 5,
+              maxLength: 4000,
+              enabled: editable,
+              onChanged: (_) => setState(() => _saved = false),
+            ),
+            if (editable)
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: AppButton(
+                  label: l10n.ugcBriefRegenerate,
+                  icon: Icons.auto_awesome_outlined,
+                  variant: AppButtonVariant.text,
+                  onPressed: busy ? null : () => unawaited(_regenerate()),
+                ),
+              ),
+          ],
         ),
-        const SizedBox(height: AppSpacing.md),
-        AppTextField(
-          label: l10n.ugcFieldTone,
-          controller: _tone,
-          maxLength: 50,
-          enabled: editable,
-          onChanged: (_) => setState(() => _saved = false),
-        ),
-        const SizedBox(height: AppSpacing.md),
-        AppTextField(
-          label: l10n.ugcBriefGuidelines,
-          controller: _guidelines,
-          maxLines: 5,
-          maxLength: 4000,
-          enabled: editable,
-          onChanged: (_) => setState(() => _saved = false),
-        ),
-        const SizedBox(height: AppSpacing.lg),
-        Text(l10n.ugcBriefDeliverables, style: context.text.titleMedium),
-        const SizedBox(height: AppSpacing.sm),
-        for (var i = 0; i < _deliverables.length; i++)
-          _DeliverableRow(
-            draft: _deliverables[i],
-            enabled: editable,
-            onChanged: () => setState(() => _saved = false),
-            onRemove: () => setState(() {
-              _deliverables.removeAt(i).dispose();
-              _saved = false;
-            }),
-          ),
-        if (editable && _deliverables.length < 20)
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: AppButton(
-              label: l10n.ugcBriefAddDeliverable,
-              icon: Icons.add,
-              variant: AppButtonVariant.text,
-              onPressed: () => setState(
-                () => _deliverables.add(
-                  _DeliverableDraft(
-                    format: TextEditingController(),
-                    count: TextEditingController(text: '1'),
-                    duration: TextEditingController(),
+        FormSection(
+          title: l10n.ugcBriefDeliverables,
+          icon: Icons.video_library_outlined,
+          children: [
+            for (var i = 0; i < _deliverables.length; i++)
+              _DeliverableRow(
+                draft: _deliverables[i],
+                enabled: editable,
+                onChanged: () => setState(() => _saved = false),
+                onRemove: () => setState(() {
+                  _deliverables.removeAt(i).dispose();
+                  _saved = false;
+                }),
+              ),
+            if (editable && _deliverables.length < 20)
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: AppButton(
+                  label: l10n.ugcBriefAddDeliverable,
+                  icon: Icons.add,
+                  variant: AppButtonVariant.text,
+                  onPressed: () => setState(
+                    () => _deliverables.add(
+                      _DeliverableDraft(
+                        format: TextEditingController(),
+                        count: TextEditingController(text: '1'),
+                        duration: TextEditingController(),
+                      ),
+                    ),
                   ),
                 ),
               ),
-            ),
-          ),
-        const SizedBox(height: AppSpacing.lg),
-        FailureBanner(failure: action.failure),
-        if (_saved && action.failure == null)
-          SuccessBanner(message: l10n.ugcBriefSaved),
-        const SizedBox(height: AppSpacing.md),
-        if (editable) ...[
-          AppButton(
-            label: l10n.ugcSave,
-            variant: AppButtonVariant.secondary,
-            expand: true,
-            isLoading: busy,
-            onPressed: () => unawaited(_save()),
-          ),
-          const SizedBox(height: AppSpacing.sm),
-          AppButton(
-            label: l10n.ugcBriefRegenerate,
-            icon: Icons.auto_awesome_outlined,
-            variant: AppButtonVariant.text,
-            expand: true,
-            onPressed: busy ? null : () => unawaited(_regenerate()),
-          ),
-          const SizedBox(height: AppSpacing.sm),
-        ],
-        AppButton(
-          label: l10n.ugcBriefContinue,
-          expand: true,
-          onPressed: busy ? null : () => unawaited(_continue()),
+          ],
         ),
       ],
     );
@@ -409,7 +433,7 @@ class _DeliverableRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return Card(
-      margin: const EdgeInsets.only(bottom: AppSpacing.sm),
+      margin: EdgeInsets.zero,
       child: Padding(
         padding: const EdgeInsets.all(AppSpacing.md),
         child: Column(

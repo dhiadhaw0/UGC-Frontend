@@ -28,6 +28,36 @@ class AdminMorePage extends StatelessWidget {
         AppRoutes.adminCatalog,
       ),
       (
+        Icons.south_west_rounded,
+        l10n.adminWithdrawalsTitle,
+        l10n.adminWithdrawalsHint,
+        AppRoutes.adminWithdrawals,
+      ),
+      (
+        Icons.workspace_premium_outlined,
+        l10n.adminPlansTitle,
+        l10n.adminPlansHint,
+        AppRoutes.adminPlans,
+      ),
+      (
+        Icons.card_membership_outlined,
+        l10n.adminSubscriptionsTitle,
+        l10n.adminSubscriptionsHint,
+        AppRoutes.adminSubscriptions,
+      ),
+      (
+        Icons.receipt_long_outlined,
+        l10n.adminInvoicesTitle,
+        l10n.adminInvoicesHint,
+        AppRoutes.adminInvoices,
+      ),
+      (
+        Icons.gavel_outlined,
+        l10n.adminTemplatesTitle,
+        l10n.adminTemplatesHint,
+        AppRoutes.adminContractTemplates,
+      ),
+      (
         Icons.tune,
         l10n.adminMoreSettings,
         l10n.adminMoreSettingsHint,

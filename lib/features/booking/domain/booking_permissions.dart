@@ -15,6 +15,9 @@ class BookingPermissions {
     required this.canDeliver,
     required this.canReview,
     required this.canDispute,
+    required this.canOpenProject,
+    required this.showGratuities,
+    required this.canTip,
   });
 
   factory of({
@@ -100,6 +103,13 @@ class BookingPermissions {
           isParticipant &&
           (status == BookingStatus.IN_PROGRESS ||
               status == BookingStatus.DELIVERED),
+      // Tableau de projet : tout participant tant que la réservation n'est pas annulée.
+      canOpenProject: isParticipant && status != BookingStatus.CANCELLED,
+      // Pourboires et bonus : seulement une fois la réservation terminée ; la
+      // marque en offre, chacun voit les siens. Le serveur revérifie
+      // (`BOOKING_NOT_COMPLETED`).
+      showGratuities: isParticipant && status == BookingStatus.COMPLETED,
+      canTip: role == AppRole.brand && status == BookingStatus.COMPLETED,
     );
   }
 
@@ -132,6 +142,15 @@ class BookingPermissions {
 
   /// Un litige peut être ouvert (gèle les fonds).
   final bool canDispute;
+
+  /// Le tableau de projet (jalons, tâches) est accessible.
+  final bool canOpenProject;
+
+  /// La section « pourboires et bonus » est affichée (réservation terminée).
+  final bool showGratuities;
+
+  /// La marque peut offrir un pourboire ou un bonus.
+  final bool canTip;
 
   /// Un membre remplacé ou ayant refusé ne compte plus.
   static bool _isActive(BookingMemberView m) =>

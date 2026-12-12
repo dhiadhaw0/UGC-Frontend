@@ -41,6 +41,10 @@ AdminCreatorView _$AdminCreatorViewFromJson(Map<String, dynamic> json) =>
             unknownValue: VerificationStatus.unknownDefaultOpenApi,
           ),
         ),
+        withholdingExempt: $checkedConvert(
+          'withholdingExempt',
+          (v) => v as bool?,
+        ),
         createdAt: $checkedConvert(
           'createdAt',
           (v) => v == null ? null : DateTime.parse(v as String),
@@ -63,6 +67,7 @@ Map<String, dynamic> _$AdminCreatorViewToJson(AdminCreatorView instance) =>
       'currency': ?instance.currency,
       'verificationStatus':
           ?_$VerificationStatusEnumMap[instance.verificationStatus],
+      'withholdingExempt': ?instance.withholdingExempt,
       'createdAt': ?instance.createdAt?.toIso8601String(),
     };
 

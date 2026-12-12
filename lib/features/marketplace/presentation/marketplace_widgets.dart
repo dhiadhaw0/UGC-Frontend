@@ -52,7 +52,14 @@ class MarketCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              Expanded(child: Text(title, style: context.text.titleMedium)),
+              Expanded(
+                child: Text(
+                  title,
+                  style: context.text.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+              ),
               // Flexible : à grande taille de texte, le badge rétrécit au lieu de déborder.
               if (badge != null) Flexible(child: badge!),
             ],
@@ -74,11 +81,14 @@ class MarketCard extends StatelessWidget {
             const SizedBox(height: AppSpacing.sm),
             MarketCreatorRow(creator: creator!),
           ],
-          for (final d in details)
-            Padding(
-              padding: const EdgeInsets.only(top: AppSpacing.xs),
-              child: Text(d, style: context.text.bodyMedium),
+          if (details.isNotEmpty) ...[
+            const SizedBox(height: AppSpacing.sm),
+            Wrap(
+              spacing: AppSpacing.sm,
+              runSpacing: AppSpacing.sm,
+              children: [for (final d in details) _DetailPill(text: d)],
             ),
+          ],
           if (actions.isNotEmpty) ...[
             const SizedBox(height: AppSpacing.md),
             Wrap(
@@ -107,6 +117,28 @@ class MarketCard extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Détail court d'une carte, en pastille.
+class _DetailPill extends StatelessWidget {
+  const new({required this.text});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => DecoratedBox(
+    decoration: BoxDecoration(
+      color: context.colors.surfaceContainer,
+      borderRadius: BorderRadius.circular(AppRadii.pill),
+    ),
+    child: Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.md,
+        vertical: AppSpacing.xs + 2,
+      ),
+      child: Text(text, style: context.text.labelMedium),
+    ),
+  );
 }
 
 /// Créateur en une ligne (avatar, nom, métier, note) ; ouvre son profil public.

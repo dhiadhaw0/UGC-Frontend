@@ -86,7 +86,7 @@ void main() {
     prefs.data['yougc.language'] = 'ar';
     await open(tester, '/brand');
 
-    expect(text('إنتاجاتي'), findsWidgets);
+    expect(text('أطلق إنتاجك القادم'), findsWidgets);
     expect(text('حملاتي UGC'), findsOneWidget);
     expect(text('تصفّح الكتالوج'), findsOneWidget);
   });

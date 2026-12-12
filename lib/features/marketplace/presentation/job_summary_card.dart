@@ -26,7 +26,12 @@ class JobSummaryCard extends StatelessWidget {
             Row(
               children: [
                 Expanded(
-                  child: Text(job.title ?? '', style: context.text.titleLarge),
+                  child: Text(
+                    job.title ?? '',
+                    style: context.text.titleLarge?.copyWith(
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
                 ),
                 StatusBadge(
                   label: jobStatusLabel(l10n, status),
@@ -35,11 +40,26 @@ class JobSummaryCard extends StatelessWidget {
               ],
             ),
             const SizedBox(height: AppSpacing.sm),
-            for (final line in jobCardDetails(context, job))
-              Padding(
-                padding: const EdgeInsets.only(bottom: AppSpacing.xs),
-                child: Text(line, style: context.text.bodyMedium),
-              ),
+            Wrap(
+              spacing: AppSpacing.sm,
+              runSpacing: AppSpacing.sm,
+              children: [
+                for (final line in jobCardDetails(context, job))
+                  DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: context.colors.surfaceContainer,
+                      borderRadius: BorderRadius.circular(AppRadii.pill),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppSpacing.md,
+                        vertical: AppSpacing.xs + 2,
+                      ),
+                      child: Text(line, style: context.text.labelMedium),
+                    ),
+                  ),
+              ],
+            ),
             if (job.description != null) ...[
               const SizedBox(height: AppSpacing.sm),
               Text(job.description!, style: context.text.bodyLarge),

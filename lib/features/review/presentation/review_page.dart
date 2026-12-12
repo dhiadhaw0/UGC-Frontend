@@ -7,6 +7,7 @@ import 'package:yougc/core/errors/api_failure.dart';
 import 'package:yougc/core/errors/failure_messages.dart';
 import 'package:yougc/design_system/components/app_button.dart';
 import 'package:yougc/design_system/components/app_text_field.dart';
+import 'package:yougc/design_system/components/form_layout.dart';
 import 'package:yougc/design_system/components/form_widgets.dart';
 import 'package:yougc/design_system/components/inline_async_view.dart';
 import 'package:yougc/design_system/components/state_views.dart';
@@ -71,52 +72,41 @@ class ReviewPage extends ConsumerWidget {
                     name: l10n.reviewBrand,
                   ),
                 ];
-          return ListView(
-            padding: const EdgeInsets.all(AppSpacing.lg),
-            children: [
-              Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(
-                    maxWidth: AppBreakpoints.contentMax,
+          return FormLayout(
+            header: Padding(
+              padding: const EdgeInsets.only(bottom: AppSpacing.lg),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(
+                    role == AppRole.brand
+                        ? l10n.reviewBrandIntro
+                        : l10n.reviewCreatorIntro,
+                    style: context.text.bodyLarge,
                   ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Text(
-                        role == AppRole.brand
-                            ? l10n.reviewBrandIntro
-                            : l10n.reviewCreatorIntro,
-                        style: context.text.bodyLarge,
-                      ),
-                      const SizedBox(height: AppSpacing.lg),
-                      InlineAsyncView<List<ReviewView>>(
-                        value: reviews,
-                        onRetry: () =>
-                            ref.invalidate(bookingReviewsProvider(bookingId)),
-                        errorMessage: (e) => errorMessageOf(l10n, e),
-                        data: (_) => _ReviewsSummary(
-                          written: written,
-                          received: received,
-                        ),
-                      ),
-                      for (final t in targets)
-                        _ReviewCard(
-                          key: ValueKey(t.creatorId ?? 'brand'),
-                          target: (
-                            bookingId: t.bookingId,
-                            creatorId: t.creatorId,
-                          ),
-                          name: t.name,
-                          // Un créateur ne note que la marque : s'il l'a déjà
-                          // fait, la carte le dit. Côté marque, les avis ne
-                          // portent pas le profil noté : le serveur tranche.
-                          alreadyPosted:
-                              role != AppRole.brand && written.isNotEmpty,
-                        ),
-                    ],
+                  const SizedBox(height: AppSpacing.lg),
+                  InlineAsyncView<List<ReviewView>>(
+                    value: reviews,
+                    onRetry: () =>
+                        ref.invalidate(bookingReviewsProvider(bookingId)),
+                    errorMessage: (e) => errorMessageOf(l10n, e),
+                    data: (_) =>
+                        _ReviewsSummary(written: written, received: received),
                   ),
-                ),
+                ],
               ),
+            ),
+            children: [
+              for (final t in targets)
+                _ReviewCard(
+                  key: ValueKey(t.creatorId ?? 'brand'),
+                  target: (bookingId: t.bookingId, creatorId: t.creatorId),
+                  name: t.name,
+                  // Un créateur ne note que la marque : s'il l'a déjà
+                  // fait, la carte le dit. Côté marque, les avis ne
+                  // portent pas le profil noté : le serveur tranche.
+                  alreadyPosted: role != AppRole.brand && written.isNotEmpty,
+                ),
             ],
           );
         },
@@ -212,72 +202,60 @@ class _ReviewCardState extends ConsumerState<_ReviewCard> {
         widget.alreadyPosted || state.failure?.code == 'REVIEW_ALREADY_POSTED';
     final done = state.succeeded || already;
 
-    return Card(
-      margin: const EdgeInsets.only(bottom: AppSpacing.lg),
-      child: Padding(
-        padding: const EdgeInsets.all(AppSpacing.lg),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(widget.name, style: context.text.titleMedium),
-            const SizedBox(height: AppSpacing.sm),
-            if (done)
-              Row(
-                children: [
-                  Icon(
-                    Icons.check_circle_outline,
-                    color: context.colors.primary,
-                  ),
-                  const SizedBox(width: AppSpacing.sm),
-                  Expanded(
-                    child: Text(already ? l10n.reviewAlready : l10n.reviewDone),
-                  ),
-                ],
-              )
-            else ...[
-              Row(
-                children: [
-                  for (var star = 1; star <= 5; star++)
-                    IconButton(
-                      tooltip: l10n.reviewStars(star),
-                      isSelected: star <= _rating,
-                      icon: const Icon(Icons.star_border),
-                      selectedIcon: const Icon(Icons.star),
-                      onPressed: state.isSubmitting
-                          ? null
-                          : () => setState(() {
-                              _rating = star;
-                              _missingRating = false;
-                            }),
-                    ),
-                ],
-              ),
-              if (_missingRating)
-                Text(
-                  l10n.reviewRatingRequired,
-                  style: context.text.bodyMedium?.copyWith(
-                    color: context.colors.error,
-                  ),
-                ),
-              const SizedBox(height: AppSpacing.sm),
-              AppTextField(
-                label: l10n.reviewComment,
-                controller: _comment,
-                maxLines: 3,
-                maxLength: 2000,
-              ),
-              const SizedBox(height: AppSpacing.sm),
-              FailureBanner(failure: state.failure),
-              AppButton(
-                label: l10n.reviewSend,
-                expand: true,
-                isLoading: state.isSubmitting,
-                onPressed: () => unawaited(_send()),
+    return FormSection(
+      title: widget.name,
+      icon: Icons.star_outline_rounded,
+      children: [
+        if (done)
+          Row(
+            children: [
+              Icon(Icons.check_circle_outline, color: context.colors.primary),
+              const SizedBox(width: AppSpacing.sm),
+              Expanded(
+                child: Text(already ? l10n.reviewAlready : l10n.reviewDone),
               ),
             ],
-          ],
-        ),
-      ),
+          )
+        else ...[
+          Row(
+            children: [
+              for (var star = 1; star <= 5; star++)
+                IconButton(
+                  tooltip: l10n.reviewStars(star),
+                  isSelected: star <= _rating,
+                  icon: const Icon(Icons.star_border),
+                  selectedIcon: const Icon(Icons.star),
+                  onPressed: state.isSubmitting
+                      ? null
+                      : () => setState(() {
+                          _rating = star;
+                          _missingRating = false;
+                        }),
+                ),
+            ],
+          ),
+          if (_missingRating)
+            Text(
+              l10n.reviewRatingRequired,
+              style: context.text.bodyMedium?.copyWith(
+                color: context.colors.error,
+              ),
+            ),
+          AppTextField(
+            label: l10n.reviewComment,
+            controller: _comment,
+            maxLines: 3,
+            maxLength: 2000,
+          ),
+          FailureBanner(failure: state.failure),
+          AppButton(
+            label: l10n.reviewSend,
+            expand: true,
+            isLoading: state.isSubmitting,
+            onPressed: () => unawaited(_send()),
+          ),
+        ],
+      ],
     );
   }
 }

@@ -27,6 +27,8 @@ class EarningsTotal {
      this.platformFees,
 
      this.refunded,
+
+     this.withheld,
   });
 
   @JsonKey(
@@ -89,6 +91,18 @@ class EarningsTotal {
 
 
 
+  @JsonKey(
+    
+    name: r'withheld',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final num? withheld;
+
+
+
 
 
     @override
@@ -97,7 +111,8 @@ class EarningsTotal {
       other.inEscrow == inEscrow &&
       other.released == released &&
       other.platformFees == platformFees &&
-      other.refunded == refunded;
+      other.refunded == refunded &&
+      other.withheld == withheld;
 
     @override
     int get hashCode =>
@@ -105,7 +120,8 @@ class EarningsTotal {
         inEscrow.hashCode +
         released.hashCode +
         platformFees.hashCode +
-        refunded.hashCode;
+        refunded.hashCode +
+        withheld.hashCode;
 
   factory EarningsTotal.fromJson(Map<String, dynamic> json) => _$EarningsTotalFromJson(json);
 

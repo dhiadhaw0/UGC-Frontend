@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:yougc/design_system/components/app_button.dart';
 import 'package:yougc/design_system/components/app_text_field.dart';
+import 'package:yougc/design_system/components/form_layout.dart';
 import 'package:yougc/design_system/components/form_widgets.dart';
 import 'package:yougc/design_system/tokens/app_spacing.dart';
 import 'package:yougc/features/admin/application/admin_actions.dart';
@@ -74,74 +75,69 @@ class _AdminSettingsPageState extends ConsumerState<AdminSettingsPage> {
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.adminSettingsTitle)),
-      body: ListView(
-        padding: const EdgeInsets.all(AppSpacing.lg),
-        children: [
-          Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(
-                maxWidth: AppBreakpoints.contentMax,
+      body: FormLayout(
+        header: Padding(
+          padding: const EdgeInsets.only(bottom: AppSpacing.lg),
+          child: Text(l10n.adminSettingsHint),
+        ),
+        footer: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            FailureBanner(failure: action.failure),
+            if (saved != null && action.failure == null)
+              SuccessBanner(
+                message: l10n.adminSettingSaved(
+                  saved.key ?? '',
+                  saved.value ?? '',
+                ),
               ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Text(l10n.adminSettingsHint),
-                  const SizedBox(height: AppSpacing.lg),
-                  DropdownButtonFormField<String>(
-                    initialValue: _key,
-                    isExpanded: true,
-                    decoration: InputDecoration(
-                      labelText: l10n.adminSettingKey,
+            const SizedBox(height: AppSpacing.sm),
+            AppButton(
+              label: l10n.adminSettingSave,
+              expand: true,
+              isLoading: action.isSubmitting,
+              onPressed: () => unawaited(_save()),
+            ),
+          ],
+        ),
+        children: [
+          FormSection(
+            title: l10n.adminSettingSection,
+            icon: Icons.tune,
+            children: [
+              DropdownButtonFormField<String>(
+                initialValue: _key,
+                isExpanded: true,
+                decoration: InputDecoration(labelText: l10n.adminSettingKey),
+                items: [
+                  for (final k in knownSettingKeys)
+                    DropdownMenuItem(
+                      value: k,
+                      child: Text(settingLabel(l10n, k)),
                     ),
-                    items: [
-                      for (final k in knownSettingKeys)
-                        DropdownMenuItem(
-                          value: k,
-                          child: Text(settingLabel(l10n, k)),
-                        ),
-                      DropdownMenuItem(
-                        value: _other,
-                        child: Text(l10n.adminSettingOther),
-                      ),
-                    ],
-                    onChanged: action.isSubmitting
-                        ? null
-                        : (k) => setState(() => _key = k ?? _key),
-                  ),
-                  if (_key == _other) ...[
-                    const SizedBox(height: AppSpacing.md),
-                    AppTextField(
-                      label: l10n.adminSettingOtherKey,
-                      controller: _otherKey,
-                      errorText: _keyError,
-                    ),
-                  ],
-                  const SizedBox(height: AppSpacing.md),
-                  AppTextField(
-                    label: l10n.adminSettingValue,
-                    controller: _value,
-                    errorText: _valueError,
-                    enabled: !action.isSubmitting,
-                  ),
-                  const SizedBox(height: AppSpacing.lg),
-                  FailureBanner(failure: action.failure),
-                  if (saved != null && action.failure == null)
-                    SuccessBanner(
-                      message: l10n.adminSettingSaved(
-                        saved.key ?? '',
-                        saved.value ?? '',
-                      ),
-                    ),
-                  const SizedBox(height: AppSpacing.md),
-                  AppButton(
-                    label: l10n.adminSettingSave,
-                    expand: true,
-                    isLoading: action.isSubmitting,
-                    onPressed: () => unawaited(_save()),
+                  DropdownMenuItem(
+                    value: _other,
+                    child: Text(l10n.adminSettingOther),
                   ),
                 ],
+                onChanged: action.isSubmitting
+                    ? null
+                    : (k) => setState(() => _key = k ?? _key),
               ),
-            ),
+              if (_key == _other)
+                AppTextField(
+                  label: l10n.adminSettingOtherKey,
+                  controller: _otherKey,
+                  errorText: _keyError,
+                ),
+              AppTextField(
+                label: l10n.adminSettingValue,
+                controller: _value,
+                errorText: _valueError,
+                enabled: !action.isSubmitting,
+              ),
+            ],
           ),
         ],
       ),

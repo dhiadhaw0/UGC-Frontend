@@ -31,6 +31,10 @@ class ReviewView {
      this.comment,
 
      this.createdAt,
+
+     this.reply,
+
+     this.repliedAt,
   });
 
   @JsonKey(
@@ -117,6 +121,30 @@ class ReviewView {
 
 
 
+  @JsonKey(
+    
+    name: r'reply',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? reply;
+
+
+
+  @JsonKey(
+    
+    name: r'repliedAt',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final DateTime? repliedAt;
+
+
+
 
 
     @override
@@ -127,7 +155,9 @@ class ReviewView {
       other.revieweeId == revieweeId &&
       other.rating == rating &&
       other.comment == comment &&
-      other.createdAt == createdAt;
+      other.createdAt == createdAt &&
+      other.reply == reply &&
+      other.repliedAt == repliedAt;
 
     @override
     int get hashCode =>
@@ -137,7 +167,9 @@ class ReviewView {
         revieweeId.hashCode +
         rating.hashCode +
         comment.hashCode +
-        createdAt.hashCode;
+        createdAt.hashCode +
+        reply.hashCode +
+        repliedAt.hashCode;
 
   factory ReviewView.fromJson(Map<String, dynamic> json) => _$ReviewViewFromJson(json);
 

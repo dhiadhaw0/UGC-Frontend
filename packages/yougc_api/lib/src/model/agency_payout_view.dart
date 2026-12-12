@@ -26,6 +26,8 @@ class AgencyPayoutView {
 
      this.platformFee,
 
+     this.withholdingAmount,
+
      this.net,
 
      this.currency,
@@ -85,6 +87,18 @@ class AgencyPayoutView {
 
   @JsonKey(
     
+    name: r'withholdingAmount',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final num? withholdingAmount;
+
+
+
+  @JsonKey(
+    
     name: r'net',
     required: false,
     includeIfNull: false,
@@ -139,6 +153,7 @@ class AgencyPayoutView {
       other.bookingId == bookingId &&
       other.gross == gross &&
       other.platformFee == platformFee &&
+      other.withholdingAmount == withholdingAmount &&
       other.net == net &&
       other.currency == currency &&
       other.releasedAt == releasedAt &&
@@ -150,6 +165,7 @@ class AgencyPayoutView {
         bookingId.hashCode +
         gross.hashCode +
         platformFee.hashCode +
+        withholdingAmount.hashCode +
         net.hashCode +
         currency.hashCode +
         releasedAt.hashCode +

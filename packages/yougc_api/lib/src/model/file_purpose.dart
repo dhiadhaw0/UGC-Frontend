@@ -15,6 +15,8 @@ enum FilePurpose {
       UGC_DELIVERABLE(r'UGC_DELIVERABLE'),
       @JsonValue(r'CHAT')
       CHAT(r'CHAT'),
+      @JsonValue(r'PROJECT')
+      PROJECT(r'PROJECT'),
       @JsonValue(r'unknown_default_open_api')
       unknownDefaultOpenApi(r'unknown_default_open_api');
 

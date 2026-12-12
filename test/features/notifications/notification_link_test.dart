@@ -140,6 +140,69 @@ void main() {
       }
     });
 
+    test('retrait : l’historique du portefeuille, côté créateur seulement', () {
+      for (final type in ['WITHDRAWAL_PAID', 'WITHDRAWAL_REJECTED']) {
+        expect(
+          _route(AppRole.creator, type, {'withdrawalId': 'w1'}),
+          '/creator/me/wallet/history',
+        );
+        expect(_route(AppRole.brand, type, {}), isNull);
+        expect(_route(AppRole.admin, type, {}), isNull);
+      }
+    });
+
+    test('pourboire reçu : la réservation', () {
+      expect(
+        _route(AppRole.creator, 'GRATUITY_RECEIVED', {'bookingId': 'bk3'}),
+        '/creator/bookings/bk3',
+      );
+      expect(_route(AppRole.creator, 'GRATUITY_RECEIVED', {}), isNull);
+    });
+
+    test('engagement mensuel : le détail dans l’espace du rôle', () {
+      for (final type in [
+        'RETAINER_PROPOSED',
+        'RETAINER_ACCEPTED',
+        'RETAINER_DECLINED',
+        'RETAINER_ENDED',
+      ]) {
+        expect(
+          _route(AppRole.brand, type, {'retainerId': 'r1'}),
+          '/brand/retainers/r1',
+        );
+        expect(
+          _route(AppRole.creator, type, {'retainerId': 'r1'}),
+          '/creator/retainers/r1',
+        );
+        expect(_route(AppRole.brand, type, {}), isNull);
+      }
+    });
+
+    test('mois à payer : la réservation du mois, sinon l’engagement', () {
+      expect(
+        _route(AppRole.brand, 'RETAINER_CYCLE_DUE', {
+          'retainerId': 'r1',
+          'bookingId': 'bk7',
+        }),
+        '/brand/bookings/bk7',
+      );
+      expect(
+        _route(AppRole.brand, 'RETAINER_CYCLE_DUE', {'retainerId': 'r1'}),
+        '/brand/retainers/r1',
+      );
+    });
+
+    test('abonnement : l’écran de la marque seulement', () {
+      for (final type in [
+        'SUBSCRIPTION_ACTIVATED',
+        'SUBSCRIPTION_EXPIRING',
+        'SUBSCRIPTION_EXPIRED',
+      ]) {
+        expect(_route(AppRole.brand, type, {}), '/brand/subscription');
+        expect(_route(AppRole.creator, type, {}), isNull);
+      }
+    });
+
     test('invitation d’agence : l’écran agence du créateur seulement', () {
       expect(
         _route(AppRole.creator, 'AGENCY_INVITATION', {}),
@@ -147,5 +210,86 @@ void main() {
       );
       expect(_route(AppRole.brand, 'AGENCY_INVITATION', {}), isNull);
     });
+  });
+
+  test('projet : un jalon mène à sa page, sinon au tableau', () {
+    for (final type in [
+      'MILESTONE_SUBMITTED',
+      'MILESTONE_APPROVED',
+      'MILESTONE_CHANGES_REQUESTED',
+      'TASK_ASSIGNED',
+      'PROJECT_REMINDER',
+    ]) {
+      expect(
+        _route(AppRole.brand, type, {'bookingId': 'bk1', 'milestoneId': 'm1'}),
+        '/brand/bookings/bk1/project/m1',
+        reason: type,
+      );
+      expect(
+        _route(AppRole.creator, type, {'bookingId': 'bk1'}),
+        '/creator/bookings/bk1/project',
+        reason: type,
+      );
+      expect(_route(AppRole.admin, type, {'bookingId': 'bk1'}), isNull);
+      expect(_route(AppRole.brand, type), isNull);
+    }
+  });
+
+  test('fichiers de projet : un fichier mène à sa page, sinon à la liste', () {
+    for (final type in ['PROJECT_FILE_UPLOADED', 'FILE_COMMENT']) {
+      expect(
+        _route(AppRole.creator, type, {'bookingId': 'bk1', 'fileId': 'f1'}),
+        '/creator/bookings/bk1/project/files/f1',
+        reason: type,
+      );
+      expect(
+        _route(AppRole.brand, type, {'bookingId': 'bk1'}),
+        '/brand/bookings/bk1/project/files',
+        reason: type,
+      );
+      expect(_route(AppRole.admin, type, {'bookingId': 'bk1'}), isNull);
+    }
+  });
+
+  test('contrats : un contrat mène à sa page, sinon à la liste', () {
+    for (final type in [
+      'CONTRACT_PROPOSED',
+      'CONTRACT_SIGNED',
+      'CONTRACT_DECLINED',
+    ]) {
+      expect(
+        _route(AppRole.creator, type, {'bookingId': 'bk1', 'contractId': 'k1'}),
+        '/creator/bookings/bk1/project/contracts/k1',
+        reason: type,
+      );
+      expect(
+        _route(AppRole.brand, type, {'bookingId': 'bk1'}),
+        '/brand/bookings/bk1/project/contracts',
+        reason: type,
+      );
+      expect(_route(AppRole.admin, type, {'bookingId': 'bk1'}), isNull);
+    }
+  });
+
+  test('rendez-vous : la liste des rendez-vous du projet', () {
+    for (final type in [
+      'MEETING_INVITED',
+      'MEETING_UPDATED',
+      'MEETING_CANCELLED',
+      'MEETING_REMINDER',
+    ]) {
+      expect(
+        _route(AppRole.creator, type, {'bookingId': 'bk1', 'meetingId': 'mt1'}),
+        '/creator/bookings/bk1/project/meetings',
+        reason: type,
+      );
+      expect(
+        _route(AppRole.brand, type, {'bookingId': 'bk1'}),
+        '/brand/bookings/bk1/project/meetings',
+        reason: type,
+      );
+      expect(_route(AppRole.admin, type, {'bookingId': 'bk1'}), isNull);
+      expect(_route(AppRole.brand, type), isNull);
+    }
   });
 }

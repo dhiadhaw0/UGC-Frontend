@@ -78,5 +78,6 @@ const _$BookingSourceEnumMap = {
   BookingSource.JOB: 'JOB',
   BookingSource.GIG: 'GIG',
   BookingSource.QUOTE: 'QUOTE',
+  BookingSource.RETAINER: 'RETAINER',
   BookingSource.unknownDefaultOpenApi: 'unknown_default_open_api',
 };

@@ -112,6 +112,13 @@ void main() {
       // TODO
     });
 
+    // Exonère un créateur de la retenue à la source (ou la rétablit)
+    //
+    //Future<AdminCreatorView> setWithholdingExemption(String id, WithholdingExemptionRequest withholdingExemptionRequest) async
+    test('test setWithholdingExemption', () async {
+      // TODO
+    });
+
     // Modifie un paramètre métier de platform_settings (commission, délais, plafond de révisions…) — audité
     //
     //Future<SettingView> setting(String key, SettingUpdate settingUpdate) async

@@ -24,6 +24,7 @@ Method | HTTP request | Description
 [**resolve**](AdminApi.md#resolve) | **POST** /api/v1/admin/reports/{id}/resolve | Rejette le signalement (DISMISS) ou retire le contenu (REMOVE_CONTENT, motif obligatoire)
 [**resolve1**](AdminApi.md#resolve1) | **POST** /api/v1/admin/disputes/{id}/resolve | Tranche le litige : BRAND (remboursement), CREATOR (libération) ou SPLIT (partage en %) — audité
 [**review1**](AdminApi.md#review1) | **POST** /api/v1/admin/disputes/{id}/review | Prend le litige en charge (OPEN → UNDER_REVIEW)
+[**setWithholdingExemption**](AdminApi.md#setwithholdingexemption) | **PUT** /api/v1/admin/creators/{id}/withholding-exemption | Exonère un créateur de la retenue à la source (ou la rétablit)
 [**setting**](AdminApi.md#setting) | **PUT** /api/v1/admin/settings/{key} | Modifie un paramètre métier de platform_settings (commission, délais, plafond de révisions…) — audité
 [**verify**](AdminApi.md#verify) | **POST** /api/v1/admin/creators/{id}/verify | Valide (VERIFIED) ou rejette (REJECTED) un créateur
 
@@ -691,6 +692,49 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **setWithholdingExemption**
+> AdminCreatorView setWithholdingExemption(id, withholdingExemptionRequest)
+
+Exonère un créateur de la retenue à la source (ou la rétablit)
+
+### Example
+```dart
+import 'package:yougc_api/api.dart';
+
+final api = YougcApi().getAdminApi();
+final String id = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
+final WithholdingExemptionRequest withholdingExemptionRequest = ; // WithholdingExemptionRequest | 
+
+try {
+    final response = api.setWithholdingExemption(id, withholdingExemptionRequest);
+    print(response);
+} catch on DioException (e) {
+    print('Exception when calling AdminApi->setWithholdingExemption: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+ **withholdingExemptionRequest** | [**WithholdingExemptionRequest**](WithholdingExemptionRequest.md)|  | 
+
+### Return type
+
+[**AdminCreatorView**](AdminCreatorView.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: */*
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

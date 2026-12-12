@@ -16,6 +16,7 @@ Name | Type | Description | Notes
 **status** | [**SplitStatus**](SplitStatus.md) |  | [optional] 
 **amount** | **num** |  | [optional] 
 **platformFee** | **num** |  | [optional] 
+**withholdingAmount** | **num** |  | [optional] 
 **netAmount** | **num** |  | [optional] 
 **currency** | **String** |  | [optional] 
 **releasedAt** | [**DateTime**](DateTime.md) |  | [optional] 

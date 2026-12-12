@@ -13,6 +13,10 @@ AgencyPayoutView _$AgencyPayoutViewFromJson(Map<String, dynamic> json) =>
         bookingId: $checkedConvert('bookingId', (v) => v as String?),
         gross: $checkedConvert('gross', (v) => v as num?),
         platformFee: $checkedConvert('platformFee', (v) => v as num?),
+        withholdingAmount: $checkedConvert(
+          'withholdingAmount',
+          (v) => v as num?,
+        ),
         net: $checkedConvert('net', (v) => v as num?),
         currency: $checkedConvert('currency', (v) => v as String?),
         releasedAt: $checkedConvert(
@@ -33,6 +37,7 @@ Map<String, dynamic> _$AgencyPayoutViewToJson(AgencyPayoutView instance) =>
       'bookingId': ?instance.bookingId,
       'gross': ?instance.gross,
       'platformFee': ?instance.platformFee,
+      'withholdingAmount': ?instance.withholdingAmount,
       'net': ?instance.net,
       'currency': ?instance.currency,
       'releasedAt': ?instance.releasedAt?.toIso8601String(),

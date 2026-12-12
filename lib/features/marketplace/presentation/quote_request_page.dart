@@ -8,6 +8,7 @@ import 'package:yougc/core/errors/failure_messages.dart';
 import 'package:yougc/core/forms/validators.dart';
 import 'package:yougc/design_system/components/app_button.dart';
 import 'package:yougc/design_system/components/app_text_field.dart';
+import 'package:yougc/design_system/components/form_layout.dart';
 import 'package:yougc/design_system/components/form_widgets.dart';
 import 'package:yougc/design_system/components/state_views.dart';
 import 'package:yougc/design_system/theme/app_theme.dart';
@@ -96,76 +97,89 @@ class _FormState extends ConsumerState<_Form> with ResetMarketplaceActions {
     String? server(String field) => serverFieldError(l10n, failure, field);
     final name = widget.creator.displayName ?? '';
 
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(AppSpacing.lg),
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(
-            maxWidth: AppBreakpoints.contentMax,
-          ),
-          child: Form(
-            key: _formKey,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text(
-                  l10n.quoteRequestFor(name),
-                  style: context.text.titleMedium,
+    return Form(
+      key: _formKey,
+      child: FormLayout(
+        header: Padding(
+          padding: const EdgeInsets.only(bottom: AppSpacing.lg),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                l10n.quoteRequestFor(name),
+                style: context.text.titleLarge?.copyWith(
+                  fontWeight: FontWeight.w800,
                 ),
-                const SizedBox(height: AppSpacing.xs),
-                Text(l10n.quoteRequestHint, style: context.text.bodyMedium),
-                const SizedBox(height: AppSpacing.lg),
-                AppTextField(
-                  label: l10n.quoteFieldTitle,
-                  controller: _title,
-                  maxLength: 160,
-                  textInputAction: TextInputAction.next,
-                  validator: validatorFor(
-                    l10n,
-                    (v) => FormValidators.requiredText(v, maxLength: 160),
-                  ),
-                  errorText: server('title'),
-                ),
-                const SizedBox(height: AppSpacing.md),
-                AppTextField(
-                  label: l10n.quoteFieldDescription,
-                  controller: _description,
-                  maxLines: 6,
-                  maxLength: 4000,
-                  keyboardType: TextInputType.multiline,
-                  validator: validatorFor(
-                    l10n,
-                    (v) => FormValidators.requiredText(v, maxLength: 4000),
-                  ),
-                  errorText: server('description'),
-                ),
-                const SizedBox(height: AppSpacing.md),
-                AppTextField(
-                  label: l10n.fieldOptional(l10n.quoteFieldBudget),
-                  helperText: l10n.quoteFieldBudgetHint,
-                  controller: _budget,
-                  keyboardType: const TextInputType.numberWithOptions(
-                    decimal: true,
-                  ),
-                  validator: validatorFor(
-                    l10n,
-                    FormValidators.optionalPositiveMoney,
-                  ),
-                  errorText: server('budgetHint'),
-                ),
-                const SizedBox(height: AppSpacing.lg),
-                FailureBanner(failure: failure),
-                if (failure != null) const SizedBox(height: AppSpacing.md),
-                AppButton(
-                  label: l10n.quoteRequestSend,
-                  isLoading: state.isSubmitting,
-                  expand: true,
-                  onPressed: () => unawaited(_send()),
-                ),
-              ],
-            ),
+              ),
+              const SizedBox(height: AppSpacing.xs),
+              Text(l10n.quoteRequestHint, style: context.text.bodyMedium),
+            ],
           ),
         ),
+        footer: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            FailureBanner(failure: failure),
+            if (failure != null) const SizedBox(height: AppSpacing.md),
+            AppButton(
+              label: l10n.quoteRequestSend,
+              isLoading: state.isSubmitting,
+              expand: true,
+              onPressed: () => unawaited(_send()),
+            ),
+          ],
+        ),
+        children: [
+          FormSection(
+            title: l10n.quoteSectionProject,
+            icon: Icons.lightbulb_outline_rounded,
+            children: [
+              AppTextField(
+                label: l10n.quoteFieldTitle,
+                controller: _title,
+                maxLength: 160,
+                textInputAction: TextInputAction.next,
+                validator: validatorFor(
+                  l10n,
+                  (v) => FormValidators.requiredText(v, maxLength: 160),
+                ),
+                errorText: server('title'),
+              ),
+              AppTextField(
+                label: l10n.quoteFieldDescription,
+                controller: _description,
+                maxLines: 6,
+                maxLength: 4000,
+                keyboardType: TextInputType.multiline,
+                validator: validatorFor(
+                  l10n,
+                  (v) => FormValidators.requiredText(v, maxLength: 4000),
+                ),
+                errorText: server('description'),
+              ),
+            ],
+          ),
+          FormSection(
+            title: l10n.quoteSectionBudget,
+            icon: Icons.payments_outlined,
+            children: [
+              AppTextField(
+                label: l10n.fieldOptional(l10n.quoteFieldBudget),
+                helperText: l10n.quoteFieldBudgetHint,
+                controller: _budget,
+                keyboardType: const TextInputType.numberWithOptions(
+                  decimal: true,
+                ),
+                validator: validatorFor(
+                  l10n,
+                  FormValidators.optionalPositiveMoney,
+                ),
+                errorText: server('budgetHint'),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }

@@ -62,6 +62,11 @@ void main() {
       // TODO
     });
 
+    // bool withholdingExempt
+    test('to test the property `withholdingExempt`', () async {
+      // TODO
+    });
+
     // DateTime createdAt
     test('to test the property `createdAt`', () async {
       // TODO

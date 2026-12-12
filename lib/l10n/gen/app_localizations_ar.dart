@@ -2324,7 +2324,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get errorDisputeAlreadyOpen => 'يوجد نزاع مفتوح بالفعل على هذا الحجز.';
 
   @override
-  String get errorBookingNotCompleted => 'تُفتح التقييمات عندما ينتهي الحجز.';
+  String get errorBookingNotCompleted =>
+      'هذا الإجراء متاح فقط بعد اكتمال الحجز (التقييمات، الإكراميات).';
 
   @override
   String get errorReviewAlreadyPosted => 'لقد قيّمت من قبل.';
@@ -3728,6 +3729,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get adminFilePurposeChat => 'المراسلة';
 
   @override
+  String get adminFilePurposeProject => 'المشروع';
+
+  @override
   String adminFileSizeKb(String value) {
     return '$value ك.ب';
   }
@@ -5017,4 +5021,2533 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get agencyInvitationsEmpty => 'لا توجد دعوات حتى الآن';
+
+  @override
+  String get reviewsTitle => 'التقييمات';
+
+  @override
+  String get reviewsEmpty => 'لا توجد تقييمات حتى الآن';
+
+  @override
+  String get reviewsLoadMore => 'عرض المزيد من التقييمات';
+
+  @override
+  String get reviewsLoadMoreFailed => 'تعذّر تحميل المزيد من التقييمات.';
+
+  @override
+  String reviewStarsLabel(int rating) {
+    return '$rating من 5 نجوم';
+  }
+
+  @override
+  String get reviewReplyHeading => 'الرد';
+
+  @override
+  String get reviewReplyAction => 'ردّ';
+
+  @override
+  String get reviewReplyTitle => 'الرد على هذا التقييم';
+
+  @override
+  String get reviewReplyBody => 'سيكون ردّك علنيًا ولا يمكن تعديله بعد نشره.';
+
+  @override
+  String get reviewReplyLabel => 'ردّك';
+
+  @override
+  String get reviewReplySend => 'نشر الرد';
+
+  @override
+  String get reviewReplyRequired => 'اكتب ردّك.';
+
+  @override
+  String get reviewReplied => 'تم نشر الرد.';
+
+  @override
+  String get errorReviewAlreadyReplied => 'لقد ردَدتَ على هذا التقييم من قبل.';
+
+  @override
+  String get badgeVerified => 'موثّق';
+
+  @override
+  String get badgeTopCreator => 'مبدع متميّز';
+
+  @override
+  String get badgeFastResponder => 'سريع الرد';
+
+  @override
+  String get badgeReliable => 'موثوق';
+
+  @override
+  String get badgeVerifiedHint =>
+      'تم التحقق من الهوية والملف الشخصي من قبل الفريق.';
+
+  @override
+  String get badgeTopCreatorHint => 'تقييمات ممتازة وعدة مهام منجزة.';
+
+  @override
+  String get badgeFastResponderHint =>
+      'يردّ على الدعوات في أقل من يوم في المتوسط.';
+
+  @override
+  String get badgeReliableHint => 'تنتهي تقريبًا جميع مهامه دون نزاع.';
+
+  @override
+  String get enrichSkills => 'المهارات';
+
+  @override
+  String get enrichLanguages => 'اللغات المحكية';
+
+  @override
+  String get enrichSectors => 'القطاعات';
+
+  @override
+  String get enrichIntroVideo => 'مشاهدة فيديو التعريف';
+
+  @override
+  String enrichTurnaround(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days يوم',
+      many: '$days يومًا',
+      few: '$days أيام',
+      two: 'يومان',
+      one: 'يوم واحد',
+    );
+    return 'المدة المعتادة: $_temp0';
+  }
+
+  @override
+  String get enrichReliability => 'الموثوقية';
+
+  @override
+  String get enrichReliabilityNone => 'لا يوجد سجل مهام بعد.';
+
+  @override
+  String enrichSuccessRate(int percent) {
+    return 'نسبة النجاح: $percent٪';
+  }
+
+  @override
+  String enrichResponseTime(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '$hours ساعة',
+      many: '$hours ساعة',
+      few: '$hours ساعات',
+      two: 'ساعتان',
+      one: 'ساعة واحدة',
+      zero: 'أقل من ساعة',
+    );
+    return 'متوسط وقت الرد: $_temp0';
+  }
+
+  @override
+  String enrichCompleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count مهمة منجزة',
+      many: '$count مهمة منجزة',
+      few: '$count مهام منجزة',
+      two: 'مهمتان منجزتان',
+      one: 'مهمة منجزة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get enrichCertifications => 'الشهادات';
+
+  @override
+  String get enrichCaseStudies => 'دراسات الحالة';
+
+  @override
+  String enrichClient(String name) {
+    return 'العميل: $name';
+  }
+
+  @override
+  String get enrichChallenge => 'التحدي';
+
+  @override
+  String get enrichSolution => 'المنهج';
+
+  @override
+  String get enrichResult => 'النتيجة';
+
+  @override
+  String get enrichCaseLink => 'عرض المشروع';
+
+  @override
+  String get enrichLink => 'المهارات والمراجع';
+
+  @override
+  String get enrichLinkHint => 'المهارات واللغات والشهادات ودراسات الحالة';
+
+  @override
+  String get enrichEditTitle => 'المهارات والمراجع';
+
+  @override
+  String get enrichBasicsTitle => 'نبذة عن عملك';
+
+  @override
+  String get enrichSkillsField => 'المهارات';
+
+  @override
+  String get enrichSkillsHelp => 'مفصولة بفواصل (20 كحد أقصى)';
+
+  @override
+  String get enrichLanguagesField => 'اللغات المحكية';
+
+  @override
+  String get enrichSectorsField => 'القطاعات (8 كحد أقصى)';
+
+  @override
+  String get enrichVideoField => 'فيديو التعريف (رابط)';
+
+  @override
+  String get enrichTurnaroundField => 'المدة المعتادة (بالأيام)';
+
+  @override
+  String get enrichCertAdd => 'إضافة شهادة';
+
+  @override
+  String get enrichCertName => 'اسم الشهادة';
+
+  @override
+  String get enrichCertIssuer => 'الجهة المانحة';
+
+  @override
+  String get enrichCertYear => 'السنة';
+
+  @override
+  String get enrichCertUrl => 'رابط الشهادة';
+
+  @override
+  String get enrichCertsEmpty => 'لا توجد شهادات حتى الآن.';
+
+  @override
+  String get enrichCaseAdd => 'إضافة دراسة حالة';
+
+  @override
+  String get enrichCaseEdit => 'تعديل دراسة الحالة';
+
+  @override
+  String get enrichCaseTitleField => 'العنوان';
+
+  @override
+  String get enrichCaseClientField => 'العميل';
+
+  @override
+  String get enrichCaseChallengeField => 'السياق والتحدي';
+
+  @override
+  String get enrichCaseSolutionField => 'ما قمت به';
+
+  @override
+  String get enrichCaseResultField => 'النتيجة المحققة';
+
+  @override
+  String get enrichCaseLinkField => 'رابط المشروع';
+
+  @override
+  String get enrichCasesEmpty => 'لا توجد دراسات حالة حتى الآن.';
+
+  @override
+  String get enrichDeleteTitle => 'إزالة هذا العنصر؟';
+
+  @override
+  String get enrichDeleteBody => 'سيختفي من ملفك الشخصي العام.';
+
+  @override
+  String get errorCertificationLimitReached =>
+      'لقد بلغت الحد الأقصى وهو 10 شهادات.';
+
+  @override
+  String get errorCaseStudyLimitReached =>
+      'لقد بلغت الحد الأقصى وهو 10 دراسات حالة.';
+
+  @override
+  String get sectorFashion => 'الموضة';
+
+  @override
+  String get sectorBeauty => 'التجميل';
+
+  @override
+  String get sectorFood => 'الأغذية والمشروبات';
+
+  @override
+  String get sectorTech => 'التكنولوجيا';
+
+  @override
+  String get sectorTravel => 'السفر والسياحة';
+
+  @override
+  String get sectorSport => 'الرياضة';
+
+  @override
+  String get sectorHealth => 'الصحة والعافية';
+
+  @override
+  String get sectorHome => 'المنزل والديكور';
+
+  @override
+  String get sectorAutomotive => 'السيارات';
+
+  @override
+  String get sectorFinance => 'المالية';
+
+  @override
+  String get sectorEducation => 'التعليم';
+
+  @override
+  String get sectorEntertainment => 'الترفيه';
+
+  @override
+  String get sectorRealEstate => 'العقارات';
+
+  @override
+  String get sectorNonprofit => 'الجمعيات';
+
+  @override
+  String get sectorOther => 'أخرى';
+
+  @override
+  String get spokenLanguageFr => 'الفرنسية';
+
+  @override
+  String get spokenLanguageAr => 'العربية';
+
+  @override
+  String get spokenLanguageEn => 'الإنجليزية';
+
+  @override
+  String get spokenLanguageEs => 'الإسبانية';
+
+  @override
+  String get spokenLanguageDe => 'الألمانية';
+
+  @override
+  String get spokenLanguageIt => 'الإيطالية';
+
+  @override
+  String get spokenLanguageTr => 'التركية';
+
+  @override
+  String get spokenLanguagePt => 'البرتغالية';
+
+  @override
+  String get spokenLanguageRu => 'الروسية';
+
+  @override
+  String get spokenLanguageZh => 'الصينية';
+
+  @override
+  String get brandPublicTitle => 'ملف العلامة التجارية';
+
+  @override
+  String get brandPublicStats => 'بالأرقام';
+
+  @override
+  String brandPublicPublishedJobs(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count مهمة منشورة',
+      many: '$count مهمة منشورة',
+      few: '$count مهام منشورة',
+      two: 'مهمتان منشورتان',
+      one: 'مهمة منشورة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String brandPublicFilledJobs(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count مهمة مشغولة',
+      many: '$count مهمة مشغولة',
+      few: '$count مهام مشغولة',
+      two: 'مهمتان مشغولتان',
+      one: 'مهمة مشغولة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String brandPublicCompleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count حجز منجز',
+      many: '$count حجزًا منجزًا',
+      few: '$count حجوزات منجزة',
+      two: 'حجزان منجزان',
+      one: 'حجز منجز واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String brandPublicPaymentDelay(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: 'خلال $hours ساعة',
+      many: 'خلال $hours ساعة',
+      few: 'خلال $hours ساعات',
+      two: 'خلال ساعتين',
+      one: 'خلال ساعة واحدة',
+      zero: 'خلال أقل من ساعة',
+    );
+    return 'يدفع في المتوسط $_temp0 من الحجز';
+  }
+
+  @override
+  String get brandPublicNoPayment => 'لا توجد مدفوعات بعد: لا مدة لعرضها.';
+
+  @override
+  String get brandPublicJobs => 'المهام المنشورة';
+
+  @override
+  String get brandPublicJobsEmpty => 'لا توجد مهام عامة حاليًا.';
+
+  @override
+  String get brandPublicJobsMore => 'عرض المزيد من المهام';
+
+  @override
+  String get brandPublicNotFound => 'العلامة التجارية غير موجودة.';
+
+  @override
+  String get brandPublicLink => 'عرض العلامة التجارية';
+
+  @override
+  String get creatorsFilterSkill => 'مهارة أو كلمة مفتاحية';
+
+  @override
+  String get creatorsFilterLanguage => 'اللغة المحكية';
+
+  @override
+  String get creatorsFilterSector => 'قطاع الخبرة';
+
+  @override
+  String get creatorsFilterTurnaround => 'أقصى مدة معتادة (بالأيام)';
+
+  @override
+  String get creatorsFilterMinRating => 'الحد الأدنى للتقييم';
+
+  @override
+  String creatorsFilterRatingAtLeast(String rating) {
+    return '$rating فأكثر';
+  }
+
+  @override
+  String get collectionsTitle => 'مبدعوني';
+
+  @override
+  String get collectionsLinkHint =>
+      'المفضلون والقوائم والمشاهدون مؤخرًا والتوصيات';
+
+  @override
+  String get collectionsTabForYou => 'لك';
+
+  @override
+  String get collectionsTabFavorites => 'المفضلة';
+
+  @override
+  String get collectionsTabLists => 'القوائم';
+
+  @override
+  String get collectionsTabRecent => 'الأخيرة';
+
+  @override
+  String get collectionsForYouHint =>
+      'مبدعون موثّقون ومتاحون وبتقييمات جيدة في المجالات التي تهمك.';
+
+  @override
+  String get collectionsForYouEmpty => 'لا توجد توصيات بعد.';
+
+  @override
+  String get collectionsFavoritesEmpty =>
+      'لا يوجد مفضّل بعد. اضغط على القلب في أي ملف لإضافته.';
+
+  @override
+  String get collectionsRecentEmpty => 'لم تطّلع على أي ملف مؤخرًا.';
+
+  @override
+  String get collectionsListsEmpty =>
+      'لا توجد قوائم. أنشئ واحدة لتجميع المبدعين.';
+
+  @override
+  String get collectionsListEmptyMembers => 'هذه القائمة فارغة.';
+
+  @override
+  String get collectionsNewList => 'قائمة جديدة';
+
+  @override
+  String get collectionsListName => 'اسم القائمة';
+
+  @override
+  String get collectionsCreate => 'إنشاء';
+
+  @override
+  String get collectionsRename => 'إعادة تسمية';
+
+  @override
+  String get collectionsDeleteListTitle => 'حذف هذه القائمة؟';
+
+  @override
+  String get collectionsDeleteListBody => 'تُحذف القائمة فقط وليس المبدعون.';
+
+  @override
+  String collectionsListCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count مبدع',
+      many: '$count مبدعًا',
+      few: '$count مبدعين',
+      two: 'مبدعان',
+      one: 'مبدع واحد',
+      zero: 'لا مبدعين',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get favoriteAdd => 'إضافة إلى المفضلة';
+
+  @override
+  String get favoriteRemove => 'إزالة من المفضلة';
+
+  @override
+  String get favoriteAdded => 'تمت الإضافة إلى المفضلة.';
+
+  @override
+  String get favoriteRemoved => 'تمت الإزالة من المفضلة.';
+
+  @override
+  String get listAddTo => 'إضافة إلى قائمة';
+
+  @override
+  String get listAddToTitle => 'اختر قائمة';
+
+  @override
+  String listAdded(String name) {
+    return 'تمت الإضافة إلى «$name».';
+  }
+
+  @override
+  String get listRemoveCreator => 'إزالة من القائمة';
+
+  @override
+  String get listPickEmpty => 'لا توجد قوائم حاليًا: أنشئ واحدة.';
+
+  @override
+  String get errorFavoriteLimitReached => 'لقد بلغت الحد الأقصى وهو 500 مفضّل.';
+
+  @override
+  String get errorListLimitReached => 'لقد بلغت الحد الأقصى وهو 20 قائمة.';
+
+  @override
+  String get errorListNameTaken => 'لديك قائمة بهذا الاسم بالفعل.';
+
+  @override
+  String get errorListFull =>
+      'تحتوي هذه القائمة بالفعل على 200 مبدع (الحد الأقصى).';
+
+  @override
+  String get errorListNameRequired => 'أعطِ القائمة اسمًا.';
+
+  @override
+  String get creatorsFilterBadge => 'شارة الثقة';
+
+  @override
+  String get projectTitle => 'لوحة المشروع';
+
+  @override
+  String get projectOpenAction => 'لوحة المشروع';
+
+  @override
+  String get projectOpenHint => 'المراحل والمهام والموافقة';
+
+  @override
+  String get projectClosedNotice => 'الحجز مغلق: اللوحة للقراءة فقط.';
+
+  @override
+  String get projectMilestones => 'المراحل';
+
+  @override
+  String get projectTasks => 'المهام';
+
+  @override
+  String get projectMilestonesEmptyBrand =>
+      'لا توجد مراحل. أضف مراحل لتأطير المشروع ومتابعة الموافقة عليه.';
+
+  @override
+  String get projectMilestonesEmptyCreator =>
+      'لم تضف العلامة التجارية أي مرحلة بعد.';
+
+  @override
+  String get projectTasksEmpty => 'لا توجد مهام حاليًا.';
+
+  @override
+  String projectApprovedCount(int approved, int total) {
+    return 'تمت الموافقة على $approved من $total مراحل';
+  }
+
+  @override
+  String get projectAddMilestone => 'إضافة مرحلة';
+
+  @override
+  String get projectEditMilestone => 'تعديل المرحلة';
+
+  @override
+  String get projectMilestoneTitleField => 'عنوان المرحلة';
+
+  @override
+  String get projectDescriptionField => 'الوصف';
+
+  @override
+  String get projectDueDateField => 'الموعد النهائي';
+
+  @override
+  String projectDueOn(String date) {
+    return 'الموعد النهائي: $date';
+  }
+
+  @override
+  String get projectNoDueDate => 'بدون موعد نهائي';
+
+  @override
+  String get projectOverdue => 'متأخر';
+
+  @override
+  String get projectStatusPlanned => 'مخطط';
+
+  @override
+  String get projectStatusInProgress => 'قيد التنفيذ';
+
+  @override
+  String get projectStatusSubmitted => 'بانتظار المراجعة';
+
+  @override
+  String get projectStatusChangesRequested => 'مطلوب تعديلات';
+
+  @override
+  String get projectStatusApproved => 'تمت الموافقة';
+
+  @override
+  String get projectStart => 'ابدأ';
+
+  @override
+  String get projectSubmit => 'تسليم للموافقة';
+
+  @override
+  String get projectSubmitTitle => 'تسليم هذه المرحلة';
+
+  @override
+  String get projectNoteOptional => 'رسالة (اختيارية)';
+
+  @override
+  String get projectApprove => 'موافقة';
+
+  @override
+  String get projectApproveTitle => 'الموافقة على هذه المرحلة؟';
+
+  @override
+  String get projectApproveBody => 'ستُقفل المرحلة: لا تعديلات بعد ذلك.';
+
+  @override
+  String get projectRequestChanges => 'طلب تعديلات';
+
+  @override
+  String get projectChangesLabel => 'ما الذي يجب تغييره';
+
+  @override
+  String get projectChangesRequired => 'اشرح ما الذي يجب تغييره.';
+
+  @override
+  String get projectDeleteMilestoneTitle => 'حذف هذه المرحلة؟';
+
+  @override
+  String get projectDeleteMilestoneBody => 'تبقى مهامها بدون مرحلة.';
+
+  @override
+  String get projectThread => 'نقاش الموافقة';
+
+  @override
+  String get projectThreadEmpty => 'لا توجد رسائل بعد.';
+
+  @override
+  String get projectCommentLabel => 'تعليقك';
+
+  @override
+  String get projectCommentSend => 'إرسال';
+
+  @override
+  String projectEventSubmitted(String name) {
+    return 'سلّم $name المرحلة';
+  }
+
+  @override
+  String projectEventApproved(String name) {
+    return 'وافق $name على المرحلة';
+  }
+
+  @override
+  String projectEventChanges(String name) {
+    return 'طلب $name تعديلات';
+  }
+
+  @override
+  String projectEventComment(String name) {
+    return 'علّق $name';
+  }
+
+  @override
+  String get projectAddTask => 'إضافة مهمة';
+
+  @override
+  String get projectEditTask => 'تعديل المهمة';
+
+  @override
+  String get projectTaskTitleField => 'عنوان المهمة';
+
+  @override
+  String get projectTaskAssignee => 'المسؤول';
+
+  @override
+  String get projectTaskNobody => 'لا أحد';
+
+  @override
+  String get projectTaskMilestone => 'المرحلة';
+
+  @override
+  String get projectTaskNoMilestone => 'بدون مرحلة';
+
+  @override
+  String get projectTaskTodo => 'للإنجاز';
+
+  @override
+  String get projectTaskDoing => 'قيد التنفيذ';
+
+  @override
+  String get projectTaskDone => 'منجزة';
+
+  @override
+  String get projectTaskStatus => 'حالة المهمة';
+
+  @override
+  String projectTaskAssignedTo(String name) {
+    return 'مسندة إلى $name';
+  }
+
+  @override
+  String get projectTaskUnassigned => 'بدون مسؤول';
+
+  @override
+  String projectTaskProgress(int done, int total) {
+    return 'أُنجزت $done من $total مهام';
+  }
+
+  @override
+  String get projectDeleteTaskTitle => 'حذف هذه المهمة؟';
+
+  @override
+  String get errorProjectClosed => 'الحجز مغلق: لا يمكن تعديل اللوحة بعد الآن.';
+
+  @override
+  String get errorMilestoneLocked =>
+      'تمت الموافقة على هذه المرحلة: لا يمكن تعديلها بعد الآن.';
+
+  @override
+  String get errorInvalidMilestoneState =>
+      'لم يعد هذا الإجراء ينطبق على حالة المرحلة. أعد تحميل الصفحة.';
+
+  @override
+  String get errorProjectForbidden => 'لا يحق لك القيام بذلك في هذا المشروع.';
+
+  @override
+  String get errorAssigneeNotInTeam =>
+      'لا يمكن إسناد المهمة إلا إلى عضو مقبول في الفريق.';
+
+  @override
+  String get errorMilestoneLimitReached => 'تم بلوغ الحد الأقصى وهو 30 مرحلة.';
+
+  @override
+  String get errorTaskLimitReached => 'تم بلوغ الحد الأقصى وهو 200 مهمة.';
+
+  @override
+  String get notifGroupProject => 'المشروع';
+
+  @override
+  String get notifGroupProjectHint =>
+      'المراحل المسلَّمة أو الموافق عليها والمهام المسندة وتذكيرات المواعيد.';
+
+  @override
+  String get projectFilesTitle => 'ملفات المشروع';
+
+  @override
+  String get projectFilesOpen => 'الملفات المشتركة';
+
+  @override
+  String get projectFilesOpenHint => 'النسخ والتعليقات على الفيديو';
+
+  @override
+  String get projectFilesEmpty => 'لا توجد ملفات مشتركة بعد.';
+
+  @override
+  String get projectFileAdd => 'إضافة ملف';
+
+  @override
+  String get projectFileNameField => 'اسم الملف';
+
+  @override
+  String get projectFileNoteField => 'ملاحظة حول هذه النسخة (اختيارية)';
+
+  @override
+  String get projectFileUploading => 'جارٍ الرفع…';
+
+  @override
+  String projectFileVersionLabel(int n) {
+    return 'النسخة $n';
+  }
+
+  @override
+  String projectFileVersionsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count نسخة',
+      many: '$count نسخة',
+      few: '$count نسخ',
+      two: 'نسختان',
+      one: 'نسخة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String projectFileUploadedBy(String name) {
+    return 'رفعه $name';
+  }
+
+  @override
+  String get projectFileAddVersion => 'إضافة نسخة';
+
+  @override
+  String get projectFileDelete => 'حذف الملف';
+
+  @override
+  String get projectFileDeleteTitle => 'حذف هذا الملف؟';
+
+  @override
+  String get projectFileDeleteBody => 'ستُحذف جميع نسخه وتعليقاتها.';
+
+  @override
+  String get projectFileScanPending =>
+      'الفحص ضد الفيروسات جارٍ: الملف غير متاح بعد.';
+
+  @override
+  String get projectFileScanRejected =>
+      'تم رفض هذا الملف بواسطة الفحص ضد الفيروسات.';
+
+  @override
+  String get projectFileOpenExternal => 'فتح الملف';
+
+  @override
+  String projectFileOpenComments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count تعليق للمعالجة',
+      many: '$count تعليقًا للمعالجة',
+      few: '$count تعليقات للمعالجة',
+      two: 'تعليقان للمعالجة',
+      one: 'تعليق واحد للمعالجة',
+      zero: 'لا تعليقات للمعالجة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fileCommentsTitle => 'التعليقات';
+
+  @override
+  String get fileCommentsEmpty => 'لا توجد تعليقات على هذه النسخة.';
+
+  @override
+  String get fileCommentLabel => 'تعليقك';
+
+  @override
+  String get fileCommentSend => 'نشر';
+
+  @override
+  String fileCommentAtTime(String time) {
+    return 'إرفاق الموضع الحالي ($time)';
+  }
+
+  @override
+  String fileCommentJump(String time) {
+    return 'الانتقال إلى $time';
+  }
+
+  @override
+  String get fileCommentResolve => 'وضع علامة «تم الحل»';
+
+  @override
+  String get fileCommentReopen => 'إعادة فتح';
+
+  @override
+  String get fileCommentResolved => 'تم الحل';
+
+  @override
+  String get fileCommentDelete => 'حذف التعليق';
+
+  @override
+  String get mediaPlayerPlay => 'تشغيل';
+
+  @override
+  String get mediaPlayerPause => 'إيقاف مؤقت';
+
+  @override
+  String get mediaPlayerPosition => 'موضع التشغيل';
+
+  @override
+  String get errorProjectFileNameTaken =>
+      'يوجد ملف بهذا الاسم: أضف نسخة جديدة إليه بدلًا من ذلك.';
+
+  @override
+  String get errorProjectFileLimitReached => 'تم بلوغ الحد الأقصى وهو 100 ملف.';
+
+  @override
+  String get errorProjectFileVersionLimitReached =>
+      'تم بلوغ الحد الأقصى وهو 50 نسخة لهذا الملف.';
+
+  @override
+  String get errorTimecodeNotApplicable =>
+      'لا يمكن إضافة موضع إلا على فيديو أو صوت.';
+
+  @override
+  String get errorCommentLimitReached =>
+      'تم بلوغ الحد الأقصى وهو 200 تعليق لهذه النسخة.';
+
+  @override
+  String get errorForeignStorageKey => 'لم ترفع هذا الملف لهذا المشروع.';
+
+  @override
+  String get contractsTitle => 'العقود';
+
+  @override
+  String get contractsOpen => 'العقود';
+
+  @override
+  String get contractsOpenHint => 'ترخيص حقوق الاستخدام';
+
+  @override
+  String get contractsEmptyBrand =>
+      'لا توجد عقود. جهّز عقدًا لكل مبدع ستستخدم محتواه.';
+
+  @override
+  String get contractsEmptyCreator =>
+      'لم تقترح عليك العلامة التجارية عقدًا بعد.';
+
+  @override
+  String get contractNew => 'عقد جديد';
+
+  @override
+  String contractVersion(int n) {
+    return 'النسخة $n';
+  }
+
+  @override
+  String get contractStatusDraft => 'مسودة';
+
+  @override
+  String get contractStatusProposed => 'بانتظار التوقيع';
+
+  @override
+  String get contractStatusSigned => 'موقّع';
+
+  @override
+  String get contractStatusDeclined => 'مرفوض';
+
+  @override
+  String get contractStatusWithdrawn => 'مسحوب';
+
+  @override
+  String get contractSignedByBrand => 'وقّعته العلامة التجارية';
+
+  @override
+  String get contractSignedByCreator => 'وقّعه المبدع';
+
+  @override
+  String get contractSignaturesTitle => 'التوقيعات';
+
+  @override
+  String get contractNoSignature => 'لا توجد توقيعات بعد.';
+
+  @override
+  String get contractRoleBrand => 'العلامة التجارية';
+
+  @override
+  String get contractRoleCreator => 'المبدع';
+
+  @override
+  String contractSignatureLine(String role, String name, String date) {
+    return '$role: $name، بتاريخ $date';
+  }
+
+  @override
+  String get contractFingerprint => 'بصمة المحتوى الموقّع (SHA-256)';
+
+  @override
+  String get contractFingerprintHelp => 'تثبت أن النص لم يتغير منذ التوقيع.';
+
+  @override
+  String get contractTerms => 'الشروط';
+
+  @override
+  String get contractScopes => 'الوسائط';
+
+  @override
+  String get contractTerritory => 'النطاق الجغرافي';
+
+  @override
+  String get contractWorldwide => 'العالم بأسره';
+
+  @override
+  String get contractDuration => 'مدة الاستخدام';
+
+  @override
+  String get contractPerpetual => 'بدون حد زمني';
+
+  @override
+  String contractMonths(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n شهر',
+      many: '$n شهرًا',
+      few: '$n أشهر',
+      two: 'شهران',
+      one: 'شهر واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get contractExclusivity => 'الحصرية';
+
+  @override
+  String get contractNoExclusivity => 'لا شيء';
+
+  @override
+  String get contractFee => 'الأجر';
+
+  @override
+  String get contractText => 'نص العقد';
+
+  @override
+  String get contractEdit => 'تعديل';
+
+  @override
+  String get contractDelete => 'حذف المسودة';
+
+  @override
+  String get contractDeleteTitle => 'حذف هذه المسودة؟';
+
+  @override
+  String get contractSignAndPropose => 'وقّع واقترح';
+
+  @override
+  String get contractProposeTitle => 'توقيع هذا العقد واقتراحه';
+
+  @override
+  String get contractProposeBody => 'سيُجمَّد النص: أي تعديل يتطلب نسخة جديدة.';
+
+  @override
+  String get contractWithdraw => 'سحب الاقتراح';
+
+  @override
+  String get contractWithdrawTitle => 'سحب هذا الاقتراح؟';
+
+  @override
+  String get contractWithdrawBody =>
+      'لن يتمكن المبدع من توقيعه؛ يمكنك تجهيز نسخة جديدة.';
+
+  @override
+  String get contractSign => 'توقيع العقد';
+
+  @override
+  String get contractSignTitle => 'توقيع هذا العقد';
+
+  @override
+  String get contractSignBody =>
+      'سيُسجَّل اسمك والتاريخ وبصمة النص. هذا قبول إلكتروني بسيط وليس توقيعًا إلكترونيًا مؤهلًا.';
+
+  @override
+  String get contractSignedNameField => 'اسمك الكامل';
+
+  @override
+  String get contractAcceptCheckbox => 'قرأت العقد وأوافق عليه.';
+
+  @override
+  String get contractAcceptRequired => 'ضع علامة في المربع للموافقة.';
+
+  @override
+  String get contractDecline => 'رفض';
+
+  @override
+  String get contractDeclineTitle => 'رفض هذا العقد';
+
+  @override
+  String get contractDeclineReason => 'سبب الرفض';
+
+  @override
+  String get contractDeclineRequired => 'اشرح سبب الرفض.';
+
+  @override
+  String contractDeclinedReason(String reason) {
+    return 'سبب الرفض: $reason';
+  }
+
+  @override
+  String get contractPdf => 'تنزيل ملف PDF';
+
+  @override
+  String get contractPdfSaved => 'تم حفظ ملف PDF.';
+
+  @override
+  String get contractFormNewTitle => 'عقد جديد';
+
+  @override
+  String get contractFormEditTitle => 'تعديل المسودة';
+
+  @override
+  String get contractFieldCreator => 'المبدع';
+
+  @override
+  String get contractFieldTemplate => 'النموذج';
+
+  @override
+  String get contractFieldScopes => 'وسائط الاستخدام';
+
+  @override
+  String get contractFieldTerritory =>
+      'الدول المعنية (رموز من حرفين، مفصولة بفواصل)';
+
+  @override
+  String get contractWorldwideSwitch => 'العالم بأسره';
+
+  @override
+  String get contractPerpetualSwitch => 'بدون حد زمني';
+
+  @override
+  String get contractFieldMonths => 'المدة (بالأشهر)';
+
+  @override
+  String get contractFieldExclusivityMonths => 'الحصرية (بالأشهر، 0 = لا شيء)';
+
+  @override
+  String get contractFieldExclusivityNote => 'تفاصيل الحصرية';
+
+  @override
+  String get contractScopesRequired => 'اختر وسيطًا واحدًا على الأقل.';
+
+  @override
+  String get contractCountryInvalid =>
+      'رموز دول غير صالحة: حرفان كبيران مفصولان بفواصل.';
+
+  @override
+  String get contractNoTemplates => 'لا توجد نماذج عقود متاحة حاليًا.';
+
+  @override
+  String get contractNoCreators => 'لم يقبل أي مبدع من الفريق بعد.';
+
+  @override
+  String get contractCreateDraft => 'إنشاء المسودة';
+
+  @override
+  String get contractScopeSocial => 'وسائل التواصل الاجتماعي';
+
+  @override
+  String get contractScopeWebsite => 'الموقع الإلكتروني';
+
+  @override
+  String get contractScopePaidAds => 'الإعلانات المدفوعة عبر الإنترنت';
+
+  @override
+  String get contractScopePrint => 'المطبوعات';
+
+  @override
+  String get contractScopeTv => 'التلفزيون والسينما';
+
+  @override
+  String get contractScopeEmail => 'التسويق عبر البريد الإلكتروني';
+
+  @override
+  String get contractScopeInStore => 'نقاط البيع';
+
+  @override
+  String get errorContractAlreadyExists =>
+      'يوجد عقد جارٍ لهذا المبدع: اسحبه أو أنهِه أولًا.';
+
+  @override
+  String get errorContractAlreadySigned => 'عقد هذا المبدع موقّع بالفعل.';
+
+  @override
+  String get errorInvalidContractState =>
+      'لم يعد هذا الإجراء ينطبق على حالة العقد. أعد تحميل الصفحة.';
+
+  @override
+  String get errorContractTampered =>
+      'تغيّر محتوى العقد منذ اقتراحه: لا يمكن توقيعه.';
+
+  @override
+  String get errorAcceptanceRequired => 'يجب أن تقبل العقد صراحةً لتوقيعه.';
+
+  @override
+  String get errorCreatorNotInTeam =>
+      'لا يمكن إبرام عقد إلا مع مبدع من الفريق قبِل المشاركة.';
+
+  @override
+  String get errorUsageDurationRequired =>
+      'حدّد مدة بالأشهر أو اختر «بدون حد زمني».';
+
+  @override
+  String get errorDuplicateTerritory => 'تم ذكر دولة مرتين.';
+
+  @override
+  String get meetingsTitle => 'الاجتماعات';
+
+  @override
+  String get meetingsOpen => 'الاجتماعات';
+
+  @override
+  String get meetingsEmpty => 'لا توجد اجتماعات مخطط لها.';
+
+  @override
+  String get meetingAdd => 'تخطيط اجتماع';
+
+  @override
+  String get meetingEditTitle => 'تعديل الاجتماع';
+
+  @override
+  String get meetingFieldTitle => 'العنوان';
+
+  @override
+  String get meetingFieldDescription => 'الوصف';
+
+  @override
+  String get meetingFieldDate => 'التاريخ';
+
+  @override
+  String get meetingFieldTime => 'الساعة';
+
+  @override
+  String get meetingFieldDuration => 'المدة (بالدقائق)';
+
+  @override
+  String get meetingFieldGuests => 'المدعوون';
+
+  @override
+  String get meetingFieldLink => 'رابط الفيديو (اختياري)';
+
+  @override
+  String get meetingLinkHelp => 'بدون رابط، يُنشأ لك غرفة فيديو.';
+
+  @override
+  String get meetingBrandAlwaysInvited => 'العلامة التجارية مدعوة دائمًا.';
+
+  @override
+  String get meetingPickDate => 'اختر التاريخ';
+
+  @override
+  String get meetingPickTime => 'اختر الساعة';
+
+  @override
+  String get meetingJoin => 'الانضمام إلى مكالمة الفيديو';
+
+  @override
+  String get meetingAddToCalendar => 'إضافة إلى أجندتي';
+
+  @override
+  String get meetingIcsSaved => 'تم حفظ ملف الأجندة.';
+
+  @override
+  String get meetingAccept => 'قبول';
+
+  @override
+  String get meetingDecline => 'رفض';
+
+  @override
+  String get meetingCancel => 'إلغاء الاجتماع';
+
+  @override
+  String get meetingCancelTitle => 'إلغاء هذا الاجتماع؟';
+
+  @override
+  String get meetingCancelBody => 'سيتم إبلاغ المدعوين.';
+
+  @override
+  String get meetingCancelled => 'ملغى';
+
+  @override
+  String meetingMyResponse(String response) {
+    return 'ردّك: $response';
+  }
+
+  @override
+  String get meetingResponseInvited => 'لم تُجب بعد';
+
+  @override
+  String get meetingResponseAccepted => 'سأحضر';
+
+  @override
+  String get meetingResponseDeclined => 'لن أحضر';
+
+  @override
+  String meetingOrganizedBy(String name) {
+    return 'نظّمه $name';
+  }
+
+  @override
+  String meetingWhen(String date, String time, int minutes) {
+    return '$date الساعة $time · $minutes دقيقة';
+  }
+
+  @override
+  String get meetingUpcoming => 'القادمة';
+
+  @override
+  String get meetingPast => 'السابقة';
+
+  @override
+  String get errorMeetingInThePast => 'يجب أن يبدأ الاجتماع في المستقبل.';
+
+  @override
+  String get errorMeetingTooFar => 'لا يمكن تخطيط اجتماع قبل أكثر من سنة.';
+
+  @override
+  String get errorAttendeeNotInTeam =>
+      'لا يمكن دعوة سوى أعضاء الفريق الذين قبلوا.';
+
+  @override
+  String get errorMeetingNeedsGuests => 'ادعُ مشاركًا آخر على الأقل.';
+
+  @override
+  String get errorMeetingCancelled => 'تم إلغاء هذا الاجتماع.';
+
+  @override
+  String get errorMeetingLimitReached => 'تم بلوغ الحد الأقصى وهو 100 اجتماع.';
+
+  @override
+  String get calendarTitle => 'التقويم';
+
+  @override
+  String get calendarOpen => 'تقويم المشروع';
+
+  @override
+  String get agendaTitle => 'أجندتي';
+
+  @override
+  String get agendaHint =>
+      'الاجتماعات والمواعيد النهائية والتصوير في جميع مشاريعك';
+
+  @override
+  String get calendarEmpty => 'لا شيء مخطط هذا الشهر.';
+
+  @override
+  String get calendarPrevious => 'الشهر السابق';
+
+  @override
+  String get calendarNext => 'الشهر التالي';
+
+  @override
+  String get calendarKindMeeting => 'اجتماع';
+
+  @override
+  String get calendarKindMilestone => 'موعد مرحلة';
+
+  @override
+  String get calendarKindTask => 'موعد مهمة';
+
+  @override
+  String get calendarKindShoot => 'تصوير';
+
+  @override
+  String get calendarAllDay => 'طوال اليوم';
+
+  @override
+  String calendarItemTime(String time, int minutes) {
+    return '$time · $minutes دقيقة';
+  }
+
+  @override
+  String calendarDayHeader(String date) {
+    return '$date';
+  }
+
+  @override
+  String get fileVersionDelete => 'حذف هذه النسخة';
+
+  @override
+  String fileVersionDeleteTitle(int n) {
+    return 'حذف النسخة $n؟';
+  }
+
+  @override
+  String get fileVersionDeleteBody => 'ستُحذف تعليقاتها. تبقى النسخ الأخرى.';
+
+  @override
+  String get fileCommentPageField => 'صفحة PDF (اختياري)';
+
+  @override
+  String fileCommentPageChip(int n) {
+    return 'الصفحة $n';
+  }
+
+  @override
+  String get fileCommentPinChip => 'علامة على الصورة';
+
+  @override
+  String get fileCommentPinHint => 'المس الصورة لوضع علامة.';
+
+  @override
+  String get fileCommentPinClear => 'إزالة العلامة';
+
+  @override
+  String get fileCommentPinPlaced => 'سيوضع التعليق على العلامة.';
+
+  @override
+  String get fileImageLoadError => 'تعذّر تحميل الصورة.';
+
+  @override
+  String get errorLastVersion =>
+      'هذه هي النسخة الوحيدة: احذف الملف بدلًا من ذلك.';
+
+  @override
+  String get errorPageNotApplicable => 'لا يمكن إضافة صفحة إلا على ملف PDF.';
+
+  @override
+  String get errorPinNotApplicable => 'لا يمكن وضع علامة إلا على صورة.';
+
+  @override
+  String get errorPinIncomplete => 'العلامة غير مكتملة: المس الصورة مرة أخرى.';
+
+  @override
+  String get errorOnePositionOnly =>
+      'للتعليق موضع واحد فقط: ثانية أو صفحة أو علامة.';
+
+  @override
+  String meetingConflicts(String names) {
+    return 'مشغول في هذا الوقت: $names';
+  }
+
+  @override
+  String get calendarViewMonth => 'شهر';
+
+  @override
+  String get calendarViewWeek => 'أسبوع';
+
+  @override
+  String get calendarPreviousWeek => 'الأسبوع السابق';
+
+  @override
+  String get calendarNextWeek => 'الأسبوع التالي';
+
+  @override
+  String calendarWeekRange(String start, String end) {
+    return '$start – $end';
+  }
+
+  @override
+  String get calendarEmptyWeek => 'لا شيء مخطط هذا الأسبوع.';
+
+  @override
+  String get projectViewList => 'قائمة';
+
+  @override
+  String get projectViewBoard => 'لوحة';
+
+  @override
+  String get projectBoardDropHint =>
+      'اسحب مهمة من عمود إلى آخر لتغيير حالتها، أو المس حالتها.';
+
+  @override
+  String get adminTemplatesTitle => 'نماذج العقود';
+
+  @override
+  String get adminTemplatesHint => 'نص عقود التنازل عن الحقوق';
+
+  @override
+  String get adminTemplatesEmpty => 'لا توجد نماذج عقود.';
+
+  @override
+  String get adminTemplateNew => 'نموذج جديد';
+
+  @override
+  String get adminTemplateEdit => 'تعديل النموذج';
+
+  @override
+  String get adminTemplateCode => 'الرمز (أحرف كبيرة و _)';
+
+  @override
+  String get adminTemplateLanguage => 'اللغة';
+
+  @override
+  String get adminTemplateTitleField => 'عنوان العقد';
+
+  @override
+  String get adminTemplateBody => 'نص العقد';
+
+  @override
+  String get adminTemplateActive => 'متاح للعلامات التجارية';
+
+  @override
+  String get adminTemplateInactive => 'غير نشط';
+
+  @override
+  String get adminTemplateVariables =>
+      'المتغيرات المتاحة (اكتبها بين قوسين مزدوجين)';
+
+  @override
+  String get adminTemplateDeleteTitle => 'حذف هذا النموذج؟';
+
+  @override
+  String get adminTemplateDeleteBody =>
+      'تحتفظ العقود المقترحة أو الموقّعة بنصها.';
+
+  @override
+  String get errorTemplateUnknownVariable =>
+      'يحتوي النص على متغير غير معروف: تحقق من المتغيرات بين القوسين المزدوجين.';
+
+  @override
+  String get errorTemplateAlreadyExists => 'يوجد نموذج بهذا الرمز بهذه اللغة.';
+
+  @override
+  String get projectBoardColumnEmpty => 'لا توجد مهام';
+
+  @override
+  String projectTaskDragHandle(String title) {
+    return 'اسحب $title';
+  }
+
+  @override
+  String get calendarDayFree => 'لا شيء مخطط';
+
+  @override
+  String get fieldTooShort => 'النص قصير جدًا.';
+
+  @override
+  String get invoicesTitle => 'مستنداتي';
+
+  @override
+  String get invoicesLinkHint => 'فواتير العمولة وكشوف الدفع.';
+
+  @override
+  String get invoicesIntro =>
+      'كل دفعة يتم تحريرها تُنتج كشفًا؛ وعند تفعيل الفوترة تُصدر فاتورة بعمولة المنصة. المبالغ مصدرها الخادم.';
+
+  @override
+  String get invoicesEmpty => 'لا توجد مستندات بعد.';
+
+  @override
+  String get invoicesFilterAll => 'الكل';
+
+  @override
+  String get invoicesFilterInvoices => 'الفواتير';
+
+  @override
+  String get invoicesFilterStatements => 'الكشوف';
+
+  @override
+  String get invoiceKindInvoice => 'فاتورة عمولة';
+
+  @override
+  String get invoiceKindStatement => 'كشف دفع';
+
+  @override
+  String invoiceIssuedOn(String date) {
+    return 'صدرت في $date';
+  }
+
+  @override
+  String get invoiceGross => 'مبلغ الحصة';
+
+  @override
+  String get invoiceCommissionHt => 'العمولة دون احتساب الأداء';
+
+  @override
+  String invoiceVatLine(String percent) {
+    return 'الأداء على القيمة المضافة ($percent٪)';
+  }
+
+  @override
+  String get invoiceCommissionTtc => 'العمولة بعد احتساب الأداء';
+
+  @override
+  String get invoiceCommissionWithheld => 'العمولة المقتطعة';
+
+  @override
+  String get invoiceNetPaid => 'الصافي المدفوع';
+
+  @override
+  String get invoiceRecipient => 'المستلم';
+
+  @override
+  String get invoiceStatementNote => 'هذا الكشف ليس وثيقة جبائية.';
+
+  @override
+  String get invoicePdf => 'تنزيل ملف PDF';
+
+  @override
+  String get invoicePdfSaved => 'تم حفظ الملف.';
+
+  @override
+  String get billingTitle => 'هوية الفوترة';
+
+  @override
+  String get billingLinkHint =>
+      'الاسم القانوني والمعرّف الجبائي والعنوان الظاهرة على مستنداتك.';
+
+  @override
+  String get billingIntro =>
+      'تظهر هذه المعلومات على كشوفك وفواتيرك. المستند الذي صدر لا يتغيّر أبدًا.';
+
+  @override
+  String get billingMissing => 'أدخل هوية الفوترة لتظهر على مستنداتك القادمة.';
+
+  @override
+  String get billingLegalName => 'الاسم القانوني أو اسم الشركة';
+
+  @override
+  String get billingTaxId => 'المعرّف الجبائي (اختياري)';
+
+  @override
+  String get billingAddress => 'العنوان';
+
+  @override
+  String get billingCountry => 'البلد (رمز من حرفين، مثل TN)';
+
+  @override
+  String get adminInvoicesTitle => 'الفواتير والكشوف';
+
+  @override
+  String get adminInvoicesHint => 'كل المستندات الصادرة بترقيم متسلسل.';
+
+  @override
+  String get adminSettingInvoicingEnabled => 'تفعيل الفوترة (true أو false)';
+
+  @override
+  String get adminSettingInvoiceVat => 'الأداء المطبّق على العمولة (٪)';
+
+  @override
+  String get adminSettingInvoiceIssuerName =>
+      'الفوترة: الاسم القانوني للمُصدِر';
+
+  @override
+  String get adminSettingInvoiceIssuerTaxId =>
+      'الفوترة: المعرّف الجبائي للمُصدِر';
+
+  @override
+  String get adminSettingInvoiceIssuerAddress => 'الفوترة: عنوان المُصدِر';
+
+  @override
+  String get errorInvoicingNotConfigured =>
+      'أدخل الاسم القانوني والمعرّف الجبائي وعنوان المُصدِر قبل تفعيل الفوترة.';
+
+  @override
+  String get errorPayoutProviderMismatch =>
+      'حساب استلام المبدع لدى مزوّد دفع غير الذي حصّل هذه الدفعة. تبقى الأموال في الضمان: يرجى التواصل مع الدعم.';
+
+  @override
+  String get invoicesFilterCertificates => 'الشهادات';
+
+  @override
+  String get invoiceKindCertificate => 'شهادة الاقتطاع من المورد';
+
+  @override
+  String invoiceWithholdingLine(String percent) {
+    return 'الاقتطاع من المورد ($percent٪)';
+  }
+
+  @override
+  String get invoiceCertificateNote =>
+      'اقتطاع تم من مبلغ دفعتك: تقوم المنصة بتسديده إلى الإدارة الجبائية.';
+
+  @override
+  String get earningsTotalWithheld => 'الاقتطاع من المورد';
+
+  @override
+  String earningsShareWithheld(String amount) {
+    return 'الاقتطاع من المورد: $amount';
+  }
+
+  @override
+  String agencyPayoutWithheld(String amount) {
+    return 'الاقتطاع من المورد: $amount';
+  }
+
+  @override
+  String get adminCreatorExempt => 'الإعفاء من الاقتطاع';
+
+  @override
+  String get adminCreatorExemptTitle => 'الإعفاء من الاقتطاع من المورد؟';
+
+  @override
+  String get adminCreatorExemptBody =>
+      'لن يخضع هذا المبدع للاقتطاع من المورد في دفعاته القادمة. الحصص التي تم تحريرها لا تتغير. لا يُمنح إلا بوثيقة داعمة.';
+
+  @override
+  String get adminCreatorUnexempt => 'إعادة الاقتطاع';
+
+  @override
+  String get adminCreatorUnexemptTitle => 'إعادة الاقتطاع من المورد؟';
+
+  @override
+  String get adminCreatorUnexemptBody =>
+      'ستخضع دفعات هذا المبدع القادمة للاقتطاع من المورد مجددًا.';
+
+  @override
+  String get adminCreatorExemptBadge => 'معفى من الاقتطاع';
+
+  @override
+  String get adminSettingWithholdingEnabled =>
+      'تفعيل الاقتطاع من المورد (true أو false)';
+
+  @override
+  String get adminSettingWithholdingPercent => 'الاقتطاع من المورد: النسبة (٪)';
+
+  @override
+  String get adminSettingWithholdingBase =>
+      'الاقتطاع من المورد: الأساس (NET أو GROSS)';
+
+  @override
+  String get errorWithholdingNotConfigured =>
+      'حدّد أولًا نسبة اقتطاع أكبر من 0؛ وعطّل الاقتطاع قبل إعادة النسبة إلى 0.';
+
+  @override
+  String get errorWithholdingNeedsInvoicing =>
+      'يتطلب الاقتطاع من المورد تفعيل الفوترة: فعّل الفوترة أولًا ولا تعطّلها ما دام الاقتطاع مفعّلًا.';
+
+  @override
+  String get walletTitle => 'محفظتي';
+
+  @override
+  String get walletLinkHint => 'الرصيد والحساب البنكي وطلبات السحب';
+
+  @override
+  String get walletIntro =>
+      'اختر طريقة قبض مستحقاتك: تلقائيًا على حساب Stripe الخاص بك، أو في هذه المحفظة التي تسحبها بتحويل بنكي.';
+
+  @override
+  String get walletBalanceTitle => 'الرصيد';
+
+  @override
+  String get walletNoBalance => 'لا يوجد أي مبلغ حتى الآن.';
+
+  @override
+  String walletBalanceAvailable(String amount) {
+    return 'المتاح: $amount';
+  }
+
+  @override
+  String walletPending(String amount) {
+    return 'منها $amount قيد السحب';
+  }
+
+  @override
+  String get walletModeTitle => 'طريقة القبض';
+
+  @override
+  String get walletModeStripe => 'حساب Stripe';
+
+  @override
+  String get walletModeWallet => 'المحفظة';
+
+  @override
+  String get walletModeStripeHint =>
+      'تُحوَّل حصصك تلقائيًا إلى حساب Stripe فور الإفراج عنها.';
+
+  @override
+  String get walletModeWalletHint =>
+      'تُضاف حصصك إلى رصيدك. تطلب سحبًا ثم يرسل لك فريق YouGC تحويلًا بنكيًا.';
+
+  @override
+  String get walletStripeNotReady =>
+      'للعودة إلى حساب Stripe، فعّل حساب الدفع الخاص بك أولًا.';
+
+  @override
+  String get walletBankTitle => 'الحساب البنكي';
+
+  @override
+  String get walletBankNone => 'لا يوجد حساب محفوظ.';
+
+  @override
+  String walletBankLast4(String last4) {
+    return 'حساب ينتهي بـ $last4';
+  }
+
+  @override
+  String get walletBankAdd => 'إضافة حسابي';
+
+  @override
+  String get walletBankEdit => 'تعديل حسابي';
+
+  @override
+  String get walletBankHolder => 'صاحب الحساب';
+
+  @override
+  String get walletBankName => 'البنك';
+
+  @override
+  String get walletBankNumber => 'رقم الحساب (RIB أو IBAN)';
+
+  @override
+  String get walletBankNumberHelp =>
+      'يُحفظ مشفّرًا؛ يبقى ظاهرًا آخر 4 أرقام فقط.';
+
+  @override
+  String get walletWithdrawTitle => 'السحب';
+
+  @override
+  String get walletWithdrawHelp =>
+      'اطلب سحب كل رصيدك أو جزء منه. طلب واحد في كل مرة.';
+
+  @override
+  String walletWithdrawMin(String amount) {
+    return 'الحد الأدنى للسحب: $amount';
+  }
+
+  @override
+  String get walletWithdrawNeedsBank => 'سجّل حسابك البنكي أولًا.';
+
+  @override
+  String get walletWithdrawAction => 'طلب سحب';
+
+  @override
+  String get walletWithdrawAmount => 'المبلغ المراد سحبه';
+
+  @override
+  String get walletWithdrawSent =>
+      'تم إرسال الطلب. سيتم إشعارك فور إجراء التحويل.';
+
+  @override
+  String walletOpenBody(String amount) {
+    return 'سحب بقيمة $amount في انتظار التحويل.';
+  }
+
+  @override
+  String get walletCancel => 'إلغاء الطلب';
+
+  @override
+  String get walletCancelTitle => 'إلغاء هذا السحب؟';
+
+  @override
+  String get walletCancelBody => 'يعود المبلغ إلى رصيدك.';
+
+  @override
+  String get walletHistory => 'السجل';
+
+  @override
+  String get walletHistoryEntries => 'الحركات';
+
+  @override
+  String get walletHistoryWithdrawals => 'عمليات السحب';
+
+  @override
+  String get walletHistoryEntriesEmpty => 'لا توجد حركات حتى الآن.';
+
+  @override
+  String get walletHistoryWithdrawalsEmpty => 'لا توجد عمليات سحب حتى الآن.';
+
+  @override
+  String get walletEntryRelease => 'حصة مُفرَج عنها';
+
+  @override
+  String get walletEntryHold => 'سحب مطلوب';
+
+  @override
+  String get walletEntryReturn => 'مبلغ مُسترَد';
+
+  @override
+  String get walletEntryUnknown => 'حركة';
+
+  @override
+  String get withdrawalStatusRequested => 'قيد الانتظار';
+
+  @override
+  String get withdrawalStatusPaid => 'تم التحويل';
+
+  @override
+  String get withdrawalStatusRejected => 'مرفوض';
+
+  @override
+  String get withdrawalStatusCancelled => 'ملغى';
+
+  @override
+  String get withdrawalStatusUnknown => 'حالة غير معروفة';
+
+  @override
+  String withdrawalReference(String reference) {
+    return 'مرجع التحويل: $reference';
+  }
+
+  @override
+  String withdrawalNote(String note) {
+    return 'ملاحظة: $note';
+  }
+
+  @override
+  String get adminWithdrawalsTitle => 'عمليات السحب';
+
+  @override
+  String get adminWithdrawalsHint => 'تحويلات يجب إجراؤها للمبدعين';
+
+  @override
+  String get adminWithdrawalsEmpty => 'لا توجد عمليات سحب في هذه القائمة.';
+
+  @override
+  String adminWithdrawalHolder(String name) {
+    return 'صاحب الحساب: $name';
+  }
+
+  @override
+  String adminWithdrawalBank(String name) {
+    return 'البنك: $name';
+  }
+
+  @override
+  String adminWithdrawalAccount(String number) {
+    return 'الحساب: $number';
+  }
+
+  @override
+  String get adminWithdrawalMarkPaid => 'وضع علامة «تم التحويل»';
+
+  @override
+  String get adminWithdrawalReject => 'رفض';
+
+  @override
+  String get adminWithdrawalPaidTitle => 'هل تم التحويل؟';
+
+  @override
+  String get adminWithdrawalPaidBody =>
+      'أجرِ التحويل من بنكك أولًا ثم أدخل مرجعه. سيتم إشعار المبدع.';
+
+  @override
+  String get adminWithdrawalPaidReference => 'مرجع التحويل';
+
+  @override
+  String get adminWithdrawalPaidRequired => 'أدخل مرجع التحويل.';
+
+  @override
+  String get adminWithdrawalRejectTitle => 'رفض هذا السحب؟';
+
+  @override
+  String get adminWithdrawalRejectBody =>
+      'يعود المبلغ إلى رصيد المبدع وسيرى سببك.';
+
+  @override
+  String get adminWithdrawalRejectReason => 'سبب الرفض';
+
+  @override
+  String get adminWithdrawalRejectRequired => 'أدخل سبب الرفض.';
+
+  @override
+  String get earningsGratuity => 'إكرامية أو مكافأة';
+
+  @override
+  String get gratuitySection => 'إكرامية أو مكافأة';
+
+  @override
+  String get gratuityBrandHint =>
+      'اشكر أحد مبدعي الفريق: يستلم المبلغ فورًا دون ضمان.';
+
+  @override
+  String get gratuityCreatorHint =>
+      'ما قدّمته لك العلامة فوق السعر المتفق عليه.';
+
+  @override
+  String get gratuityNone => 'لا شيء حتى الآن.';
+
+  @override
+  String get gratuityAction => 'تقديم إكرامية أو مكافأة';
+
+  @override
+  String get gratuityTitle => 'إكرامية أو مكافأة';
+
+  @override
+  String get gratuityIntro =>
+      'هذه الدفعة منفصلة عن الحجز وتصل إلى المبدع فور تأكيدها. وهي نهائية.';
+
+  @override
+  String get gratuityCreator => 'المبدع';
+
+  @override
+  String get gratuityKind => 'النوع';
+
+  @override
+  String get gratuityKindTip => 'إكرامية';
+
+  @override
+  String get gratuityKindBonus => 'مكافأة';
+
+  @override
+  String get gratuityAmount => 'المبلغ';
+
+  @override
+  String get gratuityMessage => 'رسالة إلى المبدع';
+
+  @override
+  String get gratuityFinal => 'نهائي: لا يمكن استرداد الإكرامية.';
+
+  @override
+  String get gratuityPay => 'ادفع';
+
+  @override
+  String get gratuityPaid => 'شكرًا! استلم المبدع إكراميته.';
+
+  @override
+  String get gratuityConfirmTitle => 'تأكيد الدفع؟';
+
+  @override
+  String gratuityConfirmBody(String amount) {
+    return 'ستدفع $amount. هذه الدفعة نهائية.';
+  }
+
+  @override
+  String get gratuityConfirmAction => 'ادفع الآن';
+
+  @override
+  String get gratuityStatusPending => 'قيد الانتظار';
+
+  @override
+  String get gratuityStatusPaid => 'مدفوع';
+
+  @override
+  String get gratuityStatusFailed => 'فشل';
+
+  @override
+  String get retainersTitle => 'الالتزامات الشهرية';
+
+  @override
+  String get brandHomeRetainersHint => 'مبلغ ثابت كل شهر مع مبدع';
+
+  @override
+  String get creatorHomeRetainersHint => 'التزاماتك الشهرية مع العلامات';
+
+  @override
+  String get retainersEmptyBrand =>
+      'لا توجد التزامات. اقترح واحدًا من ملف مبدع.';
+
+  @override
+  String get retainersEmptyCreator => 'لا توجد التزامات حتى الآن.';
+
+  @override
+  String get retainersFilterAll => 'الكل';
+
+  @override
+  String get retainerStatusProposed => 'مقترح';
+
+  @override
+  String get retainerStatusActive => 'نشط';
+
+  @override
+  String get retainerStatusDeclined => 'مرفوض';
+
+  @override
+  String get retainerStatusEnded => 'منتهٍ';
+
+  @override
+  String get retainerStatusUnknown => 'حالة غير معروفة';
+
+  @override
+  String retainerMonthly(String amount) {
+    return '$amount شهريًا';
+  }
+
+  @override
+  String retainerFrom(String date) {
+    return 'ابتداءً من $date';
+  }
+
+  @override
+  String retainerUntil(String date) {
+    return 'حتى $date';
+  }
+
+  @override
+  String retainerNext(String date) {
+    return 'الشهر القادم مستحق في $date';
+  }
+
+  @override
+  String retainerDelivery(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'التسليم خلال $days يوم',
+      many: 'التسليم خلال $days يومًا',
+      few: 'التسليم خلال $days أيام',
+      two: 'التسليم خلال يومين',
+      one: 'التسليم خلال يوم واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get retainerTitle => 'التزام شهري';
+
+  @override
+  String retainerWithCreator(String name) {
+    return 'مع $name';
+  }
+
+  @override
+  String retainerWithBrand(String name) {
+    return 'مع $name';
+  }
+
+  @override
+  String retainerEndedReason(String reason) {
+    return 'انتهى: $reason';
+  }
+
+  @override
+  String get retainerManualPayBrand =>
+      'في كل شهر يُنشأ حجز وتدفعه بنفسك (دفع آمن بالضمان). لا يُسحب أي مبلغ تلقائيًا.';
+
+  @override
+  String get retainerManualPayCreator =>
+      'في كل شهر تتلقى العلامة حجزًا للدفع؛ وتُدفع لك مستحقاتك كالمعتاد عبر الضمان.';
+
+  @override
+  String get retainerAccept => 'قبول';
+
+  @override
+  String get retainerDecline => 'رفض';
+
+  @override
+  String get retainerDeclineTitle => 'رفض هذا الالتزام؟';
+
+  @override
+  String get retainerDeclineBody => 'سيتم إشعار العلامة.';
+
+  @override
+  String get retainerWithdraw => 'سحب الاقتراح';
+
+  @override
+  String get retainerEndAction => 'إنهاء الالتزام';
+
+  @override
+  String get retainerEndTitle => 'إنهاء هذا الالتزام؟';
+
+  @override
+  String get retainerEndBody =>
+      'لن تُنشأ حجوزات جديدة. تبقى الأشهر المنشأة مستحقة.';
+
+  @override
+  String get retainerEndReason => 'السبب (اختياري)';
+
+  @override
+  String get retainerCycles => 'الأشهر المنشأة';
+
+  @override
+  String get retainerNoCycle => 'لم يُنشأ أي شهر بعد.';
+
+  @override
+  String get retainerCycleBrand => 'حجز الشهر المطلوب دفعه';
+
+  @override
+  String get retainerCycleCreator => 'حجز الشهر';
+
+  @override
+  String get retainerProposeAction => 'اقتراح التزام شهري';
+
+  @override
+  String get retainerFormTitle => 'اقتراح التزام';
+
+  @override
+  String retainerFormFor(String name) {
+    return 'لـ $name';
+  }
+
+  @override
+  String get retainerFormHint =>
+      'يقبل المبدع أو يرفض. بعد القبول يُنشأ حجز كل شهر.';
+
+  @override
+  String get retainerFieldTitle => 'العنوان';
+
+  @override
+  String get retainerFieldDescription => 'ما يُسلَّم كل شهر';
+
+  @override
+  String get retainerFieldAmount => 'المبلغ الشهري';
+
+  @override
+  String get retainerFieldDelivery => 'مدة التسليم (أيام)';
+
+  @override
+  String get retainerFieldStart => 'الشهر الأول';
+
+  @override
+  String get retainerFieldEnd => 'نهاية الالتزام';
+
+  @override
+  String get retainerStartRequired => 'اختر تاريخ البداية.';
+
+  @override
+  String get retainerPropose => 'إرسال الاقتراح';
+
+  @override
+  String get adminSettingWalletMinWithdrawal =>
+      'الحد الأدنى للسحب من المحفظة (0 = بلا حد)';
+
+  @override
+  String get adminSettingGratuityCommission =>
+      'عمولة على الإكراميات والمكافآت (%)';
+
+  @override
+  String get errorStripeAccountNotReady =>
+      'حساب Stripe الخاص بك غير مفعّل بعد: أكمل تفعيله قبل اختياره.';
+
+  @override
+  String get errorBankAccountInvalid => 'رقم الحساب هذا غير صالح.';
+
+  @override
+  String get errorBankAccountRequired => 'سجّل حسابك البنكي أولًا.';
+
+  @override
+  String get errorWithdrawalBelowMinimum =>
+      'هذا المبلغ أقل من الحد الأدنى للسحب.';
+
+  @override
+  String get errorInsufficientBalance => 'رصيدك لا يكفي لهذا المبلغ.';
+
+  @override
+  String get errorWithdrawalAlreadyOpen => 'يوجد طلب سحب قيد المعالجة بالفعل.';
+
+  @override
+  String get errorWithdrawalNotOpen => 'تمت معالجة هذا الطلب بالفعل.';
+
+  @override
+  String get errorCreatorNotInBooking => 'هذا المبدع ليس ضمن فريق هذا الحجز.';
+
+  @override
+  String get errorRetainerStartInThePast =>
+      'لا يمكن أن يكون تاريخ البداية في الماضي.';
+
+  @override
+  String get errorRetainerEndInvalid => 'يجب أن تأتي النهاية بعد البداية.';
+
+  @override
+  String get errorRetainerNotEndable => 'لم يعد بالإمكان إنهاء هذا الالتزام.';
+
+  @override
+  String get errorRetainerNotProposed => 'تم الرد على هذا الاقتراح بالفعل.';
+
+  @override
+  String get retainerProposed => 'تم إرسال الاقتراح.';
+
+  @override
+  String get subscriptionTitle => 'اشتراكي';
+
+  @override
+  String get brandHomeSubscriptionHint => 'باقة لتخفيض العمولة';
+
+  @override
+  String get subscriptionIntro =>
+      'تحدّد الباقة عمولة المنصّة على مدفوعاتك لمدّة شهر. تدفع شهرًا بشهر، دون أي خصم تلقائي.';
+
+  @override
+  String get subscriptionCurrentTitle => 'الباقة الحالية';
+
+  @override
+  String get subscriptionNone => 'لا توجد باقة سارية: تُطبَّق العمولة العادية.';
+
+  @override
+  String subscriptionPeriod(String start, String end) {
+    return 'من $start إلى $end';
+  }
+
+  @override
+  String subscriptionNextPaid(String start, String end) {
+    return 'الشهر التالي مدفوع مسبقًا: من $start إلى $end';
+  }
+
+  @override
+  String subscriptionEffectiveRate(String percent) {
+    return 'العمولة المطبّقة على مدفوعاتك: $percent٪';
+  }
+
+  @override
+  String subscriptionStandardRate(String percent) {
+    return 'العمولة العادية: $percent٪';
+  }
+
+  @override
+  String get subscriptionPlansTitle => 'الباقات';
+
+  @override
+  String get subscriptionPlansNone => 'لا توجد باقة معروضة حاليًا.';
+
+  @override
+  String subscriptionPlanPrice(String price) {
+    return '$price شهريًا';
+  }
+
+  @override
+  String subscriptionPlanRate(String percent) {
+    return 'العمولة: $percent٪';
+  }
+
+  @override
+  String get subscriptionSubscribe => 'اشترك لمدّة شهر';
+
+  @override
+  String get subscriptionRenew => 'جدّد لمدّة شهر';
+
+  @override
+  String get subscriptionChangeLater =>
+      'يمكنك تغيير الباقة عند انتهاء الفترة المدفوعة.';
+
+  @override
+  String get subscriptionConfirmTitle => 'تأكيد الدفع؟';
+
+  @override
+  String subscriptionConfirmBody(String plan, String amount) {
+    return 'ستدفع $amount مقابل شهر من باقة $plan. لا يوجد خصم تلقائي: تجدّد بنفسك في نهاية الشهر.';
+  }
+
+  @override
+  String get subscriptionConfirmAction => 'ادفع الآن';
+
+  @override
+  String get subscriptionPaid => 'شكرًا! باقتك مفعّلة.';
+
+  @override
+  String get subscriptionStatusPending => 'في انتظار الدفع';
+
+  @override
+  String get subscriptionStatusActive => 'سارية';
+
+  @override
+  String get subscriptionStatusFailed => 'فاشلة';
+
+  @override
+  String get subscriptionStatusExpired => 'منتهية';
+
+  @override
+  String get subscriptionStatusUnknown => 'غير معروف';
+
+  @override
+  String get adminPlansTitle => 'باقات الاشتراك';
+
+  @override
+  String get adminPlansHint =>
+      'السعر الشهري والعمولة المطبّقة على العلامات المشتركة';
+
+  @override
+  String get adminPlansEmpty => 'لا توجد باقة بعد.';
+
+  @override
+  String get adminPlanNew => 'باقة جديدة';
+
+  @override
+  String get adminPlanEdit => 'تعديل الباقة';
+
+  @override
+  String get adminPlanCode => 'الرمز';
+
+  @override
+  String get adminPlanCodeRule => 'أحرف صغيرة وأرقام و - و _ فقط.';
+
+  @override
+  String get adminPlanName => 'الاسم';
+
+  @override
+  String get adminPlanDescription => 'الوصف';
+
+  @override
+  String get adminPlanPrice => 'السعر الشهري';
+
+  @override
+  String get adminPlanCommission => 'العمولة (٪)';
+
+  @override
+  String get adminPlanSort => 'ترتيب العرض';
+
+  @override
+  String get adminPlanActive => 'معروضة للعلامات';
+
+  @override
+  String get adminPlanInactive => 'معطّلة';
+
+  @override
+  String get adminPlanSaved => 'تم حفظ الباقة.';
+
+  @override
+  String get adminPlanFrozenHint =>
+      'الفترات المدفوعة سابقًا تحتفظ بسعرها ونسبتها؛ تتغيّر الاشتراكات القادمة فقط.';
+
+  @override
+  String get adminSubscriptionsTitle => 'اشتراكات العلامات';
+
+  @override
+  String get adminSubscriptionsHint => 'من مشترك في أي باقة';
+
+  @override
+  String get adminSubscriptionsEmpty => 'لا يوجد اشتراك.';
+
+  @override
+  String get errorPlanCodeTaken => 'هذا الرمز مستخدم في باقة أخرى.';
+
+  @override
+  String get errorPlanNotAvailable => 'هذه الباقة لم تعد معروضة.';
+
+  @override
+  String get errorSubscriptionActive =>
+      'توجد باقة سارية: يمكنك التغيير عند انتهاء الفترة المدفوعة.';
+
+  @override
+  String get errorSubscriptionAlreadyRenewed => 'الشهر التالي مدفوع بالفعل.';
+
+  @override
+  String get homeGreeting => 'مرحبًا';
+
+  @override
+  String get commonSeeAll => 'عرض الكل';
+
+  @override
+  String get brandHeroTitle => 'أطلق إنتاجك القادم';
+
+  @override
+  String get brandHomeShortcutsTitle => 'اختصارات';
+
+  @override
+  String get brandHomeCategoriesTitle => 'ماذا تريد أن تنتج؟';
+
+  @override
+  String get jobSectionNeed => 'الاحتياج';
+
+  @override
+  String get jobSectionBudget => 'الميزانية والمكان';
+
+  @override
+  String get jobSectionSchedule => 'الجدول الزمني';
+
+  @override
+  String get quoteSectionProject => 'مشروعك';
+
+  @override
+  String get quoteSectionBudget => 'الميزانية التقريبية';
+
+  @override
+  String get billingSectionIdentity => 'هوية الفوترة';
+
+  @override
+  String get billingSectionAddress => 'العنوان والبلد';
+
+  @override
+  String get gigSectionOffer => 'عرضك';
+
+  @override
+  String get profileSectionIdentity => 'الهوية';
+
+  @override
+  String get profileSectionRoles => 'المهن';
+
+  @override
+  String get profileSectionAbout => 'نبذة عنك';
+
+  @override
+  String get profileSectionRates => 'الأسعار والخبرة';
+
+  @override
+  String get brandSectionCompany => 'شركتك';
+
+  @override
+  String get brandSectionPresentation => 'التعريف';
+
+  @override
+  String get brandSectionBudget => 'الميزانية الافتراضية';
+
+  @override
+  String get adminSettingSection => 'تعديل إعداد';
+
+  @override
+  String get retainerSectionOffer => 'الاتفاق';
+
+  @override
+  String get retainerSectionTerms => 'الأجر الشهري';
+
+  @override
+  String get retainerSectionSchedule => 'الجدول الزمني';
+
+  @override
+  String get contractSectionParties => 'المبدع والنموذج';
+
+  @override
+  String get contractSectionUsage => 'الوسائط والنطاق';
+
+  @override
+  String get contractSectionDuration => 'مدة الاستخدام';
+
+  @override
+  String get contractSectionExclusivity => 'الحصرية';
+
+  @override
+  String get agencySectionIdentity => 'هوية الوكالة';
+
+  @override
+  String get agencySectionManager => 'مسؤول الحساب';
+
+  @override
+  String get ugcSectionAudience => 'الشبكة والجمهور';
+
+  @override
+  String get ugcSectionOffer => 'السعر والشروط';
+
+  @override
+  String get ugcSectionTopics => 'المجالات والمواضيع';
+
+  @override
+  String get ugcBriefSectionContent => 'الموجز';
+
+  @override
+  String get adminPlanSectionIdentity => 'الباقة';
+
+  @override
+  String get adminPlanSectionPricing => 'السعر والعمولة';
+
+  @override
+  String get adminTemplateSectionIdentity => 'التعريف';
+
+  @override
+  String get adminTemplateSectionText => 'نص العقد';
+
+  @override
+  String get adminTeamSectionIdentity => 'الفريق';
+
+  @override
+  String get gratuitySectionWho => 'لمن';
+
+  @override
+  String get gratuitySectionAmount => 'المبلغ والرسالة';
+
+  @override
+  String get creatorProfileGroupPublic => 'واجهتي';
+
+  @override
+  String get creatorProfileGroupMoney => 'أموالي';
 }

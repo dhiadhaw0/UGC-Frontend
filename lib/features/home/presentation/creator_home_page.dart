@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -5,16 +7,18 @@ import 'package:yougc/app/routes.dart';
 import 'package:yougc/core/errors/api_failure.dart';
 import 'package:yougc/core/errors/failure_messages.dart';
 import 'package:yougc/design_system/components/app_button.dart';
-import 'package:yougc/design_system/components/brand_widgets.dart';
+import 'package:yougc/design_system/components/bento_widgets.dart';
 import 'package:yougc/design_system/components/motion.dart';
 import 'package:yougc/design_system/components/state_views.dart';
 import 'package:yougc/design_system/theme/app_theme.dart';
 import 'package:yougc/design_system/tokens/app_colors.dart';
+import 'package:yougc/design_system/tokens/app_effects.dart';
 import 'package:yougc/design_system/tokens/app_spacing.dart';
 import 'package:yougc/features/booking/application/invitations_provider.dart';
-import 'package:yougc/features/notifications/presentation/notification_bell.dart';
+import 'package:yougc/features/home/presentation/home_hero.dart';
 import 'package:yougc/features/payment/data/payment_repository.dart';
 import 'package:yougc/features/profile/application/profile_providers.dart';
+import 'package:yougc/features/wallet/application/wallet_providers.dart';
 import 'package:yougc/l10n/gen/app_localizations.dart';
 import 'package:yougc_api/yougc_api.dart';
 
@@ -63,7 +67,8 @@ class CreatorHomePage extends ConsumerWidget {
   }
 }
 
-/// Accueil d'un créateur validé : invitations à traiter et accès aux missions.
+/// Accueil d'un créateur validé : en-tête noir, invitations à traiter, rappel de
+/// paiement et raccourcis en grille « bento ».
 class _VerifiedHome extends ConsumerWidget {
   const new();
 
@@ -71,165 +76,170 @@ class _VerifiedHome extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final invitations = ref.watch(pendingInvitationsProvider);
+    final name = ref
+        .watch(ownCreatorProfileProvider)
+        .value
+        ?.displayName
+        ?.trim();
+    void open(String route) => unawaited(context.push(route));
 
-    return ListView(
-      padding: const EdgeInsets.all(AppSpacing.lg),
+    return HomeHeroSheet(
+      name: (name == null || name.isEmpty) ? l10n.appName : name,
+      headline: l10n.homeCreatorTitle,
+      photos: const [AppImages.video, AppImages.portrait],
       children: [
-        Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(
-              maxWidth: AppBreakpoints.contentMax,
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
+        const SizedBox(height: AppSpacing.md),
+        const _PayoutBanner(),
+        Reveal(
+          child: _InvitationsCard(
+            invitations: invitations,
+            onOpen: () => open(AppRoutes.creatorInvitations),
+          ),
+        ),
+        const SizedBox(height: AppSpacing.lg),
+        Reveal(
+          index: 1,
+          child: BentoGrid(
+            tiles: [
+              BentoTile(
+                icon: Icons.event_note_rounded,
+                label: l10n.missionsTitle,
+                tone: BentoTone.sun,
+                onTap: () => context.go(AppRoutes.creatorBookings),
+              ),
+              BentoTile(
+                icon: Icons.account_balance_wallet_rounded,
+                label: l10n.earningsTitle,
+                tone: BentoTone.ink,
+                onTap: () => open(AppRoutes.creatorEarnings),
+              ),
+              BentoTile(
+                icon: Icons.local_offer_rounded,
+                label: l10n.ugcOffersMineTitle,
+                onTap: () => open(AppRoutes.creatorOffers),
+              ),
+              BentoTile(
+                icon: Icons.calendar_month_rounded,
+                label: l10n.agendaTitle,
+                tone: BentoTone.sand,
+                onTap: () => open(AppRoutes.creatorAgenda),
+              ),
+              BentoTile(
+                icon: Icons.work_outline_rounded,
+                label: l10n.jobBoardTitle,
+                onTap: () => open(AppRoutes.creatorJobs),
+              ),
+              BentoTile(
+                icon: Icons.storefront_rounded,
+                label: l10n.gigsMineTitle,
+                tone: BentoTone.sand,
+                onTap: () => open(AppRoutes.creatorGigs),
+              ),
+              BentoTile(
+                icon: Icons.request_quote_rounded,
+                label: l10n.quotesTitle,
+                onTap: () => open(AppRoutes.creatorQuotes),
+              ),
+              BentoTile(
+                icon: Icons.event_repeat_rounded,
+                label: l10n.retainersTitle,
+                tone: BentoTone.sand,
+                onTap: () => open(AppRoutes.creatorRetainers),
+              ),
+              BentoTile(
+                icon: Icons.groups_rounded,
+                label: l10n.agencyTitle,
+                tone: BentoTone.ink,
+                onTap: () => open(AppRoutes.creatorAgency),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Invitations : un grand chiffre qui « monte » sur une carte noire, et le
+/// bouton pour les voir.
+class _InvitationsCard extends StatelessWidget {
+  const new({required this.invitations, required this.onOpen});
+
+  final AsyncValue<List<InvitationEntry>> invitations;
+  final VoidCallback onOpen;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final dark = context.theme.brightness == Brightness.dark;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: dark ? AppPalette.night4 : AppPalette.ink,
+        borderRadius: BorderRadius.circular(AppRadii.xl),
+        boxShadow: AppShadows.soft(context.theme.brightness),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(AppSpacing.lg),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
               children: [
-                Reveal(
-                  child: HeroBanner(
-                    header: const HeroHeader(trailing: NotificationBell()),
-                    title: l10n.homeCreatorTitle,
-                    subtitle: l10n.creatorHeroSubtitle,
-                  ),
+                invitations.maybeWhen(
+                  data: (list) => _CountBadge(count: list.length),
+                  orElse: () => const SizedBox.shrink(),
                 ),
-                const SizedBox(height: AppSpacing.lg),
-                const _PayoutBanner(),
-                Reveal(
-                  index: 1,
-                  child: Card(
-                    child: Padding(
-                      padding: const EdgeInsets.all(AppSpacing.lg),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          Row(
-                            children: [
-                              invitations.maybeWhen(
-                                data: (list) => _CountBadge(count: list.length),
-                                orElse: () => const SizedBox.shrink(),
-                              ),
-                              Expanded(
-                                child: Padding(
-                                  padding: const EdgeInsetsDirectional.only(
-                                    start: AppSpacing.md,
-                                  ),
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        l10n.invitationsTitle,
-                                        style: context.text.titleMedium,
-                                      ),
-                                      const SizedBox(height: AppSpacing.xs),
-                                      invitations.when(
-                                        loading: () =>
-                                            const LinearProgressIndicator(),
-                                        error: (error, _) => Text(
-                                          error is ApiFailure
-                                              ? failureMessage(l10n, error)
-                                              : l10n.errorUnexpected,
-                                        ),
-                                        data: (list) => Text(
-                                          list.isEmpty
-                                              ? l10n.invitationsEmpty
-                                              : l10n.invitationsPending(
-                                                  list.length,
-                                                ),
-                                          style: context.text.bodyLarge,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: AppSpacing.md),
-                          AppButton(
-                            label: l10n.invitationsSeeAll,
-                            variant: AppButtonVariant.secondary,
-                            onPressed: () =>
-                                context.push(AppRoutes.creatorInvitations),
-                          ),
-                        ],
-                      ),
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsetsDirectional.only(
+                      start: AppSpacing.md,
                     ),
-                  ),
-                ),
-                const SizedBox(height: AppSpacing.md),
-                Reveal(
-                  index: 2,
-                  child: ActionTile(
-                    icon: Icons.event_note_rounded,
-                    label: l10n.missionsTitle,
-                    subtitle: l10n.creatorHomeMissionsHint,
-                    onTap: () => context.go(AppRoutes.creatorBookings),
-                  ),
-                ),
-                const SizedBox(height: AppSpacing.sm),
-                Reveal(
-                  index: 3,
-                  child: ActionTile(
-                    icon: Icons.local_offer_rounded,
-                    label: l10n.ugcOffersMineTitle,
-                    subtitle: l10n.creatorHomeOffersHint,
-                    onTap: () => context.push(AppRoutes.creatorOffers),
-                  ),
-                ),
-                const SizedBox(height: AppSpacing.sm),
-                Reveal(
-                  index: 4,
-                  child: ActionTile(
-                    icon: Icons.account_balance_wallet_rounded,
-                    label: l10n.earningsTitle,
-                    subtitle: l10n.creatorHomeEarningsHint,
-                    onTap: () => context.push(AppRoutes.creatorEarnings),
-                  ),
-                ),
-                const SizedBox(height: AppSpacing.sm),
-                Reveal(
-                  index: 5,
-                  child: ActionTile(
-                    icon: Icons.work_outline_rounded,
-                    label: l10n.jobBoardTitle,
-                    subtitle: l10n.creatorHomeJobsHint,
-                    onTap: () => context.push(AppRoutes.creatorJobs),
-                  ),
-                ),
-                const SizedBox(height: AppSpacing.sm),
-                Reveal(
-                  index: 6,
-                  child: ActionTile(
-                    icon: Icons.storefront_rounded,
-                    label: l10n.gigsMineTitle,
-                    subtitle: l10n.creatorHomeGigsHint,
-                    onTap: () => context.push(AppRoutes.creatorGigs),
-                  ),
-                ),
-                const SizedBox(height: AppSpacing.sm),
-                Reveal(
-                  index: 7,
-                  child: ActionTile(
-                    icon: Icons.request_quote_rounded,
-                    label: l10n.quotesTitle,
-                    subtitle: l10n.creatorHomeQuotesHint,
-                    onTap: () => context.push(AppRoutes.creatorQuotes),
-                  ),
-                ),
-                const SizedBox(height: AppSpacing.sm),
-                Reveal(
-                  index: 8,
-                  child: ActionTile(
-                    icon: Icons.groups_rounded,
-                    label: l10n.agencyTitle,
-                    subtitle: l10n.creatorHomeAgencyHint,
-                    onTap: () => context.push(AppRoutes.creatorAgency),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          l10n.invitationsTitle,
+                          style: context.text.titleMedium?.copyWith(
+                            color: AppPalette.cream,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                        const SizedBox(height: AppSpacing.xs),
+                        invitations.when(
+                          loading: () => const LinearProgressIndicator(),
+                          error: (error, _) => Text(
+                            error is ApiFailure
+                                ? failureMessage(l10n, error)
+                                : l10n.errorUnexpected,
+                            style: context.text.bodyMedium?.copyWith(
+                              color: AppPalette.cream,
+                            ),
+                          ),
+                          data: (list) => Text(
+                            list.isEmpty
+                                ? l10n.invitationsEmpty
+                                : l10n.invitationsPending(list.length),
+                            style: context.text.bodyMedium?.copyWith(
+                              color: AppPalette.cream.withValues(alpha: 0.8),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ],
             ),
-          ),
+            const SizedBox(height: AppSpacing.md),
+            AppButton(
+              label: l10n.invitationsSeeAll,
+              variant: AppButtonVariant.dark,
+              expand: true,
+              onPressed: onOpen,
+            ),
+          ],
         ),
-      ],
+      ),
     );
   }
 }
@@ -273,6 +283,11 @@ class _PayoutBanner extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final account = ref.watch(payoutAccountProvider).value;
+    // Un créateur payé sur son portefeuille n'a pas besoin de compte Stripe.
+    final wallet = ref.watch(walletProvider).value;
+    if (wallet?.payoutMode == PayoutMode.WALLET) {
+      return const SizedBox.shrink();
+    }
     if (account == null || (account.payoutsEnabled ?? false)) {
       return const SizedBox.shrink();
     }

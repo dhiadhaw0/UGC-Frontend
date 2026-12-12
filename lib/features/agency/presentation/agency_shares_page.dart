@@ -80,9 +80,9 @@ class _SharesFormState extends ConsumerState<_SharesForm>
   Future<void> _save(Map<String, int> shares) async {
     final ok = await ref.read(agencyActionsProvider.notifier).setShares(shares);
     if (!ok || !mounted) return;
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text(AppLocalizations.of(context).agencySharesSaved)));
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(AppLocalizations.of(context).agencySharesSaved)),
+    );
     context.pop();
   }
 
@@ -98,7 +98,9 @@ class _SharesFormState extends ConsumerState<_SharesForm>
       padding: const EdgeInsets.all(AppSpacing.lg),
       child: Center(
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: AppBreakpoints.contentMax),
+          constraints: const BoxConstraints(
+            maxWidth: AppBreakpoints.contentMax,
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -125,7 +127,9 @@ class _SharesFormState extends ConsumerState<_SharesForm>
                 child: Text(
                   total == null
                       ? l10n.agencySharesInvalid
-                      : l10n.agencySharesTotal(formatShare(total, locale: locale)),
+                      : l10n.agencySharesTotal(
+                          formatShare(total, locale: locale),
+                        ),
                   style: context.text.titleMedium,
                 ),
               ),

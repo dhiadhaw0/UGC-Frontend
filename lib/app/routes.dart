@@ -27,9 +27,23 @@ abstract final class AppRoutes {
   static String adminCuratedTeam(String briefId) => '/admin/curated/$briefId';
   static const String adminCatalog = '/admin/catalog';
   static const String adminSettings = '/admin/settings';
+  static const String adminInvoices = '/admin/invoices';
+  static const String adminWithdrawals = '/admin/withdrawals';
   static const String adminReports = '/admin/reports';
   static const String adminFiles = '/admin/files';
   static const String adminAudit = '/admin/audit';
+  static const String adminContractTemplates = '/admin/contract-templates';
+  static const String adminContractTemplateNew =
+      '/admin/contract-templates/new';
+  static const String adminContractTemplatePattern =
+      '/admin/contract-templates/:templateId';
+  static String adminContractTemplate(String id) =>
+      '/admin/contract-templates/$id';
+  static const String adminPlans = '/admin/subscription-plans';
+  static const String adminPlanNew = '/admin/subscription-plans/new';
+  static const String adminPlanPattern = '/admin/subscription-plans/:planId';
+  static String adminPlan(String id) => '/admin/subscription-plans/$id';
+  static const String adminSubscriptions = '/admin/brand-subscriptions';
 
   // Marque
   static const String brandProfile = '/brand/profile';
@@ -80,6 +94,9 @@ abstract final class AppRoutes {
   static const String creatorAvailability = '/creator/me/availability';
   static const String creatorPayout = '/creator/me/payout';
   static const String creatorEarnings = '/creator/me/earnings';
+  static const String creatorInvoices = '/creator/me/invoices';
+  static const String creatorBilling = '/creator/me/billing';
+  static const String creatorEnrichment = '/creator/me/enrichment';
 
   // Créateur : réservations (missions) et invitations
   static const String creatorBookings = '/creator/bookings';
@@ -95,6 +112,79 @@ abstract final class AppRoutes {
       '/creator/bookings/:id/deliver';
   static String creatorBookingDeliver(String id) =>
       '/creator/bookings/$id/deliver';
+  static const String brandBookingProjectPattern =
+      '/brand/bookings/:id/project';
+  static String brandBookingProject(String id) => '/brand/bookings/$id/project';
+  static const String brandMilestonePattern =
+      '/brand/bookings/:id/project/:milestoneId';
+  static String brandMilestone(String id, String milestoneId) =>
+      '/brand/bookings/$id/project/$milestoneId';
+  static const String creatorBookingProjectPattern =
+      '/creator/bookings/:id/project';
+  static String creatorBookingProject(String id) =>
+      '/creator/bookings/$id/project';
+  static const String creatorMilestonePattern =
+      '/creator/bookings/:id/project/:milestoneId';
+  static String creatorMilestone(String id, String milestoneId) =>
+      '/creator/bookings/$id/project/$milestoneId';
+  static const String brandProjectFilesPattern =
+      '/brand/bookings/:id/project/files';
+  static String brandProjectFiles(String id) =>
+      '/brand/bookings/$id/project/files';
+  static const String brandProjectFilePattern =
+      '/brand/bookings/:id/project/files/:fileId';
+  static String brandProjectFile(String id, String fileId) =>
+      '/brand/bookings/$id/project/files/$fileId';
+  static const String creatorProjectFilesPattern =
+      '/creator/bookings/:id/project/files';
+  static String creatorProjectFiles(String id) =>
+      '/creator/bookings/$id/project/files';
+  static const String creatorProjectFilePattern =
+      '/creator/bookings/:id/project/files/:fileId';
+  static String creatorProjectFile(String id, String fileId) =>
+      '/creator/bookings/$id/project/files/$fileId';
+  static const String brandContractsPattern =
+      '/brand/bookings/:id/project/contracts';
+  static String brandContracts(String id) =>
+      '/brand/bookings/$id/project/contracts';
+  static const String brandContractNewPattern =
+      '/brand/bookings/:id/project/contracts/new';
+  static String brandContractNew(String id) =>
+      '/brand/bookings/$id/project/contracts/new';
+  static const String brandContractPattern =
+      '/brand/bookings/:id/project/contracts/:contractId';
+  static String brandContract(String id, String contractId) =>
+      '/brand/bookings/$id/project/contracts/$contractId';
+  static const String brandContractEditPattern =
+      '/brand/bookings/:id/project/contracts/:contractId/edit';
+  static String brandContractEdit(String id, String contractId) =>
+      '/brand/bookings/$id/project/contracts/$contractId/edit';
+  static const String creatorContractsPattern =
+      '/creator/bookings/:id/project/contracts';
+  static String creatorContracts(String id) =>
+      '/creator/bookings/$id/project/contracts';
+  static const String creatorContractPattern =
+      '/creator/bookings/:id/project/contracts/:contractId';
+  static String creatorContract(String id, String contractId) =>
+      '/creator/bookings/$id/project/contracts/$contractId';
+  static const String brandMeetingsPattern =
+      '/brand/bookings/:id/project/meetings';
+  static String brandMeetings(String id) =>
+      '/brand/bookings/$id/project/meetings';
+  static const String creatorMeetingsPattern =
+      '/creator/bookings/:id/project/meetings';
+  static String creatorMeetings(String id) =>
+      '/creator/bookings/$id/project/meetings';
+  static const String brandCalendarPattern =
+      '/brand/bookings/:id/project/calendar';
+  static String brandCalendar(String id) =>
+      '/brand/bookings/$id/project/calendar';
+  static const String creatorCalendarPattern =
+      '/creator/bookings/:id/project/calendar';
+  static String creatorCalendar(String id) =>
+      '/creator/bookings/$id/project/calendar';
+  static const String brandAgenda = '/brand/agenda';
+  static const String creatorAgenda = '/creator/agenda';
   static const String brandBookingReviewPattern = '/brand/bookings/:id/review';
   static String brandBookingReview(String id) => '/brand/bookings/$id/review';
   static const String creatorBookingReviewPattern =
@@ -104,6 +194,9 @@ abstract final class AppRoutes {
   static const String creatorInvitations = '/creator/invitations';
 
   // Place de marché : missions, services au forfait, devis
+  static const String brandCollections = '/brand/collections';
+  static const String brandCreatorListPattern = '/brand/collections/lists/:id';
+  static String brandCreatorList(String id) => '/brand/collections/lists/$id';
   static const String brandJobs = '/brand/jobs';
   static const String brandJobNew = '/brand/jobs/new';
   static const String brandJobPattern = '/brand/jobs/:id';
@@ -135,6 +228,20 @@ abstract final class AppRoutes {
   static const String creatorAgencyShares = '/creator/agency/shares';
   static const String creatorAgencyEdit = '/creator/agency/edit';
   static const String creatorAgencyPayouts = '/creator/agency/payouts';
+  static const String creatorWallet = '/creator/me/wallet';
+  static const String creatorWalletHistory = '/creator/me/wallet/history';
+  static const String brandSubscription = '/brand/subscription';
+  static const String brandRetainers = '/brand/retainers';
+  static const String brandRetainerNew = '/brand/retainers/new';
+  static String brandRetainerNewFor(String creatorId) =>
+      '/brand/retainers/new?creator=$creatorId';
+  static const String brandRetainerPattern = '/brand/retainers/:id';
+  static String brandRetainer(String id) => '/brand/retainers/$id';
+  static const String creatorRetainers = '/creator/retainers';
+  static const String creatorRetainerPattern = '/creator/retainers/:id';
+  static String creatorRetainer(String id) => '/creator/retainers/$id';
+  static const String brandBookingTipPattern = '/brand/bookings/:id/tip';
+  static String brandBookingTip(String id) => '/brand/bookings/$id/tip';
   static const String creatorQuotes = '/creator/quotes';
   static const String creatorQuotePattern = '/creator/quotes/:id';
   static String creatorQuote(String id) => '/creator/quotes/$id';
@@ -148,6 +255,8 @@ abstract final class AppRoutes {
   /// Profil public d'un créateur. `/creators/:id` (pluriel) et non
   /// `/creator/:id` : le préfixe `/creator` est réservé à l'espace créateur.
   static const String creatorPublicPattern = '/creators/:id';
+  static const String brandPublicPattern = '/brands/:id';
+  static String brandPublic(String id) => '/brands/$id';
   static String creatorPublic(String id) => '/creators/$id';
 
   /// Routes accessibles sans session.

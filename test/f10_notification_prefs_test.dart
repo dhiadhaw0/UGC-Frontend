@@ -124,6 +124,15 @@ void main() {
         'JOB_APPLICATION_RECEIVED', 'JOB_APPLICATION_ACCEPTED',
         'JOB_APPLICATION_REJECTED', 'GIG_ORDER_RECEIVED', 'QUOTE_REQUESTED',
         'QUOTE_OFFERED', 'QUOTE_ACCEPTED', 'QUOTE_DECLINED', 'AGENCY_INVITATION',
+        'MILESTONE_SUBMITTED', 'MILESTONE_APPROVED',
+        'MILESTONE_CHANGES_REQUESTED', 'TASK_ASSIGNED', 'PROJECT_REMINDER',
+        'PROJECT_FILE_UPLOADED', 'FILE_COMMENT', 'CONTRACT_PROPOSED',
+        'CONTRACT_SIGNED', 'CONTRACT_DECLINED', 'MEETING_INVITED',
+        'MEETING_UPDATED', 'MEETING_CANCELLED', 'MEETING_REMINDER',
+        'WITHDRAWAL_PAID', 'WITHDRAWAL_REJECTED', 'GRATUITY_RECEIVED',
+        'RETAINER_PROPOSED', 'RETAINER_ACCEPTED', 'RETAINER_DECLINED',
+        'RETAINER_ENDED', 'RETAINER_CYCLE_DUE', 'SUBSCRIPTION_ACTIVATED',
+        'SUBSCRIPTION_EXPIRING', 'SUBSCRIPTION_EXPIRED',
       };
       final all = [for (final g in NotificationGroup.values) ...g.types];
       expect(all.toSet(), serverTypes);
@@ -175,6 +184,12 @@ void main() {
       expect(items.map((i) => i['type']).toSet(), {
         'PAYMENT_RELEASED',
         'PAYMENT_REFUNDED',
+        'WITHDRAWAL_PAID',
+        'WITHDRAWAL_REJECTED',
+        'GRATUITY_RECEIVED',
+        'SUBSCRIPTION_ACTIVATED',
+        'SUBSCRIPTION_EXPIRING',
+        'SUBSCRIPTION_EXPIRED',
       });
       expect(items.every((i) => i['channel'] == 'EMAIL'), isTrue);
       expect(items.every((i) => i['enabled'] == false), isTrue);

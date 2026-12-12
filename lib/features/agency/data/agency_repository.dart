@@ -45,13 +45,11 @@ class AgencyRepository {
     }
   }
 
-  Future<AgencyView> create(AgencyCreateRequest request) => guardApi(
-    () => _data(_api.createAgency(agencyCreateRequest: request)),
-  );
+  Future<AgencyView> create(AgencyCreateRequest request) =>
+      guardApi(() => _data(_api.createAgency(agencyCreateRequest: request)));
 
-  Future<AgencyView> update(AgencyUpdateRequest request) => guardApi(
-    () => _data(_api.updateMyAgency(agencyUpdateRequest: request)),
-  );
+  Future<AgencyView> update(AgencyUpdateRequest request) =>
+      guardApi(() => _data(_api.updateMyAgency(agencyUpdateRequest: request)));
 
   Future<AgencyView> invite(String creatorId) => guardApi(
     () => _data(

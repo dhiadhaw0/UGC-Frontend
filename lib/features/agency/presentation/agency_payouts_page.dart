@@ -41,6 +41,8 @@ class AgencyPayoutsPage extends ConsumerWidget {
             details: [
               l10n.agencyPayoutGross(money(payout.gross)),
               l10n.agencyPayoutFee(money(payout.platformFee)),
+              if ((payout.withholdingAmount ?? 0) > 0)
+                l10n.agencyPayoutWithheld(money(payout.withholdingAmount)),
               if (released != null) shortDate(context, released),
             ],
           );

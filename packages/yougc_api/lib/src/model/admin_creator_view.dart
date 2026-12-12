@@ -43,6 +43,8 @@ class AdminCreatorView {
 
      this.verificationStatus,
 
+     this.withholdingExempt,
+
      this.createdAt,
   });
 
@@ -183,6 +185,18 @@ class AdminCreatorView {
 
   @JsonKey(
     
+    name: r'withholdingExempt',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final bool? withholdingExempt;
+
+
+
+  @JsonKey(
+    
     name: r'createdAt',
     required: false,
     includeIfNull: false,
@@ -208,6 +222,7 @@ class AdminCreatorView {
       other.rateMax == rateMax &&
       other.currency == currency &&
       other.verificationStatus == verificationStatus &&
+      other.withholdingExempt == withholdingExempt &&
       other.createdAt == createdAt;
 
     @override
@@ -223,6 +238,7 @@ class AdminCreatorView {
         rateMax.hashCode +
         currency.hashCode +
         verificationStatus.hashCode +
+        withholdingExempt.hashCode +
         createdAt.hashCode;
 
   factory AdminCreatorView.fromJson(Map<String, dynamic> json) => _$AdminCreatorViewFromJson(json);

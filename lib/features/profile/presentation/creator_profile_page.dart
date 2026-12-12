@@ -9,7 +9,9 @@ import 'package:yougc/core/errors/failure_messages.dart';
 import 'package:yougc/core/format/money.dart';
 import 'package:yougc/design_system/components/app_button.dart';
 import 'package:yougc/design_system/components/brand_widgets.dart';
+import 'package:yougc/design_system/components/form_layout.dart';
 import 'package:yougc/design_system/components/motion.dart';
+import 'package:yougc/design_system/components/photo_widgets.dart';
 import 'package:yougc/design_system/components/state_views.dart';
 import 'package:yougc/design_system/components/status_badge.dart';
 import 'package:yougc/design_system/theme/app_theme.dart';
@@ -108,59 +110,126 @@ class _Summary extends StatelessWidget {
                   ),
                 ],
                 const SizedBox(height: AppSpacing.xl),
-                Text(l10n.creatorProfileRates, style: context.text.titleMedium),
-                const SizedBox(height: AppSpacing.xs),
-                Text(
-                  rates ?? l10n.creatorProfileNoRates,
-                  style: context.text.bodyLarge,
+                FormSection(
+                  title: l10n.creatorProfileRates,
+                  icon: Icons.sell_outlined,
+                  children: [
+                    Text(
+                      rates ?? l10n.creatorProfileNoRates,
+                      style: context.text.bodyLarge,
+                    ),
+                    AppButton(
+                      label: l10n.commonEdit,
+                      icon: Icons.edit_outlined,
+                      expand: true,
+                      onPressed: () =>
+                          unawaited(context.push(AppRoutes.creatorProfileEdit)),
+                    ),
+                  ],
                 ),
                 const SizedBox(height: AppSpacing.xl),
-                AppButton(
-                  label: l10n.commonEdit,
-                  icon: Icons.edit_outlined,
-                  expand: true,
-                  onPressed: () =>
-                      unawaited(context.push(AppRoutes.creatorProfileEdit)),
+                SectionHeader(title: l10n.creatorProfileGroupPublic),
+                const SizedBox(height: AppSpacing.md),
+                Padding(
+                  padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+                  child: Reveal(
+                    index: 1,
+                    child: _LinkTile(
+                      icon: Icons.photo_library_outlined,
+                      title: l10n.creatorProfileLinksPortfolio,
+                      subtitle: l10n.creatorProfileLinksPortfolioHint,
+                      onTap: () => unawaited(context.push(AppRoutes.creatorPortfolio)),
+                    ),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+                  child: Reveal(
+                    index: 2,
+                    child: _LinkTile(
+                      icon: Icons.event_available_outlined,
+                      title: l10n.creatorProfileLinksAvailability,
+                      subtitle: l10n.creatorProfileLinksAvailabilityHint,
+                      onTap: () => unawaited(context.push(AppRoutes.creatorAvailability)),
+                    ),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+                  child: Reveal(
+                    index: 3,
+                    child: _LinkTile(
+                      icon: Icons.workspace_premium_outlined,
+                      title: l10n.enrichLink,
+                      subtitle: l10n.enrichLinkHint,
+                      onTap: () => unawaited(context.push(AppRoutes.creatorEnrichment)),
+                    ),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+                  child: Reveal(
+                    index: 4,
+                    child: _LinkTile(
+                      icon: Icons.movie_creation_outlined,
+                      title: l10n.ugcProfileTitle,
+                      subtitle: l10n.ugcProfileLinkHint,
+                      onTap: () => unawaited(context.push(AppRoutes.creatorUgcProfile)),
+                    ),
+                  ),
                 ),
                 const SizedBox(height: AppSpacing.lg),
-                _LinkTile(
-                  icon: Icons.photo_library_outlined,
-                  title: l10n.creatorProfileLinksPortfolio,
-                  subtitle: l10n.creatorProfileLinksPortfolioHint,
-                  onTap: () =>
-                      unawaited(context.push(AppRoutes.creatorPortfolio)),
+                SectionHeader(title: l10n.creatorProfileGroupMoney),
+                const SizedBox(height: AppSpacing.md),
+                Padding(
+                  padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+                  child: Reveal(
+                    index: 5,
+                    child: _LinkTile(
+                      icon: Icons.account_balance_wallet_outlined,
+                      title: l10n.walletTitle,
+                      subtitle: l10n.walletLinkHint,
+                      onTap: () => unawaited(context.push(AppRoutes.creatorWallet)),
+                    ),
+                  ),
                 ),
-                const SizedBox(height: AppSpacing.sm),
-                _LinkTile(
-                  icon: Icons.event_available_outlined,
-                  title: l10n.creatorProfileLinksAvailability,
-                  subtitle: l10n.creatorProfileLinksAvailabilityHint,
-                  onTap: () =>
-                      unawaited(context.push(AppRoutes.creatorAvailability)),
+                Padding(
+                  padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+                  child: Reveal(
+                    index: 6,
+                    child: _LinkTile(
+                      icon: Icons.savings_outlined,
+                      title: l10n.earningsTitle,
+                      subtitle: l10n.earningsLinkHint,
+                      onTap: () => unawaited(context.push(AppRoutes.creatorEarnings)),
+                    ),
+                  ),
                 ),
-                const SizedBox(height: AppSpacing.sm),
-                _LinkTile(
-                  icon: Icons.movie_creation_outlined,
-                  title: l10n.ugcProfileTitle,
-                  subtitle: l10n.ugcProfileLinkHint,
-                  onTap: () =>
-                      unawaited(context.push(AppRoutes.creatorUgcProfile)),
+                Padding(
+                  padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+                  child: Reveal(
+                    index: 7,
+                    child: _LinkTile(
+                      icon: Icons.receipt_long_outlined,
+                      title: l10n.invoicesTitle,
+                      subtitle: l10n.invoicesLinkHint,
+                      onTap: () => unawaited(context.push(AppRoutes.creatorInvoices)),
+                    ),
+                  ),
                 ),
-                const SizedBox(height: AppSpacing.sm),
-                _LinkTile(
-                  icon: Icons.savings_outlined,
-                  title: l10n.earningsTitle,
-                  subtitle: l10n.earningsLinkHint,
-                  onTap: () =>
-                      unawaited(context.push(AppRoutes.creatorEarnings)),
+                Padding(
+                  padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+                  child: Reveal(
+                    index: 8,
+                    child: _LinkTile(
+                      icon: Icons.account_balance_outlined,
+                      title: l10n.payoutTitle,
+                      subtitle: l10n.payoutHeadline,
+                      onTap: () => unawaited(context.push(AppRoutes.creatorPayout)),
+                    ),
+                  ),
                 ),
-                const SizedBox(height: AppSpacing.sm),
-                _LinkTile(
-                  icon: Icons.account_balance_wallet_outlined,
-                  title: l10n.payoutTitle,
-                  subtitle: l10n.payoutHeadline,
-                  onTap: () => unawaited(context.push(AppRoutes.creatorPayout)),
-                ),
+                const SizedBox(height: AppSpacing.lg),
               ],
             ),
           ),

@@ -4213,7 +4213,7 @@ abstract class AppLocalizations {
   /// No description provided for @errorBookingNotCompleted.
   ///
   /// In fr, this message translates to:
-  /// **'Les avis ouvrent quand la réservation est terminée.'**
+  /// **'Cette action n’est possible qu’une fois la réservation terminée (avis, pourboire).'**
   String get errorBookingNotCompleted;
 
   /// No description provided for @errorReviewAlreadyPosted.
@@ -6742,6 +6742,12 @@ abstract class AppLocalizations {
   /// **'Messagerie'**
   String get adminFilePurposeChat;
 
+  /// No description provided for @adminFilePurposeProject.
+  ///
+  /// In fr, this message translates to:
+  /// **'Projet'**
+  String get adminFilePurposeProject;
+
   /// No description provided for @adminFileSizeKb.
   ///
   /// In fr, this message translates to:
@@ -8997,6 +9003,4386 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Aucune invitation pour l\'instant'**
   String get agencyInvitationsEmpty;
+
+  /// No description provided for @reviewsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Avis'**
+  String get reviewsTitle;
+
+  /// No description provided for @reviewsEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun avis pour l\'instant'**
+  String get reviewsEmpty;
+
+  /// No description provided for @reviewsLoadMore.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir plus d\'avis'**
+  String get reviewsLoadMore;
+
+  /// No description provided for @reviewsLoadMoreFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible de charger la suite des avis.'**
+  String get reviewsLoadMoreFailed;
+
+  /// No description provided for @reviewStarsLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'{rating} étoiles sur 5'**
+  String reviewStarsLabel(int rating);
+
+  /// No description provided for @reviewReplyHeading.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réponse'**
+  String get reviewReplyHeading;
+
+  /// No description provided for @reviewReplyAction.
+  ///
+  /// In fr, this message translates to:
+  /// **'Répondre'**
+  String get reviewReplyAction;
+
+  /// No description provided for @reviewReplyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Répondre à cet avis'**
+  String get reviewReplyTitle;
+
+  /// No description provided for @reviewReplyBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre réponse sera publique et ne pourra plus être modifiée.'**
+  String get reviewReplyBody;
+
+  /// No description provided for @reviewReplyLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre réponse'**
+  String get reviewReplyLabel;
+
+  /// No description provided for @reviewReplySend.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publier la réponse'**
+  String get reviewReplySend;
+
+  /// No description provided for @reviewReplyRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écrivez votre réponse.'**
+  String get reviewReplyRequired;
+
+  /// No description provided for @reviewReplied.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réponse publiée.'**
+  String get reviewReplied;
+
+  /// No description provided for @errorReviewAlreadyReplied.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous avez déjà répondu à cet avis.'**
+  String get errorReviewAlreadyReplied;
+
+  /// No description provided for @badgeVerified.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vérifié'**
+  String get badgeVerified;
+
+  /// No description provided for @badgeTopCreator.
+  ///
+  /// In fr, this message translates to:
+  /// **'Top créateur'**
+  String get badgeTopCreator;
+
+  /// No description provided for @badgeFastResponder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Répond vite'**
+  String get badgeFastResponder;
+
+  /// No description provided for @badgeReliable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fiable'**
+  String get badgeReliable;
+
+  /// No description provided for @badgeVerifiedHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Identité et profil vérifiés par l\'équipe.'**
+  String get badgeVerifiedHint;
+
+  /// No description provided for @badgeTopCreatorHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Très bien noté, avec plusieurs missions terminées.'**
+  String get badgeTopCreatorHint;
+
+  /// No description provided for @badgeFastResponderHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Répond aux invitations en moins d\'un jour en moyenne.'**
+  String get badgeFastResponderHint;
+
+  /// No description provided for @badgeReliableHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Presque toutes ses missions se terminent sans litige.'**
+  String get badgeReliableHint;
+
+  /// No description provided for @enrichSkills.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compétences'**
+  String get enrichSkills;
+
+  /// No description provided for @enrichLanguages.
+  ///
+  /// In fr, this message translates to:
+  /// **'Langues parlées'**
+  String get enrichLanguages;
+
+  /// No description provided for @enrichSectors.
+  ///
+  /// In fr, this message translates to:
+  /// **'Secteurs d\'expérience'**
+  String get enrichSectors;
+
+  /// No description provided for @enrichIntroVideo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir la vidéo de présentation'**
+  String get enrichIntroVideo;
+
+  /// No description provided for @enrichTurnaround.
+  ///
+  /// In fr, this message translates to:
+  /// **'Délai habituel : {days, plural, =1{1 jour} other{{days} jours}}'**
+  String enrichTurnaround(int days);
+
+  /// No description provided for @enrichReliability.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fiabilité'**
+  String get enrichReliability;
+
+  /// No description provided for @enrichReliabilityNone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas encore d\'historique de missions.'**
+  String get enrichReliabilityNone;
+
+  /// No description provided for @enrichSuccessRate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Taux de réussite : {percent} %'**
+  String enrichSuccessRate(int percent);
+
+  /// No description provided for @enrichResponseTime.
+  ///
+  /// In fr, this message translates to:
+  /// **'Temps de réponse moyen : {hours, plural, =0{moins d\'une heure} =1{1 heure} other{{hours} heures}}'**
+  String enrichResponseTime(int hours);
+
+  /// No description provided for @enrichCompleted.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 mission terminée} other{{count} missions terminées}}'**
+  String enrichCompleted(int count);
+
+  /// No description provided for @enrichCertifications.
+  ///
+  /// In fr, this message translates to:
+  /// **'Certifications'**
+  String get enrichCertifications;
+
+  /// No description provided for @enrichCaseStudies.
+  ///
+  /// In fr, this message translates to:
+  /// **'Études de cas'**
+  String get enrichCaseStudies;
+
+  /// No description provided for @enrichClient.
+  ///
+  /// In fr, this message translates to:
+  /// **'Client : {name}'**
+  String enrichClient(String name);
+
+  /// No description provided for @enrichChallenge.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contexte'**
+  String get enrichChallenge;
+
+  /// No description provided for @enrichSolution.
+  ///
+  /// In fr, this message translates to:
+  /// **'Démarche'**
+  String get enrichSolution;
+
+  /// No description provided for @enrichResult.
+  ///
+  /// In fr, this message translates to:
+  /// **'Résultat'**
+  String get enrichResult;
+
+  /// No description provided for @enrichCaseLink.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir le projet'**
+  String get enrichCaseLink;
+
+  /// No description provided for @enrichLink.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compétences et références'**
+  String get enrichLink;
+
+  /// No description provided for @enrichLinkHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compétences, langues, certifications, études de cas'**
+  String get enrichLinkHint;
+
+  /// No description provided for @enrichEditTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compétences et références'**
+  String get enrichEditTitle;
+
+  /// No description provided for @enrichBasicsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Présentation'**
+  String get enrichBasicsTitle;
+
+  /// No description provided for @enrichSkillsField.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compétences'**
+  String get enrichSkillsField;
+
+  /// No description provided for @enrichSkillsHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Séparées par des virgules (20 au plus)'**
+  String get enrichSkillsHelp;
+
+  /// No description provided for @enrichLanguagesField.
+  ///
+  /// In fr, this message translates to:
+  /// **'Langues parlées'**
+  String get enrichLanguagesField;
+
+  /// No description provided for @enrichSectorsField.
+  ///
+  /// In fr, this message translates to:
+  /// **'Secteurs (8 au plus)'**
+  String get enrichSectorsField;
+
+  /// No description provided for @enrichVideoField.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vidéo de présentation (lien)'**
+  String get enrichVideoField;
+
+  /// No description provided for @enrichTurnaroundField.
+  ///
+  /// In fr, this message translates to:
+  /// **'Délai habituel (jours)'**
+  String get enrichTurnaroundField;
+
+  /// No description provided for @enrichCertAdd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter une certification'**
+  String get enrichCertAdd;
+
+  /// No description provided for @enrichCertName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom de la certification'**
+  String get enrichCertName;
+
+  /// No description provided for @enrichCertIssuer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Organisme'**
+  String get enrichCertIssuer;
+
+  /// No description provided for @enrichCertYear.
+  ///
+  /// In fr, this message translates to:
+  /// **'Année'**
+  String get enrichCertYear;
+
+  /// No description provided for @enrichCertUrl.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lien de la certification'**
+  String get enrichCertUrl;
+
+  /// No description provided for @enrichCertsEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune certification pour le moment.'**
+  String get enrichCertsEmpty;
+
+  /// No description provided for @enrichCaseAdd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter une étude de cas'**
+  String get enrichCaseAdd;
+
+  /// No description provided for @enrichCaseEdit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier l\'étude de cas'**
+  String get enrichCaseEdit;
+
+  /// No description provided for @enrichCaseTitleField.
+  ///
+  /// In fr, this message translates to:
+  /// **'Titre'**
+  String get enrichCaseTitleField;
+
+  /// No description provided for @enrichCaseClientField.
+  ///
+  /// In fr, this message translates to:
+  /// **'Client'**
+  String get enrichCaseClientField;
+
+  /// No description provided for @enrichCaseChallengeField.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contexte et enjeu'**
+  String get enrichCaseChallengeField;
+
+  /// No description provided for @enrichCaseSolutionField.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce que vous avez fait'**
+  String get enrichCaseSolutionField;
+
+  /// No description provided for @enrichCaseResultField.
+  ///
+  /// In fr, this message translates to:
+  /// **'Résultat obtenu'**
+  String get enrichCaseResultField;
+
+  /// No description provided for @enrichCaseLinkField.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lien vers le projet'**
+  String get enrichCaseLinkField;
+
+  /// No description provided for @enrichCasesEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune étude de cas pour le moment.'**
+  String get enrichCasesEmpty;
+
+  /// No description provided for @enrichDeleteTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer cet élément ?'**
+  String get enrichDeleteTitle;
+
+  /// No description provided for @enrichDeleteBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Il disparaîtra de votre profil public.'**
+  String get enrichDeleteBody;
+
+  /// No description provided for @errorCertificationLimitReached.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous avez atteint le maximum de 10 certifications.'**
+  String get errorCertificationLimitReached;
+
+  /// No description provided for @errorCaseStudyLimitReached.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous avez atteint le maximum de 10 études de cas.'**
+  String get errorCaseStudyLimitReached;
+
+  /// No description provided for @sectorFashion.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mode'**
+  String get sectorFashion;
+
+  /// No description provided for @sectorBeauty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Beauté'**
+  String get sectorBeauty;
+
+  /// No description provided for @sectorFood.
+  ///
+  /// In fr, this message translates to:
+  /// **'Alimentation'**
+  String get sectorFood;
+
+  /// No description provided for @sectorTech.
+  ///
+  /// In fr, this message translates to:
+  /// **'Technologie'**
+  String get sectorTech;
+
+  /// No description provided for @sectorTravel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voyage et tourisme'**
+  String get sectorTravel;
+
+  /// No description provided for @sectorSport.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sport'**
+  String get sectorSport;
+
+  /// No description provided for @sectorHealth.
+  ///
+  /// In fr, this message translates to:
+  /// **'Santé et bien-être'**
+  String get sectorHealth;
+
+  /// No description provided for @sectorHome.
+  ///
+  /// In fr, this message translates to:
+  /// **'Maison et déco'**
+  String get sectorHome;
+
+  /// No description provided for @sectorAutomotive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Automobile'**
+  String get sectorAutomotive;
+
+  /// No description provided for @sectorFinance.
+  ///
+  /// In fr, this message translates to:
+  /// **'Finance'**
+  String get sectorFinance;
+
+  /// No description provided for @sectorEducation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Éducation'**
+  String get sectorEducation;
+
+  /// No description provided for @sectorEntertainment.
+  ///
+  /// In fr, this message translates to:
+  /// **'Divertissement'**
+  String get sectorEntertainment;
+
+  /// No description provided for @sectorRealEstate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Immobilier'**
+  String get sectorRealEstate;
+
+  /// No description provided for @sectorNonprofit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Associations'**
+  String get sectorNonprofit;
+
+  /// No description provided for @sectorOther.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autre'**
+  String get sectorOther;
+
+  /// No description provided for @spokenLanguageFr.
+  ///
+  /// In fr, this message translates to:
+  /// **'Français'**
+  String get spokenLanguageFr;
+
+  /// No description provided for @spokenLanguageAr.
+  ///
+  /// In fr, this message translates to:
+  /// **'Arabe'**
+  String get spokenLanguageAr;
+
+  /// No description provided for @spokenLanguageEn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Anglais'**
+  String get spokenLanguageEn;
+
+  /// No description provided for @spokenLanguageEs.
+  ///
+  /// In fr, this message translates to:
+  /// **'Espagnol'**
+  String get spokenLanguageEs;
+
+  /// No description provided for @spokenLanguageDe.
+  ///
+  /// In fr, this message translates to:
+  /// **'Allemand'**
+  String get spokenLanguageDe;
+
+  /// No description provided for @spokenLanguageIt.
+  ///
+  /// In fr, this message translates to:
+  /// **'Italien'**
+  String get spokenLanguageIt;
+
+  /// No description provided for @spokenLanguageTr.
+  ///
+  /// In fr, this message translates to:
+  /// **'Turc'**
+  String get spokenLanguageTr;
+
+  /// No description provided for @spokenLanguagePt.
+  ///
+  /// In fr, this message translates to:
+  /// **'Portugais'**
+  String get spokenLanguagePt;
+
+  /// No description provided for @spokenLanguageRu.
+  ///
+  /// In fr, this message translates to:
+  /// **'Russe'**
+  String get spokenLanguageRu;
+
+  /// No description provided for @spokenLanguageZh.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chinois'**
+  String get spokenLanguageZh;
+
+  /// No description provided for @brandPublicTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Profil de la marque'**
+  String get brandPublicTitle;
+
+  /// No description provided for @brandPublicStats.
+  ///
+  /// In fr, this message translates to:
+  /// **'En chiffres'**
+  String get brandPublicStats;
+
+  /// No description provided for @brandPublicPublishedJobs.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 mission publiée} other{{count} missions publiées}}'**
+  String brandPublicPublishedJobs(int count);
+
+  /// No description provided for @brandPublicFilledJobs.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 mission pourvue} other{{count} missions pourvues}}'**
+  String brandPublicFilledJobs(int count);
+
+  /// No description provided for @brandPublicCompleted.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 réservation terminée} other{{count} réservations terminées}}'**
+  String brandPublicCompleted(int count);
+
+  /// No description provided for @brandPublicPaymentDelay.
+  ///
+  /// In fr, this message translates to:
+  /// **'Paie en moyenne {hours, plural, =0{en moins d\'une heure} =1{en 1 heure} other{en {hours} heures}} après la réservation'**
+  String brandPublicPaymentDelay(int hours);
+
+  /// No description provided for @brandPublicNoPayment.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas encore de paiement : aucun délai à afficher.'**
+  String get brandPublicNoPayment;
+
+  /// No description provided for @brandPublicJobs.
+  ///
+  /// In fr, this message translates to:
+  /// **'Missions publiées'**
+  String get brandPublicJobs;
+
+  /// No description provided for @brandPublicJobsEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune mission publique pour le moment.'**
+  String get brandPublicJobsEmpty;
+
+  /// No description provided for @brandPublicJobsMore.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir plus de missions'**
+  String get brandPublicJobsMore;
+
+  /// No description provided for @brandPublicNotFound.
+  ///
+  /// In fr, this message translates to:
+  /// **'Marque introuvable.'**
+  String get brandPublicNotFound;
+
+  /// No description provided for @brandPublicLink.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir la marque'**
+  String get brandPublicLink;
+
+  /// No description provided for @creatorsFilterSkill.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compétence ou mot-clé'**
+  String get creatorsFilterSkill;
+
+  /// No description provided for @creatorsFilterLanguage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Langue parlée'**
+  String get creatorsFilterLanguage;
+
+  /// No description provided for @creatorsFilterSector.
+  ///
+  /// In fr, this message translates to:
+  /// **'Secteur d\'expérience'**
+  String get creatorsFilterSector;
+
+  /// No description provided for @creatorsFilterTurnaround.
+  ///
+  /// In fr, this message translates to:
+  /// **'Délai habituel maximal (jours)'**
+  String get creatorsFilterTurnaround;
+
+  /// No description provided for @creatorsFilterMinRating.
+  ///
+  /// In fr, this message translates to:
+  /// **'Note minimale'**
+  String get creatorsFilterMinRating;
+
+  /// No description provided for @creatorsFilterRatingAtLeast.
+  ///
+  /// In fr, this message translates to:
+  /// **'{rating} et plus'**
+  String creatorsFilterRatingAtLeast(String rating);
+
+  /// No description provided for @collectionsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes créateurs'**
+  String get collectionsTitle;
+
+  /// No description provided for @collectionsLinkHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Favoris, listes, récemment vus, recommandations'**
+  String get collectionsLinkHint;
+
+  /// No description provided for @collectionsTabForYou.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pour vous'**
+  String get collectionsTabForYou;
+
+  /// No description provided for @collectionsTabFavorites.
+  ///
+  /// In fr, this message translates to:
+  /// **'Favoris'**
+  String get collectionsTabFavorites;
+
+  /// No description provided for @collectionsTabLists.
+  ///
+  /// In fr, this message translates to:
+  /// **'Listes'**
+  String get collectionsTabLists;
+
+  /// No description provided for @collectionsTabRecent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Récents'**
+  String get collectionsTabRecent;
+
+  /// No description provided for @collectionsForYouHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Des créateurs vérifiés, disponibles et bien notés, dans les métiers qui vous intéressent.'**
+  String get collectionsForYouHint;
+
+  /// No description provided for @collectionsForYouEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas encore de recommandation.'**
+  String get collectionsForYouEmpty;
+
+  /// No description provided for @collectionsFavoritesEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun favori. Touchez le cœur sur un profil pour l\'ajouter.'**
+  String get collectionsFavoritesEmpty;
+
+  /// No description provided for @collectionsRecentEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous n\'avez consulté aucun profil récemment.'**
+  String get collectionsRecentEmpty;
+
+  /// No description provided for @collectionsListsEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune liste. Créez-en une pour regrouper des créateurs.'**
+  String get collectionsListsEmpty;
+
+  /// No description provided for @collectionsListEmptyMembers.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette liste est vide.'**
+  String get collectionsListEmptyMembers;
+
+  /// No description provided for @collectionsNewList.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle liste'**
+  String get collectionsNewList;
+
+  /// No description provided for @collectionsListName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom de la liste'**
+  String get collectionsListName;
+
+  /// No description provided for @collectionsCreate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer'**
+  String get collectionsCreate;
+
+  /// No description provided for @collectionsRename.
+  ///
+  /// In fr, this message translates to:
+  /// **'Renommer'**
+  String get collectionsRename;
+
+  /// No description provided for @collectionsDeleteListTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer cette liste ?'**
+  String get collectionsDeleteListTitle;
+
+  /// No description provided for @collectionsDeleteListBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Seule la liste est supprimée, pas les créateurs.'**
+  String get collectionsDeleteListBody;
+
+  /// No description provided for @collectionsListCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Aucun créateur} =1{1 créateur} other{{count} créateurs}}'**
+  String collectionsListCount(int count);
+
+  /// No description provided for @favoriteAdd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter aux favoris'**
+  String get favoriteAdd;
+
+  /// No description provided for @favoriteRemove.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer des favoris'**
+  String get favoriteRemove;
+
+  /// No description provided for @favoriteAdded.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouté aux favoris.'**
+  String get favoriteAdded;
+
+  /// No description provided for @favoriteRemoved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retiré des favoris.'**
+  String get favoriteRemoved;
+
+  /// No description provided for @listAddTo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter à une liste'**
+  String get listAddTo;
+
+  /// No description provided for @listAddToTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir une liste'**
+  String get listAddToTitle;
+
+  /// No description provided for @listAdded.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouté à « {name} ».'**
+  String listAdded(String name);
+
+  /// No description provided for @listRemoveCreator.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer de la liste'**
+  String get listRemoveCreator;
+
+  /// No description provided for @listPickEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune liste pour l\'instant : créez-en une.'**
+  String get listPickEmpty;
+
+  /// No description provided for @errorFavoriteLimitReached.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous avez atteint le maximum de 500 favoris.'**
+  String get errorFavoriteLimitReached;
+
+  /// No description provided for @errorListLimitReached.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous avez atteint le maximum de 20 listes.'**
+  String get errorListLimitReached;
+
+  /// No description provided for @errorListNameTaken.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous avez déjà une liste de ce nom.'**
+  String get errorListNameTaken;
+
+  /// No description provided for @errorListFull.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette liste contient déjà 200 créateurs (maximum).'**
+  String get errorListFull;
+
+  /// No description provided for @errorListNameRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Donnez un nom à la liste.'**
+  String get errorListNameRequired;
+
+  /// No description provided for @creatorsFilterBadge.
+  ///
+  /// In fr, this message translates to:
+  /// **'Badge de confiance'**
+  String get creatorsFilterBadge;
+
+  /// No description provided for @projectTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tableau du projet'**
+  String get projectTitle;
+
+  /// No description provided for @projectOpenAction.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tableau du projet'**
+  String get projectOpenAction;
+
+  /// No description provided for @projectOpenHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jalons, tâches et validation'**
+  String get projectOpenHint;
+
+  /// No description provided for @projectClosedNotice.
+  ///
+  /// In fr, this message translates to:
+  /// **'La réservation est close : le tableau est en lecture seule.'**
+  String get projectClosedNotice;
+
+  /// No description provided for @projectMilestones.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jalons'**
+  String get projectMilestones;
+
+  /// No description provided for @projectTasks.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tâches'**
+  String get projectTasks;
+
+  /// No description provided for @projectMilestonesEmptyBrand.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun jalon. Ajoutez-en pour cadrer le projet et suivre sa validation.'**
+  String get projectMilestonesEmptyBrand;
+
+  /// No description provided for @projectMilestonesEmptyCreator.
+  ///
+  /// In fr, this message translates to:
+  /// **'La marque n\'a pas encore ajouté de jalon.'**
+  String get projectMilestonesEmptyCreator;
+
+  /// No description provided for @projectTasksEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune tâche pour l\'instant.'**
+  String get projectTasksEmpty;
+
+  /// No description provided for @projectApprovedCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{approved} sur {total} jalons approuvés'**
+  String projectApprovedCount(int approved, int total);
+
+  /// No description provided for @projectAddMilestone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter un jalon'**
+  String get projectAddMilestone;
+
+  /// No description provided for @projectEditMilestone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier le jalon'**
+  String get projectEditMilestone;
+
+  /// No description provided for @projectMilestoneTitleField.
+  ///
+  /// In fr, this message translates to:
+  /// **'Titre du jalon'**
+  String get projectMilestoneTitleField;
+
+  /// No description provided for @projectDescriptionField.
+  ///
+  /// In fr, this message translates to:
+  /// **'Description'**
+  String get projectDescriptionField;
+
+  /// No description provided for @projectDueDateField.
+  ///
+  /// In fr, this message translates to:
+  /// **'Échéance'**
+  String get projectDueDateField;
+
+  /// No description provided for @projectDueOn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Échéance : {date}'**
+  String projectDueOn(String date);
+
+  /// No description provided for @projectNoDueDate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sans échéance'**
+  String get projectNoDueDate;
+
+  /// No description provided for @projectOverdue.
+  ///
+  /// In fr, this message translates to:
+  /// **'En retard'**
+  String get projectOverdue;
+
+  /// No description provided for @projectStatusPlanned.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prévu'**
+  String get projectStatusPlanned;
+
+  /// No description provided for @projectStatusInProgress.
+  ///
+  /// In fr, this message translates to:
+  /// **'En cours'**
+  String get projectStatusInProgress;
+
+  /// No description provided for @projectStatusSubmitted.
+  ///
+  /// In fr, this message translates to:
+  /// **'À valider'**
+  String get projectStatusSubmitted;
+
+  /// No description provided for @projectStatusChangesRequested.
+  ///
+  /// In fr, this message translates to:
+  /// **'Changements demandés'**
+  String get projectStatusChangesRequested;
+
+  /// No description provided for @projectStatusApproved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Approuvé'**
+  String get projectStatusApproved;
+
+  /// No description provided for @projectStart.
+  ///
+  /// In fr, this message translates to:
+  /// **'Démarrer'**
+  String get projectStart;
+
+  /// No description provided for @projectSubmit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Soumettre pour validation'**
+  String get projectSubmit;
+
+  /// No description provided for @projectSubmitTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Soumettre ce jalon'**
+  String get projectSubmitTitle;
+
+  /// No description provided for @projectNoteOptional.
+  ///
+  /// In fr, this message translates to:
+  /// **'Message (facultatif)'**
+  String get projectNoteOptional;
+
+  /// No description provided for @projectApprove.
+  ///
+  /// In fr, this message translates to:
+  /// **'Approuver'**
+  String get projectApprove;
+
+  /// No description provided for @projectApproveTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Approuver ce jalon ?'**
+  String get projectApproveTitle;
+
+  /// No description provided for @projectApproveBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Il sera verrouillé : plus aucune modification ensuite.'**
+  String get projectApproveBody;
+
+  /// No description provided for @projectRequestChanges.
+  ///
+  /// In fr, this message translates to:
+  /// **'Demander des changements'**
+  String get projectRequestChanges;
+
+  /// No description provided for @projectChangesLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce qui doit changer'**
+  String get projectChangesLabel;
+
+  /// No description provided for @projectChangesRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Expliquez ce qui doit changer.'**
+  String get projectChangesRequired;
+
+  /// No description provided for @projectDeleteMilestoneTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer ce jalon ?'**
+  String get projectDeleteMilestoneTitle;
+
+  /// No description provided for @projectDeleteMilestoneBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ses tâches sont conservées, sans jalon.'**
+  String get projectDeleteMilestoneBody;
+
+  /// No description provided for @projectThread.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fil de validation'**
+  String get projectThread;
+
+  /// No description provided for @projectThreadEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun message pour l\'instant.'**
+  String get projectThreadEmpty;
+
+  /// No description provided for @projectCommentLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre commentaire'**
+  String get projectCommentLabel;
+
+  /// No description provided for @projectCommentSend.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer'**
+  String get projectCommentSend;
+
+  /// No description provided for @projectEventSubmitted.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} a soumis le jalon'**
+  String projectEventSubmitted(String name);
+
+  /// No description provided for @projectEventApproved.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} a approuvé le jalon'**
+  String projectEventApproved(String name);
+
+  /// No description provided for @projectEventChanges.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} a demandé des changements'**
+  String projectEventChanges(String name);
+
+  /// No description provided for @projectEventComment.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} a commenté'**
+  String projectEventComment(String name);
+
+  /// No description provided for @projectAddTask.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter une tâche'**
+  String get projectAddTask;
+
+  /// No description provided for @projectEditTask.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier la tâche'**
+  String get projectEditTask;
+
+  /// No description provided for @projectTaskTitleField.
+  ///
+  /// In fr, this message translates to:
+  /// **'Titre de la tâche'**
+  String get projectTaskTitleField;
+
+  /// No description provided for @projectTaskAssignee.
+  ///
+  /// In fr, this message translates to:
+  /// **'Responsable'**
+  String get projectTaskAssignee;
+
+  /// No description provided for @projectTaskNobody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Personne'**
+  String get projectTaskNobody;
+
+  /// No description provided for @projectTaskMilestone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jalon'**
+  String get projectTaskMilestone;
+
+  /// No description provided for @projectTaskNoMilestone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun jalon'**
+  String get projectTaskNoMilestone;
+
+  /// No description provided for @projectTaskTodo.
+  ///
+  /// In fr, this message translates to:
+  /// **'À faire'**
+  String get projectTaskTodo;
+
+  /// No description provided for @projectTaskDoing.
+  ///
+  /// In fr, this message translates to:
+  /// **'En cours'**
+  String get projectTaskDoing;
+
+  /// No description provided for @projectTaskDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Terminée'**
+  String get projectTaskDone;
+
+  /// No description provided for @projectTaskStatus.
+  ///
+  /// In fr, this message translates to:
+  /// **'État de la tâche'**
+  String get projectTaskStatus;
+
+  /// No description provided for @projectTaskAssignedTo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Assignée à {name}'**
+  String projectTaskAssignedTo(String name);
+
+  /// No description provided for @projectTaskUnassigned.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sans responsable'**
+  String get projectTaskUnassigned;
+
+  /// No description provided for @projectTaskProgress.
+  ///
+  /// In fr, this message translates to:
+  /// **'{done} sur {total} tâches terminées'**
+  String projectTaskProgress(int done, int total);
+
+  /// No description provided for @projectDeleteTaskTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer cette tâche ?'**
+  String get projectDeleteTaskTitle;
+
+  /// No description provided for @errorProjectClosed.
+  ///
+  /// In fr, this message translates to:
+  /// **'La réservation est close : le tableau ne peut plus être modifié.'**
+  String get errorProjectClosed;
+
+  /// No description provided for @errorMilestoneLocked.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce jalon est approuvé : il ne peut plus être modifié.'**
+  String get errorMilestoneLocked;
+
+  /// No description provided for @errorInvalidMilestoneState.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette action ne s\'applique plus à l\'état actuel du jalon. Rechargez la page.'**
+  String get errorInvalidMilestoneState;
+
+  /// No description provided for @errorProjectForbidden.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous n\'avez pas le droit de faire cela sur ce projet.'**
+  String get errorProjectForbidden;
+
+  /// No description provided for @errorAssigneeNotInTeam.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une tâche ne peut être assignée qu\'à un membre accepté de l\'équipe.'**
+  String get errorAssigneeNotInTeam;
+
+  /// No description provided for @errorMilestoneLimitReached.
+  ///
+  /// In fr, this message translates to:
+  /// **'Maximum de 30 jalons atteint.'**
+  String get errorMilestoneLimitReached;
+
+  /// No description provided for @errorTaskLimitReached.
+  ///
+  /// In fr, this message translates to:
+  /// **'Maximum de 200 tâches atteint.'**
+  String get errorTaskLimitReached;
+
+  /// No description provided for @notifGroupProject.
+  ///
+  /// In fr, this message translates to:
+  /// **'Projet'**
+  String get notifGroupProject;
+
+  /// No description provided for @notifGroupProjectHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jalons soumis ou validés, tâches assignées et rappels d\'échéance.'**
+  String get notifGroupProjectHint;
+
+  /// No description provided for @projectFilesTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fichiers du projet'**
+  String get projectFilesTitle;
+
+  /// No description provided for @projectFilesOpen.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fichiers partagés'**
+  String get projectFilesOpen;
+
+  /// No description provided for @projectFilesOpenHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Versions et commentaires sur la vidéo'**
+  String get projectFilesOpenHint;
+
+  /// No description provided for @projectFilesEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun fichier partagé pour l\'instant.'**
+  String get projectFilesEmpty;
+
+  /// No description provided for @projectFileAdd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter un fichier'**
+  String get projectFileAdd;
+
+  /// No description provided for @projectFileNameField.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom du fichier'**
+  String get projectFileNameField;
+
+  /// No description provided for @projectFileNoteField.
+  ///
+  /// In fr, this message translates to:
+  /// **'Note sur cette version (facultatif)'**
+  String get projectFileNoteField;
+
+  /// No description provided for @projectFileUploading.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoi en cours…'**
+  String get projectFileUploading;
+
+  /// No description provided for @projectFileVersionLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Version {n}'**
+  String projectFileVersionLabel(int n);
+
+  /// No description provided for @projectFileVersionsCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 version} other{{count} versions}}'**
+  String projectFileVersionsCount(int count);
+
+  /// No description provided for @projectFileUploadedBy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déposé par {name}'**
+  String projectFileUploadedBy(String name);
+
+  /// No description provided for @projectFileAddVersion.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter une version'**
+  String get projectFileAddVersion;
+
+  /// No description provided for @projectFileDelete.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer le fichier'**
+  String get projectFileDelete;
+
+  /// No description provided for @projectFileDeleteTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer ce fichier ?'**
+  String get projectFileDeleteTitle;
+
+  /// No description provided for @projectFileDeleteBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Toutes ses versions et leurs commentaires seront supprimés.'**
+  String get projectFileDeleteBody;
+
+  /// No description provided for @projectFileScanPending.
+  ///
+  /// In fr, this message translates to:
+  /// **'Analyse antivirus en cours : le fichier n\'est pas encore disponible.'**
+  String get projectFileScanPending;
+
+  /// No description provided for @projectFileScanRejected.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce fichier a été refusé par l\'analyse antivirus.'**
+  String get projectFileScanRejected;
+
+  /// No description provided for @projectFileOpenExternal.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir le fichier'**
+  String get projectFileOpenExternal;
+
+  /// No description provided for @projectFileOpenComments.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Aucun commentaire à traiter} =1{1 commentaire à traiter} other{{count} commentaires à traiter}}'**
+  String projectFileOpenComments(int count);
+
+  /// No description provided for @fileCommentsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commentaires'**
+  String get fileCommentsTitle;
+
+  /// No description provided for @fileCommentsEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun commentaire sur cette version.'**
+  String get fileCommentsEmpty;
+
+  /// No description provided for @fileCommentLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre commentaire'**
+  String get fileCommentLabel;
+
+  /// No description provided for @fileCommentSend.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publier'**
+  String get fileCommentSend;
+
+  /// No description provided for @fileCommentAtTime.
+  ///
+  /// In fr, this message translates to:
+  /// **'Joindre la position actuelle ({time})'**
+  String fileCommentAtTime(String time);
+
+  /// No description provided for @fileCommentJump.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aller à {time}'**
+  String fileCommentJump(String time);
+
+  /// No description provided for @fileCommentResolve.
+  ///
+  /// In fr, this message translates to:
+  /// **'Marquer comme résolu'**
+  String get fileCommentResolve;
+
+  /// No description provided for @fileCommentReopen.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rouvrir'**
+  String get fileCommentReopen;
+
+  /// No description provided for @fileCommentResolved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Résolu'**
+  String get fileCommentResolved;
+
+  /// No description provided for @fileCommentDelete.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer le commentaire'**
+  String get fileCommentDelete;
+
+  /// No description provided for @mediaPlayerPlay.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lecture'**
+  String get mediaPlayerPlay;
+
+  /// No description provided for @mediaPlayerPause.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pause'**
+  String get mediaPlayerPause;
+
+  /// No description provided for @mediaPlayerPosition.
+  ///
+  /// In fr, this message translates to:
+  /// **'Position de lecture'**
+  String get mediaPlayerPosition;
+
+  /// No description provided for @errorProjectFileNameTaken.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un fichier porte déjà ce nom : ajoutez-lui plutôt une version.'**
+  String get errorProjectFileNameTaken;
+
+  /// No description provided for @errorProjectFileLimitReached.
+  ///
+  /// In fr, this message translates to:
+  /// **'Maximum de 100 fichiers atteint.'**
+  String get errorProjectFileLimitReached;
+
+  /// No description provided for @errorProjectFileVersionLimitReached.
+  ///
+  /// In fr, this message translates to:
+  /// **'Maximum de 50 versions pour ce fichier.'**
+  String get errorProjectFileVersionLimitReached;
+
+  /// No description provided for @errorTimecodeNotApplicable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une position ne s\'ajoute que sur une vidéo ou un son.'**
+  String get errorTimecodeNotApplicable;
+
+  /// No description provided for @errorCommentLimitReached.
+  ///
+  /// In fr, this message translates to:
+  /// **'Maximum de 200 commentaires pour cette version.'**
+  String get errorCommentLimitReached;
+
+  /// No description provided for @errorForeignStorageKey.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce fichier n\'a pas été envoyé par vous pour ce projet.'**
+  String get errorForeignStorageKey;
+
+  /// No description provided for @contractsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contrats'**
+  String get contractsTitle;
+
+  /// No description provided for @contractsOpen.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contrats'**
+  String get contractsOpen;
+
+  /// No description provided for @contractsOpenHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cession des droits d\'utilisation'**
+  String get contractsOpenHint;
+
+  /// No description provided for @contractsEmptyBrand.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun contrat. Préparez-en un pour chaque créateur dont vous utiliserez les contenus.'**
+  String get contractsEmptyBrand;
+
+  /// No description provided for @contractsEmptyCreator.
+  ///
+  /// In fr, this message translates to:
+  /// **'La marque ne vous a pas encore proposé de contrat.'**
+  String get contractsEmptyCreator;
+
+  /// No description provided for @contractNew.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau contrat'**
+  String get contractNew;
+
+  /// No description provided for @contractVersion.
+  ///
+  /// In fr, this message translates to:
+  /// **'Version {n}'**
+  String contractVersion(int n);
+
+  /// No description provided for @contractStatusDraft.
+  ///
+  /// In fr, this message translates to:
+  /// **'Brouillon'**
+  String get contractStatusDraft;
+
+  /// No description provided for @contractStatusProposed.
+  ///
+  /// In fr, this message translates to:
+  /// **'À signer'**
+  String get contractStatusProposed;
+
+  /// No description provided for @contractStatusSigned.
+  ///
+  /// In fr, this message translates to:
+  /// **'Signé'**
+  String get contractStatusSigned;
+
+  /// No description provided for @contractStatusDeclined.
+  ///
+  /// In fr, this message translates to:
+  /// **'Refusé'**
+  String get contractStatusDeclined;
+
+  /// No description provided for @contractStatusWithdrawn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retiré'**
+  String get contractStatusWithdrawn;
+
+  /// No description provided for @contractSignedByBrand.
+  ///
+  /// In fr, this message translates to:
+  /// **'Signé par la marque'**
+  String get contractSignedByBrand;
+
+  /// No description provided for @contractSignedByCreator.
+  ///
+  /// In fr, this message translates to:
+  /// **'Signé par le créateur'**
+  String get contractSignedByCreator;
+
+  /// No description provided for @contractSignaturesTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Signatures'**
+  String get contractSignaturesTitle;
+
+  /// No description provided for @contractNoSignature.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune signature pour l\'instant.'**
+  String get contractNoSignature;
+
+  /// No description provided for @contractRoleBrand.
+  ///
+  /// In fr, this message translates to:
+  /// **'Marque'**
+  String get contractRoleBrand;
+
+  /// No description provided for @contractRoleCreator.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créateur'**
+  String get contractRoleCreator;
+
+  /// No description provided for @contractSignatureLine.
+  ///
+  /// In fr, this message translates to:
+  /// **'{role} : {name}, le {date}'**
+  String contractSignatureLine(String role, String name, String date);
+
+  /// No description provided for @contractFingerprint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Empreinte du contenu signé (SHA-256)'**
+  String get contractFingerprint;
+
+  /// No description provided for @contractFingerprintHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Elle prouve que le texte n\'a pas changé depuis la signature.'**
+  String get contractFingerprintHelp;
+
+  /// No description provided for @contractTerms.
+  ///
+  /// In fr, this message translates to:
+  /// **'Conditions'**
+  String get contractTerms;
+
+  /// No description provided for @contractScopes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supports'**
+  String get contractScopes;
+
+  /// No description provided for @contractTerritory.
+  ///
+  /// In fr, this message translates to:
+  /// **'Territoire'**
+  String get contractTerritory;
+
+  /// No description provided for @contractWorldwide.
+  ///
+  /// In fr, this message translates to:
+  /// **'Monde entier'**
+  String get contractWorldwide;
+
+  /// No description provided for @contractDuration.
+  ///
+  /// In fr, this message translates to:
+  /// **'Durée d\'utilisation'**
+  String get contractDuration;
+
+  /// No description provided for @contractPerpetual.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sans limite de durée'**
+  String get contractPerpetual;
+
+  /// No description provided for @contractMonths.
+  ///
+  /// In fr, this message translates to:
+  /// **'{n, plural, =1{1 mois} other{{n} mois}}'**
+  String contractMonths(int n);
+
+  /// No description provided for @contractExclusivity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Exclusivité'**
+  String get contractExclusivity;
+
+  /// No description provided for @contractNoExclusivity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune'**
+  String get contractNoExclusivity;
+
+  /// No description provided for @contractFee.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rémunération'**
+  String get contractFee;
+
+  /// No description provided for @contractText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Texte du contrat'**
+  String get contractText;
+
+  /// No description provided for @contractEdit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier'**
+  String get contractEdit;
+
+  /// No description provided for @contractDelete.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer le brouillon'**
+  String get contractDelete;
+
+  /// No description provided for @contractDeleteTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer ce brouillon ?'**
+  String get contractDeleteTitle;
+
+  /// No description provided for @contractSignAndPropose.
+  ///
+  /// In fr, this message translates to:
+  /// **'Signer et proposer'**
+  String get contractSignAndPropose;
+
+  /// No description provided for @contractProposeTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Signer et proposer ce contrat'**
+  String get contractProposeTitle;
+
+  /// No description provided for @contractProposeBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le texte sera gelé : toute modification passera par une nouvelle version.'**
+  String get contractProposeBody;
+
+  /// No description provided for @contractWithdraw.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer la proposition'**
+  String get contractWithdraw;
+
+  /// No description provided for @contractWithdrawTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer cette proposition ?'**
+  String get contractWithdrawTitle;
+
+  /// No description provided for @contractWithdrawBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le créateur ne pourra plus la signer ; vous pourrez en préparer une nouvelle version.'**
+  String get contractWithdrawBody;
+
+  /// No description provided for @contractSign.
+  ///
+  /// In fr, this message translates to:
+  /// **'Signer le contrat'**
+  String get contractSign;
+
+  /// No description provided for @contractSignTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Signer ce contrat'**
+  String get contractSignTitle;
+
+  /// No description provided for @contractSignBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre nom, la date et l\'empreinte du texte seront enregistrés. C\'est une acceptation électronique simple, pas une signature électronique qualifiée.'**
+  String get contractSignBody;
+
+  /// No description provided for @contractSignedNameField.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre nom complet'**
+  String get contractSignedNameField;
+
+  /// No description provided for @contractAcceptCheckbox.
+  ///
+  /// In fr, this message translates to:
+  /// **'J\'ai lu le contrat et je l\'accepte.'**
+  String get contractAcceptCheckbox;
+
+  /// No description provided for @contractAcceptRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cochez la case pour accepter.'**
+  String get contractAcceptRequired;
+
+  /// No description provided for @contractDecline.
+  ///
+  /// In fr, this message translates to:
+  /// **'Refuser'**
+  String get contractDecline;
+
+  /// No description provided for @contractDeclineTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Refuser ce contrat'**
+  String get contractDeclineTitle;
+
+  /// No description provided for @contractDeclineReason.
+  ///
+  /// In fr, this message translates to:
+  /// **'Motif du refus'**
+  String get contractDeclineReason;
+
+  /// No description provided for @contractDeclineRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Expliquez pourquoi vous refusez.'**
+  String get contractDeclineRequired;
+
+  /// No description provided for @contractDeclinedReason.
+  ///
+  /// In fr, this message translates to:
+  /// **'Motif du refus : {reason}'**
+  String contractDeclinedReason(String reason);
+
+  /// No description provided for @contractPdf.
+  ///
+  /// In fr, this message translates to:
+  /// **'Télécharger le PDF'**
+  String get contractPdf;
+
+  /// No description provided for @contractPdfSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'PDF enregistré.'**
+  String get contractPdfSaved;
+
+  /// No description provided for @contractFormNewTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau contrat'**
+  String get contractFormNewTitle;
+
+  /// No description provided for @contractFormEditTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier le brouillon'**
+  String get contractFormEditTitle;
+
+  /// No description provided for @contractFieldCreator.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créateur'**
+  String get contractFieldCreator;
+
+  /// No description provided for @contractFieldTemplate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modèle'**
+  String get contractFieldTemplate;
+
+  /// No description provided for @contractFieldScopes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supports d\'utilisation'**
+  String get contractFieldScopes;
+
+  /// No description provided for @contractFieldTerritory.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pays concernés (codes à 2 lettres, séparés par des virgules)'**
+  String get contractFieldTerritory;
+
+  /// No description provided for @contractWorldwideSwitch.
+  ///
+  /// In fr, this message translates to:
+  /// **'Monde entier'**
+  String get contractWorldwideSwitch;
+
+  /// No description provided for @contractPerpetualSwitch.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sans limite de durée'**
+  String get contractPerpetualSwitch;
+
+  /// No description provided for @contractFieldMonths.
+  ///
+  /// In fr, this message translates to:
+  /// **'Durée (mois)'**
+  String get contractFieldMonths;
+
+  /// No description provided for @contractFieldExclusivityMonths.
+  ///
+  /// In fr, this message translates to:
+  /// **'Exclusivité (mois, 0 = aucune)'**
+  String get contractFieldExclusivityMonths;
+
+  /// No description provided for @contractFieldExclusivityNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Précision sur l\'exclusivité'**
+  String get contractFieldExclusivityNote;
+
+  /// No description provided for @contractScopesRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez au moins un support.'**
+  String get contractScopesRequired;
+
+  /// No description provided for @contractCountryInvalid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Codes pays invalides : deux lettres majuscules, séparés par des virgules.'**
+  String get contractCountryInvalid;
+
+  /// No description provided for @contractNoTemplates.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun modèle de contrat disponible pour l\'instant.'**
+  String get contractNoTemplates;
+
+  /// No description provided for @contractNoCreators.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun créateur de l\'équipe n\'a encore accepté.'**
+  String get contractNoCreators;
+
+  /// No description provided for @contractCreateDraft.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer le brouillon'**
+  String get contractCreateDraft;
+
+  /// No description provided for @contractScopeSocial.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réseaux sociaux'**
+  String get contractScopeSocial;
+
+  /// No description provided for @contractScopeWebsite.
+  ///
+  /// In fr, this message translates to:
+  /// **'Site web'**
+  String get contractScopeWebsite;
+
+  /// No description provided for @contractScopePaidAds.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publicité payante en ligne'**
+  String get contractScopePaidAds;
+
+  /// No description provided for @contractScopePrint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supports imprimés'**
+  String get contractScopePrint;
+
+  /// No description provided for @contractScopeTv.
+  ///
+  /// In fr, this message translates to:
+  /// **'Télévision et cinéma'**
+  String get contractScopeTv;
+
+  /// No description provided for @contractScopeEmail.
+  ///
+  /// In fr, this message translates to:
+  /// **'E-mailing'**
+  String get contractScopeEmail;
+
+  /// No description provided for @contractScopeInStore.
+  ///
+  /// In fr, this message translates to:
+  /// **'Points de vente'**
+  String get contractScopeInStore;
+
+  /// No description provided for @errorContractAlreadyExists.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un contrat est déjà en cours pour ce créateur : retirez-le ou terminez-le d\'abord.'**
+  String get errorContractAlreadyExists;
+
+  /// No description provided for @errorContractAlreadySigned.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le contrat de ce créateur est déjà signé.'**
+  String get errorContractAlreadySigned;
+
+  /// No description provided for @errorInvalidContractState.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette action ne s\'applique plus à l\'état du contrat. Rechargez la page.'**
+  String get errorInvalidContractState;
+
+  /// No description provided for @errorContractTampered.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le contenu du contrat a changé depuis sa proposition : il ne peut pas être signé.'**
+  String get errorContractTampered;
+
+  /// No description provided for @errorAcceptanceRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous devez accepter explicitement le contrat pour le signer.'**
+  String get errorAcceptanceRequired;
+
+  /// No description provided for @errorCreatorNotInTeam.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un contrat ne peut être fait qu\'avec un créateur de l\'équipe ayant accepté.'**
+  String get errorCreatorNotInTeam;
+
+  /// No description provided for @errorUsageDurationRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Indiquez une durée en mois, ou choisissez « sans limite de durée ».'**
+  String get errorUsageDurationRequired;
+
+  /// No description provided for @errorDuplicateTerritory.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un pays est indiqué deux fois.'**
+  String get errorDuplicateTerritory;
+
+  /// No description provided for @meetingsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rendez-vous'**
+  String get meetingsTitle;
+
+  /// No description provided for @meetingsOpen.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rendez-vous'**
+  String get meetingsOpen;
+
+  /// No description provided for @meetingsEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun rendez-vous prévu.'**
+  String get meetingsEmpty;
+
+  /// No description provided for @meetingAdd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Planifier un rendez-vous'**
+  String get meetingAdd;
+
+  /// No description provided for @meetingEditTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier le rendez-vous'**
+  String get meetingEditTitle;
+
+  /// No description provided for @meetingFieldTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Titre'**
+  String get meetingFieldTitle;
+
+  /// No description provided for @meetingFieldDescription.
+  ///
+  /// In fr, this message translates to:
+  /// **'Description'**
+  String get meetingFieldDescription;
+
+  /// No description provided for @meetingFieldDate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Date'**
+  String get meetingFieldDate;
+
+  /// No description provided for @meetingFieldTime.
+  ///
+  /// In fr, this message translates to:
+  /// **'Heure'**
+  String get meetingFieldTime;
+
+  /// No description provided for @meetingFieldDuration.
+  ///
+  /// In fr, this message translates to:
+  /// **'Durée (minutes)'**
+  String get meetingFieldDuration;
+
+  /// No description provided for @meetingFieldGuests.
+  ///
+  /// In fr, this message translates to:
+  /// **'Invités'**
+  String get meetingFieldGuests;
+
+  /// No description provided for @meetingFieldLink.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lien de visio (facultatif)'**
+  String get meetingFieldLink;
+
+  /// No description provided for @meetingLinkHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sans lien, une salle de visio est créée pour vous.'**
+  String get meetingLinkHelp;
+
+  /// No description provided for @meetingBrandAlwaysInvited.
+  ///
+  /// In fr, this message translates to:
+  /// **'La marque est toujours invitée.'**
+  String get meetingBrandAlwaysInvited;
+
+  /// No description provided for @meetingPickDate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir la date'**
+  String get meetingPickDate;
+
+  /// No description provided for @meetingPickTime.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir l\'heure'**
+  String get meetingPickTime;
+
+  /// No description provided for @meetingJoin.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rejoindre la visio'**
+  String get meetingJoin;
+
+  /// No description provided for @meetingAddToCalendar.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter à mon agenda'**
+  String get meetingAddToCalendar;
+
+  /// No description provided for @meetingIcsSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fichier d\'agenda enregistré.'**
+  String get meetingIcsSaved;
+
+  /// No description provided for @meetingAccept.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accepter'**
+  String get meetingAccept;
+
+  /// No description provided for @meetingDecline.
+  ///
+  /// In fr, this message translates to:
+  /// **'Refuser'**
+  String get meetingDecline;
+
+  /// No description provided for @meetingCancel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler le rendez-vous'**
+  String get meetingCancel;
+
+  /// No description provided for @meetingCancelTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler ce rendez-vous ?'**
+  String get meetingCancelTitle;
+
+  /// No description provided for @meetingCancelBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les invités seront prévenus.'**
+  String get meetingCancelBody;
+
+  /// No description provided for @meetingCancelled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annulé'**
+  String get meetingCancelled;
+
+  /// No description provided for @meetingMyResponse.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre réponse : {response}'**
+  String meetingMyResponse(String response);
+
+  /// No description provided for @meetingResponseInvited.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas encore répondu'**
+  String get meetingResponseInvited;
+
+  /// No description provided for @meetingResponseAccepted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Présent'**
+  String get meetingResponseAccepted;
+
+  /// No description provided for @meetingResponseDeclined.
+  ///
+  /// In fr, this message translates to:
+  /// **'Absent'**
+  String get meetingResponseDeclined;
+
+  /// No description provided for @meetingOrganizedBy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Organisé par {name}'**
+  String meetingOrganizedBy(String name);
+
+  /// No description provided for @meetingWhen.
+  ///
+  /// In fr, this message translates to:
+  /// **'{date} à {time} · {minutes} min'**
+  String meetingWhen(String date, String time, int minutes);
+
+  /// No description provided for @meetingUpcoming.
+  ///
+  /// In fr, this message translates to:
+  /// **'À venir'**
+  String get meetingUpcoming;
+
+  /// No description provided for @meetingPast.
+  ///
+  /// In fr, this message translates to:
+  /// **'Passés'**
+  String get meetingPast;
+
+  /// No description provided for @errorMeetingInThePast.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le rendez-vous doit commencer dans le futur.'**
+  String get errorMeetingInThePast;
+
+  /// No description provided for @errorMeetingTooFar.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un rendez-vous ne peut pas être planifié plus d\'un an à l\'avance.'**
+  String get errorMeetingTooFar;
+
+  /// No description provided for @errorAttendeeNotInTeam.
+  ///
+  /// In fr, this message translates to:
+  /// **'Seuls les membres de l\'équipe qui ont accepté peuvent être invités.'**
+  String get errorAttendeeNotInTeam;
+
+  /// No description provided for @errorMeetingNeedsGuests.
+  ///
+  /// In fr, this message translates to:
+  /// **'Invitez au moins un autre participant.'**
+  String get errorMeetingNeedsGuests;
+
+  /// No description provided for @errorMeetingCancelled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce rendez-vous est annulé.'**
+  String get errorMeetingCancelled;
+
+  /// No description provided for @errorMeetingLimitReached.
+  ///
+  /// In fr, this message translates to:
+  /// **'Maximum de 100 rendez-vous atteint.'**
+  String get errorMeetingLimitReached;
+
+  /// No description provided for @calendarTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Calendrier'**
+  String get calendarTitle;
+
+  /// No description provided for @calendarOpen.
+  ///
+  /// In fr, this message translates to:
+  /// **'Calendrier du projet'**
+  String get calendarOpen;
+
+  /// No description provided for @agendaTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mon agenda'**
+  String get agendaTitle;
+
+  /// No description provided for @agendaHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rendez-vous, échéances et tournages de tous vos projets'**
+  String get agendaHint;
+
+  /// No description provided for @calendarEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rien de prévu ce mois-ci.'**
+  String get calendarEmpty;
+
+  /// No description provided for @calendarPrevious.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mois précédent'**
+  String get calendarPrevious;
+
+  /// No description provided for @calendarNext.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mois suivant'**
+  String get calendarNext;
+
+  /// No description provided for @calendarKindMeeting.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rendez-vous'**
+  String get calendarKindMeeting;
+
+  /// No description provided for @calendarKindMilestone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Échéance de jalon'**
+  String get calendarKindMilestone;
+
+  /// No description provided for @calendarKindTask.
+  ///
+  /// In fr, this message translates to:
+  /// **'Échéance de tâche'**
+  String get calendarKindTask;
+
+  /// No description provided for @calendarKindShoot.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tournage'**
+  String get calendarKindShoot;
+
+  /// No description provided for @calendarAllDay.
+  ///
+  /// In fr, this message translates to:
+  /// **'Toute la journée'**
+  String get calendarAllDay;
+
+  /// No description provided for @calendarItemTime.
+  ///
+  /// In fr, this message translates to:
+  /// **'{time} · {minutes} min'**
+  String calendarItemTime(String time, int minutes);
+
+  /// No description provided for @calendarDayHeader.
+  ///
+  /// In fr, this message translates to:
+  /// **'{date}'**
+  String calendarDayHeader(String date);
+
+  /// No description provided for @fileVersionDelete.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer cette version'**
+  String get fileVersionDelete;
+
+  /// No description provided for @fileVersionDeleteTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer la version {n} ?'**
+  String fileVersionDeleteTitle(int n);
+
+  /// No description provided for @fileVersionDeleteBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ses commentaires seront supprimés. Les autres versions restent.'**
+  String get fileVersionDeleteBody;
+
+  /// No description provided for @fileCommentPageField.
+  ///
+  /// In fr, this message translates to:
+  /// **'Page du PDF (facultatif)'**
+  String get fileCommentPageField;
+
+  /// No description provided for @fileCommentPageChip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Page {n}'**
+  String fileCommentPageChip(int n);
+
+  /// No description provided for @fileCommentPinChip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Repère sur l\'image'**
+  String get fileCommentPinChip;
+
+  /// No description provided for @fileCommentPinHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Touchez l\'image pour placer un repère.'**
+  String get fileCommentPinHint;
+
+  /// No description provided for @fileCommentPinClear.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer le repère'**
+  String get fileCommentPinClear;
+
+  /// No description provided for @fileCommentPinPlaced.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le commentaire sera placé sur le repère.'**
+  String get fileCommentPinPlaced;
+
+  /// No description provided for @fileImageLoadError.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'image n\'a pas pu être chargée.'**
+  String get fileImageLoadError;
+
+  /// No description provided for @errorLastVersion.
+  ///
+  /// In fr, this message translates to:
+  /// **'C\'est la seule version : supprimez plutôt le fichier.'**
+  String get errorLastVersion;
+
+  /// No description provided for @errorPageNotApplicable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une page ne s\'ajoute que sur un PDF.'**
+  String get errorPageNotApplicable;
+
+  /// No description provided for @errorPinNotApplicable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un repère ne se place que sur une image.'**
+  String get errorPinNotApplicable;
+
+  /// No description provided for @errorPinIncomplete.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le repère est incomplet : touchez à nouveau l\'image.'**
+  String get errorPinIncomplete;
+
+  /// No description provided for @errorOnePositionOnly.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un commentaire n\'a qu\'une position : une seconde, une page ou un repère.'**
+  String get errorOnePositionOnly;
+
+  /// No description provided for @meetingConflicts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déjà pris à cette heure : {names}'**
+  String meetingConflicts(String names);
+
+  /// No description provided for @calendarViewMonth.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mois'**
+  String get calendarViewMonth;
+
+  /// No description provided for @calendarViewWeek.
+  ///
+  /// In fr, this message translates to:
+  /// **'Semaine'**
+  String get calendarViewWeek;
+
+  /// No description provided for @calendarPreviousWeek.
+  ///
+  /// In fr, this message translates to:
+  /// **'Semaine précédente'**
+  String get calendarPreviousWeek;
+
+  /// No description provided for @calendarNextWeek.
+  ///
+  /// In fr, this message translates to:
+  /// **'Semaine suivante'**
+  String get calendarNextWeek;
+
+  /// No description provided for @calendarWeekRange.
+  ///
+  /// In fr, this message translates to:
+  /// **'{start} – {end}'**
+  String calendarWeekRange(String start, String end);
+
+  /// No description provided for @calendarEmptyWeek.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rien de prévu cette semaine.'**
+  String get calendarEmptyWeek;
+
+  /// No description provided for @projectViewList.
+  ///
+  /// In fr, this message translates to:
+  /// **'Liste'**
+  String get projectViewList;
+
+  /// No description provided for @projectViewBoard.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tableau'**
+  String get projectViewBoard;
+
+  /// No description provided for @projectBoardDropHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Glissez une tâche d\'une colonne à l\'autre pour changer son état, ou touchez son état.'**
+  String get projectBoardDropHint;
+
+  /// No description provided for @adminTemplatesTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modèles de contrat'**
+  String get adminTemplatesTitle;
+
+  /// No description provided for @adminTemplatesHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Texte des contrats de cession'**
+  String get adminTemplatesHint;
+
+  /// No description provided for @adminTemplatesEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun modèle de contrat.'**
+  String get adminTemplatesEmpty;
+
+  /// No description provided for @adminTemplateNew.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau modèle'**
+  String get adminTemplateNew;
+
+  /// No description provided for @adminTemplateEdit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier le modèle'**
+  String get adminTemplateEdit;
+
+  /// No description provided for @adminTemplateCode.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code (lettres majuscules et _)'**
+  String get adminTemplateCode;
+
+  /// No description provided for @adminTemplateLanguage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Langue'**
+  String get adminTemplateLanguage;
+
+  /// No description provided for @adminTemplateTitleField.
+  ///
+  /// In fr, this message translates to:
+  /// **'Titre du contrat'**
+  String get adminTemplateTitleField;
+
+  /// No description provided for @adminTemplateBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Texte du contrat'**
+  String get adminTemplateBody;
+
+  /// No description provided for @adminTemplateActive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Proposé aux marques'**
+  String get adminTemplateActive;
+
+  /// No description provided for @adminTemplateInactive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Inactif'**
+  String get adminTemplateInactive;
+
+  /// No description provided for @adminTemplateVariables.
+  ///
+  /// In fr, this message translates to:
+  /// **'Variables disponibles (à écrire entre doubles accolades)'**
+  String get adminTemplateVariables;
+
+  /// No description provided for @adminTemplateDeleteTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer ce modèle ?'**
+  String get adminTemplateDeleteTitle;
+
+  /// No description provided for @adminTemplateDeleteBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les contrats déjà proposés ou signés gardent leur texte.'**
+  String get adminTemplateDeleteBody;
+
+  /// No description provided for @errorTemplateUnknownVariable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le texte contient une variable inconnue : vérifiez les variables entre doubles accolades.'**
+  String get errorTemplateUnknownVariable;
+
+  /// No description provided for @errorTemplateAlreadyExists.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un modèle existe déjà avec ce code dans cette langue.'**
+  String get errorTemplateAlreadyExists;
+
+  /// No description provided for @projectBoardColumnEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune tâche'**
+  String get projectBoardColumnEmpty;
+
+  /// No description provided for @projectTaskDragHandle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Glisser {title}'**
+  String projectTaskDragHandle(String title);
+
+  /// No description provided for @calendarDayFree.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rien de prévu'**
+  String get calendarDayFree;
+
+  /// No description provided for @fieldTooShort.
+  ///
+  /// In fr, this message translates to:
+  /// **'Texte trop court.'**
+  String get fieldTooShort;
+
+  /// No description provided for @invoicesTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes documents'**
+  String get invoicesTitle;
+
+  /// No description provided for @invoicesLinkHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Factures de commission et relevés de paiement.'**
+  String get invoicesLinkHint;
+
+  /// No description provided for @invoicesIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chaque paiement libéré produit un relevé ; quand la facturation est active, la commission de la plateforme fait l’objet d’une facture. Les montants sont ceux du serveur.'**
+  String get invoicesIntro;
+
+  /// No description provided for @invoicesEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun document pour le moment.'**
+  String get invoicesEmpty;
+
+  /// No description provided for @invoicesFilterAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tous'**
+  String get invoicesFilterAll;
+
+  /// No description provided for @invoicesFilterInvoices.
+  ///
+  /// In fr, this message translates to:
+  /// **'Factures'**
+  String get invoicesFilterInvoices;
+
+  /// No description provided for @invoicesFilterStatements.
+  ///
+  /// In fr, this message translates to:
+  /// **'Relevés'**
+  String get invoicesFilterStatements;
+
+  /// No description provided for @invoiceKindInvoice.
+  ///
+  /// In fr, this message translates to:
+  /// **'Facture de commission'**
+  String get invoiceKindInvoice;
+
+  /// No description provided for @invoiceKindStatement.
+  ///
+  /// In fr, this message translates to:
+  /// **'Relevé de paiement'**
+  String get invoiceKindStatement;
+
+  /// No description provided for @invoiceIssuedOn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Émis le {date}'**
+  String invoiceIssuedOn(String date);
+
+  /// No description provided for @invoiceGross.
+  ///
+  /// In fr, this message translates to:
+  /// **'Montant de la part'**
+  String get invoiceGross;
+
+  /// No description provided for @invoiceCommissionHt.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commission hors taxe'**
+  String get invoiceCommissionHt;
+
+  /// No description provided for @invoiceVatLine.
+  ///
+  /// In fr, this message translates to:
+  /// **'TVA ({percent} %)'**
+  String invoiceVatLine(String percent);
+
+  /// No description provided for @invoiceCommissionTtc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commission toutes taxes comprises'**
+  String get invoiceCommissionTtc;
+
+  /// No description provided for @invoiceCommissionWithheld.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commission retenue'**
+  String get invoiceCommissionWithheld;
+
+  /// No description provided for @invoiceNetPaid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Net versé'**
+  String get invoiceNetPaid;
+
+  /// No description provided for @invoiceRecipient.
+  ///
+  /// In fr, this message translates to:
+  /// **'Destinataire'**
+  String get invoiceRecipient;
+
+  /// No description provided for @invoiceStatementNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce relevé n’est pas un document fiscal.'**
+  String get invoiceStatementNote;
+
+  /// No description provided for @invoicePdf.
+  ///
+  /// In fr, this message translates to:
+  /// **'Télécharger le PDF'**
+  String get invoicePdf;
+
+  /// No description provided for @invoicePdfSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'PDF enregistré.'**
+  String get invoicePdfSaved;
+
+  /// No description provided for @billingTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Identité de facturation'**
+  String get billingTitle;
+
+  /// No description provided for @billingLinkHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom légal, matricule fiscal et adresse portés sur vos documents.'**
+  String get billingLinkHint;
+
+  /// No description provided for @billingIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ces informations figurent sur vos relevés et factures. Un document déjà émis n’est jamais modifié.'**
+  String get billingIntro;
+
+  /// No description provided for @billingMissing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Renseignez votre identité de facturation pour qu’elle figure sur vos prochains documents.'**
+  String get billingMissing;
+
+  /// No description provided for @billingLegalName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom légal ou raison sociale'**
+  String get billingLegalName;
+
+  /// No description provided for @billingTaxId.
+  ///
+  /// In fr, this message translates to:
+  /// **'Matricule fiscal (facultatif)'**
+  String get billingTaxId;
+
+  /// No description provided for @billingAddress.
+  ///
+  /// In fr, this message translates to:
+  /// **'Adresse'**
+  String get billingAddress;
+
+  /// No description provided for @billingCountry.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pays (code à 2 lettres, ex. TN)'**
+  String get billingCountry;
+
+  /// No description provided for @adminInvoicesTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Factures et relevés'**
+  String get adminInvoicesTitle;
+
+  /// No description provided for @adminInvoicesHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tous les documents émis, numérotation continue.'**
+  String get adminInvoicesHint;
+
+  /// No description provided for @adminSettingInvoicingEnabled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Facturation activée (true ou false)'**
+  String get adminSettingInvoicingEnabled;
+
+  /// No description provided for @adminSettingInvoiceVat.
+  ///
+  /// In fr, this message translates to:
+  /// **'TVA appliquée à la commission (%)'**
+  String get adminSettingInvoiceVat;
+
+  /// No description provided for @adminSettingInvoiceIssuerName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Facturation : raison sociale de l’émetteur'**
+  String get adminSettingInvoiceIssuerName;
+
+  /// No description provided for @adminSettingInvoiceIssuerTaxId.
+  ///
+  /// In fr, this message translates to:
+  /// **'Facturation : matricule fiscal de l’émetteur'**
+  String get adminSettingInvoiceIssuerTaxId;
+
+  /// No description provided for @adminSettingInvoiceIssuerAddress.
+  ///
+  /// In fr, this message translates to:
+  /// **'Facturation : adresse de l’émetteur'**
+  String get adminSettingInvoiceIssuerAddress;
+
+  /// No description provided for @errorInvoicingNotConfigured.
+  ///
+  /// In fr, this message translates to:
+  /// **'Renseignez la raison sociale, le matricule fiscal et l’adresse de l’émetteur avant d’activer la facturation.'**
+  String get errorInvoicingNotConfigured;
+
+  /// No description provided for @errorPayoutProviderMismatch.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le compte de versement du créateur est chez un autre prestataire de paiement que celui qui a encaissé ce paiement. Les fonds restent en séquestre : contactez le support.'**
+  String get errorPayoutProviderMismatch;
+
+  /// No description provided for @invoicesFilterCertificates.
+  ///
+  /// In fr, this message translates to:
+  /// **'Certificats'**
+  String get invoicesFilterCertificates;
+
+  /// No description provided for @invoiceKindCertificate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Certificat de retenue à la source'**
+  String get invoiceKindCertificate;
+
+  /// No description provided for @invoiceWithholdingLine.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retenue à la source ({percent} %)'**
+  String invoiceWithholdingLine(String percent);
+
+  /// No description provided for @invoiceCertificateNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retenue opérée sur votre versement : la plateforme la reverse à l’administration fiscale.'**
+  String get invoiceCertificateNote;
+
+  /// No description provided for @earningsTotalWithheld.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retenue à la source'**
+  String get earningsTotalWithheld;
+
+  /// No description provided for @earningsShareWithheld.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retenue à la source : {amount}'**
+  String earningsShareWithheld(String amount);
+
+  /// No description provided for @agencyPayoutWithheld.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retenue à la source : {amount}'**
+  String agencyPayoutWithheld(String amount);
+
+  /// No description provided for @adminCreatorExempt.
+  ///
+  /// In fr, this message translates to:
+  /// **'Exonérer de la retenue'**
+  String get adminCreatorExempt;
+
+  /// No description provided for @adminCreatorExemptTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Exonérer de la retenue à la source ?'**
+  String get adminCreatorExemptTitle;
+
+  /// No description provided for @adminCreatorExemptBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce créateur ne subira plus de retenue à la source sur ses prochains versements. Les parts déjà libérées ne changent pas. À n’accorder que sur justificatif.'**
+  String get adminCreatorExemptBody;
+
+  /// No description provided for @adminCreatorUnexempt.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rétablir la retenue'**
+  String get adminCreatorUnexempt;
+
+  /// No description provided for @adminCreatorUnexemptTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rétablir la retenue à la source ?'**
+  String get adminCreatorUnexemptTitle;
+
+  /// No description provided for @adminCreatorUnexemptBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les prochains versements de ce créateur subiront de nouveau la retenue à la source.'**
+  String get adminCreatorUnexemptBody;
+
+  /// No description provided for @adminCreatorExemptBadge.
+  ///
+  /// In fr, this message translates to:
+  /// **'Exonéré de la retenue'**
+  String get adminCreatorExemptBadge;
+
+  /// No description provided for @adminSettingWithholdingEnabled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retenue à la source activée (true ou false)'**
+  String get adminSettingWithholdingEnabled;
+
+  /// No description provided for @adminSettingWithholdingPercent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retenue à la source : taux (%)'**
+  String get adminSettingWithholdingPercent;
+
+  /// No description provided for @adminSettingWithholdingBase.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retenue à la source : base (NET ou GROSS)'**
+  String get adminSettingWithholdingBase;
+
+  /// No description provided for @errorWithholdingNotConfigured.
+  ///
+  /// In fr, this message translates to:
+  /// **'Définissez d’abord un taux de retenue supérieur à 0 ; et désactivez la retenue avant de remettre le taux à 0.'**
+  String get errorWithholdingNotConfigured;
+
+  /// No description provided for @errorWithholdingNeedsInvoicing.
+  ///
+  /// In fr, this message translates to:
+  /// **'La retenue à la source exige la facturation active : activez la facturation d’abord, et ne la désactivez pas tant que la retenue est active.'**
+  String get errorWithholdingNeedsInvoicing;
+
+  /// No description provided for @walletTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mon portefeuille'**
+  String get walletTitle;
+
+  /// No description provided for @walletLinkHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Solde, compte bancaire et retraits'**
+  String get walletLinkHint;
+
+  /// No description provided for @walletIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez comment vous êtes payé : automatiquement sur votre compte Stripe, ou sur ce portefeuille que vous retirez par virement bancaire.'**
+  String get walletIntro;
+
+  /// No description provided for @walletBalanceTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Solde'**
+  String get walletBalanceTitle;
+
+  /// No description provided for @walletNoBalance.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun montant pour l’instant.'**
+  String get walletNoBalance;
+
+  /// No description provided for @walletBalanceAvailable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Disponible : {amount}'**
+  String walletBalanceAvailable(String amount);
+
+  /// No description provided for @walletPending.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dont {amount} en cours de retrait'**
+  String walletPending(String amount);
+
+  /// No description provided for @walletModeTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mode de versement'**
+  String get walletModeTitle;
+
+  /// No description provided for @walletModeStripe.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compte Stripe'**
+  String get walletModeStripe;
+
+  /// No description provided for @walletModeWallet.
+  ///
+  /// In fr, this message translates to:
+  /// **'Portefeuille'**
+  String get walletModeWallet;
+
+  /// No description provided for @walletModeStripeHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vos parts sont virées automatiquement sur votre compte Stripe dès leur libération.'**
+  String get walletModeStripeHint;
+
+  /// No description provided for @walletModeWalletHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vos parts sont ajoutées à votre solde. Vous demandez un retrait, puis l’équipe YouGC vous envoie un virement bancaire.'**
+  String get walletModeWalletHint;
+
+  /// No description provided for @walletStripeNotReady.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pour revenir au compte Stripe, activez d’abord votre compte de paiement.'**
+  String get walletStripeNotReady;
+
+  /// No description provided for @walletBankTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compte bancaire'**
+  String get walletBankTitle;
+
+  /// No description provided for @walletBankNone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun compte enregistré.'**
+  String get walletBankNone;
+
+  /// No description provided for @walletBankLast4.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compte se terminant par {last4}'**
+  String walletBankLast4(String last4);
+
+  /// No description provided for @walletBankAdd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter mon compte'**
+  String get walletBankAdd;
+
+  /// No description provided for @walletBankEdit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier mon compte'**
+  String get walletBankEdit;
+
+  /// No description provided for @walletBankHolder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Titulaire du compte'**
+  String get walletBankHolder;
+
+  /// No description provided for @walletBankName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Banque'**
+  String get walletBankName;
+
+  /// No description provided for @walletBankNumber.
+  ///
+  /// In fr, this message translates to:
+  /// **'RIB ou IBAN'**
+  String get walletBankNumber;
+
+  /// No description provided for @walletBankNumberHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chiffré chez nous ; seuls les 4 derniers chiffres restent visibles.'**
+  String get walletBankNumberHelp;
+
+  /// No description provided for @walletWithdrawTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retrait'**
+  String get walletWithdrawTitle;
+
+  /// No description provided for @walletWithdrawHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Demandez le retrait de tout ou partie de votre solde. Une seule demande à la fois.'**
+  String get walletWithdrawHelp;
+
+  /// No description provided for @walletWithdrawMin.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retrait minimum : {amount}'**
+  String walletWithdrawMin(String amount);
+
+  /// No description provided for @walletWithdrawNeedsBank.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrez d’abord votre compte bancaire.'**
+  String get walletWithdrawNeedsBank;
+
+  /// No description provided for @walletWithdrawAction.
+  ///
+  /// In fr, this message translates to:
+  /// **'Demander un retrait'**
+  String get walletWithdrawAction;
+
+  /// No description provided for @walletWithdrawAmount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Montant à retirer'**
+  String get walletWithdrawAmount;
+
+  /// No description provided for @walletWithdrawSent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Demande envoyée. Vous serez prévenu dès le virement.'**
+  String get walletWithdrawSent;
+
+  /// No description provided for @walletOpenBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retrait de {amount} en attente de virement.'**
+  String walletOpenBody(String amount);
+
+  /// No description provided for @walletCancel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler la demande'**
+  String get walletCancel;
+
+  /// No description provided for @walletCancelTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler ce retrait ?'**
+  String get walletCancelTitle;
+
+  /// No description provided for @walletCancelBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le montant retourne dans votre solde.'**
+  String get walletCancelBody;
+
+  /// No description provided for @walletHistory.
+  ///
+  /// In fr, this message translates to:
+  /// **'Historique'**
+  String get walletHistory;
+
+  /// No description provided for @walletHistoryEntries.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mouvements'**
+  String get walletHistoryEntries;
+
+  /// No description provided for @walletHistoryWithdrawals.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retraits'**
+  String get walletHistoryWithdrawals;
+
+  /// No description provided for @walletHistoryEntriesEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun mouvement pour l’instant.'**
+  String get walletHistoryEntriesEmpty;
+
+  /// No description provided for @walletHistoryWithdrawalsEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun retrait pour l’instant.'**
+  String get walletHistoryWithdrawalsEmpty;
+
+  /// No description provided for @walletEntryRelease.
+  ///
+  /// In fr, this message translates to:
+  /// **'Part libérée'**
+  String get walletEntryRelease;
+
+  /// No description provided for @walletEntryHold.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retrait demandé'**
+  String get walletEntryHold;
+
+  /// No description provided for @walletEntryReturn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Montant rendu'**
+  String get walletEntryReturn;
+
+  /// No description provided for @walletEntryUnknown.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mouvement'**
+  String get walletEntryUnknown;
+
+  /// No description provided for @withdrawalStatusRequested.
+  ///
+  /// In fr, this message translates to:
+  /// **'En attente'**
+  String get withdrawalStatusRequested;
+
+  /// No description provided for @withdrawalStatusPaid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Viré'**
+  String get withdrawalStatusPaid;
+
+  /// No description provided for @withdrawalStatusRejected.
+  ///
+  /// In fr, this message translates to:
+  /// **'Refusé'**
+  String get withdrawalStatusRejected;
+
+  /// No description provided for @withdrawalStatusCancelled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annulé'**
+  String get withdrawalStatusCancelled;
+
+  /// No description provided for @withdrawalStatusUnknown.
+  ///
+  /// In fr, this message translates to:
+  /// **'Statut inconnu'**
+  String get withdrawalStatusUnknown;
+
+  /// No description provided for @withdrawalReference.
+  ///
+  /// In fr, this message translates to:
+  /// **'Référence du virement : {reference}'**
+  String withdrawalReference(String reference);
+
+  /// No description provided for @withdrawalNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Note : {note}'**
+  String withdrawalNote(String note);
+
+  /// No description provided for @adminWithdrawalsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retraits'**
+  String get adminWithdrawalsTitle;
+
+  /// No description provided for @adminWithdrawalsHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Virements à effectuer vers les créateurs'**
+  String get adminWithdrawalsHint;
+
+  /// No description provided for @adminWithdrawalsEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun retrait dans cette liste.'**
+  String get adminWithdrawalsEmpty;
+
+  /// No description provided for @adminWithdrawalHolder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Titulaire : {name}'**
+  String adminWithdrawalHolder(String name);
+
+  /// No description provided for @adminWithdrawalBank.
+  ///
+  /// In fr, this message translates to:
+  /// **'Banque : {name}'**
+  String adminWithdrawalBank(String name);
+
+  /// No description provided for @adminWithdrawalAccount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compte : {number}'**
+  String adminWithdrawalAccount(String number);
+
+  /// No description provided for @adminWithdrawalMarkPaid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Marquer comme viré'**
+  String get adminWithdrawalMarkPaid;
+
+  /// No description provided for @adminWithdrawalReject.
+  ///
+  /// In fr, this message translates to:
+  /// **'Refuser'**
+  String get adminWithdrawalReject;
+
+  /// No description provided for @adminWithdrawalPaidTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Virement effectué ?'**
+  String get adminWithdrawalPaidTitle;
+
+  /// No description provided for @adminWithdrawalPaidBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Faites d’abord le virement depuis votre banque, puis notez sa référence. Le créateur sera prévenu.'**
+  String get adminWithdrawalPaidBody;
+
+  /// No description provided for @adminWithdrawalPaidReference.
+  ///
+  /// In fr, this message translates to:
+  /// **'Référence du virement'**
+  String get adminWithdrawalPaidReference;
+
+  /// No description provided for @adminWithdrawalPaidRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Indiquez la référence du virement.'**
+  String get adminWithdrawalPaidRequired;
+
+  /// No description provided for @adminWithdrawalRejectTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Refuser ce retrait ?'**
+  String get adminWithdrawalRejectTitle;
+
+  /// No description provided for @adminWithdrawalRejectBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le montant retourne dans le solde du créateur, qui verra votre motif.'**
+  String get adminWithdrawalRejectBody;
+
+  /// No description provided for @adminWithdrawalRejectReason.
+  ///
+  /// In fr, this message translates to:
+  /// **'Motif du refus'**
+  String get adminWithdrawalRejectReason;
+
+  /// No description provided for @adminWithdrawalRejectRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Indiquez le motif du refus.'**
+  String get adminWithdrawalRejectRequired;
+
+  /// No description provided for @earningsGratuity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pourboire ou bonus'**
+  String get earningsGratuity;
+
+  /// No description provided for @gratuitySection.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pourboire ou bonus'**
+  String get gratuitySection;
+
+  /// No description provided for @gratuityBrandHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Remerciez un créateur de l’équipe : il reçoit le montant tout de suite, sans séquestre.'**
+  String get gratuityBrandHint;
+
+  /// No description provided for @gratuityCreatorHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce que la marque vous a offert en plus du prix convenu.'**
+  String get gratuityCreatorHint;
+
+  /// No description provided for @gratuityNone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rien pour l’instant.'**
+  String get gratuityNone;
+
+  /// No description provided for @gratuityAction.
+  ///
+  /// In fr, this message translates to:
+  /// **'Offrir un pourboire ou un bonus'**
+  String get gratuityAction;
+
+  /// No description provided for @gratuityTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pourboire ou bonus'**
+  String get gratuityTitle;
+
+  /// No description provided for @gratuityIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce paiement est séparé de la réservation et versé au créateur dès qu’il est confirmé. Il est définitif.'**
+  String get gratuityIntro;
+
+  /// No description provided for @gratuityCreator.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créateur'**
+  String get gratuityCreator;
+
+  /// No description provided for @gratuityKind.
+  ///
+  /// In fr, this message translates to:
+  /// **'Type'**
+  String get gratuityKind;
+
+  /// No description provided for @gratuityKindTip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pourboire'**
+  String get gratuityKindTip;
+
+  /// No description provided for @gratuityKindBonus.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bonus'**
+  String get gratuityKindBonus;
+
+  /// No description provided for @gratuityAmount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Montant'**
+  String get gratuityAmount;
+
+  /// No description provided for @gratuityMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Message au créateur'**
+  String get gratuityMessage;
+
+  /// No description provided for @gratuityFinal.
+  ///
+  /// In fr, this message translates to:
+  /// **'Définitif : un pourboire ne se rembourse pas.'**
+  String get gratuityFinal;
+
+  /// No description provided for @gratuityPay.
+  ///
+  /// In fr, this message translates to:
+  /// **'Payer'**
+  String get gratuityPay;
+
+  /// No description provided for @gratuityPaid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Merci ! Le créateur a reçu son pourboire.'**
+  String get gratuityPaid;
+
+  /// No description provided for @gratuityConfirmTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Confirmer le paiement ?'**
+  String get gratuityConfirmTitle;
+
+  /// No description provided for @gratuityConfirmBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous allez payer {amount}. Ce paiement est définitif.'**
+  String gratuityConfirmBody(String amount);
+
+  /// No description provided for @gratuityConfirmAction.
+  ///
+  /// In fr, this message translates to:
+  /// **'Payer maintenant'**
+  String get gratuityConfirmAction;
+
+  /// No description provided for @gratuityStatusPending.
+  ///
+  /// In fr, this message translates to:
+  /// **'En attente'**
+  String get gratuityStatusPending;
+
+  /// No description provided for @gratuityStatusPaid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Payé'**
+  String get gratuityStatusPaid;
+
+  /// No description provided for @gratuityStatusFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Échoué'**
+  String get gratuityStatusFailed;
+
+  /// No description provided for @retainersTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Engagements mensuels'**
+  String get retainersTitle;
+
+  /// No description provided for @brandHomeRetainersHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un forfait chaque mois avec un créateur'**
+  String get brandHomeRetainersHint;
+
+  /// No description provided for @creatorHomeRetainersHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vos forfaits mensuels avec des marques'**
+  String get creatorHomeRetainersHint;
+
+  /// No description provided for @retainersEmptyBrand.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun engagement. Proposez-en un depuis le profil d’un créateur.'**
+  String get retainersEmptyBrand;
+
+  /// No description provided for @retainersEmptyCreator.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun engagement pour l’instant.'**
+  String get retainersEmptyCreator;
+
+  /// No description provided for @retainersFilterAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tous'**
+  String get retainersFilterAll;
+
+  /// No description provided for @retainerStatusProposed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Proposé'**
+  String get retainerStatusProposed;
+
+  /// No description provided for @retainerStatusActive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Actif'**
+  String get retainerStatusActive;
+
+  /// No description provided for @retainerStatusDeclined.
+  ///
+  /// In fr, this message translates to:
+  /// **'Refusé'**
+  String get retainerStatusDeclined;
+
+  /// No description provided for @retainerStatusEnded.
+  ///
+  /// In fr, this message translates to:
+  /// **'Terminé'**
+  String get retainerStatusEnded;
+
+  /// No description provided for @retainerStatusUnknown.
+  ///
+  /// In fr, this message translates to:
+  /// **'Statut inconnu'**
+  String get retainerStatusUnknown;
+
+  /// No description provided for @retainerMonthly.
+  ///
+  /// In fr, this message translates to:
+  /// **'{amount} par mois'**
+  String retainerMonthly(String amount);
+
+  /// No description provided for @retainerFrom.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dès le {date}'**
+  String retainerFrom(String date);
+
+  /// No description provided for @retainerUntil.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jusqu’au {date}'**
+  String retainerUntil(String date);
+
+  /// No description provided for @retainerNext.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prochain mois à payer le {date}'**
+  String retainerNext(String date);
+
+  /// No description provided for @retainerDelivery.
+  ///
+  /// In fr, this message translates to:
+  /// **'{days, plural, =1{Livraison sous 1 jour} other{Livraison sous {days} jours}}'**
+  String retainerDelivery(int days);
+
+  /// No description provided for @retainerTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Engagement mensuel'**
+  String get retainerTitle;
+
+  /// No description provided for @retainerWithCreator.
+  ///
+  /// In fr, this message translates to:
+  /// **'Avec {name}'**
+  String retainerWithCreator(String name);
+
+  /// No description provided for @retainerWithBrand.
+  ///
+  /// In fr, this message translates to:
+  /// **'Avec {name}'**
+  String retainerWithBrand(String name);
+
+  /// No description provided for @retainerEndedReason.
+  ///
+  /// In fr, this message translates to:
+  /// **'Terminé : {reason}'**
+  String retainerEndedReason(String reason);
+
+  /// No description provided for @retainerManualPayBrand.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chaque mois, une réservation est créée et vous la payez vous-même (paiement sécurisé en séquestre). Rien n’est prélevé automatiquement.'**
+  String get retainerManualPayBrand;
+
+  /// No description provided for @retainerManualPayCreator.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chaque mois, la marque reçoit une réservation à payer ; vous êtes payé comme d’habitude, via le séquestre.'**
+  String get retainerManualPayCreator;
+
+  /// No description provided for @retainerAccept.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accepter'**
+  String get retainerAccept;
+
+  /// No description provided for @retainerDecline.
+  ///
+  /// In fr, this message translates to:
+  /// **'Refuser'**
+  String get retainerDecline;
+
+  /// No description provided for @retainerDeclineTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Refuser cet engagement ?'**
+  String get retainerDeclineTitle;
+
+  /// No description provided for @retainerDeclineBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'La marque sera prévenue.'**
+  String get retainerDeclineBody;
+
+  /// No description provided for @retainerWithdraw.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer la proposition'**
+  String get retainerWithdraw;
+
+  /// No description provided for @retainerEndAction.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mettre fin à l’engagement'**
+  String get retainerEndAction;
+
+  /// No description provided for @retainerEndTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mettre fin à cet engagement ?'**
+  String get retainerEndTitle;
+
+  /// No description provided for @retainerEndBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plus aucune réservation ne sera créée. Les mois déjà créés restent dus.'**
+  String get retainerEndBody;
+
+  /// No description provided for @retainerEndReason.
+  ///
+  /// In fr, this message translates to:
+  /// **'Motif (facultatif)'**
+  String get retainerEndReason;
+
+  /// No description provided for @retainerCycles.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mois créés'**
+  String get retainerCycles;
+
+  /// No description provided for @retainerNoCycle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun mois créé pour l’instant.'**
+  String get retainerNoCycle;
+
+  /// No description provided for @retainerCycleBrand.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réservation du mois à payer'**
+  String get retainerCycleBrand;
+
+  /// No description provided for @retainerCycleCreator.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réservation du mois'**
+  String get retainerCycleCreator;
+
+  /// No description provided for @retainerProposeAction.
+  ///
+  /// In fr, this message translates to:
+  /// **'Proposer un engagement mensuel'**
+  String get retainerProposeAction;
+
+  /// No description provided for @retainerFormTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Proposer un engagement'**
+  String get retainerFormTitle;
+
+  /// No description provided for @retainerFormFor.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pour {name}'**
+  String retainerFormFor(String name);
+
+  /// No description provided for @retainerFormHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le créateur accepte ou refuse. Une fois accepté, une réservation est créée chaque mois.'**
+  String get retainerFormHint;
+
+  /// No description provided for @retainerFieldTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Titre'**
+  String get retainerFieldTitle;
+
+  /// No description provided for @retainerFieldDescription.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce qui est livré chaque mois'**
+  String get retainerFieldDescription;
+
+  /// No description provided for @retainerFieldAmount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Montant mensuel'**
+  String get retainerFieldAmount;
+
+  /// No description provided for @retainerFieldDelivery.
+  ///
+  /// In fr, this message translates to:
+  /// **'Délai de livraison (jours)'**
+  String get retainerFieldDelivery;
+
+  /// No description provided for @retainerFieldStart.
+  ///
+  /// In fr, this message translates to:
+  /// **'Premier mois'**
+  String get retainerFieldStart;
+
+  /// No description provided for @retainerFieldEnd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fin de l’engagement'**
+  String get retainerFieldEnd;
+
+  /// No description provided for @retainerStartRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez la date de début.'**
+  String get retainerStartRequired;
+
+  /// No description provided for @retainerPropose.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer la proposition'**
+  String get retainerPropose;
+
+  /// No description provided for @adminSettingWalletMinWithdrawal.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retrait minimum du portefeuille (0 = aucun)'**
+  String get adminSettingWalletMinWithdrawal;
+
+  /// No description provided for @adminSettingGratuityCommission.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commission sur les pourboires et bonus (%)'**
+  String get adminSettingGratuityCommission;
+
+  /// No description provided for @errorStripeAccountNotReady.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre compte Stripe n’est pas encore actif : terminez son activation avant de le choisir.'**
+  String get errorStripeAccountNotReady;
+
+  /// No description provided for @errorBankAccountInvalid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce numéro de compte n’est pas valide.'**
+  String get errorBankAccountInvalid;
+
+  /// No description provided for @errorBankAccountRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrez d’abord votre compte bancaire.'**
+  String get errorBankAccountRequired;
+
+  /// No description provided for @errorWithdrawalBelowMinimum.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce montant est inférieur au retrait minimum.'**
+  String get errorWithdrawalBelowMinimum;
+
+  /// No description provided for @errorInsufficientBalance.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre solde est insuffisant pour ce montant.'**
+  String get errorInsufficientBalance;
+
+  /// No description provided for @errorWithdrawalAlreadyOpen.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une demande de retrait est déjà en cours.'**
+  String get errorWithdrawalAlreadyOpen;
+
+  /// No description provided for @errorWithdrawalNotOpen.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette demande a déjà été traitée.'**
+  String get errorWithdrawalNotOpen;
+
+  /// No description provided for @errorCreatorNotInBooking.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce créateur ne fait pas partie de l’équipe de cette réservation.'**
+  String get errorCreatorNotInBooking;
+
+  /// No description provided for @errorRetainerStartInThePast.
+  ///
+  /// In fr, this message translates to:
+  /// **'La date de début ne peut pas être passée.'**
+  String get errorRetainerStartInThePast;
+
+  /// No description provided for @errorRetainerEndInvalid.
+  ///
+  /// In fr, this message translates to:
+  /// **'La fin doit venir après le début.'**
+  String get errorRetainerEndInvalid;
+
+  /// No description provided for @errorRetainerNotEndable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cet engagement ne peut plus être terminé.'**
+  String get errorRetainerNotEndable;
+
+  /// No description provided for @errorRetainerNotProposed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette proposition a déjà reçu une réponse.'**
+  String get errorRetainerNotProposed;
+
+  /// No description provided for @retainerProposed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Proposition envoyée.'**
+  String get retainerProposed;
+
+  /// No description provided for @subscriptionTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mon abonnement'**
+  String get subscriptionTitle;
+
+  /// No description provided for @brandHomeSubscriptionHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une formule pour réduire la commission'**
+  String get brandHomeSubscriptionHint;
+
+  /// No description provided for @subscriptionIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une formule fixe la commission de la plateforme sur vos paiements pendant un mois. Vous payez un mois à la fois, sans prélèvement automatique.'**
+  String get subscriptionIntro;
+
+  /// No description provided for @subscriptionCurrentTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Formule en cours'**
+  String get subscriptionCurrentTitle;
+
+  /// No description provided for @subscriptionNone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune formule en cours : la commission standard s’applique.'**
+  String get subscriptionNone;
+
+  /// No description provided for @subscriptionPeriod.
+  ///
+  /// In fr, this message translates to:
+  /// **'Du {start} au {end}'**
+  String subscriptionPeriod(String start, String end);
+
+  /// No description provided for @subscriptionNextPaid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mois suivant déjà payé : du {start} au {end}'**
+  String subscriptionNextPaid(String start, String end);
+
+  /// No description provided for @subscriptionEffectiveRate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commission appliquée à vos paiements : {percent} %'**
+  String subscriptionEffectiveRate(String percent);
+
+  /// No description provided for @subscriptionStandardRate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commission standard : {percent} %'**
+  String subscriptionStandardRate(String percent);
+
+  /// No description provided for @subscriptionPlansTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Formules'**
+  String get subscriptionPlansTitle;
+
+  /// No description provided for @subscriptionPlansNone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune formule n’est proposée pour l’instant.'**
+  String get subscriptionPlansNone;
+
+  /// No description provided for @subscriptionPlanPrice.
+  ///
+  /// In fr, this message translates to:
+  /// **'{price} par mois'**
+  String subscriptionPlanPrice(String price);
+
+  /// No description provided for @subscriptionPlanRate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commission : {percent} %'**
+  String subscriptionPlanRate(String percent);
+
+  /// No description provided for @subscriptionSubscribe.
+  ///
+  /// In fr, this message translates to:
+  /// **'Souscrire pour un mois'**
+  String get subscriptionSubscribe;
+
+  /// No description provided for @subscriptionRenew.
+  ///
+  /// In fr, this message translates to:
+  /// **'Renouveler pour un mois'**
+  String get subscriptionRenew;
+
+  /// No description provided for @subscriptionChangeLater.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous pourrez changer de formule à la fin de la période payée.'**
+  String get subscriptionChangeLater;
+
+  /// No description provided for @subscriptionConfirmTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Confirmer le paiement ?'**
+  String get subscriptionConfirmTitle;
+
+  /// No description provided for @subscriptionConfirmBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous allez payer {amount} pour un mois de la formule {plan}. Aucun prélèvement automatique : à la fin du mois, vous renouvelez vous-même.'**
+  String subscriptionConfirmBody(String plan, String amount);
+
+  /// No description provided for @subscriptionConfirmAction.
+  ///
+  /// In fr, this message translates to:
+  /// **'Payer maintenant'**
+  String get subscriptionConfirmAction;
+
+  /// No description provided for @subscriptionPaid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Merci ! Votre formule est active.'**
+  String get subscriptionPaid;
+
+  /// No description provided for @subscriptionStatusPending.
+  ///
+  /// In fr, this message translates to:
+  /// **'En attente de paiement'**
+  String get subscriptionStatusPending;
+
+  /// No description provided for @subscriptionStatusActive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Active'**
+  String get subscriptionStatusActive;
+
+  /// No description provided for @subscriptionStatusFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Échouée'**
+  String get subscriptionStatusFailed;
+
+  /// No description provided for @subscriptionStatusExpired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Terminée'**
+  String get subscriptionStatusExpired;
+
+  /// No description provided for @subscriptionStatusUnknown.
+  ///
+  /// In fr, this message translates to:
+  /// **'Inconnu'**
+  String get subscriptionStatusUnknown;
+
+  /// No description provided for @adminPlansTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Formules d’abonnement'**
+  String get adminPlansTitle;
+
+  /// No description provided for @adminPlansHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prix mensuel et commission appliquée aux marques abonnées'**
+  String get adminPlansHint;
+
+  /// No description provided for @adminPlansEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune formule pour l’instant.'**
+  String get adminPlansEmpty;
+
+  /// No description provided for @adminPlanNew.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle formule'**
+  String get adminPlanNew;
+
+  /// No description provided for @adminPlanEdit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier la formule'**
+  String get adminPlanEdit;
+
+  /// No description provided for @adminPlanCode.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code'**
+  String get adminPlanCode;
+
+  /// No description provided for @adminPlanCodeRule.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lettres minuscules, chiffres, - et _ seulement.'**
+  String get adminPlanCodeRule;
+
+  /// No description provided for @adminPlanName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom'**
+  String get adminPlanName;
+
+  /// No description provided for @adminPlanDescription.
+  ///
+  /// In fr, this message translates to:
+  /// **'Description'**
+  String get adminPlanDescription;
+
+  /// No description provided for @adminPlanPrice.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prix mensuel'**
+  String get adminPlanPrice;
+
+  /// No description provided for @adminPlanCommission.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commission (%)'**
+  String get adminPlanCommission;
+
+  /// No description provided for @adminPlanSort.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ordre d’affichage'**
+  String get adminPlanSort;
+
+  /// No description provided for @adminPlanActive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Proposée aux marques'**
+  String get adminPlanActive;
+
+  /// No description provided for @adminPlanInactive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Désactivée'**
+  String get adminPlanInactive;
+
+  /// No description provided for @adminPlanSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Formule enregistrée.'**
+  String get adminPlanSaved;
+
+  /// No description provided for @adminPlanFrozenHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les périodes déjà payées gardent leur prix et leur taux ; seules les prochaines souscriptions changent.'**
+  String get adminPlanFrozenHint;
+
+  /// No description provided for @adminSubscriptionsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Abonnements des marques'**
+  String get adminSubscriptionsTitle;
+
+  /// No description provided for @adminSubscriptionsHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Qui est abonné à quelle formule'**
+  String get adminSubscriptionsHint;
+
+  /// No description provided for @adminSubscriptionsEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun abonnement.'**
+  String get adminSubscriptionsEmpty;
+
+  /// No description provided for @errorPlanCodeTaken.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce code est déjà utilisé par une autre formule.'**
+  String get errorPlanCodeTaken;
+
+  /// No description provided for @errorPlanNotAvailable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette formule n’est plus proposée.'**
+  String get errorPlanNotAvailable;
+
+  /// No description provided for @errorSubscriptionActive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une formule est déjà en cours : vous pourrez en changer à la fin de la période payée.'**
+  String get errorSubscriptionActive;
+
+  /// No description provided for @errorSubscriptionAlreadyRenewed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le mois suivant est déjà payé.'**
+  String get errorSubscriptionAlreadyRenewed;
+
+  /// No description provided for @homeGreeting.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bonjour'**
+  String get homeGreeting;
+
+  /// No description provided for @commonSeeAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout voir'**
+  String get commonSeeAll;
+
+  /// No description provided for @brandHeroTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lancez votre prochaine production'**
+  String get brandHeroTitle;
+
+  /// No description provided for @brandHomeShortcutsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Raccourcis'**
+  String get brandHomeShortcutsTitle;
+
+  /// No description provided for @brandHomeCategoriesTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Que voulez-vous produire ?'**
+  String get brandHomeCategoriesTitle;
+
+  /// No description provided for @jobSectionNeed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le besoin'**
+  String get jobSectionNeed;
+
+  /// No description provided for @jobSectionBudget.
+  ///
+  /// In fr, this message translates to:
+  /// **'Budget et lieu'**
+  String get jobSectionBudget;
+
+  /// No description provided for @jobSectionSchedule.
+  ///
+  /// In fr, this message translates to:
+  /// **'Calendrier'**
+  String get jobSectionSchedule;
+
+  /// No description provided for @quoteSectionProject.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre projet'**
+  String get quoteSectionProject;
+
+  /// No description provided for @quoteSectionBudget.
+  ///
+  /// In fr, this message translates to:
+  /// **'Budget indicatif'**
+  String get quoteSectionBudget;
+
+  /// No description provided for @billingSectionIdentity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Identité de facturation'**
+  String get billingSectionIdentity;
+
+  /// No description provided for @billingSectionAddress.
+  ///
+  /// In fr, this message translates to:
+  /// **'Adresse et pays'**
+  String get billingSectionAddress;
+
+  /// No description provided for @gigSectionOffer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre offre'**
+  String get gigSectionOffer;
+
+  /// No description provided for @profileSectionIdentity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Identité'**
+  String get profileSectionIdentity;
+
+  /// No description provided for @profileSectionRoles.
+  ///
+  /// In fr, this message translates to:
+  /// **'Métiers'**
+  String get profileSectionRoles;
+
+  /// No description provided for @profileSectionAbout.
+  ///
+  /// In fr, this message translates to:
+  /// **'Présentation'**
+  String get profileSectionAbout;
+
+  /// No description provided for @profileSectionRates.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tarifs et expérience'**
+  String get profileSectionRates;
+
+  /// No description provided for @brandSectionCompany.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre entreprise'**
+  String get brandSectionCompany;
+
+  /// No description provided for @brandSectionPresentation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Présentation'**
+  String get brandSectionPresentation;
+
+  /// No description provided for @brandSectionBudget.
+  ///
+  /// In fr, this message translates to:
+  /// **'Budget par défaut'**
+  String get brandSectionBudget;
+
+  /// No description provided for @adminSettingSection.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier un paramètre'**
+  String get adminSettingSection;
+
+  /// No description provided for @retainerSectionOffer.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’engagement'**
+  String get retainerSectionOffer;
+
+  /// No description provided for @retainerSectionTerms.
+  ///
+  /// In fr, this message translates to:
+  /// **'Forfait mensuel'**
+  String get retainerSectionTerms;
+
+  /// No description provided for @retainerSectionSchedule.
+  ///
+  /// In fr, this message translates to:
+  /// **'Calendrier'**
+  String get retainerSectionSchedule;
+
+  /// No description provided for @contractSectionParties.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créateur et modèle'**
+  String get contractSectionParties;
+
+  /// No description provided for @contractSectionUsage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supports et territoire'**
+  String get contractSectionUsage;
+
+  /// No description provided for @contractSectionDuration.
+  ///
+  /// In fr, this message translates to:
+  /// **'Durée d’utilisation'**
+  String get contractSectionDuration;
+
+  /// No description provided for @contractSectionExclusivity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Exclusivité'**
+  String get contractSectionExclusivity;
+
+  /// No description provided for @agencySectionIdentity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Identité de l’agence'**
+  String get agencySectionIdentity;
+
+  /// No description provided for @agencySectionManager.
+  ///
+  /// In fr, this message translates to:
+  /// **'Responsable de compte'**
+  String get agencySectionManager;
+
+  /// No description provided for @ugcSectionAudience.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réseau et audience'**
+  String get ugcSectionAudience;
+
+  /// No description provided for @ugcSectionOffer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tarif et conditions'**
+  String get ugcSectionOffer;
+
+  /// No description provided for @ugcSectionTopics.
+  ///
+  /// In fr, this message translates to:
+  /// **'Univers et thèmes'**
+  String get ugcSectionTopics;
+
+  /// No description provided for @ugcBriefSectionContent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le brief'**
+  String get ugcBriefSectionContent;
+
+  /// No description provided for @adminPlanSectionIdentity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Formule'**
+  String get adminPlanSectionIdentity;
+
+  /// No description provided for @adminPlanSectionPricing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prix et commission'**
+  String get adminPlanSectionPricing;
+
+  /// No description provided for @adminTemplateSectionIdentity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Identification'**
+  String get adminTemplateSectionIdentity;
+
+  /// No description provided for @adminTemplateSectionText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Texte du contrat'**
+  String get adminTemplateSectionText;
+
+  /// No description provided for @adminTeamSectionIdentity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Équipe'**
+  String get adminTeamSectionIdentity;
+
+  /// No description provided for @gratuitySectionWho.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pour qui'**
+  String get gratuitySectionWho;
+
+  /// No description provided for @gratuitySectionAmount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Montant et message'**
+  String get gratuitySectionAmount;
+
+  /// No description provided for @creatorProfileGroupPublic.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ma vitrine'**
+  String get creatorProfileGroupPublic;
+
+  /// No description provided for @creatorProfileGroupMoney.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mon argent'**
+  String get creatorProfileGroupMoney;
 }
 
 class _AppLocalizationsDelegate

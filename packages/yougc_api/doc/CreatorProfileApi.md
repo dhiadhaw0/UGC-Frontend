@@ -307,7 +307,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **search**
-> PageResponseCreatorSummaryView search(role, country, budgetTier, minRate, maxRate, available, availableFrom, availableTo, q, page, size, sort)
+> PageResponseCreatorSummaryView search(role, country, budgetTier, minRate, maxRate, available, availableFrom, availableTo, q, skill, language, sector, maxTurnaroundDays, minRating, badge, page, size, sort)
 
 Recherche de créateurs vérifiés (rôle, pays, palier, tarif, disponibilité) — paginée
 
@@ -325,12 +325,18 @@ final bool available = true; // bool |
 final DateTime availableFrom = 2013-10-20; // DateTime | 
 final DateTime availableTo = 2013-10-20; // DateTime | 
 final String q = q_example; // String | 
+final String skill = skill_example; // String | 
+final String language = language_example; // String | 
+final Sector sector = ; // Sector | 
+final int maxTurnaroundDays = 56; // int | 
+final num minRating = 8.14; // num | 
+final CreatorBadge badge = ; // CreatorBadge | 
 final int page = 56; // int | Zero-based page index (0..N)
 final int size = 56; // int | The size of the page to be returned
 final List<String> sort = ; // List<String> | Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported.
 
 try {
-    final response = api.search(role, country, budgetTier, minRate, maxRate, available, availableFrom, availableTo, q, page, size, sort);
+    final response = api.search(role, country, budgetTier, minRate, maxRate, available, availableFrom, availableTo, q, skill, language, sector, maxTurnaroundDays, minRating, badge, page, size, sort);
     print(response);
 } catch on DioException (e) {
     print('Exception when calling CreatorProfileApi->search: $e\n');
@@ -350,6 +356,12 @@ Name | Type | Description  | Notes
  **availableFrom** | **DateTime**|  | [optional] 
  **availableTo** | **DateTime**|  | [optional] 
  **q** | **String**|  | [optional] 
+ **skill** | **String**|  | [optional] 
+ **language** | **String**|  | [optional] 
+ **sector** | [**Sector**](.md)|  | [optional] 
+ **maxTurnaroundDays** | **int**|  | [optional] 
+ **minRating** | **num**|  | [optional] 
+ **badge** | [**CreatorBadge**](.md)|  | [optional] 
  **page** | **int**| Zero-based page index (0..N) | [optional] [default to 0]
  **size** | **int**| The size of the page to be returned | [optional] [default to 20]
  **sort** | [**List&lt;String&gt;**](String.md)| Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported. | [optional] 

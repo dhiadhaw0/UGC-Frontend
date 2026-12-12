@@ -7,7 +7,9 @@ import 'package:yougc/core/format/money.dart';
 import 'package:yougc/core/storage/file_pick_service.dart';
 import 'package:yougc/core/storage/upload_source.dart';
 import 'package:yougc/design_system/components/app_button.dart';
+import 'package:yougc/design_system/components/form_layout.dart';
 import 'package:yougc/design_system/components/form_widgets.dart';
+import 'package:yougc/design_system/components/ink_card.dart';
 import 'package:yougc/design_system/components/inline_async_view.dart';
 import 'package:yougc/design_system/components/state_views.dart';
 import 'package:yougc/design_system/components/status_badge.dart';
@@ -104,8 +106,6 @@ class _Offer extends ConsumerWidget {
       if ((offer.productType ?? '').isNotEmpty)
         (l10n.ugcFieldProductType, offer.productType!),
       if ((offer.tone ?? '').isNotEmpty) (l10n.ugcFieldTone, offer.tone!),
-      if (offer.price != null)
-        (l10n.ugcOfferPrice, formatMoney(offer.price!, locale: locale)),
       if (offer.deliveryDeadline != null)
         (
           l10n.ugcOfferDeadline,
@@ -138,6 +138,14 @@ class _Offer extends ConsumerWidget {
           ],
         ),
         const SizedBox(height: AppSpacing.lg),
+        if (offer.price != null) ...[
+          InkCard(
+            icon: Icons.local_offer_outlined,
+            label: l10n.ugcOfferPrice,
+            value: formatMoney(offer.price!, locale: locale),
+          ),
+          const SizedBox(height: AppSpacing.md),
+        ],
         Card(
           child: Padding(
             padding: const EdgeInsets.all(AppSpacing.lg),
@@ -167,15 +175,19 @@ class _Offer extends ConsumerWidget {
         ),
         if (brief.isNotEmpty) ...[
           const SizedBox(height: AppSpacing.lg),
-          Text(l10n.ugcBriefTitle, style: context.text.titleMedium),
-          const SizedBox(height: AppSpacing.xs),
-          Text(brief),
+          FormSection(
+            title: l10n.ugcBriefTitle,
+            icon: Icons.edit_note_outlined,
+            children: [Text(brief)],
+          ),
         ],
         if (guidelines.isNotEmpty) ...[
           const SizedBox(height: AppSpacing.lg),
-          Text(l10n.ugcBriefGuidelines, style: context.text.titleMedium),
-          const SizedBox(height: AppSpacing.xs),
-          Text(guidelines),
+          FormSection(
+            title: l10n.ugcBriefGuidelines,
+            icon: Icons.rule_outlined,
+            children: [Text(guidelines)],
+          ),
         ],
         if (offer.shipsProduct ?? false) ...[
           const SizedBox(height: AppSpacing.lg),

@@ -66,6 +66,7 @@ const _$FilePurposeEnumMap = {
   FilePurpose.DELIVERY: 'DELIVERY',
   FilePurpose.UGC_DELIVERABLE: 'UGC_DELIVERABLE',
   FilePurpose.CHAT: 'CHAT',
+  FilePurpose.PROJECT: 'PROJECT',
   FilePurpose.unknownDefaultOpenApi: 'unknown_default_open_api',
 };
 

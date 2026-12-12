@@ -12,6 +12,7 @@ import 'package:yougc/design_system/components/app_button.dart';
 import 'package:yougc/design_system/components/app_text_field.dart';
 import 'package:yougc/design_system/components/confirm_dialog.dart';
 import 'package:yougc/design_system/components/form_widgets.dart';
+import 'package:yougc/design_system/components/ink_card.dart';
 import 'package:yougc/design_system/components/state_views.dart';
 import 'package:yougc/design_system/components/status_badge.dart';
 import 'package:yougc/design_system/theme/app_theme.dart';
@@ -137,24 +138,19 @@ class _QuoteSummary extends StatelessWidget {
           ),
         ),
         if (price != null) ...[
-          MarketSectionTitle(l10n.quoteOfferTitle),
+          const SizedBox(height: AppSpacing.md),
+          InkCard(
+            icon: Icons.request_quote_outlined,
+            label: l10n.quoteOfferTitle,
+            value: formatMoney(price, currency: quote.currency, locale: locale),
+          ),
+          const SizedBox(height: AppSpacing.md),
           Card(
             child: Padding(
               padding: const EdgeInsets.all(AppSpacing.lg),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text(
-                    formatMoney(
-                      price,
-                      currency: quote.currency,
-                      locale: locale,
-                    ),
-                    style: context.text.headlineSmall?.copyWith(
-                      fontWeight: FontWeight.w900,
-                    ),
-                  ),
-                  const SizedBox(height: AppSpacing.sm),
                   if (days != null)
                     MarketFact(
                       icon: Icons.schedule_rounded,

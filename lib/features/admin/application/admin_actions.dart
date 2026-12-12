@@ -62,6 +62,14 @@ class AdminActions extends ActionNotifier {
       ) !=
       null;
 
+  /// Exonère un créateur de la retenue à la source (ou la rétablit).
+  Future<bool> setWithholdingExempt(String id, {required bool exempt}) async =>
+      await _act(
+        () => _repo.setWithholdingExemption(id, exempt: exempt),
+        refresh: () => ref.invalidate(adminCreatorsProvider),
+      ) !=
+      null;
+
   // ---------------------------------------------------------- paiements
 
   /// Rembourse ce qui reste en séquestre de la réservation ([amount] `null` :

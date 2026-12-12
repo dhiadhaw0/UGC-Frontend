@@ -16,6 +16,13 @@ enum AppButtonVariant {
   dark,
 }
 
+/// Fond uni : annule le dégradé jaune que le thème donne aux boutons pleins.
+Widget _plainBackground(
+  BuildContext context,
+  Set<WidgetState> states,
+  Widget? child,
+) => child!;
+
 /// Bouton du design system.
 ///
 /// - Pendant [isLoading], le bouton est désactivé : impossible de le toucher
@@ -60,7 +67,7 @@ class AppButton extends StatelessWidget {
         style: FilledButton.styleFrom(
           backgroundColor: context.colors.error,
           foregroundColor: context.colors.onError,
-        ),
+        ).copyWith(backgroundBuilder: _plainBackground),
         child: child,
       ),
       AppButtonVariant.text => TextButton(
@@ -74,7 +81,7 @@ class AppButton extends StatelessWidget {
           foregroundColor: AppPalette.sun,
           disabledBackgroundColor: AppPalette.charcoal,
           disabledForegroundColor: AppPalette.stone,
-        ),
+        ).copyWith(backgroundBuilder: _plainBackground),
         child: child,
       ),
     };
@@ -110,7 +117,38 @@ class AppButton extends StatelessWidget {
         ],
       );
     }
-    if (icon == null) return Text(label);
+    if (icon == null) {
+      final arrow = switch (variant) {
+        AppButtonVariant.primary => (AppPalette.ink, AppPalette.sun),
+        AppButtonVariant.dark => (AppPalette.sun, AppPalette.ink),
+        _ => null,
+      };
+      if (arrow == null) return Text(label);
+      // Disque à flèche : l'appel à l'action « part en avant ».
+      return Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Flexible(child: Text(label, overflow: TextOverflow.ellipsis)),
+          const SizedBox(width: AppSpacing.md),
+          ExcludeSemantics(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: arrow.$1,
+                shape: BoxShape.circle,
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(AppSpacing.xs + 1),
+                child: Icon(
+                  Icons.arrow_forward_rounded,
+                  size: AppSpacing.lg,
+                  color: arrow.$2,
+                ),
+              ),
+            ),
+          ),
+        ],
+      );
+    }
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [

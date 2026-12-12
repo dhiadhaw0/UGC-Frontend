@@ -7,6 +7,7 @@ import 'package:yougc/design_system/components/app_text_field.dart';
 import 'package:yougc/design_system/components/form_widgets.dart';
 import 'package:yougc/design_system/theme/app_theme.dart';
 import 'package:yougc/design_system/tokens/app_spacing.dart';
+import 'package:yougc/features/enrichment/domain/enrichment_labels.dart';
 import 'package:yougc/features/matching/application/creator_search_controller.dart';
 import 'package:yougc/features/matching/domain/creator_filters.dart';
 import 'package:yougc/features/profile/domain/creative_role_label.dart';
@@ -40,6 +41,10 @@ class _FiltersSheetState extends ConsumerState<_FiltersSheet> {
   late final _minRate = TextEditingController(
     text: _draft.minRate?.toString() ?? '',
   );
+  late final _skill = TextEditingController(text: _draft.skill ?? '');
+  late final _turnaround = TextEditingController(
+    text: _draft.maxTurnaroundDays?.toString() ?? '',
+  );
   late final _maxRate = TextEditingController(
     text: _draft.maxRate?.toString() ?? '',
   );
@@ -47,6 +52,8 @@ class _FiltersSheetState extends ConsumerState<_FiltersSheet> {
   @override
   void dispose() {
     _country.dispose();
+    _skill.dispose();
+    _turnaround.dispose();
     _minRate.dispose();
     _maxRate.dispose();
     super.dispose();
@@ -87,6 +94,8 @@ class _FiltersSheetState extends ConsumerState<_FiltersSheet> {
         .set(
           _draft.copyWith(
             country: country.isEmpty ? null : country,
+            skill: _skill.text.trim().isEmpty ? null : _skill.text.trim(),
+            maxTurnaroundDays: int.tryParse(_turnaround.text.trim()),
             minRate: FormValidators.parseMoney(_minRate.text),
             maxRate: FormValidators.parseMoney(_maxRate.text),
           ),
@@ -211,6 +220,97 @@ class _FiltersSheetState extends ConsumerState<_FiltersSheet> {
                     ),
                   ),
                 ],
+              ),
+              const SizedBox(height: AppSpacing.lg),
+              AppTextField(
+                label: l10n.creatorsFilterSkill,
+                controller: _skill,
+                validator: validatorFor(
+                  l10n,
+                  (v) => FormValidators.optionalText(v, maxLength: 40),
+                ),
+              ),
+              const SizedBox(height: AppSpacing.lg),
+              DropdownButtonFormField<String?>(
+                initialValue: _draft.language,
+                isExpanded: true,
+                decoration: InputDecoration(
+                  labelText: l10n.creatorsFilterLanguage,
+                ),
+                items: [
+                  DropdownMenuItem<String?>(child: Text(l10n.commonAnyOption)),
+                  for (final code in spokenLanguageCodes)
+                    DropdownMenuItem<String?>(
+                      value: code,
+                      child: Text(spokenLanguageLabel(l10n, code)),
+                    ),
+                ],
+                onChanged: (v) =>
+                    setState(() => _draft = _draft.copyWith(language: v)),
+              ),
+              const SizedBox(height: AppSpacing.lg),
+              DropdownButtonFormField<Sector?>(
+                initialValue: _draft.sector,
+                isExpanded: true,
+                decoration: InputDecoration(
+                  labelText: l10n.creatorsFilterSector,
+                ),
+                items: [
+                  DropdownMenuItem<Sector?>(child: Text(l10n.commonAnyOption)),
+                  for (final sector in selectableSectors)
+                    DropdownMenuItem<Sector?>(
+                      value: sector,
+                      child: Text(sectorLabel(l10n, sector)),
+                    ),
+                ],
+                onChanged: (v) =>
+                    setState(() => _draft = _draft.copyWith(sector: v)),
+              ),
+              const SizedBox(height: AppSpacing.lg),
+              DropdownButtonFormField<CreatorBadge?>(
+                initialValue: _draft.badge,
+                isExpanded: true,
+                decoration: InputDecoration(
+                  labelText: l10n.creatorsFilterBadge,
+                ),
+                items: [
+                  DropdownMenuItem<CreatorBadge?>(
+                    child: Text(l10n.commonAnyOption),
+                  ),
+                  for (final badge in CreatorBadge.values)
+                    if (badgeLabel(l10n, badge) case final label?)
+                      DropdownMenuItem<CreatorBadge?>(
+                        value: badge,
+                        child: Text(label),
+                      ),
+                ],
+                onChanged: (v) =>
+                    setState(() => _draft = _draft.copyWith(badge: v)),
+              ),
+              const SizedBox(height: AppSpacing.lg),
+              AppTextField(
+                label: l10n.creatorsFilterTurnaround,
+                controller: _turnaround,
+                keyboardType: TextInputType.number,
+                validator: validatorFor(l10n, FormValidators.optionalInt),
+              ),
+              const SizedBox(height: AppSpacing.lg),
+              DropdownButtonFormField<num?>(
+                initialValue: _draft.minRating,
+                isExpanded: true,
+                decoration: InputDecoration(
+                  labelText: l10n.creatorsFilterMinRating,
+                ),
+                items: [
+                  DropdownMenuItem<num?>(child: Text(l10n.commonAnyOption)),
+                  for (final r in const [3, 4, 4.5])
+                    DropdownMenuItem<num?>(
+                      value: r,
+                      child: Text(l10n.creatorsFilterRatingAtLeast('$r')),
+                    ),
+                ],
+                onChanged: (v) =>
+                    setState(() => _draft = _draft.copyWith(minRating: v)),
               ),
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,

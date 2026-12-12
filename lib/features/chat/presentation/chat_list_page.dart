@@ -8,6 +8,7 @@ import 'package:yougc/app/routes.dart';
 import 'package:yougc/core/errors/api_failure.dart';
 import 'package:yougc/core/errors/failure_messages.dart';
 import 'package:yougc/design_system/components/brand_widgets.dart';
+import 'package:yougc/design_system/components/capsule_header.dart';
 import 'package:yougc/design_system/components/motion.dart';
 import 'package:yougc/design_system/components/state_views.dart';
 import 'package:yougc/design_system/theme/app_theme.dart';
@@ -52,50 +53,50 @@ class _ChatListPageState extends ConsumerState<ChatListPage> {
     final l10n = AppLocalizations.of(context);
     final conversations = ref.watch(conversationsProvider);
 
-    return AsyncValueView<List<ConversationView>>(
-      value: conversations,
-      onRetry: () => ref.invalidate(conversationsProvider),
-      errorMessage: (e) =>
-          e is ApiFailure ? failureMessage(l10n, e) : l10n.errorUnexpected,
-      isEmpty: (list) => list.isEmpty,
-      empty: EmptyView(
-        title: l10n.chatListEmpty,
-        message: l10n.chatListEmptyHint,
-        icon: Icons.chat_bubble_outline,
-      ),
-      data: (list) => RefreshIndicator(
-        onRefresh: () => ref.refresh(conversationsProvider.future),
-        child: ListView(
-          padding: const EdgeInsets.all(AppSpacing.lg),
-          children: [
-            Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(
-                  maxWidth: AppBreakpoints.contentMax,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Semantics(
-                      header: true,
-                      child: Text(
-                        l10n.chatListTitle,
-                        style: context.text.headlineSmall,
+    return Column(
+      children: [
+        CapsuleHeader(title: l10n.chatListTitle),
+        Expanded(
+          child: AsyncValueView<List<ConversationView>>(
+            value: conversations,
+            onRetry: () => ref.invalidate(conversationsProvider),
+            errorMessage: (e) => e is ApiFailure
+                ? failureMessage(l10n, e)
+                : l10n.errorUnexpected,
+            isEmpty: (list) => list.isEmpty,
+            empty: EmptyView(
+              title: l10n.chatListEmpty,
+              message: l10n.chatListEmptyHint,
+              icon: Icons.chat_bubble_outline,
+            ),
+            data: (list) => RefreshIndicator(
+              onRefresh: () => ref.refresh(conversationsProvider.future),
+              child: ListView(
+                padding: const EdgeInsets.all(AppSpacing.lg),
+                children: [
+                  Center(
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(
+                        maxWidth: AppBreakpoints.contentMax,
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          for (final (index, c) in list.indexed)
+                            Reveal(
+                              index: index,
+                              child: _ConversationTile(conversation: c),
+                            ),
+                        ],
                       ),
                     ),
-                    const SizedBox(height: AppSpacing.lg),
-                    for (final (index, c) in list.indexed)
-                      Reveal(
-                        index: index,
-                        child: _ConversationTile(conversation: c),
-                      ),
-                  ],
-                ),
+                  ),
+                ],
               ),
             ),
-          ],
+          ),
         ),
-      ),
+      ],
     );
   }
 }

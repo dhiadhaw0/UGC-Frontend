@@ -7,6 +7,7 @@ import 'package:yougc/core/errors/failure_messages.dart';
 import 'package:yougc/core/forms/validators.dart';
 import 'package:yougc/design_system/components/app_button.dart';
 import 'package:yougc/design_system/components/app_text_field.dart';
+import 'package:yougc/design_system/components/form_layout.dart';
 import 'package:yougc/design_system/components/form_widgets.dart';
 import 'package:yougc/design_system/components/state_views.dart';
 import 'package:yougc/design_system/tokens/app_spacing.dart';
@@ -73,9 +74,9 @@ class _EditFormState extends ConsumerState<_EditForm> with ResetAgencyActions {
           accountManagerCreatorId: _manager,
         );
     if (!ok || !mounted) return;
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text(AppLocalizations.of(context).agencySaved)));
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(AppLocalizations.of(context).agencySaved)),
+    );
     context.pop();
   }
 
@@ -85,71 +86,79 @@ class _EditFormState extends ConsumerState<_EditForm> with ResetAgencyActions {
     final state = ref.watch(agencyActionsProvider);
     final failure = state.failure;
     final candidates = activeMembers(widget.agency);
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(AppSpacing.lg),
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: AppBreakpoints.contentMax),
-          child: Form(
-            key: _formKey,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                AppTextField(
-                  label: l10n.agencyFieldName,
-                  controller: _name,
-                  maxLength: 120,
-                  textInputAction: TextInputAction.next,
-                  validator: validatorFor(
-                    l10n,
-                    (v) => FormValidators.requiredText(v, maxLength: 120),
-                  ),
-                  errorText: serverFieldError(l10n, failure, 'name'),
-                ),
-                const SizedBox(height: AppSpacing.md),
-                AppTextField(
-                  label: l10n.fieldOptional(l10n.agencyFieldDescription),
-                  controller: _description,
-                  maxLines: 5,
-                  maxLength: 2000,
-                  keyboardType: TextInputType.multiline,
-                  validator: validatorFor(
-                    l10n,
-                    (v) => FormValidators.optionalText(v, maxLength: 2000),
-                  ),
-                  errorText: serverFieldError(l10n, failure, 'description'),
-                ),
-                const SizedBox(height: AppSpacing.md),
-                DropdownButtonFormField<String?>(
-                  initialValue: _manager,
-                  isExpanded: true,
-                  decoration: InputDecoration(
-                    labelText: l10n.agencyFieldManager,
-                  ),
-                  items: [
-                    DropdownMenuItem<String?>(child: Text(l10n.agencyNoManager)),
-                    for (final m in candidates)
-                      if (m.creator?.id != null)
-                        DropdownMenuItem<String?>(
-                          value: m.creator!.id,
-                          child: Text(memberName(m)),
-                        ),
-                  ],
-                  onChanged: (value) => setState(() => _manager = value),
-                ),
-                const SizedBox(height: AppSpacing.lg),
-                FailureBanner(failure: failure),
-                if (failure != null) const SizedBox(height: AppSpacing.lg),
-                AppButton(
-                  label: l10n.commonSave,
-                  isLoading: state.isSubmitting,
-                  expand: true,
-                  onPressed: () => unawaited(_save()),
-                ),
-              ],
+    return Form(
+      key: _formKey,
+      child: FormLayout(
+        footer: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            FailureBanner(failure: failure),
+            if (failure != null) const SizedBox(height: AppSpacing.sm),
+            AppButton(
+              label: l10n.commonSave,
+              isLoading: state.isSubmitting,
+              expand: true,
+              onPressed: () => unawaited(_save()),
             ),
-          ),
+          ],
         ),
+        children: [
+          FormSection(
+            title: l10n.agencySectionIdentity,
+            icon: Icons.apartment_outlined,
+            children: [
+              AppTextField(
+                label: l10n.agencyFieldName,
+                controller: _name,
+                maxLength: 120,
+                textInputAction: TextInputAction.next,
+                validator: validatorFor(
+                  l10n,
+                  (v) => FormValidators.requiredText(v, maxLength: 120),
+                ),
+                errorText: serverFieldError(l10n, failure, 'name'),
+              ),
+              AppTextField(
+                label: l10n.fieldOptional(l10n.agencyFieldDescription),
+                controller: _description,
+                maxLines: 5,
+                maxLength: 2000,
+                keyboardType: TextInputType.multiline,
+                validator: validatorFor(
+                  l10n,
+                  (v) => FormValidators.optionalText(v, maxLength: 2000),
+                ),
+                errorText: serverFieldError(l10n, failure, 'description'),
+              ),
+            ],
+          ),
+          FormSection(
+            title: l10n.agencySectionManager,
+            icon: Icons.support_agent_outlined,
+            children: [
+              DropdownButtonFormField<String?>(
+                initialValue: _manager,
+                isExpanded: true,
+                decoration: InputDecoration(
+                  labelText: l10n.agencyFieldManager,
+                ),
+                items: [
+                  DropdownMenuItem<String?>(
+                    child: Text(l10n.agencyNoManager),
+                  ),
+                  for (final m in candidates)
+                    if (m.creator?.id != null)
+                      DropdownMenuItem<String?>(
+                        value: m.creator!.id,
+                        child: Text(memberName(m)),
+                      ),
+                ],
+                onChanged: (value) => setState(() => _manager = value),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }
