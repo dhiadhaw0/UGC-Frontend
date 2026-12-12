@@ -100,9 +100,7 @@ void main() {
         'GET /api/v1/creators/me/earnings',
         (_) => jsonResponse(
           200,
-          view([
-            share('s1', source: 'GRATUITY')..['bookingId'] = 'b-s1',
-          ]),
+          view([share('s1', source: 'GRATUITY')..['bookingId'] = 'b-s1']),
         ),
       );
 

@@ -57,7 +57,9 @@ class FakeProjectBackend {
           'title': body['title'],
           'milestoneId': body['milestoneId'],
           'assigneeCreatorId': assignee,
-          'assigneeName': assignee == null ? null : (assignee == 'c1' ? 'Léa Martin' : 'Sam Roux'),
+          'assigneeName': assignee == null
+              ? null
+              : (assignee == 'c1' ? 'Léa Martin' : 'Sam Roux'),
           'status': 'TODO',
         });
         return jsonResponse(201, tasks.last);
@@ -67,10 +69,18 @@ class FakeProjectBackend {
       final t = 't$n';
       final base = 'bk1/project/milestones/$m';
       server
-        ..on('POST /api/v1/bookings/$base/start', (_) => _transition(m, 'IN_PROGRESS'))
+        ..on(
+          'POST /api/v1/bookings/$base/start',
+          (_) => _transition(m, 'IN_PROGRESS'),
+        )
         ..on('POST /api/v1/bookings/$base/submit', (r) {
           calls.add(('submit', server.bodyOf(r)));
-          _event(m, 'SUBMITTED', server.bodyOf(r)['message'] as String?, 'Léa Martin');
+          _event(
+            m,
+            'SUBMITTED',
+            server.bodyOf(r)['message'] as String?,
+            'Léa Martin',
+          );
           return _transition(m, 'SUBMITTED');
         })
         ..on('POST /api/v1/bookings/$base/approve', (r) {
@@ -145,7 +155,9 @@ class FakeProjectBackend {
           ...m,
           'taskCount': tasks.where((t) => t['milestoneId'] == m['id']).length,
           'doneTaskCount': tasks
-              .where((t) => t['milestoneId'] == m['id'] && t['status'] == 'DONE')
+              .where(
+                (t) => t['milestoneId'] == m['id'] && t['status'] == 'DONE',
+              )
               .length,
           'eventCount': (events[m['id']] ?? []).length,
         },
@@ -183,7 +195,12 @@ class FakeProjectBackend {
     });
   }
 
-  void seedTask(String title, {String? milestoneId, String? assignee, String status = 'TODO'}) {
+  void seedTask(
+    String title, {
+    String? milestoneId,
+    String? assignee,
+    String status = 'TODO',
+  }) {
     tasks.add({
       'id': 't${++taskSeq}',
       'title': title,

@@ -55,7 +55,10 @@ void main() {
       final (server, backend) = brandCollections();
       await openAt(tester, server, '/brand/collections');
       await tapLabel(tester, 'Récents');
-      expect(text("Vous n'avez consulté aucun profil récemment."), findsOneWidget);
+      expect(
+        text("Vous n'avez consulté aucun profil récemment."),
+        findsOneWidget,
+      );
 
       backend.viewed.add('c2');
       final (server2, backend2) = brandCollections();
@@ -180,7 +183,10 @@ void main() {
       await tester.tap(find.byTooltip('Ajouter aux favoris'));
       await tester.pumpAndSettle();
 
-      expect(text('Vous avez atteint le maximum de 500 favoris.'), findsOneWidget);
+      expect(
+        text('Vous avez atteint le maximum de 500 favoris.'),
+        findsOneWidget,
+      );
       expect(find.byTooltip('Ajouter aux favoris'), findsOneWidget);
     });
 
@@ -228,41 +234,42 @@ void main() {
   });
 
   group('recherche avancée — filtres', () {
-    testWidgets('compétence, langue, secteur, badge, délai et note sont transmis', (
-      tester,
-    ) async {
-      final (server, _) = brandCollections();
-      final h = await openAt(tester, server, '/brand/creators');
+    testWidgets(
+      'compétence, langue, secteur, badge, délai et note sont transmis',
+      (tester) async {
+        final (server, _) = brandCollections();
+        final h = await openAt(tester, server, '/brand/creators');
 
-      await tester.tap(find.byTooltip('Filtres'));
-      await tester.pumpAndSettle();
-      await h.type('Compétence ou mot-clé', 'photoshop');
-      await h.type('Délai habituel maximal (jours)', '7');
-      await tester.ensureVisible(find.text('Langue parlée'));
-      await tester.tap(find.text('Langue parlée'));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Arabe').last);
-      await tester.pumpAndSettle();
-      await tester.ensureVisible(find.text('Badge de confiance'));
-      await tester.tap(find.text('Badge de confiance'));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Top créateur').last);
-      await tester.pumpAndSettle();
-      await tester.ensureVisible(find.text('Note minimale'));
-      await tester.tap(find.text('Note minimale'));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('4 et plus').last);
-      await tester.pumpAndSettle();
-      await h.tapText('Appliquer');
+        await tester.tap(find.byTooltip('Filtres'));
+        await tester.pumpAndSettle();
+        await h.type('Compétence ou mot-clé', 'photoshop');
+        await h.type('Délai habituel maximal (jours)', '7');
+        await tester.ensureVisible(find.text('Langue parlée'));
+        await tester.tap(find.text('Langue parlée'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Arabe').last);
+        await tester.pumpAndSettle();
+        await tester.ensureVisible(find.text('Badge de confiance'));
+        await tester.tap(find.text('Badge de confiance'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Top créateur').last);
+        await tester.pumpAndSettle();
+        await tester.ensureVisible(find.text('Note minimale'));
+        await tester.tap(find.text('Note minimale'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('4 et plus').last);
+        await tester.pumpAndSettle();
+        await h.tapText('Appliquer');
 
-      final q = server.to('GET /api/v1/creators').last.queryParameters;
-      expect(q['skill'], 'photoshop');
-      expect(q['language'], 'ar');
-      expect(q['maxTurnaroundDays'], 7);
-      expect(q['minRating'], 4);
-      expect(q['badge'].toString(), contains('TOP_CREATOR'));
-      expect(find.byTooltip('Filtres (5)'), findsOneWidget);
-    });
+        final q = server.to('GET /api/v1/creators').last.queryParameters;
+        expect(q['skill'], 'photoshop');
+        expect(q['language'], 'ar');
+        expect(q['maxTurnaroundDays'], 7);
+        expect(q['minRating'], 4);
+        expect(q['badge'].toString(), contains('TOP_CREATOR'));
+        expect(find.byTooltip('Filtres (5)'), findsOneWidget);
+      },
+    );
   });
 
   group('Mes créateurs — accessibilité', () {

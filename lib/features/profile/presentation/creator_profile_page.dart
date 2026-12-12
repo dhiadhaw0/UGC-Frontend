@@ -138,7 +138,8 @@ class _Summary extends StatelessWidget {
                       icon: Icons.photo_library_outlined,
                       title: l10n.creatorProfileLinksPortfolio,
                       subtitle: l10n.creatorProfileLinksPortfolioHint,
-                      onTap: () => unawaited(context.push(AppRoutes.creatorPortfolio)),
+                      onTap: () =>
+                          unawaited(context.push(AppRoutes.creatorPortfolio)),
                     ),
                   ),
                 ),
@@ -150,7 +151,9 @@ class _Summary extends StatelessWidget {
                       icon: Icons.event_available_outlined,
                       title: l10n.creatorProfileLinksAvailability,
                       subtitle: l10n.creatorProfileLinksAvailabilityHint,
-                      onTap: () => unawaited(context.push(AppRoutes.creatorAvailability)),
+                      onTap: () => unawaited(
+                        context.push(AppRoutes.creatorAvailability),
+                      ),
                     ),
                   ),
                 ),
@@ -162,7 +165,8 @@ class _Summary extends StatelessWidget {
                       icon: Icons.workspace_premium_outlined,
                       title: l10n.enrichLink,
                       subtitle: l10n.enrichLinkHint,
-                      onTap: () => unawaited(context.push(AppRoutes.creatorEnrichment)),
+                      onTap: () =>
+                          unawaited(context.push(AppRoutes.creatorEnrichment)),
                     ),
                   ),
                 ),
@@ -174,7 +178,8 @@ class _Summary extends StatelessWidget {
                       icon: Icons.movie_creation_outlined,
                       title: l10n.ugcProfileTitle,
                       subtitle: l10n.ugcProfileLinkHint,
-                      onTap: () => unawaited(context.push(AppRoutes.creatorUgcProfile)),
+                      onTap: () =>
+                          unawaited(context.push(AppRoutes.creatorUgcProfile)),
                     ),
                   ),
                 ),
@@ -189,7 +194,8 @@ class _Summary extends StatelessWidget {
                       icon: Icons.account_balance_wallet_outlined,
                       title: l10n.walletTitle,
                       subtitle: l10n.walletLinkHint,
-                      onTap: () => unawaited(context.push(AppRoutes.creatorWallet)),
+                      onTap: () =>
+                          unawaited(context.push(AppRoutes.creatorWallet)),
                     ),
                   ),
                 ),
@@ -201,7 +207,8 @@ class _Summary extends StatelessWidget {
                       icon: Icons.savings_outlined,
                       title: l10n.earningsTitle,
                       subtitle: l10n.earningsLinkHint,
-                      onTap: () => unawaited(context.push(AppRoutes.creatorEarnings)),
+                      onTap: () =>
+                          unawaited(context.push(AppRoutes.creatorEarnings)),
                     ),
                   ),
                 ),
@@ -213,7 +220,8 @@ class _Summary extends StatelessWidget {
                       icon: Icons.receipt_long_outlined,
                       title: l10n.invoicesTitle,
                       subtitle: l10n.invoicesLinkHint,
-                      onTap: () => unawaited(context.push(AppRoutes.creatorInvoices)),
+                      onTap: () =>
+                          unawaited(context.push(AppRoutes.creatorInvoices)),
                     ),
                   ),
                 ),
@@ -225,7 +233,8 @@ class _Summary extends StatelessWidget {
                       icon: Icons.account_balance_outlined,
                       title: l10n.payoutTitle,
                       subtitle: l10n.payoutHeadline,
-                      onTap: () => unawaited(context.push(AppRoutes.creatorPayout)),
+                      onTap: () =>
+                          unawaited(context.push(AppRoutes.creatorPayout)),
                     ),
                   ),
                 ),

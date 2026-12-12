@@ -11,25 +11,26 @@ import 'helpers/ui_helpers.dart';
 /// tout est affiché tel que le serveur le donne.
 void main() {
   group('Mes documents (créateur)', () {
-    testWidgets('liste la facture et les relevés avec les montants du serveur', (
-      tester,
-    ) async {
-      final (_, server) = creatorInvoices();
-      await openAt(tester, server, '/creator/me/invoices');
+    testWidgets(
+      'liste la facture et les relevés avec les montants du serveur',
+      (tester) async {
+        final (_, server) = creatorInvoices();
+        await openAt(tester, server, '/creator/me/invoices');
 
-      expect(text('FA-2026-000001'), findsOneWidget);
-      expect(text('RV-2026-000001'), findsOneWidget);
-      expect(text('Facture de commission'), findsWidgets);
-      expect(text('Relevé de paiement'), findsWidgets);
-      // Facture : HT, TVA, TTC (valeurs du serveur, rien de recalculé).
-      expect(text('63,03'), findsOneWidget);
-      expect(text('TVA (19 %)'), findsOneWidget);
-      expect(text('11,97'), findsOneWidget);
-      // Relevé : part, commission retenue, net versé.
-      expect(text('Net versé'), findsWidgets);
-      expect(text('425,00'), findsWidgets);
-      expect(text('Ce relevé n’est pas un document fiscal.'), findsWidgets);
-    });
+        expect(text('FA-2026-000001'), findsOneWidget);
+        expect(text('RV-2026-000001'), findsOneWidget);
+        expect(text('Facture de commission'), findsWidgets);
+        expect(text('Relevé de paiement'), findsWidgets);
+        // Facture : HT, TVA, TTC (valeurs du serveur, rien de recalculé).
+        expect(text('63,03'), findsOneWidget);
+        expect(text('TVA (19 %)'), findsOneWidget);
+        expect(text('11,97'), findsOneWidget);
+        // Relevé : part, commission retenue, net versé.
+        expect(text('Net versé'), findsWidgets);
+        expect(text('425,00'), findsWidgets);
+        expect(text('Ce relevé n’est pas un document fiscal.'), findsWidgets);
+      },
+    );
 
     testWidgets('le filtre « Factures » demande ce type au serveur', (
       tester,
@@ -39,7 +40,10 @@ void main() {
 
       await tapLabel(tester, 'Factures');
 
-      expect(backend.listCalls.last.queryParameters['kind'], 'COMMISSION_INVOICE');
+      expect(
+        backend.listCalls.last.queryParameters['kind'],
+        'COMMISSION_INVOICE',
+      );
       expect(text('FA-2026-000001'), findsOneWidget);
       expect(text('RV-2026-000001'), findsNothing);
     });
@@ -91,11 +95,16 @@ void main() {
       expect(backend.pdfDownloads, 1);
       expect(saver.saved.single.fileName, 'FA-2026-000001.pdf');
       expect(saver.saved.single.mimeType, 'application/pdf');
-      expect(String.fromCharCodes(saver.saved.single.bytes), startsWith('%PDF-'));
+      expect(
+        String.fromCharCodes(saver.saved.single.bytes),
+        startsWith('%PDF-'),
+      );
       expect(text('PDF enregistré.'), findsOneWidget);
     });
 
-    testWidgets('annuler l’enregistrement : ni succès ni échec', (tester) async {
+    testWidgets('annuler l’enregistrement : ni succès ni échec', (
+      tester,
+    ) async {
       final (_, server) = creatorInvoices();
       final saver = FakeFileSave()..result = false;
       await openAt(
@@ -122,16 +131,17 @@ void main() {
       expect(text('Renseignez votre identité de facturation'), findsOneWidget);
     });
 
-    testWidgets('champs obligatoires : rien n’est envoyé tant qu’ils manquent', (
-      tester,
-    ) async {
-      final (backend, server) = creatorInvoices();
-      await openAt(tester, server, '/creator/me/billing');
+    testWidgets(
+      'champs obligatoires : rien n’est envoyé tant qu’ils manquent',
+      (tester) async {
+        final (backend, server) = creatorInvoices();
+        await openAt(tester, server, '/creator/me/billing');
 
-      await tapLabel(tester, 'Enregistrer');
+        await tapLabel(tester, 'Enregistrer');
 
-      expect(backend.saves, isEmpty);
-    });
+        expect(backend.saves, isEmpty);
+      },
+    );
 
     testWidgets('enregistre l’identité saisie', (tester) async {
       final (backend, server) = creatorInvoices();
@@ -141,7 +151,10 @@ void main() {
         find.bySemanticsLabel(RegExp('Nom légal')),
         'Sana Ben Ali SUARL',
       );
-      await tester.enterText(find.bySemanticsLabel(RegExp('Adresse')), '12 rue de Tunis');
+      await tester.enterText(
+        find.bySemanticsLabel(RegExp('Adresse')),
+        '12 rue de Tunis',
+      );
       await tapLabel(tester, 'Enregistrer');
 
       expect(backend.saves.single['legalName'], 'Sana Ben Ali SUARL');
@@ -163,7 +176,10 @@ void main() {
 
       expect(find.text('Sana SUARL'), findsOneWidget);
       expect(find.text('1234567A'), findsOneWidget);
-      expect(text('Un document déjà émis n’est jamais modifié'), findsOneWidget);
+      expect(
+        text('Un document déjà émis n’est jamais modifié'),
+        findsOneWidget,
+      );
     });
 
     testWidgets('refus du serveur : bannière, formulaire conservé', (
@@ -172,7 +188,10 @@ void main() {
       final (backend, server) = creatorInvoices();
       backend.saveFailure = problem(403, 'FORBIDDEN');
       await openAt(tester, server, '/creator/me/billing');
-      await tester.enterText(find.bySemanticsLabel(RegExp('Nom légal')), 'X SUARL');
+      await tester.enterText(
+        find.bySemanticsLabel(RegExp('Nom légal')),
+        'X SUARL',
+      );
       await tester.enterText(find.bySemanticsLabel(RegExp('Adresse')), 'Tunis');
 
       await tapLabel(tester, 'Enregistrer');
@@ -222,10 +241,15 @@ void main() {
         await tapLabel(tester, 'Enregistrer le paramètre');
 
         expect(
-          text('Renseignez la raison sociale, le matricule fiscal et l’adresse'),
+          text(
+            'Renseignez la raison sociale, le matricule fiscal et l’adresse',
+          ),
           findsOneWidget,
         );
-        expect(text('English detail that must never be displayed'), findsNothing);
+        expect(
+          text('English detail that must never be displayed'),
+          findsNothing,
+        );
       },
     );
   });

@@ -93,7 +93,9 @@ class FakeProjectFilesBackend {
       })
       ..on(
         'GET /api/v1/bookings/bk1/project/files',
-        (_) => listFailure ?? jsonResponse(200, [for (final f in files) _fileView(f)]),
+        (_) =>
+            listFailure ??
+            jsonResponse(200, [for (final f in files) _fileView(f)]),
       )
       ..on('POST /api/v1/bookings/bk1/project/files/presign', (r) {
         presigns.add(server.bodyOf(r));
@@ -127,7 +129,9 @@ class FakeProjectFilesBackend {
           final f = _byId(fid);
           return f == null
               ? problem(404, 'RESOURCE_NOT_FOUND')
-              : jsonResponse(200, [for (final v in f.versions.reversed) _versionView(v)]);
+              : jsonResponse(200, [
+                  for (final v in f.versions.reversed) _versionView(v),
+                ]);
         })
         ..on('POST /api/v1/bookings/$base/versions', (r) {
           final body = server.bodyOf(r);
@@ -147,7 +151,9 @@ class FakeProjectFilesBackend {
           calls.add(('deleteVersion', {'id': vid}));
           if (writeFailure != null) return writeFailure!;
           final f = _byId(fid);
-          if (f == null || f.versions.length < 2) return problem(409, 'LAST_VERSION');
+          if (f == null || f.versions.length < 2) {
+            return problem(409, 'LAST_VERSION');
+          }
           f.versions.removeWhere((x) => x.id == vid);
           commentsByVersion.remove(vid);
           return jsonResponse(204, null);
@@ -164,10 +170,16 @@ class FakeProjectFilesBackend {
             final body = server.bodyOf(r);
             calls.add(('comment', body));
             if (writeFailure != null) return writeFailure!;
-            final c = _Comment('c${++commentSeq}', vid, body['message'] as String, body['timecodeMs'] as int?)
-              ..pageNumber = body['pageNumber'] as int?
-              ..pinX = body['pinX'] as int?
-              ..pinY = body['pinY'] as int?;
+            final c =
+                _Comment(
+                    'c${++commentSeq}',
+                    vid,
+                    body['message'] as String,
+                    body['timecodeMs'] as int?,
+                  )
+                  ..pageNumber = body['pageNumber'] as int?
+                  ..pinX = body['pinX'] as int?
+                  ..pinY = body['pinY'] as int?;
             commentsByVersion.putIfAbsent(vid, () => []).add(c);
             return jsonResponse(201, _commentView(c));
           });
@@ -224,7 +236,11 @@ class FakeProjectFilesBackend {
   }) {
     final f = _File('f${files.length + 1}', name);
     for (var i = 0; i < versions; i++) {
-      f.addVersion(note: i == 0 ? null : 'Retouches numéro $i', media: media, scan: scan);
+      f.addVersion(
+        note: i == 0 ? null : 'Retouches numéro $i',
+        media: media,
+        scan: scan,
+      );
     }
     files.add(f);
   }
@@ -239,13 +255,15 @@ class FakeProjectFilesBackend {
     int? pinX,
     int? pinY,
   }) {
-    commentsByVersion.putIfAbsent(versionId, () => []).add(
-      _Comment('c${++commentSeq}', versionId, message, timecodeMs)
-        ..resolved = resolved
-        ..pageNumber = pageNumber
-        ..pinX = pinX
-        ..pinY = pinY,
-    );
+    commentsByVersion
+        .putIfAbsent(versionId, () => [])
+        .add(
+          _Comment('c${++commentSeq}', versionId, message, timecodeMs)
+            ..resolved = resolved
+            ..pageNumber = pageNumber
+            ..pinX = pinX
+            ..pinY = pinY,
+        );
   }
 
   Map<String, Object?> _fileView(_File f) {
@@ -312,8 +330,18 @@ class _File {
   String name;
   final versions = <_Version>[];
 
-  _Version addVersion({String? note, String media = 'VIDEO', String scan = 'CLEAN'}) {
-    final v = _Version('${id}v${versions.length + 1}', versions.length + 1, note, media, scan);
+  _Version addVersion({
+    String? note,
+    String media = 'VIDEO',
+    String scan = 'CLEAN',
+  }) {
+    final v = _Version(
+      '${id}v${versions.length + 1}',
+      versions.length + 1,
+      note,
+      media,
+      scan,
+    );
     versions.add(v);
     return v;
   }

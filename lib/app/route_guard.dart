@@ -8,21 +8,32 @@ import 'package:yougc/core/auth/session_state.dart';
 /// [path] est autorisé.
 ///
 /// - session en cours de restauration ou en échec → écran de démarrage ;
-/// - non connecté → connexion (sauf pages publiques) ;
+/// - non connecté → connexion (sauf pages publiques) ; avec [landingFirst]
+///   (web), l'accueil public ;
+/// - contenu public (légal, aide, ressources, métiers) : ouvert à tous ;
 /// - e-mail non vérifié → vérification ;
 /// - connecté → accueil du rôle depuis les pages publiques, et refus des
 ///   espaces d'un autre rôle.
-String? redirectForSession(SessionState session, String path) {
+String? redirectForSession(
+  SessionState session,
+  String path, {
+  bool landingFirst = false,
+}) {
   return switch (session) {
     SessionRestoring() || SessionRestoreFailed() =>
       path == AppRoutes.splash ? null : AppRoutes.splash,
     SessionSignedOut() =>
-      AppRoutes.public.contains(path) ? null : AppRoutes.login,
+      AppRoutes.public.contains(path) || AppRoutes.isPublicContent(path)
+          ? null
+          : (landingFirst && path == AppRoutes.splash
+                ? AppRoutes.welcome
+                : AppRoutes.login),
     SessionSignedIn(:final user) => _forUser(user, path),
   };
 }
 
 String? _forUser(AppUser user, String path) {
+  if (AppRoutes.isPublicContent(path)) return null;
   if (!user.emailVerified) {
     return path == AppRoutes.verifyEmail ? null : AppRoutes.verifyEmail;
   }

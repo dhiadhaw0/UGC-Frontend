@@ -23,6 +23,7 @@ import 'package:yougc/features/catalog/application/catalog_providers.dart';
 import 'package:yougc/features/catalog/domain/catalog_labels.dart';
 import 'package:yougc/features/catalog/presentation/category_icon.dart';
 import 'package:yougc/features/home/presentation/home_hero.dart';
+import 'package:yougc/features/onboarding/presentation/onboarding_card.dart';
 import 'package:yougc/features/profile/application/profile_providers.dart';
 import 'package:yougc/l10n/gen/app_localizations.dart';
 import 'package:yougc_api/yougc_api.dart';
@@ -63,6 +64,7 @@ class BrandHomePage extends ConsumerWidget {
       onCta: () => context.go(AppRoutes.brandBriefNew),
       children: [
         const SizedBox(height: AppSpacing.md),
+        const OnboardingCard(brand: true),
         Reveal(
           child: BentoGrid(
             tiles: [
@@ -116,6 +118,11 @@ class BrandHomePage extends ConsumerWidget {
                 label: l10n.subscriptionTitle,
                 tone: BentoTone.ink,
                 onTap: () => open(AppRoutes.brandSubscription),
+              ),
+              BentoTile(
+                icon: Icons.card_giftcard_rounded,
+                label: l10n.rewardsTitle,
+                onTap: () => open(AppRoutes.brandRewards),
               ),
             ],
           ),

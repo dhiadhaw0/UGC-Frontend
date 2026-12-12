@@ -154,6 +154,12 @@ Class | Method | HTTP request | Description
 [*ChatApi*](doc/ChatApi.md) | [**presign2**](doc/ChatApi.md#presign2) | **POST** /api/v1/conversations/{id}/uploads/presign | URL pré-signée pour téléverser une pièce jointe (puis envoyer un message FILE avec la storageKey)
 [*ChatApi*](doc/ChatApi.md) | [**read**](doc/ChatApi.md#read) | **POST** /api/v1/conversations/{id}/read | Accusé de lecture : marque la conversation comme lue
 [*ChatApi*](doc/ChatApi.md) | [**send**](doc/ChatApi.md#send) | **POST** /api/v1/conversations/{id}/messages | Envoie un message TEXT ou FILE (diffusé en temps réel aux abonnés du WebSocket)
+[*ContentApi*](doc/ContentApi.md) | [**adminContentPages**](doc/ContentApi.md#admincontentpages) | **GET** /api/v1/admin/content/pages | Toutes les pages de contenu, publiées ou non (filtrables par famille)
+[*ContentApi*](doc/ContentApi.md) | [**contentPage**](doc/ContentApi.md#contentpage) | **GET** /api/v1/content/pages/{kind}/{slug} | Une page publiée (public) : langue demandée ou, à défaut, français ; 404 sinon
+[*ContentApi*](doc/ContentApi.md) | [**contentPages**](doc/ContentApi.md#contentpages) | **GET** /api/v1/content/pages | Pages publiées d&#39;une famille (public) : langue demandée ou, à défaut, français
+[*ContentApi*](doc/ContentApi.md) | [**createContentPage**](doc/ContentApi.md#createcontentpage) | **POST** /api/v1/admin/content/pages | Crée une page (409 CONTENT_ALREADY_EXISTS pour une même famille, un même identifiant et une même langue)
+[*ContentApi*](doc/ContentApi.md) | [**deleteContentPage**](doc/ContentApi.md#deletecontentpage) | **DELETE** /api/v1/admin/content/pages/{pageId} | Supprime une page
+[*ContentApi*](doc/ContentApi.md) | [**updateContentPage**](doc/ContentApi.md#updatecontentpage) | **PUT** /api/v1/admin/content/pages/{pageId} | Modifie une page (famille, identifiant et langue ne changent pas)
 [*ContractTemplatesApi*](doc/ContractTemplatesApi.md) | [**activeContractTemplates**](doc/ContractTemplatesApi.md#activecontracttemplates) | **GET** /api/v1/contract-templates | Modèles de contrat actifs (texte avec variables), par code et langue
 [*ContractTemplatesApi*](doc/ContractTemplatesApi.md) | [**adminContractTemplates**](doc/ContractTemplatesApi.md#admincontracttemplates) | **GET** /api/v1/admin/contract-templates | Tous les modèles de contrat, actifs ou non
 [*ContractTemplatesApi*](doc/ContractTemplatesApi.md) | [**createContractTemplate**](doc/ContractTemplatesApi.md#createcontracttemplate) | **POST** /api/v1/admin/contract-templates | Crée un modèle (422 TEMPLATE_UNKNOWN_VARIABLE si une variable {{...}} est inconnue)
@@ -229,6 +235,7 @@ Class | Method | HTTP request | Description
 [*NotificationApi*](doc/NotificationApi.md) | [**registerDevice**](doc/NotificationApi.md#registerdevice) | **POST** /api/v1/devices | Enregistre le jeton push (FCM) de l&#39;appareil courant
 [*NotificationApi*](doc/NotificationApi.md) | [**unreadCount**](doc/NotificationApi.md#unreadcount) | **GET** /api/v1/notifications/unread-count | Nombre de notifications non lues
 [*NotificationApi*](doc/NotificationApi.md) | [**updatePreferences**](doc/NotificationApi.md#updatepreferences) | **PUT** /api/v1/notifications/preferences | Met à jour la langue (fr / en) et/ou les préférences par canal et type
+[*OnboardingApi*](doc/OnboardingApi.md) | [**onboardingChecklist**](doc/OnboardingApi.md#onboardingchecklist) | **GET** /api/v1/onboarding | Checklist d&#39;accueil du compte courant (étapes faites ou à faire, calculées par le serveur)
 [*PaymentApi*](doc/PaymentApi.md) | [**pay1**](doc/PaymentApi.md#pay1) | **POST** /api/v1/bookings/{bookingId}/pay | Crée le PaymentIntent Stripe (une fois tous les membres acceptés) et renvoie le client_secret — Idempotency-Key obligatoire
 [*PaymentApi*](doc/PaymentApi.md) | [**payment1**](doc/PaymentApi.md#payment1) | **GET** /api/v1/bookings/{bookingId}/payment | Paiement du booking : statut, séquestre restant, parts (un créateur ne voit que la sienne)
 [*PaymentApi*](doc/PaymentApi.md) | [**refund**](doc/PaymentApi.md#refund) | **POST** /api/v1/bookings/{bookingId}/refund | Remboursement total (sans montant) ou partiel de ce qui reste en séquestre — Idempotency-Key obligatoire
@@ -300,6 +307,13 @@ Class | Method | HTTP request | Description
 [*ReviewDisputeApi*](doc/ReviewDisputeApi.md) | [**bookingReviews**](doc/ReviewDisputeApi.md#bookingreviews) | **GET** /api/v1/bookings/{bookingId}/reviews | Avis de ce booking écrits ou reçus par l&#39;appelant (l&#39;admin voit tout)
 [*ReviewDisputeApi*](doc/ReviewDisputeApi.md) | [**openDispute**](doc/ReviewDisputeApi.md#opendispute) | **POST** /api/v1/bookings/{bookingId}/disputes | Ouvre un litige (depuis IN_PROGRESS ou DELIVERED) : le booking passe DISPUTED et les fonds sont gelés
 [*ReviewDisputeApi*](doc/ReviewDisputeApi.md) | [**review**](doc/ReviewDisputeApi.md#review) | **POST** /api/v1/bookings/{bookingId}/reviews | Avis après COMPLETED : la marque note un créateur (creatorId), un créateur note la marque
+[*RewardsApi*](doc/RewardsApi.md) | [**adminPromoCodes**](doc/RewardsApi.md#adminpromocodes) | **GET** /api/v1/admin/promo-codes | Tous les codes promo, avec leur nombre d&#39;utilisations
+[*RewardsApi*](doc/RewardsApi.md) | [**adminReferrals**](doc/RewardsApi.md#adminreferrals) | **GET** /api/v1/admin/referrals | Les 100 derniers parrainages (parrain, filleul, récompensé ou non)
+[*RewardsApi*](doc/RewardsApi.md) | [**applyReferralCode**](doc/RewardsApi.md#applyreferralcode) | **POST** /api/v1/brands/me/referral/apply | Déclare mon parrain avec son code, avant mon premier paiement ; une seule fois, jamais avec mon propre code
+[*RewardsApi*](doc/RewardsApi.md) | [**createPromoCode**](doc/RewardsApi.md#createpromocode) | **POST** /api/v1/admin/promo-codes | Crée un code promo (409 PROMO_CODE_TAKEN si le code existe)
+[*RewardsApi*](doc/RewardsApi.md) | [**myRewards**](doc/RewardsApi.md#myrewards) | **GET** /api/v1/brands/me/rewards | Mes avantages : taux de commission appliqué aujourd&#39;hui, remises accordées, mon code de parrainage
+[*RewardsApi*](doc/RewardsApi.md) | [**redeemPromoCode**](doc/RewardsApi.md#redeempromocode) | **POST** /api/v1/brands/me/promo-codes/redeem | Active un code promo (remise de commission pour une durée) ; un code ne sert qu&#39;une fois par marque
+[*RewardsApi*](doc/RewardsApi.md) | [**updatePromoCode**](doc/RewardsApi.md#updatepromocode) | **PUT** /api/v1/admin/promo-codes/{promoId} | Modifie ou désactive un code (jamais le code lui-même) ; les remises déjà accordées gardent leur taux
 [*SubscriptionsApi*](doc/SubscriptionsApi.md) | [**adminPlans**](doc/SubscriptionsApi.md#adminplans) | **GET** /api/v1/admin/subscription-plans | Toutes les formules, y compris désactivées
 [*SubscriptionsApi*](doc/SubscriptionsApi.md) | [**brandSubscriptions**](doc/SubscriptionsApi.md#brandsubscriptions) | **GET** /api/v1/admin/brand-subscriptions | Les abonnements des marques, du plus récent au plus ancien (filtre par statut)
 [*SubscriptionsApi*](doc/SubscriptionsApi.md) | [**createSubscriptionPlan**](doc/SubscriptionsApi.md#createsubscriptionplan) | **POST** /api/v1/admin/subscription-plans | Crée une formule (code unique, prix mensuel, taux de commission appliqué aux paiements de la marque abonnée)
@@ -308,6 +322,13 @@ Class | Method | HTTP request | Description
 [*SubscriptionsApi*](doc/SubscriptionsApi.md) | [**subscribeToPlan**](doc/SubscriptionsApi.md#subscribetoplan) | **POST** /api/v1/brands/me/subscription | Souscrit ou renouvelle une formule pour un mois et renvoie le client_secret — Idempotency-Key obligatoire
 [*SubscriptionsApi*](doc/SubscriptionsApi.md) | [**subscriptionPeriod**](doc/SubscriptionsApi.md#subscriptionperiod) | **GET** /api/v1/subscriptions/{subscriptionId} | Une période d&#39;abonnement : statut (ACTIVE quand le paiement est reçu) ; 404 pour une autre marque
 [*SubscriptionsApi*](doc/SubscriptionsApi.md) | [**updateSubscriptionPlan**](doc/SubscriptionsApi.md#updatesubscriptionplan) | **PUT** /api/v1/admin/subscription-plans/{planId} | Modifie ou désactive une formule ; les périodes déjà payées gardent leur prix et leur taux
+[*SupportApi*](doc/SupportApi.md) | [**adminSupportTickets**](doc/SupportApi.md#adminsupporttickets) | **GET** /api/v1/admin/support/tickets | File de l&#39;équipe : les tickets en attente de réponse d&#39;abord (filtrables par état et sujet)
+[*SupportApi*](doc/SupportApi.md) | [**closeSupportTicket**](doc/SupportApi.md#closesupportticket) | **POST** /api/v1/support/tickets/{ticketId}/close | Ferme le ticket (le demandeur ou l&#39;équipe)
+[*SupportApi*](doc/SupportApi.md) | [**mySupportTickets**](doc/SupportApi.md#mysupporttickets) | **GET** /api/v1/support/tickets | Mes tickets, du plus récemment actif au plus ancien
+[*SupportApi*](doc/SupportApi.md) | [**openSupportTicket**](doc/SupportApi.md#opensupportticket) | **POST** /api/v1/support/tickets | Ouvre un ticket (une médiation exige une réservation dont on est participant ; 5 tickets ouverts au plus)
+[*SupportApi*](doc/SupportApi.md) | [**reopenSupportTicket**](doc/SupportApi.md#reopensupportticket) | **POST** /api/v1/support/tickets/{ticketId}/reopen | Rouvre mon ticket fermé
+[*SupportApi*](doc/SupportApi.md) | [**replyToSupportTicket**](doc/SupportApi.md#replytosupportticket) | **POST** /api/v1/support/tickets/{ticketId}/messages | Écrit dans le ticket (un message de l&#39;équipe notifie le demandeur ; 409 SUPPORT_TICKET_CLOSED si fermé)
+[*SupportApi*](doc/SupportApi.md) | [**supportTicket**](doc/SupportApi.md#supportticket) | **GET** /api/v1/support/tickets/{ticketId} | Un ticket et son fil de messages (le mien, ou n&#39;importe lequel pour l&#39;équipe)
 [*UgcApi*](doc/UgcApi.md) | [**accept**](doc/UgcApi.md#accept) | **POST** /api/v1/ugc/offers/{id}/accept | Accepte l&#39;offre de campagne (id &#x3D; créateur de campagne)
 [*UgcApi*](doc/UgcApi.md) | [**approve**](doc/UgcApi.md#approve) | **POST** /api/v1/ugc/deliverables/{id}/approve | Approuve un contenu ; l&#39;approbation du FINAL libère la part du créateur
 [*UgcApi*](doc/UgcApi.md) | [**brief**](doc/UgcApi.md#brief) | **GET** /api/v1/ugc/campaigns/{id}/brief | Brief de la campagne
@@ -426,6 +447,10 @@ Class | Method | HTTP request | Description
  - [ConfirmShortlistRequest](doc/ConfirmShortlistRequest.md)
  - [ConnectSocialRequest](doc/ConnectSocialRequest.md)
  - [ConnectionStatus](doc/ConnectionStatus.md)
+ - [ContentKind](doc/ContentKind.md)
+ - [ContentPageRequest](doc/ContentPageRequest.md)
+ - [ContentPageSummary](doc/ContentPageSummary.md)
+ - [ContentPageView](doc/ContentPageView.md)
  - [ContractCreateRequest](doc/ContractCreateRequest.md)
  - [ContractDeclineRequest](doc/ContractDeclineRequest.md)
  - [ContractSignRequest](doc/ContractSignRequest.md)
@@ -517,6 +542,7 @@ Class | Method | HTTP request | Description
  - [MilestoneStatus](doc/MilestoneStatus.md)
  - [MilestoneView](doc/MilestoneView.md)
  - [ModerationAction](doc/ModerationAction.md)
+ - [MyRewardsView](doc/MyRewardsView.md)
  - [MySubscriptionView](doc/MySubscriptionView.md)
  - [NamedRef](doc/NamedRef.md)
  - [NotificationChannel](doc/NotificationChannel.md)
@@ -524,7 +550,10 @@ Class | Method | HTTP request | Description
  - [OfferView](doc/OfferView.md)
  - [OffersRequest](doc/OffersRequest.md)
  - [OffersView](doc/OffersView.md)
+ - [OnboardingChecklist](doc/OnboardingChecklist.md)
  - [OnboardingLinkView](doc/OnboardingLinkView.md)
+ - [OnboardingStep](doc/OnboardingStep.md)
+ - [OnboardingStepView](doc/OnboardingStepView.md)
  - [OpenDisputeRequest](doc/OpenDisputeRequest.md)
  - [OrderGigRequest](doc/OrderGigRequest.md)
  - [PackageRequest](doc/PackageRequest.md)
@@ -554,6 +583,7 @@ Class | Method | HTTP request | Description
  - [PageResponsePublicReviewView](doc/PageResponsePublicReviewView.md)
  - [PageResponseQuoteView](doc/PageResponseQuoteView.md)
  - [PageResponseRetainerView](doc/PageResponseRetainerView.md)
+ - [PageResponseSupportTicketSummary](doc/PageResponseSupportTicketSummary.md)
  - [PageResponseWalletEntryView](doc/PageResponseWalletEntryView.md)
  - [PageResponseWithdrawalView](doc/PageResponseWithdrawalView.md)
  - [PayIntentView](doc/PayIntentView.md)
@@ -584,6 +614,9 @@ Class | Method | HTTP request | Description
  - [ProjectTaskStatus](doc/ProjectTaskStatus.md)
  - [ProjectTaskStatusRequest](doc/ProjectTaskStatusRequest.md)
  - [ProjectTaskView](doc/ProjectTaskView.md)
+ - [PromoCodeRequest](doc/PromoCodeRequest.md)
+ - [PromoCodeView](doc/PromoCodeView.md)
+ - [PromoRedeemRequest](doc/PromoRedeemRequest.md)
  - [ProposalSource](doc/ProposalSource.md)
  - [ProposalStatus](doc/ProposalStatus.md)
  - [PublicReviewView](doc/PublicReviewView.md)
@@ -594,6 +627,10 @@ Class | Method | HTTP request | Description
  - [RateRangeUpdate](doc/RateRangeUpdate.md)
  - [RateRangeView](doc/RateRangeView.md)
  - [RateRangesUpdate](doc/RateRangesUpdate.md)
+ - [ReferralApplyRequest](doc/ReferralApplyRequest.md)
+ - [ReferralRow](doc/ReferralRow.md)
+ - [ReferralStatus](doc/ReferralStatus.md)
+ - [ReferralSummary](doc/ReferralSummary.md)
  - [RefreshRequest](doc/RefreshRequest.md)
  - [RefundRequest](doc/RefundRequest.md)
  - [RefundStatus](doc/RefundStatus.md)
@@ -619,6 +656,8 @@ Class | Method | HTTP request | Description
  - [ReviewRequest](doc/ReviewRequest.md)
  - [ReviewView](doc/ReviewView.md)
  - [RevisionRequest](doc/RevisionRequest.md)
+ - [RewardGrantView](doc/RewardGrantView.md)
+ - [RewardSource](doc/RewardSource.md)
  - [Sector](doc/Sector.md)
  - [SendMessageRequest](doc/SendMessageRequest.md)
  - [SettingUpdate](doc/SettingUpdate.md)
@@ -642,6 +681,13 @@ Class | Method | HTTP request | Description
  - [SubscriptionPlanView](doc/SubscriptionPlanView.md)
  - [SubscriptionStatus](doc/SubscriptionStatus.md)
  - [SubscriptionView](doc/SubscriptionView.md)
+ - [SupportCategory](doc/SupportCategory.md)
+ - [SupportMessageView](doc/SupportMessageView.md)
+ - [SupportReplyRequest](doc/SupportReplyRequest.md)
+ - [SupportStatus](doc/SupportStatus.md)
+ - [SupportTicketDetail](doc/SupportTicketDetail.md)
+ - [SupportTicketRequest](doc/SupportTicketRequest.md)
+ - [SupportTicketSummary](doc/SupportTicketSummary.md)
  - [TagType](doc/TagType.md)
  - [TagView](doc/TagView.md)
  - [TaxonomyView](doc/TaxonomyView.md)

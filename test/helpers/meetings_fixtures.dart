@@ -33,7 +33,9 @@ class FakeMeetingsBackend {
       })
       ..on(
         'GET /api/v1/bookings/bk1/project/meetings',
-        (_) => listFailure ?? jsonResponse(200, [for (final m in meetings) _view(m)]),
+        (_) =>
+            listFailure ??
+            jsonResponse(200, [for (final m in meetings) _view(m)]),
       )
       ..on('POST /api/v1/bookings/bk1/project/meetings', (r) {
         final body = server.bodyOf(r);
@@ -75,7 +77,9 @@ class FakeMeetingsBackend {
         ..on('GET /api/v1/bookings/$base/ics', (_) {
           icsDownloads++;
           return ResponseBody.fromBytes(
-            Uint8List.fromList('BEGIN:VCALENDAR\r\nEND:VCALENDAR\r\n'.codeUnits),
+            Uint8List.fromList(
+              'BEGIN:VCALENDAR\r\nEND:VCALENDAR\r\n'.codeUnits,
+            ),
             200,
             headers: {
               Headers.contentTypeHeader: ['text/calendar'],
@@ -96,7 +100,8 @@ class FakeMeetingsBackend {
   int seq = 0;
   int icsDownloads = 0;
 
-  FakeMeeting? _find(String id) => meetings.where((m) => m.id == id).firstOrNull;
+  FakeMeeting? _find(String id) =>
+      meetings.where((m) => m.id == id).firstOrNull;
 
   /// Un rendez-vous déjà présent côté serveur, [inHours] heures d'ici.
   FakeMeeting seed(
@@ -106,14 +111,15 @@ class FakeMeetingsBackend {
     String myResponse = 'INVITED',
   }) {
     final start = DateTime.now().toUtc().add(Duration(hours: inHours));
-    final m = FakeMeeting('mt${++seq}', {
-      'title': title,
-      'startsAt': start.toIso8601String(),
-      'durationMinutes': 45,
-      'creatorIds': ['c1'],
-    })
-      ..manageable = manageable
-      ..myResponse = myResponse;
+    final m =
+        FakeMeeting('mt${++seq}', {
+            'title': title,
+            'startsAt': start.toIso8601String(),
+            'durationMinutes': 45,
+            'creatorIds': ['c1'],
+          })
+          ..manageable = manageable
+          ..myResponse = myResponse;
     meetings.add(m);
     return m;
   }
@@ -126,7 +132,9 @@ class FakeMeetingsBackend {
       'title': m.body['title'],
       'description': m.body['description'],
       'startsAt': start.toIso8601String(),
-      'endsAt': start.add(Duration(minutes: m.body['durationMinutes'] as int)).toIso8601String(),
+      'endsAt': start
+          .add(Duration(minutes: m.body['durationMinutes'] as int))
+          .toIso8601String(),
       'durationMinutes': m.body['durationMinutes'],
       'meetingUrl': m.body['meetingUrl'] ?? 'https://meet.jit.si/yougc-abc',
       'status': m.cancelled ? 'CANCELLED' : 'SCHEDULED',
@@ -134,7 +142,12 @@ class FakeMeetingsBackend {
       'organizerRole': 'BRAND',
       'attendees': [
         {'name': 'Acme', 'role': 'BRAND', 'response': 'ACCEPTED', 'you': false},
-        {'name': 'Léa Martin', 'role': 'CREATOR', 'response': m.myResponse, 'you': true},
+        {
+          'name': 'Léa Martin',
+          'role': 'CREATOR',
+          'response': m.myResponse,
+          'you': true,
+        },
       ],
       'myResponse': m.myResponse,
       'conflicts': m.conflicts,

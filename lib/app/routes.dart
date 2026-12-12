@@ -39,11 +39,31 @@ abstract final class AppRoutes {
       '/admin/contract-templates/:templateId';
   static String adminContractTemplate(String id) =>
       '/admin/contract-templates/$id';
+  static const String support = '/support';
+  static const String supportNew = '/support/new';
+  static const String supportTicketPattern = '/support/tickets/:ticketId';
+  static String supportTicket(String id) => '/support/tickets/$id';
+
+  /// Nouvelle demande, avec sujet et réservation préremplis (médiation).
+  static String supportNewFor({String? category, String? bookingId}) => Uri(
+    path: supportNew,
+    queryParameters: {'category': ?category, 'booking': ?bookingId},
+  ).toString();
+  static const String adminSupport = '/admin/support';
+  static const String adminContent = '/admin/content';
+  static const String adminContentNew = '/admin/content/new';
+  static const String adminContentPattern = '/admin/content/:pageId';
+  static String adminContentPage(String id) => '/admin/content/$id';
   static const String adminPlans = '/admin/subscription-plans';
   static const String adminPlanNew = '/admin/subscription-plans/new';
   static const String adminPlanPattern = '/admin/subscription-plans/:planId';
   static String adminPlan(String id) => '/admin/subscription-plans/$id';
   static const String adminSubscriptions = '/admin/brand-subscriptions';
+  static const String adminPromos = '/admin/promo-codes';
+  static const String adminPromoNew = '/admin/promo-codes/new';
+  static const String adminPromoPattern = '/admin/promo-codes/:promoId';
+  static String adminPromo(String id) => '/admin/promo-codes/$id';
+  static const String adminReferrals = '/admin/referrals';
 
   // Marque
   static const String brandProfile = '/brand/profile';
@@ -231,6 +251,7 @@ abstract final class AppRoutes {
   static const String creatorWallet = '/creator/me/wallet';
   static const String creatorWalletHistory = '/creator/me/wallet/history';
   static const String brandSubscription = '/brand/subscription';
+  static const String brandRewards = '/brand/rewards';
   static const String brandRetainers = '/brand/retainers';
   static const String brandRetainerNew = '/brand/retainers/new';
   static String brandRetainerNewFor(String creatorId) =>
@@ -258,6 +279,27 @@ abstract final class AppRoutes {
   static const String brandPublicPattern = '/brands/:id';
   static String brandPublic(String id) => '/brands/$id';
   static String creatorPublic(String id) => '/creators/$id';
+
+  // Contenu public (lisible sans compte) : accueil, textes légaux, aide,
+  // ressources et pages par métier.
+  static const String welcome = '/welcome';
+  static const String legalPattern = '/legal/:slug';
+  static String legal(String slug) => '/legal/$slug';
+  static const String help = '/help';
+  static const String resources = '/resources';
+  static const String resourcePattern = '/resources/:slug';
+  static String resource(String slug) => '/resources/$slug';
+  static const String rolePagePattern = '/metiers/:slug';
+  static String rolePage(String slug) => '/metiers/$slug';
+
+  /// Pages de contenu public : accessibles à tous, connectés ou non.
+  static bool isPublicContent(String path) {
+    if (path == welcome || path == help || path == resources) return true;
+    for (final prefix in const ['/legal/', '/resources/', '/metiers/']) {
+      if (path.startsWith(prefix) && path.length > prefix.length) return true;
+    }
+    return false;
+  }
 
   /// Routes accessibles sans session.
   static const Set<String> public = {

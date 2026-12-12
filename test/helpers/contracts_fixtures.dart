@@ -46,13 +46,19 @@ class FakeContractsBackend {
       })
       ..on(
         'GET /api/v1/bookings/bk1/project/contracts',
-        (_) => listFailure ?? jsonResponse(200, [for (final c in _visible()) _summary(c)]),
+        (_) =>
+            listFailure ??
+            jsonResponse(200, [for (final c in _visible()) _summary(c)]),
       )
       ..on('POST /api/v1/bookings/bk1/project/contracts', (r) {
         final body = server.bodyOf(r);
         calls.add(('create', body));
         if (writeFailure != null) return writeFailure!;
-        final c = FakeContract('ct${++seq}', body['creatorId'] as String, (body['terms'] as Map).cast<String, dynamic>());
+        final c = FakeContract(
+          'ct${++seq}',
+          body['creatorId'] as String,
+          (body['terms'] as Map).cast<String, dynamic>(),
+        );
         contracts.add(c);
         return jsonResponse(201, _view(c));
       });
@@ -62,12 +68,15 @@ class FakeContractsBackend {
       server
         ..on('GET /api/v1/bookings/$base', (_) {
           final c = _find(id);
-          return c == null ? problem(404, 'RESOURCE_NOT_FOUND') : jsonResponse(200, _view(c));
+          return c == null
+              ? problem(404, 'RESOURCE_NOT_FOUND')
+              : jsonResponse(200, _view(c));
         })
         ..on('PUT /api/v1/bookings/$base', (r) {
           calls.add(('update', server.bodyOf(r)));
           if (writeFailure != null) return writeFailure!;
-          final c = _find(id)!..terms = (server.bodyOf(r)).cast<String, dynamic>();
+          final c = _find(id)!
+            ..terms = (server.bodyOf(r)).cast<String, dynamic>();
           return jsonResponse(200, _view(c));
         })
         ..on('DELETE /api/v1/bookings/$base', (_) {
@@ -81,7 +90,11 @@ class FakeContractsBackend {
           final c = _find(id)!
             ..status = 'PROPOSED'
             ..hash = 'a' * 64
-            ..signatures.add({'role': 'BRAND', 'signedName': server.bodyOf(r)['signedName'], 'signedAt': '2026-12-12T10:00:00Z'});
+            ..signatures.add({
+              'role': 'BRAND',
+              'signedName': server.bodyOf(r)['signedName'],
+              'signedAt': '2026-12-12T10:00:00Z',
+            });
           return jsonResponse(200, _view(c));
         })
         ..on('POST /api/v1/bookings/$base/withdraw', (_) {
@@ -94,7 +107,11 @@ class FakeContractsBackend {
           if (writeFailure != null) return writeFailure!;
           final c = _find(id)!
             ..status = 'SIGNED'
-            ..signatures.add({'role': 'CREATOR', 'signedName': server.bodyOf(r)['signedName'], 'signedAt': '2026-12-12T11:00:00Z'});
+            ..signatures.add({
+              'role': 'CREATOR',
+              'signedName': server.bodyOf(r)['signedName'],
+              'signedAt': '2026-12-12T11:00:00Z',
+            });
           return jsonResponse(200, _view(c));
         })
         ..on('POST /api/v1/bookings/$base/decline', (r) {
@@ -128,7 +145,8 @@ class FakeContractsBackend {
   /// Rôle du lecteur : un créateur ne voit que le contrat de `c1`.
   bool asCreator = false;
 
-  FakeContract? _find(String id) => contracts.where((c) => c.id == id).firstOrNull;
+  FakeContract? _find(String id) =>
+      contracts.where((c) => c.id == id).firstOrNull;
 
   Iterable<FakeContract> _visible() =>
       asCreator ? contracts.where((c) => c.creatorId == 'c1') : contracts;
@@ -139,23 +157,32 @@ class FakeContractsBackend {
     String status = 'DRAFT',
     String? declineReason,
   }) {
-    final c = FakeContract('ct${++seq}', creatorId, {
-      'usageScopes': ['SOCIAL', 'WEBSITE'],
-      'territoryCodes': <String>[],
-      'perpetual': false,
-      'usageMonths': 12,
-      'exclusivityMonths': 3,
-      'exclusivityNote': 'Mode uniquement',
-    })
-      ..status = status
-      ..declineReason = declineReason;
+    final c =
+        FakeContract('ct${++seq}', creatorId, {
+            'usageScopes': ['SOCIAL', 'WEBSITE'],
+            'territoryCodes': <String>[],
+            'perpetual': false,
+            'usageMonths': 12,
+            'exclusivityMonths': 3,
+            'exclusivityNote': 'Mode uniquement',
+          })
+          ..status = status
+          ..declineReason = declineReason;
     if (status != 'DRAFT') {
       c
         ..hash = 'b' * 64
-        ..signatures.add({'role': 'BRAND', 'signedName': 'Sami Ben Ali', 'signedAt': '2026-12-12T10:00:00Z'});
+        ..signatures.add({
+          'role': 'BRAND',
+          'signedName': 'Sami Ben Ali',
+          'signedAt': '2026-12-12T10:00:00Z',
+        });
     }
     if (status == 'SIGNED') {
-      c.signatures.add({'role': 'CREATOR', 'signedName': 'Lina Gharbi', 'signedAt': '2026-12-12T11:00:00Z'});
+      c.signatures.add({
+        'role': 'CREATOR',
+        'signedName': 'Lina Gharbi',
+        'signedAt': '2026-12-12T11:00:00Z',
+      });
     }
     contracts.add(c);
     return c;
@@ -174,7 +201,8 @@ class FakeContractsBackend {
   };
 
   Map<String, Object?> _view(FakeContract c) {
-    final codes = (c.terms['territoryCodes'] as List?)?.cast<String>() ?? <String>[];
+    final codes =
+        (c.terms['territoryCodes'] as List?)?.cast<String>() ?? <String>[];
     return {
       'id': c.id,
       'bookingId': 'bk1',

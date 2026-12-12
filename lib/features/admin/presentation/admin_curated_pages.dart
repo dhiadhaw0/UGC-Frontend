@@ -297,9 +297,7 @@ class _AdminCuratedTeamPageState extends ConsumerState<AdminCuratedTeamPage> {
                                     for (final r in selectableCreativeRoles)
                                       DropdownMenuItem(
                                         value: r,
-                                        child: Text(
-                                          creativeRoleLabel(l10n, r),
-                                        ),
+                                        child: Text(creativeRoleLabel(l10n, r)),
                                       ),
                                   ],
                                 ),

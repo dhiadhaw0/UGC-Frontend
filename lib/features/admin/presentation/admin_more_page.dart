@@ -40,6 +40,12 @@ class AdminMorePage extends StatelessWidget {
         AppRoutes.adminPlans,
       ),
       (
+        Icons.local_offer_outlined,
+        l10n.adminPromoTitle,
+        l10n.adminPromoHint,
+        AppRoutes.adminPromos,
+      ),
+      (
         Icons.card_membership_outlined,
         l10n.adminSubscriptionsTitle,
         l10n.adminSubscriptionsHint,
@@ -50,6 +56,18 @@ class AdminMorePage extends StatelessWidget {
         l10n.adminInvoicesTitle,
         l10n.adminInvoicesHint,
         AppRoutes.adminInvoices,
+      ),
+      (
+        Icons.support_agent_outlined,
+        l10n.adminSupportTitle,
+        l10n.adminSupportHint,
+        AppRoutes.adminSupport,
+      ),
+      (
+        Icons.article_outlined,
+        l10n.adminContentTitle,
+        l10n.adminContentHint,
+        AppRoutes.adminContent,
       ),
       (
         Icons.gavel_outlined,

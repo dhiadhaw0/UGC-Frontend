@@ -7630,4 +7630,671 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get creatorProfileGroupMoney => 'Mon argent';
+
+  @override
+  String get contentWelcomeTitle =>
+      'Trouvez les bons créatifs. Payez en toute confiance.';
+
+  @override
+  String get contentWelcomeSubtitle =>
+      'Productions photo et vidéo, campagnes UGC et missions de conseil : le paiement reste en séquestre jusqu’à la livraison validée.';
+
+  @override
+  String get contentHowTitle => 'Comment ça marche';
+
+  @override
+  String get contentStep1Title => 'Décrivez votre projet';
+
+  @override
+  String get contentStep1Body =>
+      'Un brief guidé, et la plateforme vous propose des créatifs adaptés.';
+
+  @override
+  String get contentStep2Title => 'Choisissez votre équipe';
+
+  @override
+  String get contentStep2Body =>
+      'Profils vérifiés, avis, tarifs et disponibilités visibles avant de réserver.';
+
+  @override
+  String get contentStep3Title => 'Payez en séquestre';
+
+  @override
+  String get contentStep3Body =>
+      'Les fonds sont conservés ; ils ne sont libérés qu’à la validation.';
+
+  @override
+  String get contentStep4Title => 'Recevez et validez';
+
+  @override
+  String get contentStep4Body =>
+      'Fichiers livrés sur la plateforme, révisions possibles, avis à la fin.';
+
+  @override
+  String get contentForBrands => 'Pour les marques';
+
+  @override
+  String get contentForCreators => 'Pour les créateurs';
+
+  @override
+  String get contentForCreatorsBody =>
+      'Recevez des missions, livrez vos fichiers et soyez payé directement.';
+
+  @override
+  String get contentForBrandsBody =>
+      'Réservez une équipe ou lancez une campagne de 10 à 120 créateurs.';
+
+  @override
+  String get contentRolesTitle => 'Les métiers';
+
+  @override
+  String get contentResourcesTitle => 'Ressources';
+
+  @override
+  String get contentResourcesSubtitle =>
+      'Guides pratiques pour les marques et les créateurs.';
+
+  @override
+  String get contentFaqTitle => 'Questions fréquentes';
+
+  @override
+  String get contentHelpTitle => 'Aide';
+
+  @override
+  String get contentHelpSubtitle =>
+      'Les réponses aux questions les plus courantes.';
+
+  @override
+  String get contentLegalTerms => 'Conditions d’utilisation';
+
+  @override
+  String get contentLegalPrivacy => 'Politique de confidentialité';
+
+  @override
+  String get contentCategoryAll => 'Toutes';
+
+  @override
+  String get contentCategoryPayment => 'Paiement';
+
+  @override
+  String get contentCategoryCreators => 'Créateurs';
+
+  @override
+  String get contentCategoryBrands => 'Marques';
+
+  @override
+  String get contentCategoryBookings => 'Réservations';
+
+  @override
+  String get contentCategoryAccount => 'Compte';
+
+  @override
+  String get contentCategoryGeneral => 'Général';
+
+  @override
+  String get contentEmpty => 'Rien à afficher pour l’instant.';
+
+  @override
+  String get contentFallbackNotice =>
+      'Ce texte n’est pas encore disponible dans votre langue : la version française est affichée.';
+
+  @override
+  String contentPublishedOn(String date) {
+    return 'Publié le $date';
+  }
+
+  @override
+  String get contentFindCreators => 'Trouver des créateurs';
+
+  @override
+  String get contentLegalHint =>
+      'En créant un compte, vous acceptez nos conditions d’utilisation et notre politique de confidentialité.';
+
+  @override
+  String get contentBack => 'Retour à l’accueil';
+
+  @override
+  String get contentSettingsHelp => 'Aide et informations légales';
+
+  @override
+  String get adminContentTitle => 'Contenu public';
+
+  @override
+  String get adminContentEntry =>
+      'Contenu public (légal, FAQ, ressources, métiers)';
+
+  @override
+  String get adminContentNew => 'Nouvelle page';
+
+  @override
+  String get adminContentEdit => 'Modifier la page';
+
+  @override
+  String get adminContentKind => 'Famille';
+
+  @override
+  String get adminContentKindLegal => 'Légal';
+
+  @override
+  String get adminContentKindFaq => 'FAQ';
+
+  @override
+  String get adminContentKindArticle => 'Ressource';
+
+  @override
+  String get adminContentKindRole => 'Métier';
+
+  @override
+  String get adminContentSlug => 'Identifiant court';
+
+  @override
+  String get adminContentSlugHelp =>
+      'Lettres, chiffres, tiret et tiret bas. Ne change plus après la création.';
+
+  @override
+  String get adminContentLanguage => 'Langue';
+
+  @override
+  String get adminContentTitleField => 'Titre';
+
+  @override
+  String get adminContentSummary => 'Résumé (facultatif)';
+
+  @override
+  String get adminContentBody => 'Texte';
+
+  @override
+  String get adminContentBodyHelp =>
+      '« ## » pour un titre, « - » pour une puce, ligne vide entre paragraphes.';
+
+  @override
+  String get adminContentCategory => 'Catégorie (facultative)';
+
+  @override
+  String get adminContentOrder => 'Ordre d’affichage';
+
+  @override
+  String get adminContentPublished => 'Publié';
+
+  @override
+  String get adminContentDraft => 'Brouillon';
+
+  @override
+  String get adminContentDeleteTitle => 'Supprimer cette page ?';
+
+  @override
+  String get adminContentDeleteBody =>
+      'Elle ne sera plus visible par personne.';
+
+  @override
+  String get adminContentSaved => 'Page enregistrée.';
+
+  @override
+  String get adminContentEmpty => 'Aucune page dans cette famille.';
+
+  @override
+  String get adminContentHint =>
+      'Textes légaux, FAQ, ressources et pages métiers';
+
+  @override
+  String get adminContentSectionIdentity => 'Identification';
+
+  @override
+  String get adminContentSectionText => 'Texte';
+
+  @override
+  String get adminContentSectionDisplay => 'Affichage';
+
+  @override
+  String get errorContentAlreadyExists =>
+      'Une page existe déjà avec cette famille, cet identifiant et cette langue.';
+
+  @override
+  String get supportTitle => 'Support';
+
+  @override
+  String get supportMyTickets => 'Mes demandes';
+
+  @override
+  String get supportNew => 'Nouvelle demande';
+
+  @override
+  String get supportEmpty => 'Aucune demande pour l’instant.';
+
+  @override
+  String get supportEmptyHint =>
+      'Consultez d’abord l’aide : la réponse s’y trouve peut-être.';
+
+  @override
+  String get supportContactTeam => 'Contacter l’équipe';
+
+  @override
+  String get supportOpenHelp => 'Voir l’aide';
+
+  @override
+  String get supportFieldCategory => 'Sujet';
+
+  @override
+  String get supportCategoryGeneral => 'Question générale';
+
+  @override
+  String get supportCategoryPayment => 'Paiement';
+
+  @override
+  String get supportCategoryAccount => 'Compte';
+
+  @override
+  String get supportCategoryTechnical => 'Problème technique';
+
+  @override
+  String get supportCategoryMediation => 'Médiation';
+
+  @override
+  String get supportFieldSubject => 'Objet';
+
+  @override
+  String get supportFieldBody => 'Votre message';
+
+  @override
+  String get supportSend => 'Envoyer';
+
+  @override
+  String get supportReplyLabel => 'Votre réponse';
+
+  @override
+  String get supportLinkedBooking => 'Liée à une réservation';
+
+  @override
+  String get supportOpenBooking => 'Voir la réservation';
+
+  @override
+  String get supportStatusOpen => 'En attente de l’équipe';
+
+  @override
+  String get supportStatusAnswered => 'L’équipe a répondu';
+
+  @override
+  String get supportStatusClosed => 'Fermée';
+
+  @override
+  String get supportClose => 'Fermer la demande';
+
+  @override
+  String get supportReopen => 'Rouvrir';
+
+  @override
+  String get supportCloseTitle => 'Fermer cette demande ?';
+
+  @override
+  String get supportCloseBody => 'Vous pourrez la rouvrir ensuite.';
+
+  @override
+  String get supportTeam => 'Équipe YouGC';
+
+  @override
+  String get supportYou => 'Vous';
+
+  @override
+  String get supportClosedNotice =>
+      'Cette demande est fermée. Rouvrez-la pour continuer à écrire.';
+
+  @override
+  String get supportMediationTitle => 'Demander une médiation';
+
+  @override
+  String get supportMediationIntro =>
+      'Un membre de l’équipe vous aide, avec l’autre partie, à trouver un accord avant d’ouvrir un litige. Aucun fonds n’est gelé ni déplacé.';
+
+  @override
+  String get supportMediationHint =>
+      'Un désaccord ? Demandez l’aide de l’équipe avant d’ouvrir un litige.';
+
+  @override
+  String get supportRequester => 'Demandeur';
+
+  @override
+  String get supportNeedsBooking =>
+      'Une médiation concerne une réservation : ouvrez-la depuis son détail.';
+
+  @override
+  String get adminSupportTitle => 'Support';
+
+  @override
+  String get adminSupportHint => 'Demandes des marques et des créateurs';
+
+  @override
+  String get adminSupportEmpty => 'Aucune demande dans cet état.';
+
+  @override
+  String get errorSupportTicketClosed => 'Cette demande est fermée.';
+
+  @override
+  String get errorSupportTicketLimit =>
+      'Vous avez déjà 5 demandes ouvertes : attendez une réponse ou fermez-en une.';
+
+  @override
+  String get errorSupportTicketFull =>
+      'Cette conversation est pleine : ouvrez une nouvelle demande.';
+
+  @override
+  String get errorMediationNeedsBooking =>
+      'Une médiation concerne une réservation.';
+
+  @override
+  String get errorMediationAlreadyOpen =>
+      'Une médiation est déjà ouverte pour cette réservation.';
+
+  @override
+  String get errorSupportForbidden =>
+      'Cette action n’est pas disponible pour votre compte.';
+
+  @override
+  String get onboardingTitle => 'Pour bien démarrer';
+
+  @override
+  String onboardingProgress(int done, int total) {
+    return '$done sur $total étapes faites';
+  }
+
+  @override
+  String get onboardingStepDone => 'Fait';
+
+  @override
+  String get onboardingStepTodo => 'À faire';
+
+  @override
+  String get onboardingCreatorProfileTitle => 'Complétez votre profil';
+
+  @override
+  String get onboardingCreatorProfileHint =>
+      'Une bio et votre ville rassurent les marques.';
+
+  @override
+  String get onboardingPortfolioTitle => 'Ajoutez votre portfolio';
+
+  @override
+  String get onboardingPortfolioHint => 'Montrez au moins un travail récent.';
+
+  @override
+  String get onboardingRatesTitle => 'Indiquez vos tarifs';
+
+  @override
+  String get onboardingRatesHint =>
+      'Une fourchette aide les marques à vous trouver.';
+
+  @override
+  String get onboardingPayoutTitle => 'Configurez votre paiement';
+
+  @override
+  String get onboardingPayoutHint =>
+      'Pour être payé à la fin de chaque mission.';
+
+  @override
+  String get onboardingVerifiedTitle => 'Profil validé par l’équipe';
+
+  @override
+  String get onboardingVerifiedHint =>
+      'Nous vérifions votre profil et vous prévenons dès que c’est fait.';
+
+  @override
+  String get onboardingBrandProfileTitle => 'Présentez votre marque';
+
+  @override
+  String get onboardingBrandProfileHint =>
+      'Votre secteur et une courte description.';
+
+  @override
+  String get onboardingFirstProjectTitle => 'Lancez votre premier projet';
+
+  @override
+  String get onboardingFirstProjectHint =>
+      'Une production, une mission ou une campagne.';
+
+  @override
+  String get onboardingFirstPaymentTitle => 'Réglez en séquestre';
+
+  @override
+  String get onboardingFirstPaymentHint =>
+      'Votre argent est protégé jusqu’à la livraison.';
+
+  @override
+  String get rewardsTitle => 'Offres et parrainage';
+
+  @override
+  String get rewardsIntro =>
+      'Un code promo ou un parrainage réduit la commission de la plateforme sur vos prochains paiements. Un paiement déjà créé garde son taux.';
+
+  @override
+  String get rewardsAppliedLabel => 'Commission appliquée';
+
+  @override
+  String rewardsStandardCaption(String percent) {
+    return 'Commission standard : $percent %';
+  }
+
+  @override
+  String get rewardsPromoSection => 'Code promo';
+
+  @override
+  String get rewardsPromoField => 'Code promo';
+
+  @override
+  String get rewardsPromoAction => 'Activer le code';
+
+  @override
+  String get rewardsPromoDone => 'Code activé.';
+
+  @override
+  String get rewardsGrantsTitle => 'Mes remises';
+
+  @override
+  String get rewardsGrantsEmpty => 'Aucune remise pour le moment.';
+
+  @override
+  String get rewardsGrantPromo => 'Code promo';
+
+  @override
+  String get rewardsGrantReferral => 'Parrainage';
+
+  @override
+  String get rewardsGrantActive => 'En cours';
+
+  @override
+  String get rewardsGrantEnded => 'Terminée';
+
+  @override
+  String rewardsGrantPeriod(String start, String end) {
+    return 'Du $start au $end';
+  }
+
+  @override
+  String rewardsGrantRate(String percent) {
+    return 'Commission à $percent %';
+  }
+
+  @override
+  String get rewardsReferralTitle => 'Parrainage';
+
+  @override
+  String get rewardsReferralCode => 'Mon code de parrainage';
+
+  @override
+  String get rewardsReferralCopy => 'Copier le code';
+
+  @override
+  String get rewardsReferralCopied => 'Code copié.';
+
+  @override
+  String rewardsReferralStats(int referred, int rewarded) {
+    return '$referred marques parrainées, $rewarded récompensées';
+  }
+
+  @override
+  String rewardsReferralReward(String percent, int days) {
+    return 'Récompense : commission à $percent % pendant $days jours pour vous et votre filleul, dès son premier paiement.';
+  }
+
+  @override
+  String get rewardsReferralNoReward =>
+      'Le parrainage n’offre pas de récompense pour le moment.';
+
+  @override
+  String get rewardsReferralApplyTitle => 'J’ai un code de parrain';
+
+  @override
+  String get rewardsReferralApplyField => 'Code du parrain';
+
+  @override
+  String get rewardsReferralApplyAction => 'Valider';
+
+  @override
+  String get rewardsReferralApplied => 'Parrain enregistré.';
+
+  @override
+  String get rewardsReferralAlready => 'Vous avez déjà un parrain.';
+
+  @override
+  String get adminPromoTitle => 'Codes promo';
+
+  @override
+  String get adminPromoHint => 'Remises de commission offertes aux marques';
+
+  @override
+  String get adminPromoNew => 'Nouveau code';
+
+  @override
+  String get adminPromoEdit => 'Modifier le code';
+
+  @override
+  String get adminPromoEmpty => 'Aucun code promo.';
+
+  @override
+  String get adminPromoSaved => 'Code enregistré.';
+
+  @override
+  String get adminPromoCode => 'Code';
+
+  @override
+  String get adminPromoCodeRule =>
+      'Lettres, chiffres, tiret ou soulignement (3 à 40).';
+
+  @override
+  String get adminPromoName => 'Nom';
+
+  @override
+  String get adminPromoPercent => 'Commission appliquée (%)';
+
+  @override
+  String get adminPromoDays => 'Durée de la remise (jours)';
+
+  @override
+  String get adminPromoMax => 'Utilisations maximum';
+
+  @override
+  String get adminPromoFrom => 'Valable à partir du';
+
+  @override
+  String get adminPromoUntil => 'Valable jusqu’au';
+
+  @override
+  String get adminPromoActive => 'Actif';
+
+  @override
+  String get adminPromoInactive => 'Désactivé';
+
+  @override
+  String get adminPromoFrozenHint =>
+      'Modifier un code ne change pas les remises déjà accordées.';
+
+  @override
+  String adminPromoUsed(int count) {
+    return '$count utilisations';
+  }
+
+  @override
+  String adminPromoUsedMax(int count, int max) {
+    return '$count sur $max utilisations';
+  }
+
+  @override
+  String adminPromoDuration(int days) {
+    return '$days jours de remise';
+  }
+
+  @override
+  String get adminPromoSectionIdentity => 'Code';
+
+  @override
+  String get adminPromoSectionOffer => 'Remise';
+
+  @override
+  String get adminPromoSectionLimits => 'Validité et plafond';
+
+  @override
+  String get adminPromoReferrals => 'Parrainages';
+
+  @override
+  String get adminReferralsTitle => 'Parrainages';
+
+  @override
+  String get adminReferralsEmpty => 'Aucun parrainage.';
+
+  @override
+  String adminReferralLine(String referrer, String referred) {
+    return '$referrer a parrainé $referred';
+  }
+
+  @override
+  String get adminReferralRewarded => 'Récompensé';
+
+  @override
+  String get adminReferralPending => 'En attente';
+
+  @override
+  String get adminSettingReferralDays =>
+      'Parrainage : durée de la récompense en jours (0 = aucune récompense)';
+
+  @override
+  String get adminSettingReferralPercent =>
+      'Parrainage : commission pendant la récompense (%)';
+
+  @override
+  String get errorPromoCodeNotFound => 'Ce code promo n’existe pas.';
+
+  @override
+  String get errorPromoCodeNotAvailable =>
+      'Ce code n’est pas disponible actuellement.';
+
+  @override
+  String get errorPromoCodeUsed => 'Vous avez déjà utilisé ce code.';
+
+  @override
+  String get errorPromoCodeExhausted =>
+      'Ce code a atteint son nombre maximum d’utilisations.';
+
+  @override
+  String get errorPromoCodeTaken => 'Ce code existe déjà.';
+
+  @override
+  String get errorPromoWindowInvalid =>
+      'La date de fin doit suivre la date de début.';
+
+  @override
+  String get errorReferralCodeNotFound => 'Ce code de parrainage n’existe pas.';
+
+  @override
+  String get errorReferralOwnCode =>
+      'Vous ne pouvez pas utiliser votre propre code.';
+
+  @override
+  String get errorReferralAlreadyApplied => 'Vous avez déjà un parrain.';
+
+  @override
+  String get errorReferralTooLate =>
+      'Un code de parrainage se saisit avant le premier paiement.';
+
+  @override
+  String rewardsPercentValue(String percent) {
+    return '$percent %';
+  }
 }

@@ -18,6 +18,7 @@ import 'package:yougc_api/src/api/brand_public_page_api.dart';
 import 'package:yougc_api/src/api/brief_api.dart';
 import 'package:yougc_api/src/api/catalog_api.dart';
 import 'package:yougc_api/src/api/chat_api.dart';
+import 'package:yougc_api/src/api/content_api.dart';
 import 'package:yougc_api/src/api/contract_templates_api.dart';
 import 'package:yougc_api/src/api/creator_enrichment_api.dart';
 import 'package:yougc_api/src/api/creator_profile_api.dart';
@@ -31,6 +32,7 @@ import 'package:yougc_api/src/api/matching_api.dart';
 import 'package:yougc_api/src/api/me_api.dart';
 import 'package:yougc_api/src/api/moderation_api.dart';
 import 'package:yougc_api/src/api/notification_api.dart';
+import 'package:yougc_api/src/api/onboarding_api.dart';
 import 'package:yougc_api/src/api/payment_api.dart';
 import 'package:yougc_api/src/api/payout_account_api.dart';
 import 'package:yougc_api/src/api/privacy_api.dart';
@@ -42,7 +44,9 @@ import 'package:yougc_api/src/api/public_reviews_api.dart';
 import 'package:yougc_api/src/api/quotes_api.dart';
 import 'package:yougc_api/src/api/retainers_api.dart';
 import 'package:yougc_api/src/api/review_dispute_api.dart';
+import 'package:yougc_api/src/api/rewards_api.dart';
 import 'package:yougc_api/src/api/subscriptions_api.dart';
+import 'package:yougc_api/src/api/support_api.dart';
 import 'package:yougc_api/src/api/ugc_api.dart';
 import 'package:yougc_api/src/api/wallet_api.dart';
 
@@ -163,6 +167,12 @@ class YougcApi {
     return ChatApi(dio);
   }
 
+  /// Get ContentApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  ContentApi getContentApi() {
+    return ContentApi(dio);
+  }
+
   /// Get ContractTemplatesApi instance, base route and serializer can be overridden by a given but be careful,
   /// by doing that all interceptors will not be executed
   ContractTemplatesApi getContractTemplatesApi() {
@@ -241,6 +251,12 @@ class YougcApi {
     return NotificationApi(dio);
   }
 
+  /// Get OnboardingApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  OnboardingApi getOnboardingApi() {
+    return OnboardingApi(dio);
+  }
+
   /// Get PaymentApi instance, base route and serializer can be overridden by a given but be careful,
   /// by doing that all interceptors will not be executed
   PaymentApi getPaymentApi() {
@@ -307,10 +323,22 @@ class YougcApi {
     return ReviewDisputeApi(dio);
   }
 
+  /// Get RewardsApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  RewardsApi getRewardsApi() {
+    return RewardsApi(dio);
+  }
+
   /// Get SubscriptionsApi instance, base route and serializer can be overridden by a given but be careful,
   /// by doing that all interceptors will not be executed
   SubscriptionsApi getSubscriptionsApi() {
     return SubscriptionsApi(dio);
+  }
+
+  /// Get SupportApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  SupportApi getSupportApi() {
+    return SupportApi(dio);
   }
 
   /// Get UgcApi instance, base route and serializer can be overridden by a given but be careful,

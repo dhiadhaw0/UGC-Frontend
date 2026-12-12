@@ -18,7 +18,10 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith('.java'))) {
   const src = readFileSync(join(dir, file), 'utf8');
   const match = src.match(/enum\s+(\w+)\s*\{([^}]*)\}/s);
   if (!match) continue;
+  // Les commentaires (Javadoc compris) peuvent contenir des virgules : on les retire avant de découper.
   const values = match[2]
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/\/\/.*$/gm, '')
     .split(',')
     .map((v) => v.replace(/\/\/.*$/gm, '').trim())
     .filter((v) => /^[A-Z][A-Z0-9_]*$/.test(v));

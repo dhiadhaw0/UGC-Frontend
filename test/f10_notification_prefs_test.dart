@@ -123,7 +123,10 @@ void main() {
         'REPORT_RESOLVED', 'UGC_CREATOR_REMOVED', 'SOCIAL_CONNECTION_EXPIRED',
         'JOB_APPLICATION_RECEIVED', 'JOB_APPLICATION_ACCEPTED',
         'JOB_APPLICATION_REJECTED', 'GIG_ORDER_RECEIVED', 'QUOTE_REQUESTED',
-        'QUOTE_OFFERED', 'QUOTE_ACCEPTED', 'QUOTE_DECLINED', 'AGENCY_INVITATION',
+        'QUOTE_OFFERED',
+        'QUOTE_ACCEPTED',
+        'QUOTE_DECLINED',
+        'AGENCY_INVITATION',
         'MILESTONE_SUBMITTED', 'MILESTONE_APPROVED',
         'MILESTONE_CHANGES_REQUESTED', 'TASK_ASSIGNED', 'PROJECT_REMINDER',
         'PROJECT_FILE_UPLOADED', 'FILE_COMMENT', 'CONTRACT_PROPOSED',
@@ -132,7 +135,10 @@ void main() {
         'WITHDRAWAL_PAID', 'WITHDRAWAL_REJECTED', 'GRATUITY_RECEIVED',
         'RETAINER_PROPOSED', 'RETAINER_ACCEPTED', 'RETAINER_DECLINED',
         'RETAINER_ENDED', 'RETAINER_CYCLE_DUE', 'SUBSCRIPTION_ACTIVATED',
-        'SUBSCRIPTION_EXPIRING', 'SUBSCRIPTION_EXPIRED',
+        'SUBSCRIPTION_EXPIRING',
+        'SUBSCRIPTION_EXPIRED',
+        'SUPPORT_REPLY',
+        'REFERRAL_REWARDED',
       };
       final all = [for (final g in NotificationGroup.values) ...g.types];
       expect(all.toSet(), serverTypes);
@@ -190,6 +196,7 @@ void main() {
         'SUBSCRIPTION_ACTIVATED',
         'SUBSCRIPTION_EXPIRING',
         'SUBSCRIPTION_EXPIRED',
+        'REFERRAL_REWARDED',
       });
       expect(items.every((i) => i['channel'] == 'EMAIL'), isTrue);
       expect(items.every((i) => i['enabled'] == false), isTrue);

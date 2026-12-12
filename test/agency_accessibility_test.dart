@@ -81,15 +81,13 @@ void main() {
   });
 
   group('cibles tactiles et libellés', () {
-    for (final (build, path) in <(
-      (FakeServer, FakeAgencyBackend) Function(),
-      String,
-    )>[
-      (inAgency, '/creator/agency'),
-      (inAgency, '/creator/agency/shares'),
-      (inAgency, '/creator/agency/payouts'),
-      (withoutAgency, '/creator/agency'),
-    ]) {
+    for (final (build, path)
+        in <((FakeServer, FakeAgencyBackend) Function(), String)>[
+          (inAgency, '/creator/agency'),
+          (inAgency, '/creator/agency/shares'),
+          (inAgency, '/creator/agency/payouts'),
+          (withoutAgency, '/creator/agency'),
+        ]) {
       testWidgets(path, (tester) async {
         final semantics = tester.ensureSemantics();
         await open(tester, build(), path);

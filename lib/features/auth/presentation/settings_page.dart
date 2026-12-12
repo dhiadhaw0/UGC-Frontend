@@ -99,6 +99,12 @@ class SettingsPage extends ConsumerWidget {
                       context.push(AppRoutes.settingsNotifications),
                     ),
                   ),
+                  const SizedBox(height: AppSpacing.sm),
+                  ActionTile(
+                    icon: Icons.help_outline_rounded,
+                    label: l10n.contentSettingsHelp,
+                    onTap: () => unawaited(context.push(AppRoutes.help)),
+                  ),
                   if (user != null && user.role != AppRole.admin) ...[
                     const SizedBox(height: AppSpacing.sm),
                     ActionTile(

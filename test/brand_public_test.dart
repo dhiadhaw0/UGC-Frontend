@@ -32,7 +32,10 @@ void main() {
       );
       await openAt(tester, server, '/brands/b1');
 
-      expect(text('Pas encore de paiement : aucun délai à afficher.'), findsOneWidget);
+      expect(
+        text('Pas encore de paiement : aucun délai à afficher.'),
+        findsOneWidget,
+      );
       expect(text("Pas encore d'avis"), findsOneWidget);
     });
 
@@ -57,10 +60,7 @@ void main() {
 
       await tapLabel(tester, 'Shooting lookbook printemps');
 
-      expect(
-        server.requests.any((r) => r.path == '/api/v1/jobs/j1'),
-        isTrue,
-      );
+      expect(server.requests.any((r) => r.path == '/api/v1/jobs/j1'), isTrue);
     });
 
     testWidgets('depuis une mission, « Voir la marque » ouvre sa page', (

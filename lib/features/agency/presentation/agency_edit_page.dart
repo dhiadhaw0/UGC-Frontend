@@ -140,13 +140,9 @@ class _EditFormState extends ConsumerState<_EditForm> with ResetAgencyActions {
               DropdownButtonFormField<String?>(
                 initialValue: _manager,
                 isExpanded: true,
-                decoration: InputDecoration(
-                  labelText: l10n.agencyFieldManager,
-                ),
+                decoration: InputDecoration(labelText: l10n.agencyFieldManager),
                 items: [
-                  DropdownMenuItem<String?>(
-                    child: Text(l10n.agencyNoManager),
-                  ),
+                  DropdownMenuItem<String?>(child: Text(l10n.agencyNoManager)),
                   for (final m in candidates)
                     if (m.creator?.id != null)
                       DropdownMenuItem<String?>(

@@ -7550,4 +7550,654 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get creatorProfileGroupMoney => 'أموالي';
+
+  @override
+  String get contentWelcomeTitle =>
+      'اعثروا على المبدعين المناسبين. وادفعوا بكل ثقة.';
+
+  @override
+  String get contentWelcomeSubtitle =>
+      'إنتاجات الصورة والفيديو وحملات المحتوى الذي ينشئه المستخدمون ومهام الاستشارة: يبقى المبلغ في الضمان إلى حين اعتماد التسليم.';
+
+  @override
+  String get contentHowTitle => 'كيف تعمل المنصة';
+
+  @override
+  String get contentStep1Title => 'صِفوا مشروعكم';
+
+  @override
+  String get contentStep1Body => 'موجز مرشَد، وتقترح المنصة مبدعين مناسبين.';
+
+  @override
+  String get contentStep2Title => 'اختاروا فريقكم';
+
+  @override
+  String get contentStep2Body =>
+      'ملفات موثَّقة وتقييمات وأسعار وأوقات توفر قبل الحجز.';
+
+  @override
+  String get contentStep3Title => 'ادفعوا في الضمان';
+
+  @override
+  String get contentStep3Body => 'تُحفظ الأموال ولا تُحرَّر إلا بعد الاعتماد.';
+
+  @override
+  String get contentStep4Title => 'استلموا واعتمدوا';
+
+  @override
+  String get contentStep4Body =>
+      'تُسلَّم الملفات عبر المنصة، مع إمكانية المراجعة وتقييم في النهاية.';
+
+  @override
+  String get contentForBrands => 'للعلامات التجارية';
+
+  @override
+  String get contentForCreators => 'للمبدعين';
+
+  @override
+  String get contentForCreatorsBody =>
+      'احصلوا على مهام وسلِّموا ملفاتكم واقبضوا مباشرة.';
+
+  @override
+  String get contentForBrandsBody =>
+      'احجزوا فريقًا أو أطلقوا حملة تضم من 10 إلى 120 مبدعًا.';
+
+  @override
+  String get contentRolesTitle => 'التخصصات';
+
+  @override
+  String get contentResourcesTitle => 'موارد';
+
+  @override
+  String get contentResourcesSubtitle =>
+      'أدلة عملية للعلامات التجارية والمبدعين.';
+
+  @override
+  String get contentFaqTitle => 'الأسئلة الشائعة';
+
+  @override
+  String get contentHelpTitle => 'المساعدة';
+
+  @override
+  String get contentHelpSubtitle => 'إجابات عن الأسئلة الأكثر تكرارًا.';
+
+  @override
+  String get contentLegalTerms => 'شروط الاستخدام';
+
+  @override
+  String get contentLegalPrivacy => 'سياسة الخصوصية';
+
+  @override
+  String get contentCategoryAll => 'الكل';
+
+  @override
+  String get contentCategoryPayment => 'الدفع';
+
+  @override
+  String get contentCategoryCreators => 'المبدعون';
+
+  @override
+  String get contentCategoryBrands => 'العلامات التجارية';
+
+  @override
+  String get contentCategoryBookings => 'الحجوزات';
+
+  @override
+  String get contentCategoryAccount => 'الحساب';
+
+  @override
+  String get contentCategoryGeneral => 'عام';
+
+  @override
+  String get contentEmpty => 'لا شيء لعرضه حاليًا.';
+
+  @override
+  String get contentFallbackNotice =>
+      'هذا النص غير متوفر بلغتكم بعد: تُعرض النسخة الفرنسية.';
+
+  @override
+  String contentPublishedOn(String date) {
+    return 'نُشر في $date';
+  }
+
+  @override
+  String get contentFindCreators => 'ابحثوا عن مبدعين';
+
+  @override
+  String get contentLegalHint =>
+      'بإنشاء حساب فإنكم توافقون على شروط الاستخدام وسياسة الخصوصية.';
+
+  @override
+  String get contentBack => 'العودة إلى الرئيسية';
+
+  @override
+  String get contentSettingsHelp => 'المساعدة والمعلومات القانونية';
+
+  @override
+  String get adminContentTitle => 'المحتوى العام';
+
+  @override
+  String get adminContentEntry =>
+      'المحتوى العام (القانوني، الأسئلة الشائعة، الموارد، التخصصات)';
+
+  @override
+  String get adminContentNew => 'صفحة جديدة';
+
+  @override
+  String get adminContentEdit => 'تعديل الصفحة';
+
+  @override
+  String get adminContentKind => 'النوع';
+
+  @override
+  String get adminContentKindLegal => 'قانوني';
+
+  @override
+  String get adminContentKindFaq => 'الأسئلة الشائعة';
+
+  @override
+  String get adminContentKindArticle => 'مورد';
+
+  @override
+  String get adminContentKindRole => 'تخصص';
+
+  @override
+  String get adminContentSlug => 'المعرّف المختصر';
+
+  @override
+  String get adminContentSlugHelp =>
+      'أحرف وأرقام وشرطة وشرطة سفلية. لا يتغير بعد الإنشاء.';
+
+  @override
+  String get adminContentLanguage => 'اللغة';
+
+  @override
+  String get adminContentTitleField => 'العنوان';
+
+  @override
+  String get adminContentSummary => 'ملخص (اختياري)';
+
+  @override
+  String get adminContentBody => 'النص';
+
+  @override
+  String get adminContentBodyHelp =>
+      '«## » للعنوان، «- » للنقطة، وسطر فارغ بين الفقرات.';
+
+  @override
+  String get adminContentCategory => 'الفئة (اختيارية)';
+
+  @override
+  String get adminContentOrder => 'ترتيب العرض';
+
+  @override
+  String get adminContentPublished => 'منشور';
+
+  @override
+  String get adminContentDraft => 'مسودة';
+
+  @override
+  String get adminContentDeleteTitle => 'حذف هذه الصفحة؟';
+
+  @override
+  String get adminContentDeleteBody => 'لن يتمكن أي شخص من رؤيتها بعد الآن.';
+
+  @override
+  String get adminContentSaved => 'تم حفظ الصفحة.';
+
+  @override
+  String get adminContentEmpty => 'لا توجد صفحات في هذا النوع.';
+
+  @override
+  String get adminContentHint =>
+      'النصوص القانونية والأسئلة الشائعة والموارد وصفحات التخصصات';
+
+  @override
+  String get adminContentSectionIdentity => 'التعريف';
+
+  @override
+  String get adminContentSectionText => 'النص';
+
+  @override
+  String get adminContentSectionDisplay => 'العرض';
+
+  @override
+  String get errorContentAlreadyExists =>
+      'توجد صفحة بالفعل بنفس النوع والمعرّف واللغة.';
+
+  @override
+  String get supportTitle => 'الدعم';
+
+  @override
+  String get supportMyTickets => 'طلباتي';
+
+  @override
+  String get supportNew => 'طلب جديد';
+
+  @override
+  String get supportEmpty => 'لا توجد طلبات بعد.';
+
+  @override
+  String get supportEmptyHint =>
+      'اطّلعوا أولًا على المساعدة: قد تجدون الإجابة هناك.';
+
+  @override
+  String get supportContactTeam => 'تواصلوا مع الفريق';
+
+  @override
+  String get supportOpenHelp => 'عرض المساعدة';
+
+  @override
+  String get supportFieldCategory => 'الموضوع';
+
+  @override
+  String get supportCategoryGeneral => 'سؤال عام';
+
+  @override
+  String get supportCategoryPayment => 'الدفع';
+
+  @override
+  String get supportCategoryAccount => 'الحساب';
+
+  @override
+  String get supportCategoryTechnical => 'مشكلة تقنية';
+
+  @override
+  String get supportCategoryMediation => 'وساطة';
+
+  @override
+  String get supportFieldSubject => 'العنوان';
+
+  @override
+  String get supportFieldBody => 'رسالتكم';
+
+  @override
+  String get supportSend => 'إرسال';
+
+  @override
+  String get supportReplyLabel => 'ردّكم';
+
+  @override
+  String get supportLinkedBooking => 'مرتبطة بحجز';
+
+  @override
+  String get supportOpenBooking => 'عرض الحجز';
+
+  @override
+  String get supportStatusOpen => 'بانتظار الفريق';
+
+  @override
+  String get supportStatusAnswered => 'ردّ الفريق';
+
+  @override
+  String get supportStatusClosed => 'مغلقة';
+
+  @override
+  String get supportClose => 'إغلاق الطلب';
+
+  @override
+  String get supportReopen => 'إعادة فتح';
+
+  @override
+  String get supportCloseTitle => 'إغلاق هذا الطلب؟';
+
+  @override
+  String get supportCloseBody => 'يمكنكم إعادة فتحه لاحقًا.';
+
+  @override
+  String get supportTeam => 'فريق YouGC';
+
+  @override
+  String get supportYou => 'أنتم';
+
+  @override
+  String get supportClosedNotice =>
+      'هذا الطلب مغلق. أعيدوا فتحه لمتابعة الكتابة.';
+
+  @override
+  String get supportMediationTitle => 'طلب وساطة';
+
+  @override
+  String get supportMediationIntro =>
+      'يساعدكم أحد أعضاء الفريق مع الطرف الآخر على إيجاد اتفاق قبل فتح نزاع. لا تُجمَّد أي أموال ولا تُنقل.';
+
+  @override
+  String get supportMediationHint =>
+      'هل هناك خلاف؟ اطلبوا مساعدة الفريق قبل فتح نزاع.';
+
+  @override
+  String get supportRequester => 'صاحب الطلب';
+
+  @override
+  String get supportNeedsBooking => 'الوساطة تخص حجزًا: افتحوها من صفحة الحجز.';
+
+  @override
+  String get adminSupportTitle => 'الدعم';
+
+  @override
+  String get adminSupportHint => 'طلبات العلامات التجارية والمبدعين';
+
+  @override
+  String get adminSupportEmpty => 'لا توجد طلبات في هذه الحالة.';
+
+  @override
+  String get errorSupportTicketClosed => 'هذا الطلب مغلق.';
+
+  @override
+  String get errorSupportTicketLimit =>
+      'لديكم 5 طلبات مفتوحة بالفعل: انتظروا ردًا أو أغلقوا أحدها.';
+
+  @override
+  String get errorSupportTicketFull =>
+      'هذه المحادثة ممتلئة: افتحوا طلبًا جديدًا.';
+
+  @override
+  String get errorMediationNeedsBooking => 'الوساطة تخص حجزًا.';
+
+  @override
+  String get errorMediationAlreadyOpen =>
+      'توجد وساطة مفتوحة بالفعل لهذا الحجز.';
+
+  @override
+  String get errorSupportForbidden => 'هذا الإجراء غير متاح لحسابكم.';
+
+  @override
+  String get onboardingTitle => 'للبدء على أفضل وجه';
+
+  @override
+  String onboardingProgress(int done, int total) {
+    return 'تم إنجاز $done من $total خطوات';
+  }
+
+  @override
+  String get onboardingStepDone => 'تم';
+
+  @override
+  String get onboardingStepTodo => 'للإنجاز';
+
+  @override
+  String get onboardingCreatorProfileTitle => 'أكمل ملفك الشخصي';
+
+  @override
+  String get onboardingCreatorProfileHint =>
+      'نبذة وموقعك يطمئنان العلامات التجارية.';
+
+  @override
+  String get onboardingPortfolioTitle => 'أضف معرض أعمالك';
+
+  @override
+  String get onboardingPortfolioHint => 'اعرض عملاً حديثاً واحداً على الأقل.';
+
+  @override
+  String get onboardingRatesTitle => 'حدّد أسعارك';
+
+  @override
+  String get onboardingRatesHint =>
+      'نطاق الأسعار يساعد العلامات التجارية على إيجادك.';
+
+  @override
+  String get onboardingPayoutTitle => 'اضبط طريقة قبض مستحقاتك';
+
+  @override
+  String get onboardingPayoutHint => 'لتقبض أجرك عند نهاية كل مهمة.';
+
+  @override
+  String get onboardingVerifiedTitle => 'اعتماد ملفك من الفريق';
+
+  @override
+  String get onboardingVerifiedHint => 'نراجع ملفك ونُعلمك فور الانتهاء.';
+
+  @override
+  String get onboardingBrandProfileTitle => 'عرّف بعلامتك التجارية';
+
+  @override
+  String get onboardingBrandProfileHint => 'مجالك ووصف مختصر.';
+
+  @override
+  String get onboardingFirstProjectTitle => 'أطلق مشروعك الأول';
+
+  @override
+  String get onboardingFirstProjectHint => 'إنتاج أو مهمة أو حملة.';
+
+  @override
+  String get onboardingFirstPaymentTitle => 'ادفع عبر الضمان';
+
+  @override
+  String get onboardingFirstPaymentHint => 'أموالك محمية إلى حين التسليم.';
+
+  @override
+  String get rewardsTitle => 'العروض والإحالة';
+
+  @override
+  String get rewardsIntro =>
+      'رمز ترويجي أو إحالة يخفّضان عمولة المنصة على دفعاتك القادمة. الدفعة التي أُنشئت سابقاً تحتفظ بنسبتها.';
+
+  @override
+  String get rewardsAppliedLabel => 'العمولة المطبّقة';
+
+  @override
+  String rewardsStandardCaption(String percent) {
+    return 'العمولة العادية: $percent٪';
+  }
+
+  @override
+  String get rewardsPromoSection => 'رمز ترويجي';
+
+  @override
+  String get rewardsPromoField => 'الرمز الترويجي';
+
+  @override
+  String get rewardsPromoAction => 'تفعيل الرمز';
+
+  @override
+  String get rewardsPromoDone => 'تم تفعيل الرمز.';
+
+  @override
+  String get rewardsGrantsTitle => 'خصوماتي';
+
+  @override
+  String get rewardsGrantsEmpty => 'لا توجد خصومات حالياً.';
+
+  @override
+  String get rewardsGrantPromo => 'رمز ترويجي';
+
+  @override
+  String get rewardsGrantReferral => 'إحالة';
+
+  @override
+  String get rewardsGrantActive => 'سارية';
+
+  @override
+  String get rewardsGrantEnded => 'منتهية';
+
+  @override
+  String rewardsGrantPeriod(String start, String end) {
+    return 'من $start إلى $end';
+  }
+
+  @override
+  String rewardsGrantRate(String percent) {
+    return 'العمولة $percent٪';
+  }
+
+  @override
+  String get rewardsReferralTitle => 'الإحالة';
+
+  @override
+  String get rewardsReferralCode => 'رمز الإحالة الخاص بي';
+
+  @override
+  String get rewardsReferralCopy => 'نسخ الرمز';
+
+  @override
+  String get rewardsReferralCopied => 'تم نسخ الرمز.';
+
+  @override
+  String rewardsReferralStats(int referred, int rewarded) {
+    return '$referred علامات أُحيلت، $rewarded تمت مكافأتها';
+  }
+
+  @override
+  String rewardsReferralReward(String percent, int days) {
+    return 'المكافأة: عمولة $percent٪ لمدة $days يوماً لك ولمن أحلته، منذ أول دفعة له.';
+  }
+
+  @override
+  String get rewardsReferralNoReward => 'لا تمنح الإحالة مكافأة حالياً.';
+
+  @override
+  String get rewardsReferralApplyTitle => 'لدي رمز إحالة';
+
+  @override
+  String get rewardsReferralApplyField => 'رمز المُحيل';
+
+  @override
+  String get rewardsReferralApplyAction => 'تأكيد';
+
+  @override
+  String get rewardsReferralApplied => 'تم تسجيل المُحيل.';
+
+  @override
+  String get rewardsReferralAlready => 'لديك مُحيل بالفعل.';
+
+  @override
+  String get adminPromoTitle => 'الرموز الترويجية';
+
+  @override
+  String get adminPromoHint => 'خصومات عمولة تُمنح للعلامات التجارية';
+
+  @override
+  String get adminPromoNew => 'رمز جديد';
+
+  @override
+  String get adminPromoEdit => 'تعديل الرمز';
+
+  @override
+  String get adminPromoEmpty => 'لا توجد رموز ترويجية.';
+
+  @override
+  String get adminPromoSaved => 'تم حفظ الرمز.';
+
+  @override
+  String get adminPromoCode => 'الرمز';
+
+  @override
+  String get adminPromoCodeRule => 'أحرف أو أرقام أو شرطة (من 3 إلى 40).';
+
+  @override
+  String get adminPromoName => 'الاسم';
+
+  @override
+  String get adminPromoPercent => 'العمولة المطبّقة (%)';
+
+  @override
+  String get adminPromoDays => 'مدة الخصم (بالأيام)';
+
+  @override
+  String get adminPromoMax => 'الحد الأقصى للاستخدامات';
+
+  @override
+  String get adminPromoFrom => 'صالح ابتداءً من';
+
+  @override
+  String get adminPromoUntil => 'صالح حتى';
+
+  @override
+  String get adminPromoActive => 'نشط';
+
+  @override
+  String get adminPromoInactive => 'معطّل';
+
+  @override
+  String get adminPromoFrozenHint =>
+      'تعديل الرمز لا يغيّر الخصومات الممنوحة سابقاً.';
+
+  @override
+  String adminPromoUsed(int count) {
+    return '$count استخدامات';
+  }
+
+  @override
+  String adminPromoUsedMax(int count, int max) {
+    return '$count من $max استخدامات';
+  }
+
+  @override
+  String adminPromoDuration(int days) {
+    return 'خصم لمدة $days يوماً';
+  }
+
+  @override
+  String get adminPromoSectionIdentity => 'الرمز';
+
+  @override
+  String get adminPromoSectionOffer => 'الخصم';
+
+  @override
+  String get adminPromoSectionLimits => 'الصلاحية والحد';
+
+  @override
+  String get adminPromoReferrals => 'الإحالات';
+
+  @override
+  String get adminReferralsTitle => 'الإحالات';
+
+  @override
+  String get adminReferralsEmpty => 'لا توجد إحالات.';
+
+  @override
+  String adminReferralLine(String referrer, String referred) {
+    return '$referrer أحال $referred';
+  }
+
+  @override
+  String get adminReferralRewarded => 'تمت المكافأة';
+
+  @override
+  String get adminReferralPending => 'قيد الانتظار';
+
+  @override
+  String get adminSettingReferralDays =>
+      'الإحالة: مدة المكافأة بالأيام (0 = بلا مكافأة)';
+
+  @override
+  String get adminSettingReferralPercent =>
+      'الإحالة: العمولة خلال المكافأة (%)';
+
+  @override
+  String get errorPromoCodeNotFound => 'هذا الرمز الترويجي غير موجود.';
+
+  @override
+  String get errorPromoCodeNotAvailable => 'هذا الرمز غير متاح حالياً.';
+
+  @override
+  String get errorPromoCodeUsed => 'لقد استخدمت هذا الرمز من قبل.';
+
+  @override
+  String get errorPromoCodeExhausted =>
+      'بلغ هذا الرمز الحد الأقصى من الاستخدامات.';
+
+  @override
+  String get errorPromoCodeTaken => 'هذا الرمز موجود بالفعل.';
+
+  @override
+  String get errorPromoWindowInvalid =>
+      'يجب أن يكون تاريخ النهاية بعد تاريخ البداية.';
+
+  @override
+  String get errorReferralCodeNotFound => 'رمز الإحالة هذا غير موجود.';
+
+  @override
+  String get errorReferralOwnCode => 'لا يمكنك استخدام رمزك الخاص.';
+
+  @override
+  String get errorReferralAlreadyApplied => 'لديك مُحيل بالفعل.';
+
+  @override
+  String get errorReferralTooLate => 'يجب إدخال رمز الإحالة قبل أول دفعة.';
+
+  @override
+  String rewardsPercentValue(String percent) {
+    return '$percent٪';
+  }
 }

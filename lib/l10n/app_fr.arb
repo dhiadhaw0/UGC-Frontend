@@ -3680,5 +3680,306 @@
   "gratuitySectionWho": "Pour qui",
   "gratuitySectionAmount": "Montant et message",
   "creatorProfileGroupPublic": "Ma vitrine",
-  "creatorProfileGroupMoney": "Mon argent"
+  "creatorProfileGroupMoney": "Mon argent",
+  "contentWelcomeTitle": "Trouvez les bons créatifs. Payez en toute confiance.",
+  "contentWelcomeSubtitle": "Productions photo et vidéo, campagnes UGC et missions de conseil : le paiement reste en séquestre jusqu’à la livraison validée.",
+  "contentHowTitle": "Comment ça marche",
+  "contentStep1Title": "Décrivez votre projet",
+  "contentStep1Body": "Un brief guidé, et la plateforme vous propose des créatifs adaptés.",
+  "contentStep2Title": "Choisissez votre équipe",
+  "contentStep2Body": "Profils vérifiés, avis, tarifs et disponibilités visibles avant de réserver.",
+  "contentStep3Title": "Payez en séquestre",
+  "contentStep3Body": "Les fonds sont conservés ; ils ne sont libérés qu’à la validation.",
+  "contentStep4Title": "Recevez et validez",
+  "contentStep4Body": "Fichiers livrés sur la plateforme, révisions possibles, avis à la fin.",
+  "contentForBrands": "Pour les marques",
+  "contentForCreators": "Pour les créateurs",
+  "contentForCreatorsBody": "Recevez des missions, livrez vos fichiers et soyez payé directement.",
+  "contentForBrandsBody": "Réservez une équipe ou lancez une campagne de 10 à 120 créateurs.",
+  "contentRolesTitle": "Les métiers",
+  "contentResourcesTitle": "Ressources",
+  "contentResourcesSubtitle": "Guides pratiques pour les marques et les créateurs.",
+  "contentFaqTitle": "Questions fréquentes",
+  "contentHelpTitle": "Aide",
+  "contentHelpSubtitle": "Les réponses aux questions les plus courantes.",
+  "contentLegalTerms": "Conditions d’utilisation",
+  "contentLegalPrivacy": "Politique de confidentialité",
+  "contentCategoryAll": "Toutes",
+  "contentCategoryPayment": "Paiement",
+  "contentCategoryCreators": "Créateurs",
+  "contentCategoryBrands": "Marques",
+  "contentCategoryBookings": "Réservations",
+  "contentCategoryAccount": "Compte",
+  "contentCategoryGeneral": "Général",
+  "contentEmpty": "Rien à afficher pour l’instant.",
+  "contentFallbackNotice": "Ce texte n’est pas encore disponible dans votre langue : la version française est affichée.",
+  "contentPublishedOn": "Publié le {date}",
+  "@contentPublishedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "contentFindCreators": "Trouver des créateurs",
+  "contentLegalHint": "En créant un compte, vous acceptez nos conditions d’utilisation et notre politique de confidentialité.",
+  "contentBack": "Retour à l’accueil",
+  "contentSettingsHelp": "Aide et informations légales",
+  "adminContentTitle": "Contenu public",
+  "adminContentEntry": "Contenu public (légal, FAQ, ressources, métiers)",
+  "adminContentNew": "Nouvelle page",
+  "adminContentEdit": "Modifier la page",
+  "adminContentKind": "Famille",
+  "adminContentKindLegal": "Légal",
+  "adminContentKindFaq": "FAQ",
+  "adminContentKindArticle": "Ressource",
+  "adminContentKindRole": "Métier",
+  "adminContentSlug": "Identifiant court",
+  "adminContentSlugHelp": "Lettres, chiffres, tiret et tiret bas. Ne change plus après la création.",
+  "adminContentLanguage": "Langue",
+  "adminContentTitleField": "Titre",
+  "adminContentSummary": "Résumé (facultatif)",
+  "adminContentBody": "Texte",
+  "adminContentBodyHelp": "« ## » pour un titre, « - » pour une puce, ligne vide entre paragraphes.",
+  "adminContentCategory": "Catégorie (facultative)",
+  "adminContentOrder": "Ordre d’affichage",
+  "adminContentPublished": "Publié",
+  "adminContentDraft": "Brouillon",
+  "adminContentDeleteTitle": "Supprimer cette page ?",
+  "adminContentDeleteBody": "Elle ne sera plus visible par personne.",
+  "adminContentSaved": "Page enregistrée.",
+  "adminContentEmpty": "Aucune page dans cette famille.",
+  "adminContentHint": "Textes légaux, FAQ, ressources et pages métiers",
+  "adminContentSectionIdentity": "Identification",
+  "adminContentSectionText": "Texte",
+  "adminContentSectionDisplay": "Affichage",
+  "errorContentAlreadyExists": "Une page existe déjà avec cette famille, cet identifiant et cette langue.",
+  "supportTitle": "Support",
+  "supportMyTickets": "Mes demandes",
+  "supportNew": "Nouvelle demande",
+  "supportEmpty": "Aucune demande pour l’instant.",
+  "supportEmptyHint": "Consultez d’abord l’aide : la réponse s’y trouve peut-être.",
+  "supportContactTeam": "Contacter l’équipe",
+  "supportOpenHelp": "Voir l’aide",
+  "supportFieldCategory": "Sujet",
+  "supportCategoryGeneral": "Question générale",
+  "supportCategoryPayment": "Paiement",
+  "supportCategoryAccount": "Compte",
+  "supportCategoryTechnical": "Problème technique",
+  "supportCategoryMediation": "Médiation",
+  "supportFieldSubject": "Objet",
+  "supportFieldBody": "Votre message",
+  "supportSend": "Envoyer",
+  "supportReplyLabel": "Votre réponse",
+  "supportLinkedBooking": "Liée à une réservation",
+  "supportOpenBooking": "Voir la réservation",
+  "supportStatusOpen": "En attente de l’équipe",
+  "supportStatusAnswered": "L’équipe a répondu",
+  "supportStatusClosed": "Fermée",
+  "supportClose": "Fermer la demande",
+  "supportReopen": "Rouvrir",
+  "supportCloseTitle": "Fermer cette demande ?",
+  "supportCloseBody": "Vous pourrez la rouvrir ensuite.",
+  "supportTeam": "Équipe YouGC",
+  "supportYou": "Vous",
+  "supportClosedNotice": "Cette demande est fermée. Rouvrez-la pour continuer à écrire.",
+  "supportMediationTitle": "Demander une médiation",
+  "supportMediationIntro": "Un membre de l’équipe vous aide, avec l’autre partie, à trouver un accord avant d’ouvrir un litige. Aucun fonds n’est gelé ni déplacé.",
+  "supportMediationHint": "Un désaccord ? Demandez l’aide de l’équipe avant d’ouvrir un litige.",
+  "supportRequester": "Demandeur",
+  "supportNeedsBooking": "Une médiation concerne une réservation : ouvrez-la depuis son détail.",
+  "adminSupportTitle": "Support",
+  "adminSupportHint": "Demandes des marques et des créateurs",
+  "adminSupportEmpty": "Aucune demande dans cet état.",
+  "errorSupportTicketClosed": "Cette demande est fermée.",
+  "errorSupportTicketLimit": "Vous avez déjà 5 demandes ouvertes : attendez une réponse ou fermez-en une.",
+  "errorSupportTicketFull": "Cette conversation est pleine : ouvrez une nouvelle demande.",
+  "errorMediationNeedsBooking": "Une médiation concerne une réservation.",
+  "errorMediationAlreadyOpen": "Une médiation est déjà ouverte pour cette réservation.",
+  "errorSupportForbidden": "Cette action n’est pas disponible pour votre compte.",
+  "onboardingTitle": "Pour bien démarrer",
+  "onboardingProgress": "{done} sur {total} étapes faites",
+  "onboardingStepDone": "Fait",
+  "onboardingStepTodo": "À faire",
+  "onboardingCreatorProfileTitle": "Complétez votre profil",
+  "onboardingCreatorProfileHint": "Une bio et votre ville rassurent les marques.",
+  "onboardingPortfolioTitle": "Ajoutez votre portfolio",
+  "onboardingPortfolioHint": "Montrez au moins un travail récent.",
+  "onboardingRatesTitle": "Indiquez vos tarifs",
+  "onboardingRatesHint": "Une fourchette aide les marques à vous trouver.",
+  "onboardingPayoutTitle": "Configurez votre paiement",
+  "onboardingPayoutHint": "Pour être payé à la fin de chaque mission.",
+  "onboardingVerifiedTitle": "Profil validé par l’équipe",
+  "onboardingVerifiedHint": "Nous vérifions votre profil et vous prévenons dès que c’est fait.",
+  "onboardingBrandProfileTitle": "Présentez votre marque",
+  "onboardingBrandProfileHint": "Votre secteur et une courte description.",
+  "onboardingFirstProjectTitle": "Lancez votre premier projet",
+  "onboardingFirstProjectHint": "Une production, une mission ou une campagne.",
+  "onboardingFirstPaymentTitle": "Réglez en séquestre",
+  "onboardingFirstPaymentHint": "Votre argent est protégé jusqu’à la livraison.",
+  "@onboardingProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "rewardsTitle": "Offres et parrainage",
+  "rewardsIntro": "Un code promo ou un parrainage réduit la commission de la plateforme sur vos prochains paiements. Un paiement déjà créé garde son taux.",
+  "rewardsAppliedLabel": "Commission appliquée",
+  "rewardsStandardCaption": "Commission standard : {percent} %",
+  "rewardsPromoSection": "Code promo",
+  "rewardsPromoField": "Code promo",
+  "rewardsPromoAction": "Activer le code",
+  "rewardsPromoDone": "Code activé.",
+  "rewardsGrantsTitle": "Mes remises",
+  "rewardsGrantsEmpty": "Aucune remise pour le moment.",
+  "rewardsGrantPromo": "Code promo",
+  "rewardsGrantReferral": "Parrainage",
+  "rewardsGrantActive": "En cours",
+  "rewardsGrantEnded": "Terminée",
+  "rewardsGrantPeriod": "Du {start} au {end}",
+  "rewardsGrantRate": "Commission à {percent} %",
+  "rewardsReferralTitle": "Parrainage",
+  "rewardsReferralCode": "Mon code de parrainage",
+  "rewardsReferralCopy": "Copier le code",
+  "rewardsReferralCopied": "Code copié.",
+  "rewardsReferralStats": "{referred} marques parrainées, {rewarded} récompensées",
+  "rewardsReferralReward": "Récompense : commission à {percent} % pendant {days} jours pour vous et votre filleul, dès son premier paiement.",
+  "rewardsReferralNoReward": "Le parrainage n’offre pas de récompense pour le moment.",
+  "rewardsReferralApplyTitle": "J’ai un code de parrain",
+  "rewardsReferralApplyField": "Code du parrain",
+  "rewardsReferralApplyAction": "Valider",
+  "rewardsReferralApplied": "Parrain enregistré.",
+  "rewardsReferralAlready": "Vous avez déjà un parrain.",
+  "adminPromoTitle": "Codes promo",
+  "adminPromoHint": "Remises de commission offertes aux marques",
+  "adminPromoNew": "Nouveau code",
+  "adminPromoEdit": "Modifier le code",
+  "adminPromoEmpty": "Aucun code promo.",
+  "adminPromoSaved": "Code enregistré.",
+  "adminPromoCode": "Code",
+  "adminPromoCodeRule": "Lettres, chiffres, tiret ou soulignement (3 à 40).",
+  "adminPromoName": "Nom",
+  "adminPromoPercent": "Commission appliquée (%)",
+  "adminPromoDays": "Durée de la remise (jours)",
+  "adminPromoMax": "Utilisations maximum",
+  "adminPromoFrom": "Valable à partir du",
+  "adminPromoUntil": "Valable jusqu’au",
+  "adminPromoActive": "Actif",
+  "adminPromoInactive": "Désactivé",
+  "adminPromoFrozenHint": "Modifier un code ne change pas les remises déjà accordées.",
+  "adminPromoUsed": "{count} utilisations",
+  "adminPromoUsedMax": "{count} sur {max} utilisations",
+  "adminPromoDuration": "{days} jours de remise",
+  "adminPromoSectionIdentity": "Code",
+  "adminPromoSectionOffer": "Remise",
+  "adminPromoSectionLimits": "Validité et plafond",
+  "adminPromoReferrals": "Parrainages",
+  "adminReferralsTitle": "Parrainages",
+  "adminReferralsEmpty": "Aucun parrainage.",
+  "adminReferralLine": "{referrer} a parrainé {referred}",
+  "adminReferralRewarded": "Récompensé",
+  "adminReferralPending": "En attente",
+  "adminSettingReferralDays": "Parrainage : durée de la récompense en jours (0 = aucune récompense)",
+  "adminSettingReferralPercent": "Parrainage : commission pendant la récompense (%)",
+  "errorPromoCodeNotFound": "Ce code promo n’existe pas.",
+  "errorPromoCodeNotAvailable": "Ce code n’est pas disponible actuellement.",
+  "errorPromoCodeUsed": "Vous avez déjà utilisé ce code.",
+  "errorPromoCodeExhausted": "Ce code a atteint son nombre maximum d’utilisations.",
+  "errorPromoCodeTaken": "Ce code existe déjà.",
+  "errorPromoWindowInvalid": "La date de fin doit suivre la date de début.",
+  "errorReferralCodeNotFound": "Ce code de parrainage n’existe pas.",
+  "errorReferralOwnCode": "Vous ne pouvez pas utiliser votre propre code.",
+  "errorReferralAlreadyApplied": "Vous avez déjà un parrain.",
+  "errorReferralTooLate": "Un code de parrainage se saisit avant le premier paiement.",
+  "@rewardsStandardCaption": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "@rewardsGrantPeriod": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "@rewardsGrantRate": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "@rewardsReferralStats": {
+    "placeholders": {
+      "referred": {
+        "type": "int"
+      },
+      "rewarded": {
+        "type": "int"
+      }
+    }
+  },
+  "@rewardsReferralReward": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "@adminPromoUsed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@adminPromoUsedMax": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "@adminPromoDuration": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "@adminReferralLine": {
+    "placeholders": {
+      "referrer": {
+        "type": "String"
+      },
+      "referred": {
+        "type": "String"
+      }
+    }
+  },
+  "rewardsPercentValue": "{percent} %",
+  "@rewardsPercentValue": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -29,6 +29,7 @@ enum NotificationGroup {
     'SUBSCRIPTION_ACTIVATED',
     'SUBSCRIPTION_EXPIRING',
     'SUBSCRIPTION_EXPIRED',
+    'REFERRAL_REWARDED',
   ]),
   campaigns([
     'UGC_OFFER',
@@ -82,6 +83,7 @@ enum NotificationGroup {
     'REPORT_RESOLVED',
     'SOCIAL_CONNECTION_EXPIRED',
     'AGENCY_INVITATION',
+    'SUPPORT_REPLY',
   ]);
 
   new(this.types);

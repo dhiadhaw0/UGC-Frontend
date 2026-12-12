@@ -78,6 +78,13 @@ Quatre tranches livrées, backend + front, avec tests (migrations `V24` à `V30`
 
 - **E4 Abonnements de marque et commission variable livrés — phase d'argent : relecture demandée.** Catalogue de formules géré par l'admin, paiement **mois par mois à la main**, taux de la formule **figé sur chaque paiement** (réservation, campagne UGC). L'argent d'un abonnement va **à la plateforme** (grand livre BRAND → ESCROW → PLATFORM, paiement RELEASED aussitôt). **À faire valider / décider** : (1) rien n'empêche une formule dont le taux dépasse le taux standard (responsabilité de l'admin) ; (2) **pas de facture ni de TVA sur un abonnement** (l'abonnement est un revenu de la plateforme : le comptable doit dire comment le facturer, et le total « commissions » du tableau de bord admin **ne l'inclut pas** — il somme les parts libérées) ; (3) **pas de remboursement ni d'avoir** d'une période payée ; (4) **pas de changement de formule en cours de période** (ni montée en gamme au prorata) ; (5) **pas de renouvellement automatique** ni de carte enregistrée (choix du propriétaire) ; (6) une période ne se cumule qu'**une fois d'avance** ; (7) **TND** : tant que `Currencies.PLATFORM` reste EUR, les formules sont en EUR (voir « Paiement en Tunisie »).
 
+## 1 octies. Croissance — section F, 12 décembre 2026 (F-1 à F-4 livrées ; F-4 à relire)
+- **F-1 contenu public** : accueil public (web), pages par métier, ressources, FAQ/aide, textes légaux (migration `V37`), administrés depuis « Plus → Contenu public ». Texte brut seulement. **Français et anglais semés ; l'arabe retombe sur le français** tant qu'il n'est pas saisi par l'admin.
+- **F-2 support** : tickets, fil de messages avec l'équipe, médiation (migration `V38`), file admin. Une médiation **ne gèle pas les fonds** (seul le litige le fait).
+- **F-3** : e-mails HTML (texte conservé), accueil guidé (checklist calculée par le serveur), push : voir `docs/PUSH_FIREBASE.md`.
+- **F-4 codes promo et parrainage** : codés (remise de commission financée par la plateforme, migration `V39`) — **argent : à relire** (`docs/F4_PARRAINAGE_PROMO_FIDELITE.md`). **Fidélité à paliers non codée.** Le parrainage est **désactivé tant que `referral_reward_days` vaut 0** : choisir taux et durée dans « Paramètres ».
+- **À faire relire** : textes arabes de la section F ; **textes légaux par un juriste tunisien** (point de départ seulement) ; contenu FAQ et articles.
+
 ## 2. Qualité et mise en production — [Front] / [Vous]
 - **Aucun test de bout en bout contre le vrai backend** : `integration_test/` est vide. Les 850+ tests front tournent contre un faux serveur ;
   l'app n'a été lancée contre le vrai backend qu'aujourd'hui (et le premier essai a révélé le lien d'e-mail sans `#`). Chaque « À vérifier contre le vrai backend »
@@ -115,7 +122,7 @@ modération automatique du texte et des images, contestation d'un score, rembour
 ## 4. À faire par vous (comptes, juridique, décisions) — [Vous]
 - **Stripe** : un tour complet en mode test (onboarding créateur, paiement, webhook, libération, remboursement) — jamais fait, ni côté back ni côté front.
 - **Firebase** (`FCM_PROJECT_ID`, `FCM_SERVICE_ACCOUNT_BASE64`, `FCM_ENABLED=true`), **applications TikTok/Meta** (revue d'application), `YOUTUBE_DATA_KEY`.
-- **Textes légaux** : politique de confidentialité, conditions d'utilisation, mentions, registre des traitements, durées de conservation (à valider par un juriste). L'app n'a aucun écran pour les afficher.
+- **Textes légaux** : politique de confidentialité, conditions d'utilisation, mentions, registre des traitements, durées de conservation (à valider par un juriste). Les écrans existent (`/legal/:slug`), le **contenu** reste un point de départ à faire valider.
 - **Domaine** de production, certificats, `APP_BASE_URL`, `TRUSTED_PROXIES`, CORS.
 - Décisions : formule du ROI (`ugc_benchmark_cpm`), commission, règle de remboursement d'un retrait de créateur.
 - Création du premier **admin** : variables `ADMIN_EMAIL` / `ADMIN_PASSWORD` au démarrage du backend.

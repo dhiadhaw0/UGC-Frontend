@@ -282,28 +282,35 @@ void main() {
       );
     });
 
-    test('pourboire : la marque seulement, une fois la réservation terminée', () {
-      final done = at(BookingStatus.COMPLETED);
-      expect(_of(AppRole.brand, done).canTip, isTrue);
-      expect(_of(AppRole.brand, done).showGratuities, isTrue);
-      // Le créateur voit ce qu'il a reçu mais n'en offre pas.
-      final creator = _of(AppRole.creator, done, me: 'c1');
-      expect(creator.showGratuities, isTrue);
-      expect(creator.canTip, isFalse);
-      // L'admin ne participe pas à la réservation.
-      expect(_of(AppRole.admin, done).showGratuities, isFalse);
-      expect(_of(AppRole.admin, done).canTip, isFalse);
-      for (final s in [
-        BookingStatus.PENDING,
-        BookingStatus.IN_PROGRESS,
-        BookingStatus.DELIVERED,
-        BookingStatus.DISPUTED,
-        BookingStatus.CANCELLED,
-      ]) {
-        expect(_of(AppRole.brand, at(s)).canTip, isFalse, reason: '$s');
-        expect(_of(AppRole.brand, at(s)).showGratuities, isFalse, reason: '$s');
-      }
-    });
+    test(
+      'pourboire : la marque seulement, une fois la réservation terminée',
+      () {
+        final done = at(BookingStatus.COMPLETED);
+        expect(_of(AppRole.brand, done).canTip, isTrue);
+        expect(_of(AppRole.brand, done).showGratuities, isTrue);
+        // Le créateur voit ce qu'il a reçu mais n'en offre pas.
+        final creator = _of(AppRole.creator, done, me: 'c1');
+        expect(creator.showGratuities, isTrue);
+        expect(creator.canTip, isFalse);
+        // L'admin ne participe pas à la réservation.
+        expect(_of(AppRole.admin, done).showGratuities, isFalse);
+        expect(_of(AppRole.admin, done).canTip, isFalse);
+        for (final s in [
+          BookingStatus.PENDING,
+          BookingStatus.IN_PROGRESS,
+          BookingStatus.DELIVERED,
+          BookingStatus.DISPUTED,
+          BookingStatus.CANCELLED,
+        ]) {
+          expect(_of(AppRole.brand, at(s)).canTip, isFalse, reason: '$s');
+          expect(
+            _of(AppRole.brand, at(s)).showGratuities,
+            isFalse,
+            reason: '$s',
+          );
+        }
+      },
+    );
 
     test('litige : seulement depuis IN_PROGRESS ou DELIVERED', () {
       for (final s in [BookingStatus.IN_PROGRESS, BookingStatus.DELIVERED]) {

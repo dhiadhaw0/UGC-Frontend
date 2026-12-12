@@ -110,6 +110,8 @@ const List<String> knownSettingKeys = [
   'withholding_base',
   'wallet_min_withdrawal',
   'gratuity_commission_percent',
+  'referral_reward_days',
+  'referral_reward_percent',
 ];
 
 String settingLabel(AppLocalizations l10n, String key) => switch (key) {
@@ -133,5 +135,7 @@ String settingLabel(AppLocalizations l10n, String key) => switch (key) {
   'withholding_base' => l10n.adminSettingWithholdingBase,
   'wallet_min_withdrawal' => l10n.adminSettingWalletMinWithdrawal,
   'gratuity_commission_percent' => l10n.adminSettingGratuityCommission,
+  'referral_reward_days' => l10n.adminSettingReferralDays,
+  'referral_reward_percent' => l10n.adminSettingReferralPercent,
   _ => key,
 };

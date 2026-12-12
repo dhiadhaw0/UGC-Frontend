@@ -9,6 +9,9 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:yougc/app/router.dart';
+
+import '../test/helpers/content_fixtures.dart';
 import '../test/helpers/f2_fixtures.dart';
 import '../test/helpers/f8_fixtures.dart';
 import '../test/helpers/market_fixtures.dart';
@@ -100,6 +103,33 @@ void main() {
     testWidgets('shot ${e.key}', (tester) async {
       await _loadFonts();
       await openAt(tester, e.value.$1, e.value.$2);
+      await _phone(tester);
+      await tester.pumpAndSettle();
+      await _precacheAll(tester);
+      await _shot(tester, e.key);
+    });
+  }
+  const publicScreens = <String, String>{
+    'public_welcome': '/welcome',
+    'public_help': '/help',
+    'public_legal': '/legal/TERMS',
+    'public_role': '/metiers/PHOTOGRAPHER',
+    'admin_content_new': '/admin/content/new',
+  };
+  for (final e in publicScreens.entries) {
+    testWidgets('shot ${e.key}', (tester) async {
+      await _loadFonts();
+      if (e.key.startsWith('admin')) {
+        await openAt(tester, adminContent().$1, e.value);
+      } else {
+        final h = await pumpYouGc(
+          tester,
+          server: visitorContent().$1,
+          overrides: [landingFirstProvider.overrideWithValue(true)],
+        );
+        h.go(e.value);
+        await h.settle();
+      }
       await _phone(tester);
       await tester.pumpAndSettle();
       await _precacheAll(tester);

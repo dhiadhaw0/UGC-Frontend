@@ -11,7 +11,8 @@ class FakeCollectionsBackend {
   new(this.server) {
     server
       ..on('GET /api/v1/brands/me/favorite-ids', (_) {
-        return idsFailure ?? jsonResponse(200, {'creatorIds': favorites.toList()});
+        return idsFailure ??
+            jsonResponse(200, {'creatorIds': favorites.toList()});
       })
       ..on(
         'GET /api/v1/brands/me/favorites',
@@ -32,11 +33,7 @@ class FakeCollectionsBackend {
         'GET /api/v1/brands/me/creator-lists',
         (_) => jsonResponse(200, [
           for (final l in lists)
-            {
-              'id': l.id,
-              'name': l.name,
-              'memberCount': l.members.length,
-            },
+            {'id': l.id, 'name': l.name, 'memberCount': l.members.length},
         ]),
       )
       ..on('POST /api/v1/brands/me/creator-lists', (r) {
@@ -44,7 +41,11 @@ class FakeCollectionsBackend {
         if (listFailure != null) return listFailure!;
         final list = _List('l${++seq}', name);
         lists.add(list);
-        return jsonResponse(201, {'id': list.id, 'name': name, 'memberCount': 0});
+        return jsonResponse(201, {
+          'id': list.id,
+          'name': name,
+          'memberCount': 0,
+        });
       });
     for (final id in ['c1', 'c2', 'c3']) {
       server

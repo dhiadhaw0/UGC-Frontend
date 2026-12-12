@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -8,6 +9,7 @@ import 'package:yougc/core/auth/app_user.dart';
 import 'package:yougc/core/auth/session_state.dart';
 import 'package:yougc/features/account/presentation/account_page.dart';
 import 'package:yougc/features/admin/presentation/admin_catalog_page.dart';
+import 'package:yougc/features/admin/presentation/admin_content_pages.dart';
 import 'package:yougc/features/admin/presentation/admin_contract_templates_pages.dart';
 import 'package:yougc/features/admin/presentation/admin_creators_page.dart';
 import 'package:yougc/features/admin/presentation/admin_curated_pages.dart';
@@ -40,6 +42,10 @@ import 'package:yougc/features/chat/presentation/chat_list_page.dart';
 import 'package:yougc/features/chat/presentation/chat_page.dart';
 import 'package:yougc/features/collections/presentation/creator_collections_page.dart';
 import 'package:yougc/features/collections/presentation/creator_list_page.dart';
+import 'package:yougc/features/content/presentation/content_detail_page.dart';
+import 'package:yougc/features/content/presentation/help_page.dart';
+import 'package:yougc/features/content/presentation/resources_page.dart';
+import 'package:yougc/features/content/presentation/welcome_page.dart';
 import 'package:yougc/features/contracts/presentation/contract_form_page.dart';
 import 'package:yougc/features/contracts/presentation/contract_page.dart';
 import 'package:yougc/features/contracts/presentation/contracts_page.dart';
@@ -88,8 +94,14 @@ import 'package:yougc/features/retainer/presentation/retainer_detail_page.dart';
 import 'package:yougc/features/retainer/presentation/retainer_form_page.dart';
 import 'package:yougc/features/retainer/presentation/retainers_page.dart';
 import 'package:yougc/features/review/presentation/review_page.dart';
+import 'package:yougc/features/rewards/presentation/admin_rewards_pages.dart';
+import 'package:yougc/features/rewards/presentation/rewards_page.dart';
 import 'package:yougc/features/subscription/presentation/admin_subscription_pages.dart';
 import 'package:yougc/features/subscription/presentation/subscription_page.dart';
+import 'package:yougc/features/support/presentation/admin_support_page.dart';
+import 'package:yougc/features/support/presentation/support_new_page.dart';
+import 'package:yougc/features/support/presentation/support_page.dart';
+import 'package:yougc/features/support/presentation/support_ticket_page.dart';
 import 'package:yougc/features/ugc/presentation/campaign_brief_page.dart';
 import 'package:yougc/features/ugc/presentation/campaign_contents_page.dart';
 import 'package:yougc/features/ugc/presentation/campaign_dashboard_page.dart';
@@ -103,9 +115,15 @@ import 'package:yougc/features/ugc/presentation/ugc_profile_page.dart';
 import 'package:yougc/features/wallet/presentation/admin_withdrawals_page.dart';
 import 'package:yougc/features/wallet/presentation/wallet_history_page.dart';
 import 'package:yougc/features/wallet/presentation/wallet_page.dart';
+import 'package:yougc_api/yougc_api.dart' show ContentKind;
+
+/// Un visiteur sans compte arrive d'abord sur l'accueil public (web seulement :
+/// sur mobile, l'application s'ouvre sur la connexion). Surchargeable en test.
+final Provider<bool> landingFirstProvider = Provider<bool>((ref) => kIsWeb);
 
 /// Routeur de l'application, redirigé par la session et le rôle.
 final routerProvider = Provider<GoRouter>((ref) {
+  final landingFirst = ref.watch(landingFirstProvider);
   // Réévalue les redirections à chaque changement de session.
   final refresh = ValueNotifier<int>(0);
   ref
@@ -115,9 +133,61 @@ final routerProvider = Provider<GoRouter>((ref) {
   final router = GoRouter(
     initialLocation: AppRoutes.splash,
     refreshListenable: refresh,
-    redirect: (context, state) =>
-        redirectForSession(ref.read(sessionProvider), state.uri.path),
+    redirect: (context, state) => redirectForSession(
+      ref.read(sessionProvider),
+      state.uri.path,
+      landingFirst: landingFirst,
+    ),
     routes: [
+      GoRoute(
+        path: AppRoutes.welcome,
+        builder: (context, state) => const WelcomePage(),
+      ),
+      GoRoute(
+        path: AppRoutes.support,
+        builder: (context, state) => const SupportPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.supportNew,
+        builder: (context, state) => SupportNewPage(
+          category: state.uri.queryParameters['category'],
+          bookingId: state.uri.queryParameters['booking'],
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.supportTicketPattern,
+        builder: (context, state) =>
+            SupportTicketPage(ticketId: state.pathParameters['ticketId'] ?? ''),
+      ),
+      GoRoute(
+        path: AppRoutes.help,
+        builder: (context, state) => const HelpPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.resources,
+        builder: (context, state) => const ResourcesPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.resourcePattern,
+        builder: (context, state) => ContentDetailPage(
+          kind: ContentKind.ARTICLE,
+          slug: state.pathParameters['slug'] ?? '',
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.legalPattern,
+        builder: (context, state) => ContentDetailPage(
+          kind: ContentKind.LEGAL,
+          slug: state.pathParameters['slug'] ?? '',
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.rolePagePattern,
+        builder: (context, state) => ContentDetailPage(
+          kind: ContentKind.ROLE_PAGE,
+          slug: state.pathParameters['slug'] ?? '',
+        ),
+      ),
       GoRoute(
         path: AppRoutes.splash,
         builder: (context, state) => const SplashPage(),
@@ -234,6 +304,23 @@ final routerProvider = Provider<GoRouter>((ref) {
             ),
           ),
           GoRoute(
+            path: AppRoutes.adminSupport,
+            builder: (context, state) => const AdminSupportPage(),
+          ),
+          GoRoute(
+            path: AppRoutes.adminContent,
+            builder: (context, state) => const AdminContentPage(),
+          ),
+          GoRoute(
+            path: AppRoutes.adminContentNew,
+            builder: (context, state) => const AdminContentFormPage(),
+          ),
+          GoRoute(
+            path: AppRoutes.adminContentPattern,
+            builder: (context, state) =>
+                AdminContentFormPage(pageId: state.pathParameters['pageId']),
+          ),
+          GoRoute(
             path: AppRoutes.adminPlans,
             builder: (context, state) => const AdminPlansPage(),
           ),
@@ -245,6 +332,23 @@ final routerProvider = Provider<GoRouter>((ref) {
             path: AppRoutes.adminPlanPattern,
             builder: (context, state) =>
                 AdminPlanFormPage(planId: state.pathParameters['planId']),
+          ),
+          GoRoute(
+            path: AppRoutes.adminPromos,
+            builder: (context, state) => const AdminPromosPage(),
+          ),
+          GoRoute(
+            path: AppRoutes.adminPromoNew,
+            builder: (context, state) => const AdminPromoFormPage(),
+          ),
+          GoRoute(
+            path: AppRoutes.adminPromoPattern,
+            builder: (context, state) =>
+                AdminPromoFormPage(promoId: state.pathParameters['promoId']),
+          ),
+          GoRoute(
+            path: AppRoutes.adminReferrals,
+            builder: (context, state) => const AdminReferralsPage(),
           ),
           GoRoute(
             path: AppRoutes.adminSubscriptions,
@@ -362,6 +466,10 @@ final routerProvider = Provider<GoRouter>((ref) {
             path: AppRoutes.brandGigPattern,
             builder: (context, state) =>
                 GigDetailPage(gigId: state.pathParameters['id']!),
+          ),
+          GoRoute(
+            path: AppRoutes.brandRewards,
+            builder: (context, state) => const RewardsPage(),
           ),
           GoRoute(
             path: AppRoutes.brandSubscription,

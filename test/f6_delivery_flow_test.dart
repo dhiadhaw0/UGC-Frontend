@@ -2,6 +2,7 @@ import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:yougc/app/router.dart';
 import 'package:yougc/core/storage/upload_source.dart';
 import 'package:yougc/design_system/components/app_button.dart';
 
@@ -507,6 +508,20 @@ void main() {
   });
 
   group('litige', () {
+    testWidgets('la médiation se demande depuis la réservation', (
+      tester,
+    ) async {
+      final (f4, _) = brandSetup();
+      final h = await open(tester, f4, path: '/brand/bookings/bk1');
+
+      await tapLabel(tester, 'Demander une médiation');
+
+      expect(
+        h.container.read(routerProvider).state.uri.toString(),
+        '/support/new?category=MEDIATION&booking=bk1',
+      );
+    });
+
     testWidgets('motif obligatoire, puis le serveur gèle la réservation', (
       tester,
     ) async {

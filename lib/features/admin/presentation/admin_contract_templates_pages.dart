@@ -366,10 +366,7 @@ class _TemplateFormState extends ConsumerState<_TemplateForm> {
                     runSpacing: AppSpacing.xs,
                     children: [
                       for (final v in contractTemplateVariables)
-                        SelectableText(
-                          '{{$v}}',
-                          style: context.text.bodySmall,
-                        ),
+                        SelectableText('{{$v}}', style: context.text.bodySmall),
                     ],
                   ),
                 ],

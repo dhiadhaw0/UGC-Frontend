@@ -13383,6 +13383,1200 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Mon argent'**
   String get creatorProfileGroupMoney;
+
+  /// No description provided for @contentWelcomeTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Trouvez les bons créatifs. Payez en toute confiance.'**
+  String get contentWelcomeTitle;
+
+  /// No description provided for @contentWelcomeSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Productions photo et vidéo, campagnes UGC et missions de conseil : le paiement reste en séquestre jusqu’à la livraison validée.'**
+  String get contentWelcomeSubtitle;
+
+  /// No description provided for @contentHowTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Comment ça marche'**
+  String get contentHowTitle;
+
+  /// No description provided for @contentStep1Title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Décrivez votre projet'**
+  String get contentStep1Title;
+
+  /// No description provided for @contentStep1Body.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un brief guidé, et la plateforme vous propose des créatifs adaptés.'**
+  String get contentStep1Body;
+
+  /// No description provided for @contentStep2Title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez votre équipe'**
+  String get contentStep2Title;
+
+  /// No description provided for @contentStep2Body.
+  ///
+  /// In fr, this message translates to:
+  /// **'Profils vérifiés, avis, tarifs et disponibilités visibles avant de réserver.'**
+  String get contentStep2Body;
+
+  /// No description provided for @contentStep3Title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Payez en séquestre'**
+  String get contentStep3Title;
+
+  /// No description provided for @contentStep3Body.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les fonds sont conservés ; ils ne sont libérés qu’à la validation.'**
+  String get contentStep3Body;
+
+  /// No description provided for @contentStep4Title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Recevez et validez'**
+  String get contentStep4Title;
+
+  /// No description provided for @contentStep4Body.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fichiers livrés sur la plateforme, révisions possibles, avis à la fin.'**
+  String get contentStep4Body;
+
+  /// No description provided for @contentForBrands.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pour les marques'**
+  String get contentForBrands;
+
+  /// No description provided for @contentForCreators.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pour les créateurs'**
+  String get contentForCreators;
+
+  /// No description provided for @contentForCreatorsBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Recevez des missions, livrez vos fichiers et soyez payé directement.'**
+  String get contentForCreatorsBody;
+
+  /// No description provided for @contentForBrandsBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réservez une équipe ou lancez une campagne de 10 à 120 créateurs.'**
+  String get contentForBrandsBody;
+
+  /// No description provided for @contentRolesTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les métiers'**
+  String get contentRolesTitle;
+
+  /// No description provided for @contentResourcesTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ressources'**
+  String get contentResourcesTitle;
+
+  /// No description provided for @contentResourcesSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Guides pratiques pour les marques et les créateurs.'**
+  String get contentResourcesSubtitle;
+
+  /// No description provided for @contentFaqTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Questions fréquentes'**
+  String get contentFaqTitle;
+
+  /// No description provided for @contentHelpTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aide'**
+  String get contentHelpTitle;
+
+  /// No description provided for @contentHelpSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les réponses aux questions les plus courantes.'**
+  String get contentHelpSubtitle;
+
+  /// No description provided for @contentLegalTerms.
+  ///
+  /// In fr, this message translates to:
+  /// **'Conditions d’utilisation'**
+  String get contentLegalTerms;
+
+  /// No description provided for @contentLegalPrivacy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Politique de confidentialité'**
+  String get contentLegalPrivacy;
+
+  /// No description provided for @contentCategoryAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Toutes'**
+  String get contentCategoryAll;
+
+  /// No description provided for @contentCategoryPayment.
+  ///
+  /// In fr, this message translates to:
+  /// **'Paiement'**
+  String get contentCategoryPayment;
+
+  /// No description provided for @contentCategoryCreators.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créateurs'**
+  String get contentCategoryCreators;
+
+  /// No description provided for @contentCategoryBrands.
+  ///
+  /// In fr, this message translates to:
+  /// **'Marques'**
+  String get contentCategoryBrands;
+
+  /// No description provided for @contentCategoryBookings.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réservations'**
+  String get contentCategoryBookings;
+
+  /// No description provided for @contentCategoryAccount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compte'**
+  String get contentCategoryAccount;
+
+  /// No description provided for @contentCategoryGeneral.
+  ///
+  /// In fr, this message translates to:
+  /// **'Général'**
+  String get contentCategoryGeneral;
+
+  /// No description provided for @contentEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rien à afficher pour l’instant.'**
+  String get contentEmpty;
+
+  /// No description provided for @contentFallbackNotice.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce texte n’est pas encore disponible dans votre langue : la version française est affichée.'**
+  String get contentFallbackNotice;
+
+  /// No description provided for @contentPublishedOn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publié le {date}'**
+  String contentPublishedOn(String date);
+
+  /// No description provided for @contentFindCreators.
+  ///
+  /// In fr, this message translates to:
+  /// **'Trouver des créateurs'**
+  String get contentFindCreators;
+
+  /// No description provided for @contentLegalHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'En créant un compte, vous acceptez nos conditions d’utilisation et notre politique de confidentialité.'**
+  String get contentLegalHint;
+
+  /// No description provided for @contentBack.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retour à l’accueil'**
+  String get contentBack;
+
+  /// No description provided for @contentSettingsHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aide et informations légales'**
+  String get contentSettingsHelp;
+
+  /// No description provided for @adminContentTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contenu public'**
+  String get adminContentTitle;
+
+  /// No description provided for @adminContentEntry.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contenu public (légal, FAQ, ressources, métiers)'**
+  String get adminContentEntry;
+
+  /// No description provided for @adminContentNew.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle page'**
+  String get adminContentNew;
+
+  /// No description provided for @adminContentEdit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier la page'**
+  String get adminContentEdit;
+
+  /// No description provided for @adminContentKind.
+  ///
+  /// In fr, this message translates to:
+  /// **'Famille'**
+  String get adminContentKind;
+
+  /// No description provided for @adminContentKindLegal.
+  ///
+  /// In fr, this message translates to:
+  /// **'Légal'**
+  String get adminContentKindLegal;
+
+  /// No description provided for @adminContentKindFaq.
+  ///
+  /// In fr, this message translates to:
+  /// **'FAQ'**
+  String get adminContentKindFaq;
+
+  /// No description provided for @adminContentKindArticle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ressource'**
+  String get adminContentKindArticle;
+
+  /// No description provided for @adminContentKindRole.
+  ///
+  /// In fr, this message translates to:
+  /// **'Métier'**
+  String get adminContentKindRole;
+
+  /// No description provided for @adminContentSlug.
+  ///
+  /// In fr, this message translates to:
+  /// **'Identifiant court'**
+  String get adminContentSlug;
+
+  /// No description provided for @adminContentSlugHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lettres, chiffres, tiret et tiret bas. Ne change plus après la création.'**
+  String get adminContentSlugHelp;
+
+  /// No description provided for @adminContentLanguage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Langue'**
+  String get adminContentLanguage;
+
+  /// No description provided for @adminContentTitleField.
+  ///
+  /// In fr, this message translates to:
+  /// **'Titre'**
+  String get adminContentTitleField;
+
+  /// No description provided for @adminContentSummary.
+  ///
+  /// In fr, this message translates to:
+  /// **'Résumé (facultatif)'**
+  String get adminContentSummary;
+
+  /// No description provided for @adminContentBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Texte'**
+  String get adminContentBody;
+
+  /// No description provided for @adminContentBodyHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'« ## » pour un titre, « - » pour une puce, ligne vide entre paragraphes.'**
+  String get adminContentBodyHelp;
+
+  /// No description provided for @adminContentCategory.
+  ///
+  /// In fr, this message translates to:
+  /// **'Catégorie (facultative)'**
+  String get adminContentCategory;
+
+  /// No description provided for @adminContentOrder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ordre d’affichage'**
+  String get adminContentOrder;
+
+  /// No description provided for @adminContentPublished.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publié'**
+  String get adminContentPublished;
+
+  /// No description provided for @adminContentDraft.
+  ///
+  /// In fr, this message translates to:
+  /// **'Brouillon'**
+  String get adminContentDraft;
+
+  /// No description provided for @adminContentDeleteTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer cette page ?'**
+  String get adminContentDeleteTitle;
+
+  /// No description provided for @adminContentDeleteBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Elle ne sera plus visible par personne.'**
+  String get adminContentDeleteBody;
+
+  /// No description provided for @adminContentSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Page enregistrée.'**
+  String get adminContentSaved;
+
+  /// No description provided for @adminContentEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune page dans cette famille.'**
+  String get adminContentEmpty;
+
+  /// No description provided for @adminContentHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Textes légaux, FAQ, ressources et pages métiers'**
+  String get adminContentHint;
+
+  /// No description provided for @adminContentSectionIdentity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Identification'**
+  String get adminContentSectionIdentity;
+
+  /// No description provided for @adminContentSectionText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Texte'**
+  String get adminContentSectionText;
+
+  /// No description provided for @adminContentSectionDisplay.
+  ///
+  /// In fr, this message translates to:
+  /// **'Affichage'**
+  String get adminContentSectionDisplay;
+
+  /// No description provided for @errorContentAlreadyExists.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une page existe déjà avec cette famille, cet identifiant et cette langue.'**
+  String get errorContentAlreadyExists;
+
+  /// No description provided for @supportTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Support'**
+  String get supportTitle;
+
+  /// No description provided for @supportMyTickets.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes demandes'**
+  String get supportMyTickets;
+
+  /// No description provided for @supportNew.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle demande'**
+  String get supportNew;
+
+  /// No description provided for @supportEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune demande pour l’instant.'**
+  String get supportEmpty;
+
+  /// No description provided for @supportEmptyHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Consultez d’abord l’aide : la réponse s’y trouve peut-être.'**
+  String get supportEmptyHint;
+
+  /// No description provided for @supportContactTeam.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contacter l’équipe'**
+  String get supportContactTeam;
+
+  /// No description provided for @supportOpenHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir l’aide'**
+  String get supportOpenHelp;
+
+  /// No description provided for @supportFieldCategory.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sujet'**
+  String get supportFieldCategory;
+
+  /// No description provided for @supportCategoryGeneral.
+  ///
+  /// In fr, this message translates to:
+  /// **'Question générale'**
+  String get supportCategoryGeneral;
+
+  /// No description provided for @supportCategoryPayment.
+  ///
+  /// In fr, this message translates to:
+  /// **'Paiement'**
+  String get supportCategoryPayment;
+
+  /// No description provided for @supportCategoryAccount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compte'**
+  String get supportCategoryAccount;
+
+  /// No description provided for @supportCategoryTechnical.
+  ///
+  /// In fr, this message translates to:
+  /// **'Problème technique'**
+  String get supportCategoryTechnical;
+
+  /// No description provided for @supportCategoryMediation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Médiation'**
+  String get supportCategoryMediation;
+
+  /// No description provided for @supportFieldSubject.
+  ///
+  /// In fr, this message translates to:
+  /// **'Objet'**
+  String get supportFieldSubject;
+
+  /// No description provided for @supportFieldBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre message'**
+  String get supportFieldBody;
+
+  /// No description provided for @supportSend.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer'**
+  String get supportSend;
+
+  /// No description provided for @supportReplyLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre réponse'**
+  String get supportReplyLabel;
+
+  /// No description provided for @supportLinkedBooking.
+  ///
+  /// In fr, this message translates to:
+  /// **'Liée à une réservation'**
+  String get supportLinkedBooking;
+
+  /// No description provided for @supportOpenBooking.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir la réservation'**
+  String get supportOpenBooking;
+
+  /// No description provided for @supportStatusOpen.
+  ///
+  /// In fr, this message translates to:
+  /// **'En attente de l’équipe'**
+  String get supportStatusOpen;
+
+  /// No description provided for @supportStatusAnswered.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’équipe a répondu'**
+  String get supportStatusAnswered;
+
+  /// No description provided for @supportStatusClosed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fermée'**
+  String get supportStatusClosed;
+
+  /// No description provided for @supportClose.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fermer la demande'**
+  String get supportClose;
+
+  /// No description provided for @supportReopen.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rouvrir'**
+  String get supportReopen;
+
+  /// No description provided for @supportCloseTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fermer cette demande ?'**
+  String get supportCloseTitle;
+
+  /// No description provided for @supportCloseBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous pourrez la rouvrir ensuite.'**
+  String get supportCloseBody;
+
+  /// No description provided for @supportTeam.
+  ///
+  /// In fr, this message translates to:
+  /// **'Équipe YouGC'**
+  String get supportTeam;
+
+  /// No description provided for @supportYou.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous'**
+  String get supportYou;
+
+  /// No description provided for @supportClosedNotice.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette demande est fermée. Rouvrez-la pour continuer à écrire.'**
+  String get supportClosedNotice;
+
+  /// No description provided for @supportMediationTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Demander une médiation'**
+  String get supportMediationTitle;
+
+  /// No description provided for @supportMediationIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un membre de l’équipe vous aide, avec l’autre partie, à trouver un accord avant d’ouvrir un litige. Aucun fonds n’est gelé ni déplacé.'**
+  String get supportMediationIntro;
+
+  /// No description provided for @supportMediationHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un désaccord ? Demandez l’aide de l’équipe avant d’ouvrir un litige.'**
+  String get supportMediationHint;
+
+  /// No description provided for @supportRequester.
+  ///
+  /// In fr, this message translates to:
+  /// **'Demandeur'**
+  String get supportRequester;
+
+  /// No description provided for @supportNeedsBooking.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une médiation concerne une réservation : ouvrez-la depuis son détail.'**
+  String get supportNeedsBooking;
+
+  /// No description provided for @adminSupportTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Support'**
+  String get adminSupportTitle;
+
+  /// No description provided for @adminSupportHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Demandes des marques et des créateurs'**
+  String get adminSupportHint;
+
+  /// No description provided for @adminSupportEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune demande dans cet état.'**
+  String get adminSupportEmpty;
+
+  /// No description provided for @errorSupportTicketClosed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette demande est fermée.'**
+  String get errorSupportTicketClosed;
+
+  /// No description provided for @errorSupportTicketLimit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous avez déjà 5 demandes ouvertes : attendez une réponse ou fermez-en une.'**
+  String get errorSupportTicketLimit;
+
+  /// No description provided for @errorSupportTicketFull.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette conversation est pleine : ouvrez une nouvelle demande.'**
+  String get errorSupportTicketFull;
+
+  /// No description provided for @errorMediationNeedsBooking.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une médiation concerne une réservation.'**
+  String get errorMediationNeedsBooking;
+
+  /// No description provided for @errorMediationAlreadyOpen.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une médiation est déjà ouverte pour cette réservation.'**
+  String get errorMediationAlreadyOpen;
+
+  /// No description provided for @errorSupportForbidden.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette action n’est pas disponible pour votre compte.'**
+  String get errorSupportForbidden;
+
+  /// No description provided for @onboardingTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pour bien démarrer'**
+  String get onboardingTitle;
+
+  /// No description provided for @onboardingProgress.
+  ///
+  /// In fr, this message translates to:
+  /// **'{done} sur {total} étapes faites'**
+  String onboardingProgress(int done, int total);
+
+  /// No description provided for @onboardingStepDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fait'**
+  String get onboardingStepDone;
+
+  /// No description provided for @onboardingStepTodo.
+  ///
+  /// In fr, this message translates to:
+  /// **'À faire'**
+  String get onboardingStepTodo;
+
+  /// No description provided for @onboardingCreatorProfileTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Complétez votre profil'**
+  String get onboardingCreatorProfileTitle;
+
+  /// No description provided for @onboardingCreatorProfileHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une bio et votre ville rassurent les marques.'**
+  String get onboardingCreatorProfileHint;
+
+  /// No description provided for @onboardingPortfolioTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajoutez votre portfolio'**
+  String get onboardingPortfolioTitle;
+
+  /// No description provided for @onboardingPortfolioHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Montrez au moins un travail récent.'**
+  String get onboardingPortfolioHint;
+
+  /// No description provided for @onboardingRatesTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Indiquez vos tarifs'**
+  String get onboardingRatesTitle;
+
+  /// No description provided for @onboardingRatesHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une fourchette aide les marques à vous trouver.'**
+  String get onboardingRatesHint;
+
+  /// No description provided for @onboardingPayoutTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Configurez votre paiement'**
+  String get onboardingPayoutTitle;
+
+  /// No description provided for @onboardingPayoutHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pour être payé à la fin de chaque mission.'**
+  String get onboardingPayoutHint;
+
+  /// No description provided for @onboardingVerifiedTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Profil validé par l’équipe'**
+  String get onboardingVerifiedTitle;
+
+  /// No description provided for @onboardingVerifiedHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nous vérifions votre profil et vous prévenons dès que c’est fait.'**
+  String get onboardingVerifiedHint;
+
+  /// No description provided for @onboardingBrandProfileTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Présentez votre marque'**
+  String get onboardingBrandProfileTitle;
+
+  /// No description provided for @onboardingBrandProfileHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre secteur et une courte description.'**
+  String get onboardingBrandProfileHint;
+
+  /// No description provided for @onboardingFirstProjectTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lancez votre premier projet'**
+  String get onboardingFirstProjectTitle;
+
+  /// No description provided for @onboardingFirstProjectHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une production, une mission ou une campagne.'**
+  String get onboardingFirstProjectHint;
+
+  /// No description provided for @onboardingFirstPaymentTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réglez en séquestre'**
+  String get onboardingFirstPaymentTitle;
+
+  /// No description provided for @onboardingFirstPaymentHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre argent est protégé jusqu’à la livraison.'**
+  String get onboardingFirstPaymentHint;
+
+  /// No description provided for @rewardsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Offres et parrainage'**
+  String get rewardsTitle;
+
+  /// No description provided for @rewardsIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un code promo ou un parrainage réduit la commission de la plateforme sur vos prochains paiements. Un paiement déjà créé garde son taux.'**
+  String get rewardsIntro;
+
+  /// No description provided for @rewardsAppliedLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commission appliquée'**
+  String get rewardsAppliedLabel;
+
+  /// No description provided for @rewardsStandardCaption.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commission standard : {percent} %'**
+  String rewardsStandardCaption(String percent);
+
+  /// No description provided for @rewardsPromoSection.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code promo'**
+  String get rewardsPromoSection;
+
+  /// No description provided for @rewardsPromoField.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code promo'**
+  String get rewardsPromoField;
+
+  /// No description provided for @rewardsPromoAction.
+  ///
+  /// In fr, this message translates to:
+  /// **'Activer le code'**
+  String get rewardsPromoAction;
+
+  /// No description provided for @rewardsPromoDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code activé.'**
+  String get rewardsPromoDone;
+
+  /// No description provided for @rewardsGrantsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes remises'**
+  String get rewardsGrantsTitle;
+
+  /// No description provided for @rewardsGrantsEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune remise pour le moment.'**
+  String get rewardsGrantsEmpty;
+
+  /// No description provided for @rewardsGrantPromo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code promo'**
+  String get rewardsGrantPromo;
+
+  /// No description provided for @rewardsGrantReferral.
+  ///
+  /// In fr, this message translates to:
+  /// **'Parrainage'**
+  String get rewardsGrantReferral;
+
+  /// No description provided for @rewardsGrantActive.
+  ///
+  /// In fr, this message translates to:
+  /// **'En cours'**
+  String get rewardsGrantActive;
+
+  /// No description provided for @rewardsGrantEnded.
+  ///
+  /// In fr, this message translates to:
+  /// **'Terminée'**
+  String get rewardsGrantEnded;
+
+  /// No description provided for @rewardsGrantPeriod.
+  ///
+  /// In fr, this message translates to:
+  /// **'Du {start} au {end}'**
+  String rewardsGrantPeriod(String start, String end);
+
+  /// No description provided for @rewardsGrantRate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commission à {percent} %'**
+  String rewardsGrantRate(String percent);
+
+  /// No description provided for @rewardsReferralTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Parrainage'**
+  String get rewardsReferralTitle;
+
+  /// No description provided for @rewardsReferralCode.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mon code de parrainage'**
+  String get rewardsReferralCode;
+
+  /// No description provided for @rewardsReferralCopy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Copier le code'**
+  String get rewardsReferralCopy;
+
+  /// No description provided for @rewardsReferralCopied.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code copié.'**
+  String get rewardsReferralCopied;
+
+  /// No description provided for @rewardsReferralStats.
+  ///
+  /// In fr, this message translates to:
+  /// **'{referred} marques parrainées, {rewarded} récompensées'**
+  String rewardsReferralStats(int referred, int rewarded);
+
+  /// No description provided for @rewardsReferralReward.
+  ///
+  /// In fr, this message translates to:
+  /// **'Récompense : commission à {percent} % pendant {days} jours pour vous et votre filleul, dès son premier paiement.'**
+  String rewardsReferralReward(String percent, int days);
+
+  /// No description provided for @rewardsReferralNoReward.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le parrainage n’offre pas de récompense pour le moment.'**
+  String get rewardsReferralNoReward;
+
+  /// No description provided for @rewardsReferralApplyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'J’ai un code de parrain'**
+  String get rewardsReferralApplyTitle;
+
+  /// No description provided for @rewardsReferralApplyField.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code du parrain'**
+  String get rewardsReferralApplyField;
+
+  /// No description provided for @rewardsReferralApplyAction.
+  ///
+  /// In fr, this message translates to:
+  /// **'Valider'**
+  String get rewardsReferralApplyAction;
+
+  /// No description provided for @rewardsReferralApplied.
+  ///
+  /// In fr, this message translates to:
+  /// **'Parrain enregistré.'**
+  String get rewardsReferralApplied;
+
+  /// No description provided for @rewardsReferralAlready.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous avez déjà un parrain.'**
+  String get rewardsReferralAlready;
+
+  /// No description provided for @adminPromoTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Codes promo'**
+  String get adminPromoTitle;
+
+  /// No description provided for @adminPromoHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Remises de commission offertes aux marques'**
+  String get adminPromoHint;
+
+  /// No description provided for @adminPromoNew.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau code'**
+  String get adminPromoNew;
+
+  /// No description provided for @adminPromoEdit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier le code'**
+  String get adminPromoEdit;
+
+  /// No description provided for @adminPromoEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun code promo.'**
+  String get adminPromoEmpty;
+
+  /// No description provided for @adminPromoSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code enregistré.'**
+  String get adminPromoSaved;
+
+  /// No description provided for @adminPromoCode.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code'**
+  String get adminPromoCode;
+
+  /// No description provided for @adminPromoCodeRule.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lettres, chiffres, tiret ou soulignement (3 à 40).'**
+  String get adminPromoCodeRule;
+
+  /// No description provided for @adminPromoName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom'**
+  String get adminPromoName;
+
+  /// No description provided for @adminPromoPercent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commission appliquée (%)'**
+  String get adminPromoPercent;
+
+  /// No description provided for @adminPromoDays.
+  ///
+  /// In fr, this message translates to:
+  /// **'Durée de la remise (jours)'**
+  String get adminPromoDays;
+
+  /// No description provided for @adminPromoMax.
+  ///
+  /// In fr, this message translates to:
+  /// **'Utilisations maximum'**
+  String get adminPromoMax;
+
+  /// No description provided for @adminPromoFrom.
+  ///
+  /// In fr, this message translates to:
+  /// **'Valable à partir du'**
+  String get adminPromoFrom;
+
+  /// No description provided for @adminPromoUntil.
+  ///
+  /// In fr, this message translates to:
+  /// **'Valable jusqu’au'**
+  String get adminPromoUntil;
+
+  /// No description provided for @adminPromoActive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Actif'**
+  String get adminPromoActive;
+
+  /// No description provided for @adminPromoInactive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Désactivé'**
+  String get adminPromoInactive;
+
+  /// No description provided for @adminPromoFrozenHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier un code ne change pas les remises déjà accordées.'**
+  String get adminPromoFrozenHint;
+
+  /// No description provided for @adminPromoUsed.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} utilisations'**
+  String adminPromoUsed(int count);
+
+  /// No description provided for @adminPromoUsedMax.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} sur {max} utilisations'**
+  String adminPromoUsedMax(int count, int max);
+
+  /// No description provided for @adminPromoDuration.
+  ///
+  /// In fr, this message translates to:
+  /// **'{days} jours de remise'**
+  String adminPromoDuration(int days);
+
+  /// No description provided for @adminPromoSectionIdentity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code'**
+  String get adminPromoSectionIdentity;
+
+  /// No description provided for @adminPromoSectionOffer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Remise'**
+  String get adminPromoSectionOffer;
+
+  /// No description provided for @adminPromoSectionLimits.
+  ///
+  /// In fr, this message translates to:
+  /// **'Validité et plafond'**
+  String get adminPromoSectionLimits;
+
+  /// No description provided for @adminPromoReferrals.
+  ///
+  /// In fr, this message translates to:
+  /// **'Parrainages'**
+  String get adminPromoReferrals;
+
+  /// No description provided for @adminReferralsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Parrainages'**
+  String get adminReferralsTitle;
+
+  /// No description provided for @adminReferralsEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun parrainage.'**
+  String get adminReferralsEmpty;
+
+  /// No description provided for @adminReferralLine.
+  ///
+  /// In fr, this message translates to:
+  /// **'{referrer} a parrainé {referred}'**
+  String adminReferralLine(String referrer, String referred);
+
+  /// No description provided for @adminReferralRewarded.
+  ///
+  /// In fr, this message translates to:
+  /// **'Récompensé'**
+  String get adminReferralRewarded;
+
+  /// No description provided for @adminReferralPending.
+  ///
+  /// In fr, this message translates to:
+  /// **'En attente'**
+  String get adminReferralPending;
+
+  /// No description provided for @adminSettingReferralDays.
+  ///
+  /// In fr, this message translates to:
+  /// **'Parrainage : durée de la récompense en jours (0 = aucune récompense)'**
+  String get adminSettingReferralDays;
+
+  /// No description provided for @adminSettingReferralPercent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Parrainage : commission pendant la récompense (%)'**
+  String get adminSettingReferralPercent;
+
+  /// No description provided for @errorPromoCodeNotFound.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce code promo n’existe pas.'**
+  String get errorPromoCodeNotFound;
+
+  /// No description provided for @errorPromoCodeNotAvailable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce code n’est pas disponible actuellement.'**
+  String get errorPromoCodeNotAvailable;
+
+  /// No description provided for @errorPromoCodeUsed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous avez déjà utilisé ce code.'**
+  String get errorPromoCodeUsed;
+
+  /// No description provided for @errorPromoCodeExhausted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce code a atteint son nombre maximum d’utilisations.'**
+  String get errorPromoCodeExhausted;
+
+  /// No description provided for @errorPromoCodeTaken.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce code existe déjà.'**
+  String get errorPromoCodeTaken;
+
+  /// No description provided for @errorPromoWindowInvalid.
+  ///
+  /// In fr, this message translates to:
+  /// **'La date de fin doit suivre la date de début.'**
+  String get errorPromoWindowInvalid;
+
+  /// No description provided for @errorReferralCodeNotFound.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce code de parrainage n’existe pas.'**
+  String get errorReferralCodeNotFound;
+
+  /// No description provided for @errorReferralOwnCode.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous ne pouvez pas utiliser votre propre code.'**
+  String get errorReferralOwnCode;
+
+  /// No description provided for @errorReferralAlreadyApplied.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous avez déjà un parrain.'**
+  String get errorReferralAlreadyApplied;
+
+  /// No description provided for @errorReferralTooLate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un code de parrainage se saisit avant le premier paiement.'**
+  String get errorReferralTooLate;
+
+  /// No description provided for @rewardsPercentValue.
+  ///
+  /// In fr, this message translates to:
+  /// **'{percent} %'**
+  String rewardsPercentValue(String percent);
 }
 
 class _AppLocalizationsDelegate

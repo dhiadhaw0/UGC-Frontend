@@ -43,7 +43,10 @@ void main() {
       expect(currencyDecimals(null), 2);
       expect(norm(formatMoney(12.345, currency: 'TND')), contains('12,345'));
       expect(norm(formatMoney(1234.5, currency: 'TND')), contains('1 234,500'));
-      expect(formatMoney(12.345, currency: 'TND', locale: 'en'), contains('12.345'));
+      expect(
+        formatMoney(12.345, currency: 'TND', locale: 'en'),
+        contains('12.345'),
+      );
     });
 
     test('champ de saisie : toutes les décimales utiles, au moins deux', () {

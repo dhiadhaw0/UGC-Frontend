@@ -177,33 +177,36 @@ void main() {
       );
     });
 
-    test('les documents de conseil (Word, Excel, PowerPoint, texte) passent', () {
-      for (final name in [
-        'audit.pdf',
-        'plan.docx',
-        'calendrier.xlsx',
-        'strategie.pptx',
-        'notes.txt',
-        'mots-cles.csv',
-      ]) {
-        final mime = UploadRules.mimeFromName(name);
-        expect(mime, isNotNull, reason: name);
-        expect(UploadRules.kindOf(mime!), UploadKind.document, reason: name);
+    test(
+      'les documents de conseil (Word, Excel, PowerPoint, texte) passent',
+      () {
+        for (final name in [
+          'audit.pdf',
+          'plan.docx',
+          'calendrier.xlsx',
+          'strategie.pptx',
+          'notes.txt',
+          'mots-cles.csv',
+        ]) {
+          final mime = UploadRules.mimeFromName(name);
+          expect(mime, isNotNull, reason: name);
+          expect(UploadRules.kindOf(mime!), UploadKind.document, reason: name);
+          expect(
+            UploadRules.validate(contentType: mime, sizeBytes: 1024),
+            isNull,
+            reason: name,
+          );
+        }
+        expect(UploadRules.mimeFromName('virus.exe'), isNull);
         expect(
-          UploadRules.validate(contentType: mime, sizeBytes: 1024),
-          isNull,
-          reason: name,
+          UploadRules.validate(
+            contentType: 'application/vnd.ms-excel.sheet.macroEnabled.12',
+            sizeBytes: 1024,
+          ),
+          UploadIssue.unsupportedType,
         );
-      }
-      expect(UploadRules.mimeFromName('virus.exe'), isNull);
-      expect(
-        UploadRules.validate(
-          contentType: 'application/vnd.ms-excel.sheet.macroEnabled.12',
-          sizeBytes: 1024,
-        ),
-        UploadIssue.unsupportedType,
-      );
-    });
+      },
+    );
 
     test('fichier vide', () async {
       final empty = UploadSource(

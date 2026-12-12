@@ -167,10 +167,16 @@ String? routeForNotification({
     'WITHDRAWAL_PAID' || 'WITHDRAWAL_REJECTED' =>
       role == AppRole.creator ? AppRoutes.creatorWalletHistory : null,
     'GRATUITY_RECEIVED' => booking(),
+    'SUPPORT_REPLY' =>
+      id('ticketId') == null
+          ? AppRoutes.support
+          : AppRoutes.supportTicket(id('ticketId')!),
     'SUBSCRIPTION_ACTIVATED' ||
     'SUBSCRIPTION_EXPIRING' ||
     'SUBSCRIPTION_EXPIRED' =>
       role == AppRole.brand ? AppRoutes.brandSubscription : null,
+    'REFERRAL_REWARDED' =>
+      role == AppRole.brand ? AppRoutes.brandRewards : null,
     'RETAINER_PROPOSED' ||
     'RETAINER_ACCEPTED' ||
     'RETAINER_DECLINED' ||

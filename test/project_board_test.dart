@@ -12,7 +12,9 @@ void main() {
       await openAt(tester, server, '/brand/bookings/bk1/project');
 
       expect(
-        text('Aucun jalon. Ajoutez-en pour cadrer le projet et suivre sa validation.'),
+        text(
+          'Aucun jalon. Ajoutez-en pour cadrer le projet et suivre sa validation.',
+        ),
         findsOneWidget,
       );
       expect(text("Aucune tâche pour l'instant."), findsOneWidget);
@@ -132,7 +134,9 @@ void main() {
       await tapLabel(tester, 'Enregistrer');
 
       expect(
-        text('La réservation est close : le tableau ne peut plus être modifié.'),
+        text(
+          'La réservation est close : le tableau ne peut plus être modifié.',
+        ),
         findsOneWidget,
       );
     });
@@ -323,9 +327,17 @@ void main() {
   group('tableau de projet — accessibilité', () {
     void seed(FakeProjectBackend b) {
       b
-        ..seedMilestone('Premier jet avec un titre assez long pour tester', status: 'SUBMITTED', due: '2027-01-15T00:00:00')
+        ..seedMilestone(
+          'Premier jet avec un titre assez long pour tester',
+          status: 'SUBMITTED',
+          due: '2027-01-15T00:00:00',
+        )
         ..seedMilestone('Livraison finale', status: 'APPROVED')
-        ..seedTask('Montage de la séquence principale', milestoneId: 'm1', assignee: 'c1');
+        ..seedTask(
+          'Montage de la séquence principale',
+          milestoneId: 'm1',
+          assignee: 'c1',
+        );
     }
 
     testWidgets('texte à 200 % (tableau puis jalon)', (tester) async {

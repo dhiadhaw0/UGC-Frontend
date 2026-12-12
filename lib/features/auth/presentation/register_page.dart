@@ -12,6 +12,7 @@ import 'package:yougc/design_system/tokens/app_spacing.dart';
 import 'package:yougc/features/auth/application/auth_actions.dart';
 import 'package:yougc/features/auth/data/auth_repository.dart';
 import 'package:yougc/features/auth/presentation/auth_widgets.dart';
+import 'package:yougc/features/content/presentation/public_widgets.dart';
 import 'package:yougc/features/profile/domain/creative_role_label.dart';
 import 'package:yougc/l10n/gen/app_localizations.dart';
 import 'package:yougc_api/yougc_api.dart';
@@ -235,7 +236,14 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
             ),
           ),
         ),
-        const SizedBox(height: AppSpacing.lg),
+        const SizedBox(height: AppSpacing.md),
+        Text(
+          l10n.contentLegalHint,
+          textAlign: TextAlign.center,
+          style: context.text.bodySmall,
+        ),
+        const LegalLinks(),
+        const SizedBox(height: AppSpacing.sm),
         Text(l10n.registerHaveAccount, textAlign: TextAlign.center),
         AppButton(
           label: l10n.registerSignIn,

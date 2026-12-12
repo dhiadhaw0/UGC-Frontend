@@ -2,7 +2,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:yougc/core/preferences/app_preferences.dart';
 import 'package:yougc/core/storage/file_pick_service.dart';
-import 'package:yougc/design_system/components/media_widgets.dart' show imageSizeProvider;
+import 'package:yougc/design_system/components/media_widgets.dart'
+    show imageSizeProvider;
 
 import 'helpers/fakes.dart';
 import 'helpers/project_files_fixtures.dart';
@@ -33,31 +34,32 @@ void main() {
       expect(text('Déposé par Léa Martin'), findsOneWidget);
     });
 
-    testWidgets('ajouter un fichier : choix, nom, envoi direct, enregistrement', (
-      tester,
-    ) async {
-      final (server, backend) = brandFiles();
-      final picker = FakeFilePicker()
-        ..nextAttachment = sampleUpload('teaser.mp4');
-      final h = await openAt(
-        tester,
-        server,
-        '/brand/bookings/bk1/project/files',
-        overrides: [filePickServiceProvider.overrideWithValue(picker)],
-      );
+    testWidgets(
+      'ajouter un fichier : choix, nom, envoi direct, enregistrement',
+      (tester) async {
+        final (server, backend) = brandFiles();
+        final picker = FakeFilePicker()
+          ..nextAttachment = sampleUpload('teaser.mp4');
+        final h = await openAt(
+          tester,
+          server,
+          '/brand/bookings/bk1/project/files',
+          overrides: [filePickServiceProvider.overrideWithValue(picker)],
+        );
 
-      await tapLabel(tester, 'Ajouter un fichier', first: true);
-      await h.type('Nom du fichier', 'Teaser final.mp4');
-      await tester.pump();
-      await tapLabel(tester, 'Ajouter');
+        await tapLabel(tester, 'Ajouter un fichier', first: true);
+        await h.type('Nom du fichier', 'Teaser final.mp4');
+        await tester.pump();
+        await tapLabel(tester, 'Ajouter');
 
-      expect(backend.presigns.single['contentType'], 'video/mp4');
-      expect(backend.puts, hasLength(1), reason: 'envoi direct au stockage');
-      expect(backend.puts.single.headers['Authorization'], isNull);
-      expect(backend.calls.single.$1, 'create');
-      expect(backend.calls.single.$2['name'], 'Teaser final.mp4');
-      expect(text('Teaser final.mp4'), findsOneWidget);
-    });
+        expect(backend.presigns.single['contentType'], 'video/mp4');
+        expect(backend.puts, hasLength(1), reason: 'envoi direct au stockage');
+        expect(backend.puts.single.headers['Authorization'], isNull);
+        expect(backend.calls.single.$1, 'create');
+        expect(backend.calls.single.$2['name'], 'Teaser final.mp4');
+        expect(text('Teaser final.mp4'), findsOneWidget);
+      },
+    );
 
     testWidgets('type refusé : message, aucun appel réseau', (tester) async {
       final (server, backend) = brandFiles();
@@ -120,22 +122,23 @@ void main() {
   });
 
   group('fichier — versions et lecture', () {
-    testWidgets('la vidéo se lit dans le lecteur, les versions se choisissent', (
-      tester,
-    ) async {
-      final (server, backend) = brandFiles();
-      backend.seedFile('Teaser.mp4', versions: 2);
-      await openAt(
-        tester,
-        server,
-        '/brand/bookings/bk1/project/files/f1',
-        overrides: [stubPlayer([])],
-      );
+    testWidgets(
+      'la vidéo se lit dans le lecteur, les versions se choisissent',
+      (tester) async {
+        final (server, backend) = brandFiles();
+        backend.seedFile('Teaser.mp4', versions: 2);
+        await openAt(
+          tester,
+          server,
+          '/brand/bookings/bk1/project/files/f1',
+          overrides: [stubPlayer([])],
+        );
 
-      expect(text('lecteur https://cdn.test/f1v2'), findsOneWidget);
-      await tapLabel(tester, 'Version 1');
-      expect(text('lecteur https://cdn.test/f1v1'), findsOneWidget);
-    });
+        expect(text('lecteur https://cdn.test/f1v2'), findsOneWidget);
+        await tapLabel(tester, 'Version 1');
+        expect(text('lecteur https://cdn.test/f1v1'), findsOneWidget);
+      },
+    );
 
     testWidgets('ajouter une version', (tester) async {
       final (server, backend) = brandFiles();
@@ -146,7 +149,10 @@ void main() {
         tester,
         server,
         '/brand/bookings/bk1/project/files/f1',
-        overrides: [filePickServiceProvider.overrideWithValue(picker), stubPlayer([])],
+        overrides: [
+          filePickServiceProvider.overrideWithValue(picker),
+          stubPlayer([]),
+        ],
       );
 
       await tapLabel(tester, 'Ajouter une version', first: true);
@@ -159,9 +165,7 @@ void main() {
       expect(text('Version 2'), findsOneWidget);
     });
 
-    testWidgets('fichier en cours d’analyse : pas de lecture', (
-      tester,
-    ) async {
+    testWidgets('fichier en cours d’analyse : pas de lecture', (tester) async {
       final (server, backend) = brandFiles();
       backend.seedFile('Teaser.mp4', scan: 'PENDING');
       await openAt(
@@ -172,7 +176,9 @@ void main() {
       );
 
       expect(
-        text("Analyse antivirus en cours : le fichier n'est pas encore disponible."),
+        text(
+          "Analyse antivirus en cours : le fichier n'est pas encore disponible.",
+        ),
         findsOneWidget,
       );
       expect(find.textContaining('lecteur '), findsNothing);
@@ -277,10 +283,11 @@ void main() {
       expect(text('Résolu'), findsNothing);
       await tapLabel(tester, 'Supprimer le commentaire');
 
-      expect(
-        backend.calls.map((c) => c.$1),
-        ['resolve', 'reopen', 'deleteComment'],
-      );
+      expect(backend.calls.map((c) => c.$1), [
+        'resolve',
+        'reopen',
+        'deleteComment',
+      ]);
       expect(text('Aucun commentaire sur cette version.'), findsOneWidget);
     });
 
@@ -369,36 +376,40 @@ void main() {
       expect(find.text('Page du PDF (facultatif)'), findsNothing);
     });
 
-    testWidgets('une image : toucher place un repère, envoyé avec le commentaire', (
-      tester,
-    ) async {
-      final (server, backend) = brandFiles();
-      backend.seedFile('Affiche.png', media: 'IMAGE');
-      final h = await openAt(
-        tester,
-        server,
-        '/brand/bookings/bk1/project/files/f1',
-        overrides: [
-          imageSizeProvider.overrideWith((ref, url) => const Size(400, 300)),
-        ],
-      );
+    testWidgets(
+      'une image : toucher place un repère, envoyé avec le commentaire',
+      (tester) async {
+        final (server, backend) = brandFiles();
+        backend.seedFile('Affiche.png', media: 'IMAGE');
+        final h = await openAt(
+          tester,
+          server,
+          '/brand/bookings/bk1/project/files/f1',
+          overrides: [
+            imageSizeProvider.overrideWith((ref, url) => const Size(400, 300)),
+          ],
+        );
 
-      expect(text("Touchez l'image pour placer un repère."), findsOneWidget);
-      await tester.tap(find.byType(AspectRatio).first);
-      await tester.pump();
-      expect(text('Le commentaire sera placé sur le repère.'), findsOneWidget);
+        expect(text("Touchez l'image pour placer un repère."), findsOneWidget);
+        await tester.tap(find.byType(AspectRatio).first);
+        await tester.pump();
+        expect(
+          text('Le commentaire sera placé sur le repère.'),
+          findsOneWidget,
+        );
 
-      await h.type('Votre commentaire', 'Déplacer ce bouton');
-      await tester.pump();
-      await tapLabel(tester, 'Publier');
+        await h.type('Votre commentaire', 'Déplacer ce bouton');
+        await tester.pump();
+        await tapLabel(tester, 'Publier');
 
-      expect(backend.calls.last.$2['pinX'], inInclusiveRange(480, 520));
-      expect(backend.calls.last.$2['pinY'], inInclusiveRange(480, 520));
-      expect(backend.calls.last.$2['pageNumber'], isNull);
-      expect(find.text("Repère sur l'image"), findsOneWidget);
-      // Le repère est consommé par l'envoi.
-      expect(text("Touchez l'image pour placer un repère."), findsOneWidget);
-    });
+        expect(backend.calls.last.$2['pinX'], inInclusiveRange(480, 520));
+        expect(backend.calls.last.$2['pinY'], inInclusiveRange(480, 520));
+        expect(backend.calls.last.$2['pageNumber'], isNull);
+        expect(find.text("Repère sur l'image"), findsOneWidget);
+        // Le repère est consommé par l'envoi.
+        expect(text("Touchez l'image pour placer un repère."), findsOneWidget);
+      },
+    );
 
     testWidgets('retirer le repère avant d’envoyer', (tester) async {
       final (server, backend) = brandFiles();
@@ -427,8 +438,15 @@ void main() {
   group('fichiers du projet — accessibilité', () {
     void seed(FakeProjectFilesBackend b) {
       b
-        ..seedFile('Teaser avec un nom de fichier vraiment très long.mp4', versions: 2)
-        ..seedComment('f1v2', 'Commentaire assez long pour passer à la ligne sous grande taille de texte', timecodeMs: 65000)
+        ..seedFile(
+          'Teaser avec un nom de fichier vraiment très long.mp4',
+          versions: 2,
+        )
+        ..seedComment(
+          'f1v2',
+          'Commentaire assez long pour passer à la ligne sous grande taille de texte',
+          timecodeMs: 65000,
+        )
         ..seedComment('f1v2', 'Autre remarque', resolved: true);
     }
 

@@ -15,7 +15,9 @@ void main() {
       await openAt(tester, server, '/brand/bookings/bk1/project/contracts');
 
       expect(
-        text('Aucun contrat. Préparez-en un pour chaque créateur dont vous utiliserez les contenus.'),
+        text(
+          'Aucun contrat. Préparez-en un pour chaque créateur dont vous utiliserez les contenus.',
+        ),
         findsOneWidget,
       );
       expect(text('Nouveau contrat'), findsOneWidget);
@@ -180,56 +182,62 @@ void main() {
       await tapLabel(tester, 'Créer le brouillon');
 
       expect(
-        text("Un contrat est déjà en cours pour ce créateur : retirez-le ou terminez-le d'abord."),
+        text(
+          "Un contrat est déjà en cours pour ce créateur : retirez-le ou terminez-le d'abord.",
+        ),
         findsOneWidget,
       );
     });
   });
 
   group('contrats — signature', () {
-    testWidgets('la marque signe et propose : le nom et l’acceptation sont obligatoires', (
-      tester,
-    ) async {
-      final (server, backend) = brandContracts();
-      backend.seed();
-      final h = await openAt(
-        tester,
-        server,
-        '/brand/bookings/bk1/project/contracts/ct1',
-      );
+    testWidgets(
+      'la marque signe et propose : le nom et l’acceptation sont obligatoires',
+      (tester) async {
+        final (server, backend) = brandContracts();
+        backend.seed();
+        final h = await openAt(
+          tester,
+          server,
+          '/brand/bookings/bk1/project/contracts/ct1',
+        );
 
-      expect(text('Brouillon'), findsOneWidget);
-      expect(text('Texte du contrat'), findsOneWidget);
-      await tapLabel(tester, 'Signer et proposer', first: true);
-      await h.type('Votre nom complet', 'Sami Ben Ali');
-      await tester.pump();
-      await tapLabel(tester, 'Signer et proposer');
-      expect(text('Cochez la case pour accepter.'), findsOneWidget);
-      expect(backend.calls.where((c) => c.$1 == 'propose'), isEmpty);
+        expect(text('Brouillon'), findsOneWidget);
+        expect(text('Texte du contrat'), findsOneWidget);
+        await tapLabel(tester, 'Signer et proposer', first: true);
+        await h.type('Votre nom complet', 'Sami Ben Ali');
+        await tester.pump();
+        await tapLabel(tester, 'Signer et proposer');
+        expect(text('Cochez la case pour accepter.'), findsOneWidget);
+        expect(backend.calls.where((c) => c.$1 == 'propose'), isEmpty);
 
-      await tester.tap(find.byType(CheckboxListTile));
-      await tester.pump();
-      await tapLabel(tester, 'Signer et proposer');
+        await tester.tap(find.byType(CheckboxListTile));
+        await tester.pump();
+        await tapLabel(tester, 'Signer et proposer');
 
-      expect(backend.calls.last.$1, 'propose');
-      expect(backend.calls.last.$2['signedName'], 'Sami Ben Ali');
-      expect(backend.calls.last.$2['accepted'], true);
-      expect(text('À signer'), findsOneWidget);
-      expect(find.text('Marque : Sami Ben Ali, le 12 déc. 2026'), findsOneWidget);
-      expect(find.text('a' * 64), findsOneWidget, reason: 'empreinte affichée');
-      // gelé : plus de modification, mais on peut retirer la proposition
-      expect(find.text('Modifier'), findsNothing);
-      expect(text('Retirer la proposition'), findsOneWidget);
-    });
+        expect(backend.calls.last.$1, 'propose');
+        expect(backend.calls.last.$2['signedName'], 'Sami Ben Ali');
+        expect(backend.calls.last.$2['accepted'], true);
+        expect(text('À signer'), findsOneWidget);
+        expect(
+          find.text('Marque : Sami Ben Ali, le 12 déc. 2026'),
+          findsOneWidget,
+        );
+        expect(
+          find.text('a' * 64),
+          findsOneWidget,
+          reason: 'empreinte affichée',
+        );
+        // gelé : plus de modification, mais on peut retirer la proposition
+        expect(find.text('Modifier'), findsNothing);
+        expect(text('Retirer la proposition'), findsOneWidget);
+      },
+    );
 
     testWidgets('retirer une proposition demande confirmation', (tester) async {
       final (server, backend) = brandContracts();
       backend.seed(status: 'PROPOSED');
-      await openAt(
-        tester,
-        server,
-        '/brand/bookings/bk1/project/contracts/ct1',
-      );
+      await openAt(tester, server, '/brand/bookings/bk1/project/contracts/ct1');
 
       await tapLabel(tester, 'Retirer la proposition', first: true);
       expect(text('Retirer cette proposition ?'), findsOneWidget);
@@ -261,7 +269,10 @@ void main() {
       expect(backend.calls.last.$1, 'sign');
       expect(backend.calls.last.$2['signedName'], 'Lina Gharbi');
       expect(text('Signé'), findsOneWidget);
-      expect(find.text('Créateur : Lina Gharbi, le 12 déc. 2026'), findsOneWidget);
+      expect(
+        find.text('Créateur : Lina Gharbi, le 12 déc. 2026'),
+        findsOneWidget,
+      );
       expect(find.text('Signer le contrat'), findsNothing);
     });
 
@@ -286,7 +297,9 @@ void main() {
       await tapLabel(tester, 'Signer le contrat');
 
       expect(
-        text('Le contenu du contrat a changé depuis sa proposition : il ne peut pas être signé.'),
+        text(
+          'Le contenu du contrat a changé depuis sa proposition : il ne peut pas être signé.',
+        ),
         findsOneWidget,
       );
       expect(text('À signer'), findsOneWidget);
@@ -330,7 +343,10 @@ void main() {
 
       expect(backend.pdfDownloads, 1);
       expect(saver.saved.single.mimeType, 'application/pdf');
-      expect(String.fromCharCodes(saver.saved.single.bytes), startsWith('%PDF-'));
+      expect(
+        String.fromCharCodes(saver.saved.single.bytes),
+        startsWith('%PDF-'),
+      );
       expect(text('PDF enregistré.'), findsOneWidget);
     });
 
@@ -359,11 +375,7 @@ void main() {
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
       final (server, backend) = brandContracts();
       backend.seed(status: 'SIGNED');
-      await openAt(
-        tester,
-        server,
-        '/brand/bookings/bk1/project/contracts/ct1',
-      );
+      await openAt(tester, server, '/brand/bookings/bk1/project/contracts/ct1');
       expect(tester.takeException(), isNull);
     });
 
@@ -394,11 +406,7 @@ void main() {
       final semantics = tester.ensureSemantics();
       final (server, backend) = brandContracts();
       backend.seed();
-      await openAt(
-        tester,
-        server,
-        '/brand/bookings/bk1/project/contracts/ct1',
-      );
+      await openAt(tester, server, '/brand/bookings/bk1/project/contracts/ct1');
       await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
       await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
       semantics.dispose();

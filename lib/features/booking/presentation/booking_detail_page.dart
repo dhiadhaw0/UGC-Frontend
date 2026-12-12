@@ -274,6 +274,32 @@ class _Detail extends ConsumerWidget {
                         unawaited(openBookingChat(context, ref, id)),
                   ),
                 ],
+                if (permissions.canDispute) ...[
+                  const SizedBox(height: AppSpacing.sm),
+                  AppButton(
+                    label: l10n.supportMediationTitle,
+                    icon: Icons.handshake_outlined,
+                    variant: AppButtonVariant.secondary,
+                    expand: true,
+                    onPressed: () => unawaited(
+                      context.push(
+                        AppRoutes.supportNewFor(
+                          category: 'MEDIATION',
+                          bookingId: id,
+                        ),
+                      ),
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsetsDirectional.only(
+                      top: AppSpacing.xs,
+                    ),
+                    child: Text(
+                      l10n.supportMediationHint,
+                      style: context.text.bodySmall,
+                    ),
+                  ),
+                ],
                 const SizedBox(height: AppSpacing.sm),
                 DisputeSection(
                   provider: openDisputeProvider(id),

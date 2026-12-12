@@ -15,26 +15,29 @@ void main() {
     expect(route('yougc://app/notifications/'), '/notifications');
   });
 
-  test('projet, fichiers, contrats, rendez-vous, calendrier et pages publiques', () {
-    for (final path in [
-      '/brand/bookings/b1/project',
-      '/creator/bookings/b1/project',
-      '/brand/bookings/b1/project/m-1',
-      '/creator/bookings/b1/project/files',
-      '/brand/bookings/b1/project/files/f1',
-      '/brand/bookings/b1/project/contracts',
-      '/creator/bookings/b1/project/contracts/k1',
-      '/brand/bookings/b1/project/meetings',
-      '/creator/bookings/b1/project/calendar',
-      '/brand/agenda',
-      '/creator/agenda',
-      '/brands/b1',
-      '/creators/c1',
-    ]) {
-      expect(route('yougc://app$path'), path, reason: path);
-      expect(route('https://yougc.app$path'), path, reason: path);
-    }
-  });
+  test(
+    'projet, fichiers, contrats, rendez-vous, calendrier et pages publiques',
+    () {
+      for (final path in [
+        '/brand/bookings/b1/project',
+        '/creator/bookings/b1/project',
+        '/brand/bookings/b1/project/m-1',
+        '/creator/bookings/b1/project/files',
+        '/brand/bookings/b1/project/files/f1',
+        '/brand/bookings/b1/project/contracts',
+        '/creator/bookings/b1/project/contracts/k1',
+        '/brand/bookings/b1/project/meetings',
+        '/creator/bookings/b1/project/calendar',
+        '/brand/agenda',
+        '/creator/agenda',
+        '/brands/b1',
+        '/creators/c1',
+      ]) {
+        expect(route('yougc://app$path'), path, reason: path);
+        expect(route('https://yougc.app$path'), path, reason: path);
+      }
+    },
+  );
 
   test('les écrans de saisie et ce qui sort du projet restent fermés', () {
     for (final url in [

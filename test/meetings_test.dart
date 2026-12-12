@@ -148,16 +148,17 @@ void main() {
       expect(find.text('Rejoindre la visio'), findsNothing);
     });
 
-    testWidgets('un invité sans droit de gestion ne voit ni modifier ni annuler', (
-      tester,
-    ) async {
-      final (server, backend) = creatorMeetings();
-      backend.seed('Point d’étape', manageable: false);
-      await openAt(tester, server, '/creator/bookings/bk1/project/meetings');
+    testWidgets(
+      'un invité sans droit de gestion ne voit ni modifier ni annuler',
+      (tester) async {
+        final (server, backend) = creatorMeetings();
+        backend.seed('Point d’étape', manageable: false);
+        await openAt(tester, server, '/creator/bookings/bk1/project/meetings');
 
-      expect(find.text('Annuler le rendez-vous'), findsNothing);
-      expect(find.text('Modifier'), findsNothing);
-    });
+        expect(find.text('Annuler le rendez-vous'), findsNothing);
+        expect(find.text('Modifier'), findsNothing);
+      },
+    );
 
     testWidgets('ajouter à l’agenda enregistre le fichier .ics', (
       tester,
@@ -176,7 +177,10 @@ void main() {
 
       expect(backend.icsDownloads, 1);
       expect(saver.saved.single.mimeType, 'text/calendar');
-      expect(String.fromCharCodes(saver.saved.single.bytes), startsWith('BEGIN:VCALENDAR'));
+      expect(
+        String.fromCharCodes(saver.saved.single.bytes),
+        startsWith('BEGIN:VCALENDAR'),
+      );
       expect(text("Fichier d'agenda enregistré."), findsOneWidget);
     });
 
@@ -196,7 +200,8 @@ void main() {
 
   group('calendrier', () {
     final now = DateTime.now();
-    String day(int d) => DateTime(now.year, now.month, d).toIso8601String().substring(0, 10);
+    String day(int d) =>
+        DateTime(now.year, now.month, d).toIso8601String().substring(0, 10);
 
     testWidgets('le mois courant regroupe les lignes par jour', (tester) async {
       final (server, backend) = brandMeetings();
@@ -212,9 +217,19 @@ void main() {
       expect(text('Studio Paris'), findsOneWidget);
       expect(text('Échéance de jalon · Toute la journée'), findsOneWidget);
       final request = backend.calendarRequests.single;
-      expect(request['from'], DateTime(now.year, now.month).toIso8601String().substring(0, 10));
-      expect(request['to'], DateTime(now.year, now.month + 1).toIso8601String().substring(0, 10));
-      expect(request.containsKey('all'), isFalse, reason: 'calendrier du projet');
+      expect(
+        request['from'],
+        DateTime(now.year, now.month).toIso8601String().substring(0, 10),
+      );
+      expect(
+        request['to'],
+        DateTime(now.year, now.month + 1).toIso8601String().substring(0, 10),
+      );
+      expect(
+        request.containsKey('all'),
+        isFalse,
+        reason: 'calendrier du projet',
+      );
     });
 
     testWidgets('le décalage horaire de l’appareil est envoyé', (tester) async {
@@ -243,7 +258,11 @@ void main() {
         iso(DateTime(monday.year, monday.month, monday.day + 7)),
       );
       expect(text('Premier jet'), findsOneWidget);
-      expect(text('Rien de prévu'), findsNWidgets(6), reason: 'six jours vides');
+      expect(
+        text('Rien de prévu'),
+        findsNWidgets(6),
+        reason: 'six jours vides',
+      );
 
       await tester.tap(find.byTooltip('Semaine suivante'));
       await tester.pumpAndSettle();
@@ -255,7 +274,9 @@ void main() {
       await tapLabel(tester, 'Mois');
       expect(
         backend.calendarRequests.last['from'],
-        iso(DateTime(monday.year, monday.month, monday.day + 7).copyWith(day: 1)),
+        iso(
+          DateTime(monday.year, monday.month, monday.day + 7).copyWith(day: 1),
+        ),
       );
     });
 
@@ -268,7 +289,10 @@ void main() {
       await tester.pumpAndSettle();
 
       final next = DateTime(now.year, now.month + 1);
-      expect(backend.calendarRequests.last['from'], next.toIso8601String().substring(0, 10));
+      expect(
+        backend.calendarRequests.last['from'],
+        next.toIso8601String().substring(0, 10),
+      );
       await tester.tap(find.byTooltip('Mois précédent'));
       await tester.pumpAndSettle();
       expect(backend.calendarRequests.length, greaterThanOrEqualTo(2));
@@ -298,8 +322,18 @@ void main() {
       final (server, backend) = brandMeetings();
       backend
         ..calendarItems = [
-          calendarItem('MEETING', 'Point d’étape', day(15),
-              startsAt: DateTime(now.year, now.month, 15, 9).toUtc().toIso8601String(), minutes: 30),
+          calendarItem(
+            'MEETING',
+            'Point d’étape',
+            day(15),
+            startsAt: DateTime(
+              now.year,
+              now.month,
+              15,
+              9,
+            ).toUtc().toIso8601String(),
+            minutes: 30,
+          ),
         ]
         ..seed('Point d’étape');
       await openAt(tester, server, '/brand/bookings/bk1/project/calendar');
@@ -342,8 +376,22 @@ void main() {
         ..seed('Point d’étape avec un titre assez long pour passer à la ligne')
         ..seed('Ancien rendez-vous', inHours: -30)
         ..calendarItems = [
-          calendarItem('MEETING', 'Point d’étape', DateTime(now.year, now.month, 15).toIso8601String().substring(0, 10),
-              startsAt: DateTime(now.year, now.month, 15, 9).toUtc().toIso8601String(), minutes: 45),
+          calendarItem(
+            'MEETING',
+            'Point d’étape',
+            DateTime(
+              now.year,
+              now.month,
+              15,
+            ).toIso8601String().substring(0, 10),
+            startsAt: DateTime(
+              now.year,
+              now.month,
+              15,
+              9,
+            ).toUtc().toIso8601String(),
+            minutes: 45,
+          ),
         ];
     }
 

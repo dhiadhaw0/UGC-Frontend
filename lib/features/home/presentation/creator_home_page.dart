@@ -16,6 +16,7 @@ import 'package:yougc/design_system/tokens/app_effects.dart';
 import 'package:yougc/design_system/tokens/app_spacing.dart';
 import 'package:yougc/features/booking/application/invitations_provider.dart';
 import 'package:yougc/features/home/presentation/home_hero.dart';
+import 'package:yougc/features/onboarding/presentation/onboarding_card.dart';
 import 'package:yougc/features/payment/data/payment_repository.dart';
 import 'package:yougc/features/profile/application/profile_providers.dart';
 import 'package:yougc/features/wallet/application/wallet_providers.dart';
@@ -54,15 +55,55 @@ class CreatorHomePage extends ConsumerWidget {
             );
           case VerificationStatus.PENDING:
           case VerificationStatus.unknownDefaultOpenApi:
-            return EmptyView(
-              title: l10n.creatorPendingTitle,
-              message: l10n.creatorPendingBody,
-              icon: Icons.hourglass_top_outlined,
-              actionLabel: l10n.creatorRefresh,
-              onAction: refresh,
-            );
+            return _PendingHome(onRefresh: refresh);
         }
       },
+    );
+  }
+}
+
+/// Accueil d'un créateur en attente de validation : la checklist d'accueil
+/// l'aide à compléter son profil (portfolio, tarifs) pendant que l'équipe le
+/// vérifie.
+class _PendingHome extends ConsumerWidget {
+  const new({required this.onRefresh});
+
+  final VoidCallback onRefresh;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final name = ref
+        .watch(ownCreatorProfileProvider)
+        .value
+        ?.displayName
+        ?.trim();
+    return HomeHeroSheet(
+      name: (name == null || name.isEmpty) ? l10n.appName : name,
+      headline: l10n.creatorPendingTitle,
+      photos: const [AppImages.video, AppImages.portrait],
+      children: [
+        const SizedBox(height: AppSpacing.md),
+        const OnboardingCard(brand: false),
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(AppSpacing.lg),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(l10n.creatorPendingBody, style: context.text.bodyMedium),
+                const SizedBox(height: AppSpacing.md),
+                AppButton(
+                  label: l10n.creatorRefresh,
+                  onPressed: onRefresh,
+                  variant: AppButtonVariant.secondary,
+                  icon: Icons.refresh,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
     );
   }
 }
@@ -89,6 +130,7 @@ class _VerifiedHome extends ConsumerWidget {
       photos: const [AppImages.video, AppImages.portrait],
       children: [
         const SizedBox(height: AppSpacing.md),
+        const OnboardingCard(brand: false),
         const _PayoutBanner(),
         Reveal(
           child: _InvitationsCard(

@@ -10,6 +10,80 @@ SessionState _in(AppRole role, {bool verified = true}) => SessionState.signedIn(
 );
 
 void main() {
+  group('contenu public (légal, aide, ressources, métiers)', () {
+    const paths = [
+      '/welcome',
+      '/help',
+      '/resources',
+      '/resources/write-a-good-brief',
+      '/legal/TERMS',
+      '/metiers/PHOTOGRAPHER',
+    ];
+
+    test('ouvert à un visiteur, à tout rôle et à un e-mail non vérifié', () {
+      for (final p in paths) {
+        expect(
+          redirectForSession(const SessionState.signedOut(), p),
+          isNull,
+          reason: p,
+        );
+        for (final role in AppRole.values) {
+          expect(redirectForSession(_in(role), p), isNull, reason: p);
+        }
+        expect(
+          redirectForSession(_in(AppRole.brand, verified: false), p),
+          isNull,
+          reason: p,
+        );
+      }
+    });
+
+    test('un préfixe seul ou voisin n’est pas public', () {
+      for (final p in [
+        '/legal/',
+        '/legal',
+        '/resources/',
+        '/metiers',
+        '/helpx',
+      ]) {
+        expect(
+          redirectForSession(const SessionState.signedOut(), p),
+          AppRoutes.login,
+          reason: p,
+        );
+      }
+    });
+
+    test('pendant la restauration de la session : démarrage', () {
+      expect(
+        redirectForSession(const SessionState.restoring(), '/welcome'),
+        AppRoutes.splash,
+      );
+    });
+
+    test('accueil public d’abord (web) : seulement depuis la racine', () {
+      const out = SessionState.signedOut();
+      expect(
+        redirectForSession(out, AppRoutes.splash, landingFirst: true),
+        AppRoutes.welcome,
+      );
+      expect(
+        redirectForSession(out, '/brand', landingFirst: true),
+        AppRoutes.login,
+      );
+      expect(redirectForSession(out, AppRoutes.splash), AppRoutes.login);
+      // Connecté : la racine mène à l'accueil du rôle, jamais à l'accueil public.
+      expect(
+        redirectForSession(
+          _in(AppRole.brand),
+          AppRoutes.splash,
+          landingFirst: true,
+        ),
+        '/brand',
+      );
+    });
+  });
+
   group('session en cours de restauration', () {
     test('tout renvoie vers le démarrage', () {
       const s = SessionState.restoring();

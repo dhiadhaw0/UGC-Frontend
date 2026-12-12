@@ -203,6 +203,21 @@ void main() {
       }
     });
 
+    test("récompense de parrainage : l'écran des offres, pour une marque", () {
+      expect(_route(AppRole.brand, 'REFERRAL_REWARDED', {}), '/brand/rewards');
+      expect(_route(AppRole.creator, 'REFERRAL_REWARDED', {}), isNull);
+    });
+
+    test('support : le ticket pour tout rôle, sinon la liste', () {
+      for (final role in AppRole.values) {
+        expect(
+          _route(role, 'SUPPORT_REPLY', {'ticketId': 't1'}),
+          '/support/tickets/t1',
+        );
+        expect(_route(role, 'SUPPORT_REPLY', {}), '/support');
+      }
+    });
+
     test('invitation d’agence : l’écran agence du créateur seulement', () {
       expect(
         _route(AppRole.creator, 'AGENCY_INVITATION', {}),
