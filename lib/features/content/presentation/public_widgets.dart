@@ -68,6 +68,35 @@ class PublicColumn extends StatelessWidget {
   );
 }
 
+/// Colonne de l'accueil public : plus large qu'une page de lecture, pour les
+/// grilles de métiers et de témoignages.
+class LandingColumn extends StatelessWidget {
+  const new({required this.children, super.key});
+
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) => ListView(
+    padding: const EdgeInsets.all(AppSpacing.lg),
+    children: [
+      Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(
+            maxWidth: AppBreakpoints.landingMax,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              ...children,
+              const SizedBox(height: AppSpacing.xxl),
+            ],
+          ),
+        ),
+      ),
+    ],
+  );
+}
+
 /// Carte cliquable d'une page de contenu : titre, résumé, flèche.
 class ContentCard extends StatelessWidget {
   const new({

@@ -304,9 +304,11 @@ class _FileRow extends ConsumerWidget {
                   ChoiceChip(
                     label: Text(deliverableTypeLabel(l10n, type)),
                     selected: file.type == type,
-                    onSelected: locked
+                    onSelected: locked && file.type != type
                         ? null
-                        : (_) => controller.setType(file.id, type),
+                        : (_) {
+                            if (!locked) controller.setType(file.id, type);
+                          },
                   ),
               ],
             ),

@@ -1,16 +1,20 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:yougc/design_system/components/brand_widgets.dart';
 import 'package:yougc/design_system/components/motion.dart';
-import 'package:yougc/design_system/components/status_badge.dart';
+import 'package:yougc/design_system/components/photo_widgets.dart';
 import 'package:yougc/design_system/theme/app_theme.dart';
 import 'package:yougc/design_system/tokens/app_colors.dart';
+import 'package:yougc/design_system/tokens/app_effects.dart';
 import 'package:yougc/design_system/tokens/app_spacing.dart';
 
-/// Carte d'un créateur dans une liste de résultats.
+/// Carte d'un créateur dans une grille de résultats : une photo plein cadre
+/// (le métier, tant que le créateur n'a pas de couverture), des pastilles de
+/// verre (disponibilité, niveau) et, en bas sur dégradé, le nom, le métier, la
+/// note et les tarifs.
 ///
 /// Ne dépend d'aucun modèle de l'API : l'écran fournit des textes déjà
-/// traduits. La carte est cliquable (cible ≥ 48 px) et lue d'un bloc par les
-/// lecteurs d'écran ; l'éventuelle [footer] (action) reste un contrôle à part.
+/// traduits. La carte est cliquable et lue d'un bloc par les lecteurs d'écran ;
+/// l'éventuelle [footer] (action) reste un contrôle à part, sous la photo.
 class CreatorCard extends StatelessWidget {
   const new({
     required this.name,
@@ -22,6 +26,8 @@ class CreatorCard extends StatelessWidget {
     this.rateLabel,
     this.availabilityLabel,
     this.isAvailable = true,
+    this.imageAsset,
+    this.aspectRatio = 0.8,
     this.footer,
     super.key,
   });
@@ -37,6 +43,12 @@ class CreatorCard extends StatelessWidget {
   final String? availabilityLabel;
   final bool isAvailable;
 
+  /// Photo d'illustration (chemin d'asset) ; sans elle, initiales sur fond sombre.
+  final String? imageAsset;
+
+  /// Largeur / hauteur de la photo.
+  final double aspectRatio;
+
   /// Zone d'action sous la carte (ex. « Ajouter à l'équipe »).
   final Widget? footer;
 
@@ -46,37 +58,41 @@ class CreatorCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final radius = BorderRadius.circular(AppRadii.lg);
     return PressScale(
-      child: Card(
-        clipBehavior: Clip.antiAlias,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Semantics(
-              button: true,
-              label: semanticLabel,
-              child: ExcludeSemantics(
-                child: InkWell(
-                  onTap: onTap,
-                  child: Padding(
-                    padding: const EdgeInsets.all(AppSpacing.lg),
-                    child: _Content(card: this),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Semantics(
+            button: true,
+            label: semanticLabel,
+            child: ExcludeSemantics(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  borderRadius: radius,
+                  boxShadow: AppShadows.soft(context.theme.brightness),
+                ),
+                child: Material(
+                  color: AppPalette.charcoal,
+                  borderRadius: radius,
+                  clipBehavior: Clip.antiAlias,
+                  child: InkWell(
+                    onTap: onTap,
+                    child: AspectRatio(
+                      aspectRatio: aspectRatio,
+                      child: _Content(card: this),
+                    ),
                   ),
                 ),
               ),
             ),
-            if (footer != null)
-              Padding(
-                padding: const EdgeInsetsDirectional.fromSTEB(
-                  AppSpacing.lg,
-                  0,
-                  AppSpacing.lg,
-                  AppSpacing.md,
-                ),
-                child: footer,
-              ),
-          ],
-        ),
+          ),
+          if (footer != null)
+            Padding(
+              padding: const EdgeInsets.only(top: AppSpacing.xs),
+              child: footer,
+            ),
+        ],
       ),
     );
   }
@@ -89,86 +105,115 @@ class _Content extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    const onPhoto = AppPalette.white;
+    final subtle = onPhoto.withValues(alpha: 0.85);
+    return Stack(
+      fit: StackFit.expand,
       children: [
-        Row(
-          children: [
-            InitialsAvatar(name: card.name),
-            const SizedBox(width: AppSpacing.md),
-            Expanded(
-              child: Text(
-                card.name,
-                style: context.text.titleMedium,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
-            ),
-            if (card.tierLabel != null)
-              DecoratedBox(
-                decoration: BoxDecoration(
-                  color: context.colors.primaryContainer,
-                  borderRadius: BorderRadius.circular(AppRadii.pill),
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: AppSpacing.md,
-                    vertical: AppSpacing.xs,
-                  ),
-                  child: Text(
-                    card.tierLabel!,
-                    style: context.text.labelMedium?.copyWith(
-                      color: context.colors.onPrimaryContainer,
-                      fontWeight: FontWeight.w800,
-                    ),
-                  ),
-                ),
-              ),
-          ],
+        if (card.imageAsset != null)
+          Image.asset(
+            card.imageAsset!,
+            fit: BoxFit.cover,
+            errorBuilder: (_, _, _) => const SizedBox.shrink(),
+          )
+        else
+          Center(child: InitialsAvatar(name: card.name, size: 72)),
+        const DecoratedBox(
+          decoration: BoxDecoration(gradient: AppScrims.photoBottom),
         ),
-        if (card.subtitle != null && card.subtitle!.isNotEmpty) ...[
-          const SizedBox(height: AppSpacing.xs),
-          Text(
-            card.subtitle!,
-            style: context.text.bodyMedium?.copyWith(
-              color: context.colors.onSurfaceVariant,
-            ),
+        PositionedDirectional(
+          top: AppSpacing.sm,
+          start: AppSpacing.sm,
+          end: AppSpacing.sm,
+          child: Wrap(
+            spacing: AppSpacing.xs,
+            runSpacing: AppSpacing.xs,
+            children: [
+              if (card.availabilityLabel != null)
+                GlassChip(
+                  icon: card.isAvailable
+                      ? Icons.check_circle_outline_rounded
+                      : Icons.remove_circle_outline_rounded,
+                  label: card.availabilityLabel,
+                ),
+              if (card.tierLabel != null) GlassChip(label: card.tierLabel),
+            ],
           ),
-        ],
-        const SizedBox(height: AppSpacing.md),
-        Wrap(
-          spacing: AppSpacing.md,
-          runSpacing: AppSpacing.sm,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          children: [
-            if (card.ratingLabel != null)
+        ),
+        PositionedDirectional(
+          start: AppSpacing.md,
+          end: AppSpacing.md,
+          bottom: AppSpacing.md,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
               Row(
-                mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Icon(
-                    Icons.star_rounded,
-                    color: AppPalette.honey,
-                    size: AppSpacing.xl - AppSpacing.xs,
-                  ),
-                  const SizedBox(width: AppSpacing.xs),
                   Flexible(
                     child: Text(
-                      card.ratingLabel!,
-                      style: context.text.bodyMedium,
+                      card.name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: context.text.titleMedium?.copyWith(
+                        color: onPhoto,
+                        fontWeight: FontWeight.w800,
+                      ),
                     ),
+                  ),
+                  const SizedBox(width: AppSpacing.xs),
+                  const Icon(
+                    Icons.verified_rounded,
+                    size: AppSpacing.lg,
+                    color: AppPalette.sun,
                   ),
                 ],
               ),
-            if (card.rateLabel != null)
-              Text(card.rateLabel!, style: context.text.bodyMedium),
-            if (card.availabilityLabel != null)
-              StatusBadge(
-                label: card.availabilityLabel!,
-                tone: card.isAvailable
-                    ? StatusTone.positive
-                    : StatusTone.neutral,
+              if (card.subtitle != null && card.subtitle!.isNotEmpty)
+                Text(
+                  card.subtitle!,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: context.text.bodySmall?.copyWith(color: subtle),
+                ),
+              const SizedBox(height: AppSpacing.xs),
+              Wrap(
+                spacing: AppSpacing.sm,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  if (card.ratingLabel != null)
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(
+                          Icons.star_rounded,
+                          size: AppSpacing.lg,
+                          color: AppPalette.sun,
+                        ),
+                        const SizedBox(width: 2),
+                        Flexible(
+                          child: Text(
+                            card.ratingLabel!,
+                            style: context.text.labelMedium?.copyWith(
+                              color: onPhoto,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  if (card.rateLabel != null)
+                    Text(
+                      card.rateLabel!,
+                      style: context.text.labelMedium?.copyWith(
+                        color: AppPalette.sun,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                ],
               ),
-          ],
+            ],
+          ),
         ),
       ],
     );

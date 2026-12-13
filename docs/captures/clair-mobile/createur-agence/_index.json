@@ -1,0 +1,418 @@
+[
+ {
+  "n": 1,
+  "name": "notifications",
+  "url": "/notifications",
+  "final": "/notifications",
+  "parts": 3,
+  "flag": ""
+ },
+ {
+  "n": 2,
+  "name": "reglages",
+  "url": "/settings",
+  "final": "/settings",
+  "parts": 5,
+  "flag": ""
+ },
+ {
+  "n": 3,
+  "name": "reglages-compte",
+  "url": "/settings/account",
+  "final": "/settings/account",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 4,
+  "name": "reglages-notifications",
+  "url": "/settings/notifications",
+  "final": "/settings/notifications",
+  "parts": 6,
+  "flag": ""
+ },
+ {
+  "n": 5,
+  "name": "mes-signalements",
+  "url": "/settings/reports",
+  "final": "/settings/reports",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 6,
+  "name": "support",
+  "url": "/support",
+  "final": "/support",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 7,
+  "name": "support-nouveau",
+  "url": "/support/new",
+  "final": "/support/new",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 8,
+  "name": "messages",
+  "url": "/chat",
+  "final": "/chat",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 9,
+  "name": "accueil",
+  "url": "/creator",
+  "final": "/creator",
+  "parts": 6,
+  "flag": ""
+ },
+ {
+  "n": 10,
+  "name": "missions-reservations",
+  "url": "/creator/bookings",
+  "final": "/creator/bookings",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 11,
+  "name": "mon-profil",
+  "url": "/creator/me",
+  "final": "/creator/me",
+  "parts": 5,
+  "flag": ""
+ },
+ {
+  "n": 12,
+  "name": "profil-edition",
+  "url": "/creator/me/edit",
+  "final": "/creator/me/edit",
+  "parts": 6,
+  "flag": ""
+ },
+ {
+  "n": 13,
+  "name": "portfolio",
+  "url": "/creator/me/portfolio",
+  "final": "/creator/me/portfolio",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 14,
+  "name": "disponibilites",
+  "url": "/creator/me/availability",
+  "final": "/creator/me/availability",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 15,
+  "name": "compte-paiement",
+  "url": "/creator/me/payout",
+  "final": "/creator/me/payout",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 16,
+  "name": "gains",
+  "url": "/creator/me/earnings",
+  "final": "/creator/me/earnings",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 17,
+  "name": "performance",
+  "url": "/creator/me/performance",
+  "final": "/creator/me/performance",
+  "parts": 3,
+  "flag": ""
+ },
+ {
+  "n": 18,
+  "name": "documents",
+  "url": "/creator/me/invoices",
+  "final": "/creator/me/invoices",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 19,
+  "name": "facturation",
+  "url": "/creator/me/billing",
+  "final": "/creator/me/billing",
+  "parts": 3,
+  "flag": ""
+ },
+ {
+  "n": 20,
+  "name": "competences",
+  "url": "/creator/me/enrichment",
+  "final": "/creator/me/enrichment",
+  "parts": 6,
+  "flag": ""
+ },
+ {
+  "n": 21,
+  "name": "profil-ugc",
+  "url": "/creator/me/ugc",
+  "final": "/creator/me/ugc",
+  "parts": 6,
+  "flag": ""
+ },
+ {
+  "n": 22,
+  "name": "offres-campagne",
+  "url": "/creator/offers",
+  "final": "/creator/offers",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 23,
+  "name": "invitations",
+  "url": "/creator/invitations",
+  "final": "/creator/invitations",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 24,
+  "name": "missions-a-pourvoir",
+  "url": "/creator/jobs",
+  "final": "/creator/jobs",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 25,
+  "name": "mes-candidatures",
+  "url": "/creator/applications",
+  "final": "/creator/applications",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 26,
+  "name": "mes-services",
+  "url": "/creator/gigs",
+  "final": "/creator/gigs",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 27,
+  "name": "service-nouveau",
+  "url": "/creator/gigs/new",
+  "final": "/creator/gigs/new",
+  "parts": 6,
+  "flag": ""
+ },
+ {
+  "n": 28,
+  "name": "agence",
+  "url": "/creator/agency",
+  "final": "/creator/agency",
+  "parts": 4,
+  "flag": ""
+ },
+ {
+  "n": 29,
+  "name": "agence-inviter",
+  "url": "/creator/agency/invite",
+  "final": "/creator/agency/invite",
+  "parts": 1,
+  "flag": "erreur"
+ },
+ {
+  "n": 30,
+  "name": "agence-parts",
+  "url": "/creator/agency/shares",
+  "final": "/creator/agency/shares",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 31,
+  "name": "agence-edition",
+  "url": "/creator/agency/edit",
+  "final": "/creator/agency/edit",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 32,
+  "name": "agence-versements",
+  "url": "/creator/agency/payouts",
+  "final": "/creator/agency/payouts",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 33,
+  "name": "portefeuille",
+  "url": "/creator/me/wallet",
+  "final": "/creator/me/wallet",
+  "parts": 3,
+  "flag": ""
+ },
+ {
+  "n": 34,
+  "name": "portefeuille-historique",
+  "url": "/creator/me/wallet/history",
+  "final": "/creator/me/wallet/history",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 35,
+  "name": "engagements",
+  "url": "/creator/retainers",
+  "final": "/creator/retainers",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 36,
+  "name": "devis",
+  "url": "/creator/quotes",
+  "final": "/creator/quotes",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 37,
+  "name": "agenda",
+  "url": "/creator/agenda",
+  "final": "/creator/agenda",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 38,
+  "name": "reservation-1",
+  "url": "/creator/bookings/dcb3da29-0c94-4c7e-b15e-cc3230494539",
+  "final": "/creator/bookings/dcb3da29-0c94-4c7e-b15e-cc3230494539",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 39,
+  "name": "reservation-1-livraisons",
+  "url": "/creator/bookings/dcb3da29-0c94-4c7e-b15e-cc3230494539/deliveries",
+  "final": "/creator/bookings/dcb3da29-0c94-4c7e-b15e-cc3230494539/deliveries",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 40,
+  "name": "reservation-1-projet",
+  "url": "/creator/bookings/dcb3da29-0c94-4c7e-b15e-cc3230494539/project",
+  "final": "/creator/bookings/dcb3da29-0c94-4c7e-b15e-cc3230494539/project",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 41,
+  "name": "reservation-1-fichiers",
+  "url": "/creator/bookings/dcb3da29-0c94-4c7e-b15e-cc3230494539/project/files",
+  "final": "/creator/bookings/dcb3da29-0c94-4c7e-b15e-cc3230494539/project/files",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 42,
+  "name": "reservation-1-contrats",
+  "url": "/creator/bookings/dcb3da29-0c94-4c7e-b15e-cc3230494539/project/contracts",
+  "final": "/creator/bookings/dcb3da29-0c94-4c7e-b15e-cc3230494539/project/contracts",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 43,
+  "name": "reservation-1-rendez-vous",
+  "url": "/creator/bookings/dcb3da29-0c94-4c7e-b15e-cc3230494539/project/meetings",
+  "final": "/creator/bookings/dcb3da29-0c94-4c7e-b15e-cc3230494539/project/meetings",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 44,
+  "name": "reservation-1-calendrier",
+  "url": "/creator/bookings/dcb3da29-0c94-4c7e-b15e-cc3230494539/project/calendar",
+  "final": "/creator/bookings/dcb3da29-0c94-4c7e-b15e-cc3230494539/project/calendar",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 45,
+  "name": "reservation-1-avis",
+  "url": "/creator/bookings/dcb3da29-0c94-4c7e-b15e-cc3230494539/review",
+  "final": "/creator/bookings/dcb3da29-0c94-4c7e-b15e-cc3230494539/review",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 46,
+  "name": "reservation-1-livrer",
+  "url": "/creator/bookings/dcb3da29-0c94-4c7e-b15e-cc3230494539/deliver",
+  "final": "/creator/bookings/dcb3da29-0c94-4c7e-b15e-cc3230494539/deliver",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 47,
+  "name": "mission-1",
+  "url": "/creator/jobs/5872af78-aedf-4f1d-a031-190b531be787",
+  "final": "/creator/jobs/5872af78-aedf-4f1d-a031-190b531be787",
+  "parts": 3,
+  "flag": ""
+ },
+ {
+  "n": 48,
+  "name": "mission-2",
+  "url": "/creator/jobs/c133645a-e32d-4fca-a751-075ea72d150a",
+  "final": "/creator/jobs/c133645a-e32d-4fca-a751-075ea72d150a",
+  "parts": 3,
+  "flag": ""
+ },
+ {
+  "n": 49,
+  "name": "devis",
+  "url": "/creator/quotes/5e1e4248-4a3a-4b7c-92c6-129e1e10bfd6",
+  "final": "/creator/quotes/5e1e4248-4a3a-4b7c-92c6-129e1e10bfd6",
+  "parts": 3,
+  "flag": ""
+ },
+ {
+  "n": 50,
+  "name": "conversation",
+  "url": "/chat/c182b75d-b0c9-45b5-8a85-f6119625c3c3",
+  "final": "/chat/c182b75d-b0c9-45b5-8a85-f6119625c3c3",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 51,
+  "name": "page-publique-marque-1",
+  "url": "/brands/[object Object]",
+  "final": "/brands/%5Bobject%20Object%5D",
+  "parts": 1,
+  "flag": "erreur"
+ },
+ {
+  "n": 52,
+  "name": "page-publique-marque-2",
+  "url": "/brands/[object Object]",
+  "final": "/brands/%5Bobject%20Object%5D",
+  "parts": 1,
+  "flag": "erreur"
+ }
+]

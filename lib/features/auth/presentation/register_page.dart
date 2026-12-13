@@ -18,7 +18,11 @@ import 'package:yougc/l10n/gen/app_localizations.dart';
 import 'package:yougc_api/yougc_api.dart';
 
 class RegisterPage extends ConsumerStatefulWidget {
-  const new({super.key});
+  /// [initialType] : `creator` ou `brand` (lien de l'accueil public) ; toute
+  /// autre valeur garde « marque ».
+  const new({this.initialType, super.key});
+
+  final String? initialType;
 
   @override
   ConsumerState<RegisterPage> createState() => _RegisterPageState();
@@ -34,7 +38,9 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
   final _companyName = TextEditingController();
   final _displayName = TextEditingController();
 
-  UserType _type = UserType.BRAND;
+  late UserType _type = widget.initialType == 'creator'
+      ? UserType.CREATOR
+      : UserType.BRAND;
   CreativeRole? _role;
 
   @override

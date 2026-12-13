@@ -103,6 +103,13 @@ class AdminMorePage extends ConsumerWidget {
         'content',
       ),
       (
+        Icons.format_quote_rounded,
+        l10n.ldAdminTitle,
+        l10n.ldAdminHint,
+        AppRoutes.adminTestimonials,
+        'content',
+      ),
+      (
         Icons.gavel_outlined,
         l10n.adminTemplatesTitle,
         l10n.adminTemplatesHint,

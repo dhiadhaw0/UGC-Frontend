@@ -67,6 +67,46 @@ class ContentRepository {
   Future<void> delete(String id) => guardApi(() async {
     await _api.deleteContentPage(pageId: id);
   });
+
+  /// Chiffres de confiance de l'accueil (public). Une valeur absente = zéro
+  /// côté serveur : l'écran n'affiche pas de chiffre vide.
+  Future<PublicStatsView> stats() => guardApi(() async {
+    final r = await _api.publicStats();
+    return r.data ?? (throw _invalid);
+  });
+
+  /// Témoignages publiés (public), dans la langue demandée ou en français.
+  Future<List<TestimonialView>> testimonials({required String language}) =>
+      guardApi(() async {
+        final r = await _api.publicTestimonials(language: language);
+        return r.data ?? (throw _invalid);
+      });
+
+  Future<List<TestimonialAdminView>> adminTestimonials() => guardApi(() async {
+    final r = await _api.adminTestimonials();
+    return r.data ?? (throw _invalid);
+  });
+
+  Future<TestimonialAdminView> createTestimonial(TestimonialRequest request) =>
+      guardApi(() async {
+        final r = await _api.createTestimonial(testimonialRequest: request);
+        return r.data ?? (throw _invalid);
+      });
+
+  Future<TestimonialAdminView> updateTestimonial(
+    String id,
+    TestimonialRequest request,
+  ) => guardApi(() async {
+    final r = await _api.updateTestimonial(
+      testimonialId: id,
+      testimonialRequest: request,
+    );
+    return r.data ?? (throw _invalid);
+  });
+
+  Future<void> deleteTestimonial(String id) => guardApi(() async {
+    await _api.deleteTestimonial(testimonialId: id);
+  });
 }
 
 final contentRepositoryProvider = Provider<ContentRepository>(

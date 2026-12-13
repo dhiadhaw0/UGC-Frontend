@@ -15561,6 +15561,1110 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Résultats de mes contenus'**
   String get perfCreatorContent;
+
+  /// No description provided for @bhTodoTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'À faire aujourd’hui'**
+  String get bhTodoTitle;
+
+  /// No description provided for @bhTodoDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rien n’attend votre décision. Beau travail !'**
+  String get bhTodoDone;
+
+  /// No description provided for @bhTodoDeliveries.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 livraison à valider} other{{count} livraisons à valider}}'**
+  String bhTodoDeliveries(int count);
+
+  /// No description provided for @bhTodoContents.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 contenu de campagne à relire} other{{count} contenus de campagne à relire}}'**
+  String bhTodoContents(int count);
+
+  /// No description provided for @bhTodoApplications.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 candidature à examiner} other{{count} candidatures à examiner}}'**
+  String bhTodoApplications(int count);
+
+  /// No description provided for @bhTodoQuotes.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 devis reçu à décider} other{{count} devis reçus à décider}}'**
+  String bhTodoQuotes(int count);
+
+  /// No description provided for @bhTodoToPay.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 réservation à payer} other{{count} réservations à payer}}'**
+  String bhTodoToPay(int count);
+
+  /// No description provided for @bhTodoContracts.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 contrat à signer} other{{count} contrats à signer}}'**
+  String bhTodoContracts(int count);
+
+  /// No description provided for @bhTodoMeetings.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 rendez-vous dans les 24 h} other{{count} rendez-vous dans les 24 h}}'**
+  String bhTodoMeetings(int count);
+
+  /// No description provided for @bhNextTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prochaine échéance'**
+  String get bhNextTitle;
+
+  /// No description provided for @bhNextMeeting.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rendez-vous'**
+  String get bhNextMeeting;
+
+  /// No description provided for @bhNextMilestone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jalon'**
+  String get bhNextMilestone;
+
+  /// No description provided for @bhNextTask.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tâche'**
+  String get bhNextTask;
+
+  /// No description provided for @bhNextShoot.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tournage'**
+  String get bhNextShoot;
+
+  /// No description provided for @bhNextToday.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aujourd’hui'**
+  String get bhNextToday;
+
+  /// No description provided for @bhNextTomorrow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Demain'**
+  String get bhNextTomorrow;
+
+  /// No description provided for @bhNextInDays.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dans {count} jours'**
+  String bhNextInDays(int count);
+
+  /// No description provided for @bhNextInHours.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dans {count} h'**
+  String bhNextInHours(int count);
+
+  /// No description provided for @bhNextNow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Maintenant'**
+  String get bhNextNow;
+
+  /// No description provided for @bhFiguresTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre activité'**
+  String get bhFiguresTitle;
+
+  /// No description provided for @bhFiguresInProgress.
+  ///
+  /// In fr, this message translates to:
+  /// **'Productions en cours'**
+  String get bhFiguresInProgress;
+
+  /// No description provided for @bhFiguresSpent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Argent engagé'**
+  String get bhFiguresSpent;
+
+  /// No description provided for @bhFiguresRating.
+  ///
+  /// In fr, this message translates to:
+  /// **'Note moyenne'**
+  String get bhFiguresRating;
+
+  /// No description provided for @bhFiguresNoRating.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas encore noté'**
+  String get bhFiguresNoRating;
+
+  /// No description provided for @bhRecoTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créateurs pour vous'**
+  String get bhRecoTitle;
+
+  /// No description provided for @bhRecoFavorite.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter aux favoris'**
+  String get bhRecoFavorite;
+
+  /// No description provided for @bhRecoUnfavorite.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer des favoris'**
+  String get bhRecoUnfavorite;
+
+  /// No description provided for @bhResumeTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Reprendre où vous étiez'**
+  String get bhResumeTitle;
+
+  /// No description provided for @bhResumeDraft.
+  ///
+  /// In fr, this message translates to:
+  /// **'Brief commencé'**
+  String get bhResumeDraft;
+
+  /// No description provided for @bhResumeProfiles.
+  ///
+  /// In fr, this message translates to:
+  /// **'Derniers profils consultés'**
+  String get bhResumeProfiles;
+
+  /// No description provided for @bhQuickHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvre un brief avec le bon type déjà choisi.'**
+  String get bhQuickHint;
+
+  /// No description provided for @bhLiveTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Campagne en cours'**
+  String get bhLiveTitle;
+
+  /// No description provided for @bhLiveProgress.
+  ///
+  /// In fr, this message translates to:
+  /// **'{delivered} contenus livrés sur {expected}'**
+  String bhLiveProgress(int delivered, int expected);
+
+  /// No description provided for @bhLiveViews.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vues cumulées'**
+  String get bhLiveViews;
+
+  /// No description provided for @bhLiveRoi.
+  ///
+  /// In fr, this message translates to:
+  /// **'ROI mesuré'**
+  String get bhLiveRoi;
+
+  /// No description provided for @bhLiveNoMeasure.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas encore de mesure'**
+  String get bhLiveNoMeasure;
+
+  /// No description provided for @bhLiveBudget.
+  ///
+  /// In fr, this message translates to:
+  /// **'{percent} % du budget engagé'**
+  String bhLiveBudget(int percent);
+
+  /// No description provided for @bhLiveBudgetAlert.
+  ///
+  /// In fr, this message translates to:
+  /// **'Attention : {percent} % du budget est déjà engagé.'**
+  String bhLiveBudgetAlert(int percent);
+
+  /// No description provided for @bhBestTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Meilleur contenu du moment'**
+  String get bhBestTitle;
+
+  /// No description provided for @bhBestBy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Par {name}'**
+  String bhBestBy(String name);
+
+  /// No description provided for @bhBestViews.
+  ///
+  /// In fr, this message translates to:
+  /// **'{views} vues'**
+  String bhBestViews(String views);
+
+  /// No description provided for @bhEscrowTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vos fonds sont en séquestre'**
+  String get bhEscrowTitle;
+
+  /// No description provided for @bhEscrowBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{Protégés dans 1 paiement : les créateurs ne sont payés qu’après votre validation.} other{Protégés dans {count} paiements : les créateurs ne sont payés qu’après votre validation.}}'**
+  String bhEscrowBody(int count);
+
+  /// No description provided for @bhOfferTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Offre du moment'**
+  String get bhOfferTitle;
+
+  /// No description provided for @bhOfferPlan.
+  ///
+  /// In fr, this message translates to:
+  /// **'Formule {name}'**
+  String bhOfferPlan(String name);
+
+  /// No description provided for @bhOfferNoPlan.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune formule active'**
+  String get bhOfferNoPlan;
+
+  /// No description provided for @bhOfferHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une formule, un code promo ou le parrainage peuvent réduire votre commission.'**
+  String get bhOfferHint;
+
+  /// No description provided for @chEarningsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes gains'**
+  String get chEarningsTitle;
+
+  /// No description provided for @chEarningsMonth.
+  ///
+  /// In fr, this message translates to:
+  /// **'Gain net du mois'**
+  String get chEarningsMonth;
+
+  /// No description provided for @chEarningsWallet.
+  ///
+  /// In fr, this message translates to:
+  /// **'Solde du portefeuille'**
+  String get chEarningsWallet;
+
+  /// No description provided for @chEarningsEscrow.
+  ///
+  /// In fr, this message translates to:
+  /// **'En séquestre, à libérer'**
+  String get chEarningsEscrow;
+
+  /// No description provided for @chEarningsEscrowHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Libéré après la validation de la marque.'**
+  String get chEarningsEscrowHint;
+
+  /// No description provided for @chEarningsChart.
+  ///
+  /// In fr, this message translates to:
+  /// **'6 derniers mois'**
+  String get chEarningsChart;
+
+  /// No description provided for @chEarningsNone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas encore de gains. Vos premiers apparaîtront ici.'**
+  String get chEarningsNone;
+
+  /// No description provided for @chEarningsBar.
+  ///
+  /// In fr, this message translates to:
+  /// **'{month} : {amount}'**
+  String chEarningsBar(String month, String amount);
+
+  /// No description provided for @chTasksTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'À traiter'**
+  String get chTasksTitle;
+
+  /// No description provided for @chTasksDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rien d’urgent pour le moment.'**
+  String get chTasksDone;
+
+  /// No description provided for @chDueToday.
+  ///
+  /// In fr, this message translates to:
+  /// **'Livraison aujourd’hui'**
+  String get chDueToday;
+
+  /// No description provided for @chDueTomorrow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Livraison demain'**
+  String get chDueTomorrow;
+
+  /// No description provided for @chDueIn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Livraison dans {count} jours'**
+  String chDueIn(int count);
+
+  /// No description provided for @chOverdue.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{En retard d’1 jour} other{En retard de {count} jours}}'**
+  String chOverdue(int count);
+
+  /// No description provided for @chRespondBy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Répondez avant {when}'**
+  String chRespondBy(String when);
+
+  /// No description provided for @chJobsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Missions pour votre métier'**
+  String get chJobsTitle;
+
+  /// No description provided for @chJobDeadline.
+  ///
+  /// In fr, this message translates to:
+  /// **'Avant le {date}'**
+  String chJobDeadline(String date);
+
+  /// No description provided for @chJobNoDeadline.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sans date limite'**
+  String get chJobNoDeadline;
+
+  /// No description provided for @chProfileTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre réputation'**
+  String get chProfileTitle;
+
+  /// No description provided for @chProfileComplete.
+  ///
+  /// In fr, this message translates to:
+  /// **'Profil complété à {percent} %'**
+  String chProfileComplete(int percent);
+
+  /// No description provided for @chProfileFinish.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compléter mon profil'**
+  String get chProfileFinish;
+
+  /// No description provided for @chProfileSuccess.
+  ///
+  /// In fr, this message translates to:
+  /// **'Taux de réussite : {percent} %'**
+  String chProfileSuccess(int percent);
+
+  /// No description provided for @chProfileResponse.
+  ///
+  /// In fr, this message translates to:
+  /// **'Répond en {hours} h en moyenne'**
+  String chProfileResponse(int hours);
+
+  /// No description provided for @chProfileNoStats.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vos statistiques apparaîtront après vos premières missions.'**
+  String get chProfileNoStats;
+
+  /// No description provided for @chViews.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 marque a consulté votre profil cette semaine} other{{count} marques ont consulté votre profil cette semaine}}'**
+  String chViews(int count);
+
+  /// No description provided for @chLastReview.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dernier avis reçu'**
+  String get chLastReview;
+
+  /// No description provided for @chPortfolioTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre portfolio'**
+  String get chPortfolioTitle;
+
+  /// No description provided for @chPortfolioAdd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter un projet'**
+  String get chPortfolioAdd;
+
+  /// No description provided for @chPortfolioEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Montrez votre travail aux marques : ajoutez votre premier projet.'**
+  String get chPortfolioEmpty;
+
+  /// No description provided for @chAgendaTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre semaine'**
+  String get chAgendaTitle;
+
+  /// No description provided for @chAgendaNext.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prochain rendez-vous'**
+  String get chAgendaNext;
+
+  /// No description provided for @chAgendaCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 événement cette semaine} other{{count} événements cette semaine}}'**
+  String chAgendaCount(int count);
+
+  /// No description provided for @chAgendaEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rien de prévu cette semaine.'**
+  String get chAgendaEmpty;
+
+  /// No description provided for @chAdviceTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Conseil du jour'**
+  String get chAdviceTitle;
+
+  /// No description provided for @chTimelineTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre parcours'**
+  String get chTimelineTitle;
+
+  /// No description provided for @chStepRegistered.
+  ///
+  /// In fr, this message translates to:
+  /// **'Inscrit'**
+  String get chStepRegistered;
+
+  /// No description provided for @chStepProfile.
+  ///
+  /// In fr, this message translates to:
+  /// **'Profil'**
+  String get chStepProfile;
+
+  /// No description provided for @chStepReview.
+  ///
+  /// In fr, this message translates to:
+  /// **'Validation par l’équipe'**
+  String get chStepReview;
+
+  /// No description provided for @chStepMissions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Premières missions'**
+  String get chStepMissions;
+
+  /// No description provided for @chStepDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Étape terminée'**
+  String get chStepDone;
+
+  /// No description provided for @chStepCurrent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Étape en cours'**
+  String get chStepCurrent;
+
+  /// No description provided for @chStepTodo.
+  ///
+  /// In fr, this message translates to:
+  /// **'À venir'**
+  String get chStepTodo;
+
+  /// No description provided for @chEstimate.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{Délai habituel de validation : environ 1 jour} other{Délai habituel de validation : environ {count} jours}}'**
+  String chEstimate(int count);
+
+  /// No description provided for @ahAlertsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'À surveiller'**
+  String get ahAlertsTitle;
+
+  /// No description provided for @ahAlertsAllClear.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune alerte pour le moment.'**
+  String get ahAlertsAllClear;
+
+  /// No description provided for @ahAlertWithdrawals.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retraits en attente'**
+  String get ahAlertWithdrawals;
+
+  /// No description provided for @ahAlertDisputes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Litiges ouverts depuis plus de 48 h'**
+  String get ahAlertDisputes;
+
+  /// No description provided for @ahAlertScanStuck.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fichiers en attente d’analyse depuis plus de 10 min'**
+  String get ahAlertScanStuck;
+
+  /// No description provided for @ahAlertScanError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fichiers en erreur d’analyse'**
+  String get ahAlertScanError;
+
+  /// No description provided for @ahAlertLedger.
+  ///
+  /// In fr, this message translates to:
+  /// **'Paiements au grand livre déséquilibré'**
+  String get ahAlertLedger;
+
+  /// No description provided for @ahFinanceTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Finance'**
+  String get ahFinanceTitle;
+
+  /// No description provided for @ahFinanceEscrow.
+  ///
+  /// In fr, this message translates to:
+  /// **'En séquestre'**
+  String get ahFinanceEscrow;
+
+  /// No description provided for @ahFinanceWithdrawals.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retraits à payer'**
+  String get ahFinanceWithdrawals;
+
+  /// No description provided for @ahFinanceWithdrawalsTotal.
+  ///
+  /// In fr, this message translates to:
+  /// **'Total à virer'**
+  String get ahFinanceWithdrawalsTotal;
+
+  /// No description provided for @ahFinanceDocuments.
+  ///
+  /// In fr, this message translates to:
+  /// **'Documents émis ce mois-ci'**
+  String get ahFinanceDocuments;
+
+  /// No description provided for @ahDocInvoices.
+  ///
+  /// In fr, this message translates to:
+  /// **'Factures de commission'**
+  String get ahDocInvoices;
+
+  /// No description provided for @ahDocStatements.
+  ///
+  /// In fr, this message translates to:
+  /// **'Relevés de versement'**
+  String get ahDocStatements;
+
+  /// No description provided for @ahDocCertificates.
+  ///
+  /// In fr, this message translates to:
+  /// **'Certificats de retenue'**
+  String get ahDocCertificates;
+
+  /// No description provided for @ahFinanceRefunds.
+  ///
+  /// In fr, this message translates to:
+  /// **'Remboursements (30 jours)'**
+  String get ahFinanceRefunds;
+
+  /// No description provided for @ahFinanceRefundsCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Aucun remboursement} =1{1 remboursement} other{{count} remboursements}}'**
+  String ahFinanceRefundsCount(int count);
+
+  /// No description provided for @ahReconTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rapprochement'**
+  String get ahReconTitle;
+
+  /// No description provided for @ahReconIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contrôles internes du grand livre, du séquestre et des retraits. Ils ne comparent pas la plateforme à son prestataire de paiement.'**
+  String get ahReconIntro;
+
+  /// No description provided for @ahReconOk.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout concorde'**
+  String get ahReconOk;
+
+  /// No description provided for @ahReconIssue.
+  ///
+  /// In fr, this message translates to:
+  /// **'À vérifier'**
+  String get ahReconIssue;
+
+  /// No description provided for @ahCheckLedger.
+  ///
+  /// In fr, this message translates to:
+  /// **'Grand livre équilibré pour chaque paiement'**
+  String get ahCheckLedger;
+
+  /// No description provided for @ahCheckEscrow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Séquestre du grand livre = parts en attente'**
+  String get ahCheckEscrow;
+
+  /// No description provided for @ahCheckWithdrawals.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chaque retrait a retenu son montant au portefeuille'**
+  String get ahCheckWithdrawals;
+
+  /// No description provided for @ahCheckCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} en écart'**
+  String ahCheckCount(int count);
+
+  /// No description provided for @ahCheckGap.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écart : {amount}'**
+  String ahCheckGap(String amount);
+
+  /// No description provided for @ahModerationTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modération'**
+  String get ahModerationTitle;
+
+  /// No description provided for @ahModPending.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créateurs en attente'**
+  String get ahModPending;
+
+  /// No description provided for @ahModBatch.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vérifier par lot'**
+  String get ahModBatch;
+
+  /// No description provided for @ahModReports.
+  ///
+  /// In fr, this message translates to:
+  /// **'Signalements ouverts'**
+  String get ahModReports;
+
+  /// No description provided for @ahModSuspended.
+  ///
+  /// In fr, this message translates to:
+  /// **'Comptes suspendus (7 jours)'**
+  String get ahModSuspended;
+
+  /// No description provided for @ahModDisputes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Litiges ouverts'**
+  String get ahModDisputes;
+
+  /// No description provided for @ahSupportTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Support'**
+  String get ahSupportTitle;
+
+  /// No description provided for @ahSupWaiting.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tickets sans réponse'**
+  String get ahSupWaiting;
+
+  /// No description provided for @ahSupMediations.
+  ///
+  /// In fr, this message translates to:
+  /// **'Médiations ouvertes'**
+  String get ahSupMediations;
+
+  /// No description provided for @ahSupAverage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Première réponse en moyenne'**
+  String get ahSupAverage;
+
+  /// No description provided for @ahSupAverageValue.
+  ///
+  /// In fr, this message translates to:
+  /// **'{hours} h'**
+  String ahSupAverageValue(String hours);
+
+  /// No description provided for @ahSupSamples.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{sur 1 ticket des 30 derniers jours} other{sur {count} tickets des 30 derniers jours}}'**
+  String ahSupSamples(int count);
+
+  /// No description provided for @ahSupNone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas encore de réponse à mesurer.'**
+  String get ahSupNone;
+
+  /// No description provided for @ahGrowthTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Croissance (30 jours)'**
+  String get ahGrowthTitle;
+
+  /// No description provided for @ahGrowthSignups.
+  ///
+  /// In fr, this message translates to:
+  /// **'Inscriptions'**
+  String get ahGrowthSignups;
+
+  /// No description provided for @ahGrowthSignupsTotals.
+  ///
+  /// In fr, this message translates to:
+  /// **'{brands} marques · {creators} créateurs'**
+  String ahGrowthSignupsTotals(int brands, int creators);
+
+  /// No description provided for @ahGrowthVolume.
+  ///
+  /// In fr, this message translates to:
+  /// **'Volume de paiements ({currency})'**
+  String ahGrowthVolume(String currency);
+
+  /// No description provided for @ahGrowthPeak.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pic : {amount}'**
+  String ahGrowthPeak(String amount);
+
+  /// No description provided for @ahGrowthToday.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aujourd’hui : {amount}'**
+  String ahGrowthToday(String amount);
+
+  /// No description provided for @ahGrowthNoVolume.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun paiement encaissé sur 30 jours.'**
+  String get ahGrowthNoVolume;
+
+  /// No description provided for @ahTopBrands.
+  ///
+  /// In fr, this message translates to:
+  /// **'Top marques'**
+  String get ahTopBrands;
+
+  /// No description provided for @ahTopCreators.
+  ///
+  /// In fr, this message translates to:
+  /// **'Top créateurs'**
+  String get ahTopCreators;
+
+  /// No description provided for @ahTopBrandRow.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 paiement} other{{count} paiements}}'**
+  String ahTopBrandRow(int count);
+
+  /// No description provided for @ahTopCreatorRow.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 part libérée} other{{count} parts libérées}}'**
+  String ahTopCreatorRow(int count);
+
+  /// No description provided for @ahTopEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas encore d’activité sur 30 jours.'**
+  String get ahTopEmpty;
+
+  /// No description provided for @ldHeroTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Trouvez le bon créateur en 24 h'**
+  String get ldHeroTitle;
+
+  /// No description provided for @ldHeroSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photographes, vidéastes, créateurs de contenu et consultants vérifiés. Votre paiement reste en séquestre jusqu’à la livraison validée.'**
+  String get ldHeroSubtitle;
+
+  /// No description provided for @ldImBrand.
+  ///
+  /// In fr, this message translates to:
+  /// **'Je suis une marque'**
+  String get ldImBrand;
+
+  /// No description provided for @ldImCreator.
+  ///
+  /// In fr, this message translates to:
+  /// **'Je suis un créateur'**
+  String get ldImCreator;
+
+  /// No description provided for @ldTrustTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'La confiance, en chiffres'**
+  String get ldTrustTitle;
+
+  /// No description provided for @ldTrustCreators.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{créateur vérifié} other{créateurs vérifiés}}'**
+  String ldTrustCreators(int count);
+
+  /// No description provided for @ldTrustProjects.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{projet livré} other{projets livrés}}'**
+  String ldTrustProjects(int count);
+
+  /// No description provided for @ldTrustFunds.
+  ///
+  /// In fr, this message translates to:
+  /// **'passés par le séquestre'**
+  String get ldTrustFunds;
+
+  /// No description provided for @ldStep1Title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Décrivez votre besoin'**
+  String get ldStep1Title;
+
+  /// No description provided for @ldStep1Body.
+  ///
+  /// In fr, this message translates to:
+  /// **'Type de production, budget, dates : quelques questions, et des créateurs adaptés vous sont proposés dès l’envoi.'**
+  String get ldStep1Body;
+
+  /// No description provided for @ldStep2Title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez votre équipe'**
+  String get ldStep2Title;
+
+  /// No description provided for @ldStep2Body.
+  ///
+  /// In fr, this message translates to:
+  /// **'Comparez portfolios, tarifs et avis, puis réservez les créateurs qui vous correspondent.'**
+  String get ldStep2Body;
+
+  /// No description provided for @ldStep3Title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Payez en sécurité, recevez vos fichiers'**
+  String get ldStep3Title;
+
+  /// No description provided for @ldStep3Body.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre argent reste en séquestre : il n’est libéré au créateur qu’une fois la livraison approuvée.'**
+  String get ldStep3Body;
+
+  /// No description provided for @ldTestimonialsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ils nous font confiance'**
+  String get ldTestimonialsTitle;
+
+  /// No description provided for @ldKindBrand.
+  ///
+  /// In fr, this message translates to:
+  /// **'Marque'**
+  String get ldKindBrand;
+
+  /// No description provided for @ldKindCreator.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créateur'**
+  String get ldKindCreator;
+
+  /// No description provided for @ldFaqAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Toute l’aide'**
+  String get ldFaqAll;
+
+  /// No description provided for @ldFinalTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prêt à lancer votre premier projet ?'**
+  String get ldFinalTitle;
+
+  /// No description provided for @ldFinalBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créez un compte gratuitement : vous ne payez que lorsque vous réservez.'**
+  String get ldFinalBody;
+
+  /// No description provided for @ldAdminTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Témoignages'**
+  String get ldAdminTitle;
+
+  /// No description provided for @ldAdminHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Citations et photos de l’accueil public'**
+  String get ldAdminHint;
+
+  /// No description provided for @ldAdminNew.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau témoignage'**
+  String get ldAdminNew;
+
+  /// No description provided for @ldAdminEdit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier le témoignage'**
+  String get ldAdminEdit;
+
+  /// No description provided for @ldAdminEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun témoignage. Ajoutez-en un avec l’accord de la personne.'**
+  String get ldAdminEmpty;
+
+  /// No description provided for @ldAdminDeleteTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer ce témoignage ?'**
+  String get ldAdminDeleteTitle;
+
+  /// No description provided for @ldAdminDeleteBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Il disparaîtra de l’accueil public.'**
+  String get ldAdminDeleteBody;
+
+  /// No description provided for @ldAdminSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Témoignage enregistré.'**
+  String get ldAdminSaved;
+
+  /// No description provided for @ldAdminSectionPerson.
+  ///
+  /// In fr, this message translates to:
+  /// **'Personne'**
+  String get ldAdminSectionPerson;
+
+  /// No description provided for @ldAdminSectionQuote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Citation'**
+  String get ldAdminSectionQuote;
+
+  /// No description provided for @ldAdminKind.
+  ///
+  /// In fr, this message translates to:
+  /// **'Qui témoigne'**
+  String get ldAdminKind;
+
+  /// No description provided for @ldAdminAuthor.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom affiché'**
+  String get ldAdminAuthor;
+
+  /// No description provided for @ldAdminLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fonction ou entreprise (facultatif)'**
+  String get ldAdminLabel;
+
+  /// No description provided for @ldAdminQuote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Citation'**
+  String get ldAdminQuote;
+
+  /// No description provided for @ldAdminPhoto.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lien de la photo (facultatif)'**
+  String get ldAdminPhoto;
+
+  /// No description provided for @ldAdminPhotoHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lien https d’une photo dont vous avez le droit de vous servir. Aucun fichier n’est envoyé.'**
+  String get ldAdminPhotoHelp;
+
+  /// No description provided for @ldAdminPhotoInvalid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le lien doit commencer par https://'**
+  String get ldAdminPhotoInvalid;
+
+  /// No description provided for @ldAdminConsent.
+  ///
+  /// In fr, this message translates to:
+  /// **'J’ai l’accord de la personne pour publier sa citation et sa photo'**
+  String get ldAdminConsent;
+
+  /// No description provided for @ldAdminConsentHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Obligatoire pour publier.'**
+  String get ldAdminConsentHelp;
+
+  /// No description provided for @ldAdminPublished.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publié sur l’accueil'**
+  String get ldAdminPublished;
+
+  /// No description provided for @ldAdminNoConsent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sans accord'**
+  String get ldAdminNoConsent;
+
+  /// No description provided for @errTestimonialConsent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Confirmez l’accord de la personne avant de publier ce témoignage.'**
+  String get errTestimonialConsent;
+
+  /// No description provided for @errTestimonialPhoto.
+  ///
+  /// In fr, this message translates to:
+  /// **'La photo doit être un lien https.'**
+  String get errTestimonialPhoto;
 }
 
 class _AppLocalizationsDelegate

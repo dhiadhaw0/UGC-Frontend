@@ -10,10 +10,10 @@ import 'package:yougc/core/errors/api_failure.dart';
 import 'package:yougc/core/errors/failure_messages.dart';
 import 'package:yougc/core/format/money.dart';
 import 'package:yougc/design_system/components/app_button.dart';
-import 'package:yougc/design_system/components/brand_widgets.dart';
 import 'package:yougc/design_system/components/hero_sheet.dart';
 import 'package:yougc/design_system/components/media_widgets.dart';
 import 'package:yougc/design_system/components/motion.dart';
+import 'package:yougc/design_system/components/photo_widgets.dart';
 import 'package:yougc/design_system/components/state_views.dart';
 import 'package:yougc/design_system/theme/app_theme.dart';
 import 'package:yougc/design_system/tokens/app_colors.dart';
@@ -23,6 +23,7 @@ import 'package:yougc/features/agency/presentation/agency_public_section.dart';
 import 'package:yougc/features/auth/application/current_user.dart';
 import 'package:yougc/features/collections/application/collections_providers.dart';
 import 'package:yougc/features/collections/presentation/collection_widgets.dart';
+import 'package:yougc/features/content/presentation/role_images.dart';
 import 'package:yougc/features/enrichment/presentation/creator_enrichment_section.dart';
 import 'package:yougc/features/marketplace/application/marketplace_providers.dart';
 import 'package:yougc/features/profile/application/profile_providers.dart';
@@ -112,16 +113,34 @@ class _PublicProfile extends ConsumerWidget {
         : 2;
 
     final name = creator.displayName ?? '';
+    final coverUrl = portfolio
+        .where((p) => p.mediaType == MediaType.IMAGE && p.mediaUrl != null)
+        .map((p) => p.mediaUrl!)
+        .firstOrNull;
+    final fallbackCover = Image.asset(
+      roleImage(role?.name ?? ''),
+      fit: BoxFit.cover,
+      errorBuilder: (_, _, _) => const SizedBox.shrink(),
+    );
     return HeroSheetView(
       expandedHeight:
-          330 * MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 2.0),
+          360 * MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 2.0),
       collapsedHeight: 72,
+      background: ExcludeSemantics(
+        child: coverUrl == null
+            ? fallbackCover
+            : Image.network(
+                coverUrl,
+                fit: BoxFit.cover,
+                errorBuilder: (_, _, _) => fallbackCover,
+              ),
+      ),
       expanded: (context, offset, t) => Padding(
         padding: const EdgeInsetsDirectional.fromSTEB(
           AppSpacing.sm,
           AppSpacing.sm,
           AppSpacing.lg,
-          0,
+          AppSpacing.md,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -135,76 +154,61 @@ class _PublicProfile extends ConsumerWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: context.text.labelLarge?.copyWith(
-                      color: AppPalette.cream.withValues(alpha: 0.8),
+                      color: AppPalette.white.withValues(alpha: 0.9),
                     ),
                   ),
                 ),
               ],
             ),
-            const SizedBox(height: AppSpacing.sm),
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsetsDirectional.only(start: AppSpacing.md),
-                child: Row(
-                  children: [
-                    InitialsAvatar(name: name, size: 88),
-                    const SizedBox(width: AppSpacing.lg),
-                    Expanded(
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            name,
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: context.text.headlineSmall?.copyWith(
-                              color: AppPalette.white,
-                              fontWeight: FontWeight.w800,
-                            ),
-                          ),
-                          if (creator.username != null)
-                            Text(
-                              '@${creator.username}',
-                              style: context.text.titleSmall?.copyWith(
-                                color: AppPalette.sun,
-                              ),
-                            ),
-                          if (subtitle.isNotEmpty)
-                            Text(
-                              subtitle,
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                              style: context.text.bodyMedium?.copyWith(
-                                color: AppPalette.cream.withValues(alpha: 0.8),
-                              ),
-                            ),
-                          const SizedBox(height: AppSpacing.sm),
-                          Wrap(
-                            spacing: AppSpacing.sm,
-                            runSpacing: AppSpacing.xs,
-                            crossAxisAlignment: WrapCrossAlignment.center,
-                            children: [
-                              _HeroPill(
-                                label: available
-                                    ? l10n.creatorsAvailable
-                                    : l10n.creatorsUnavailable,
-                                on: available,
-                              ),
-                              if (tier != null)
-                                Text(
-                                  creatorTierLabel(l10n, tier),
-                                  style: context.text.labelLarge?.copyWith(
-                                    color: AppPalette.sun,
-                                  ),
-                                ),
-                            ],
-                          ),
-                        ],
+            const Spacer(),
+            Padding(
+              padding: const EdgeInsetsDirectional.only(start: AppSpacing.md),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Wrap(
+                    spacing: AppSpacing.sm,
+                    runSpacing: AppSpacing.xs,
+                    children: [
+                      GlassChip(
+                        icon: available
+                            ? Icons.check_circle_outline_rounded
+                            : Icons.remove_circle_outline_rounded,
+                        label: available
+                            ? l10n.creatorsAvailable
+                            : l10n.creatorsUnavailable,
+                      ),
+                      if (tier != null)
+                        GlassChip(label: creatorTierLabel(l10n, tier)),
+                    ],
+                  ),
+                  const SizedBox(height: AppSpacing.sm),
+                  Text(
+                    name,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: context.text.headlineMedium?.copyWith(
+                      color: AppPalette.white,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  if (creator.username != null)
+                    Text(
+                      '@${creator.username}',
+                      style: context.text.titleSmall?.copyWith(
+                        color: AppPalette.sun,
                       ),
                     ),
-                  ],
-                ),
+                  if (subtitle.isNotEmpty)
+                    Text(
+                      subtitle,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: context.text.bodyLarge?.copyWith(
+                        color: AppPalette.white.withValues(alpha: 0.9),
+                      ),
+                    ),
+                ],
               ),
             ),
           ],
@@ -220,8 +224,6 @@ class _PublicProfile extends ConsumerWidget {
         child: Row(
           children: [
             const BackButton(),
-            InitialsAvatar(name: name, size: 36),
-            const SizedBox(width: AppSpacing.md),
             Expanded(
               child: Text(
                 name,
@@ -629,54 +631,6 @@ class _CreatorGigs extends ConsumerWidget {
             ),
           ),
       ],
-    );
-  }
-}
-
-/// Pastille de statut posée sur le fond noir de l'en-tête : verre clair, point
-/// jaune quand c'est « oui », gris sinon (le texte porte le sens).
-class _HeroPill extends StatelessWidget {
-  const new({required this.label, required this.on});
-
-  final String label;
-  final bool on;
-
-  @override
-  Widget build(BuildContext context) {
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: AppPalette.cream.withValues(alpha: 0.14),
-        borderRadius: BorderRadius.circular(AppRadii.pill),
-        border: Border.all(color: AppPalette.cream.withValues(alpha: 0.22)),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: AppSpacing.md,
-          vertical: AppSpacing.xs + 2,
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            ExcludeSemantics(
-              child: Icon(
-                on ? Icons.check_circle_rounded : Icons.remove_circle_outline,
-                size: AppSpacing.lg,
-                color: on ? AppPalette.sun : AppPalette.stone,
-              ),
-            ),
-            const SizedBox(width: AppSpacing.xs + 2),
-            Flexible(
-              child: Text(
-                label,
-                overflow: TextOverflow.ellipsis,
-                style: context.text.labelLarge?.copyWith(
-                  color: AppPalette.cream,
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
     );
   }
 }

@@ -46,6 +46,7 @@ class _AgencyInvitePageState extends ConsumerState<AgencyInvitePage>
             ),
           Expanded(
             child: CreatorSearchPane(
+              singleColumn: true,
               onOpen: (creator) {
                 final id = creator.id;
                 if (id != null) {

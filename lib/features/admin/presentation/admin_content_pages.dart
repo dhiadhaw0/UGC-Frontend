@@ -331,9 +331,13 @@ class _ContentFormState extends ConsumerState<_ContentForm> {
                           label: Text(_kindLabel(l10n, k)),
                           selected: _kind == k,
                           // Famille, identifiant et langue ne changent plus.
-                          onSelected: _editing
+                          // La puce choisie reste active : désactivée, elle
+                          // s'afficherait en grisé.
+                          onSelected: _editing && _kind != k
                               ? null
-                              : (_) => setState(() => _kind = k),
+                              : (_) {
+                                  if (!_editing) setState(() => _kind = k);
+                                },
                         ),
                     ],
                   ),

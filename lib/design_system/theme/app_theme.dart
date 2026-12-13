@@ -2,6 +2,7 @@ import 'package:flutter/services.dart' show SystemUiOverlayStyle;
 import 'package:material_ui/material_ui.dart';
 import 'package:yougc/design_system/components/wall.dart';
 import 'package:yougc/design_system/tokens/app_colors.dart';
+import 'package:yougc/design_system/tokens/app_effects.dart';
 import 'package:yougc/design_system/tokens/app_spacing.dart';
 
 /// Thèmes clair (beige, jaune, noir) et sombre (noir chaud, jaune) construits
@@ -147,36 +148,31 @@ abstract final class AppTheme {
         },
       ),
       textTheme: textTheme,
-      // En-tête « capsule » : noir (nuit en sombre), coins du bas très arrondis,
-      // titre crème, retour dans un disque translucide.
+      // En-tête sobre : transparent sur le fond mural, titre en gras, retour
+      // dans un disque blanc (nuit en sombre). Plus de capsule noire.
       appBarTheme: AppBarTheme(
-        backgroundColor: brightness == Brightness.dark
-            ? AppPalette.night3
-            : AppPalette.ink,
-        foregroundColor: AppPalette.cream,
+        backgroundColor: Colors.transparent,
+        foregroundColor: scheme.onSurface,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         scrolledUnderElevation: 0,
-        toolbarHeight: 68,
+        toolbarHeight: 64,
         centerTitle: false,
-        systemOverlayStyle: SystemUiOverlayStyle.light,
-        shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(
-            bottom: Radius.circular(AppRadii.xl),
-          ),
-        ),
-        iconTheme: const IconThemeData(color: AppPalette.cream),
-        actionsIconTheme: const IconThemeData(color: AppPalette.cream),
+        systemOverlayStyle: brightness == Brightness.dark
+            ? SystemUiOverlayStyle.light
+            : SystemUiOverlayStyle.dark,
+        iconTheme: IconThemeData(color: scheme.onSurface),
+        actionsIconTheme: IconThemeData(color: scheme.onSurface),
         titleTextStyle: textTheme.titleLarge?.copyWith(
           fontWeight: FontWeight.w800,
-          color: AppPalette.cream,
+          color: scheme.onSurface,
         ),
       ),
       actionIconTheme: ActionIconThemeData(
         backButtonIconBuilder: (context) => const _BackDisc(),
       ),
       cardTheme: CardThemeData(
-        elevation: brightness == Brightness.dark ? 0 : 5,
+        elevation: brightness == Brightness.dark ? 0 : 2,
         shadowColor: AppPalette.ink.withValues(alpha: 0.10),
         color: scheme.surfaceContainerLow,
         surfaceTintColor: Colors.transparent,
@@ -304,7 +300,7 @@ abstract final class AppTheme {
       // jaune sur du beige ne se lirait pas.
       tabBarTheme: TabBarThemeData(
         labelColor: AppPalette.ink,
-        unselectedLabelColor: AppPalette.cream.withValues(alpha: 0.78),
+        unselectedLabelColor: scheme.onSurfaceVariant,
         indicatorSize: TabBarIndicatorSize.tab,
         indicator: _PillIndicator(scheme.primary),
         dividerColor: Colors.transparent,
@@ -377,22 +373,26 @@ extension ThemeContext on BuildContext {
   SemanticColors get semantic => Theme.of(this).extension<SemanticColors>()!;
 }
 
-/// Flèche de retour dans un disque translucide (en-tête sombre).
+/// Flèche de retour dans un disque de la couleur des cartes (ombre douce en
+/// clair), lisible sur le fond mural.
 class _BackDisc extends StatelessWidget {
   const new();
 
   @override
   Widget build(BuildContext context) {
+    final dark = Theme.brightnessOf(context) == Brightness.dark;
+    final scheme = Theme.of(context).colorScheme;
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: AppPalette.cream.withValues(alpha: 0.16),
+        color: dark ? AppPalette.night3 : AppPalette.white,
         shape: BoxShape.circle,
+        boxShadow: dark ? null : AppShadows.soft(Brightness.light),
       ),
-      child: const Padding(
-        padding: EdgeInsets.all(AppSpacing.sm),
+      child: Padding(
+        padding: const EdgeInsets.all(AppSpacing.sm),
         child: Icon(
           Icons.arrow_back_rounded,
-          color: AppPalette.cream,
+          color: scheme.onSurface,
           size: AppSpacing.xl - AppSpacing.xs,
         ),
       ),

@@ -80,6 +80,12 @@ class FloatingNavBar extends StatelessWidget {
                       child: _SlidingPill(
                         index: selectedIndex,
                         count: destinations.length,
+                        label: selectedIndex < destinations.length
+                            ? destinations[selectedIndex].label
+                            : '',
+                        labelStyle: label?.copyWith(
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
                     ),
                   ),
@@ -100,37 +106,65 @@ class FloatingNavBar extends StatelessWidget {
   }
 }
 
+/// Pastille jaune de l'onglet actif. Elle fait au moins la largeur de
+/// l'onglet et s'élargit au besoin pour contenir le libellé (en français
+/// « Réservations » dépasse un cinquième d'une barre de téléphone : le texte
+/// noir sortait alors de la pastille, sur le fond noir de la barre).
 class _SlidingPill extends StatelessWidget {
-  const new({required this.index, required this.count});
+  const new({
+    required this.index,
+    required this.count,
+    required this.label,
+    required this.labelStyle,
+  });
 
   final int index;
   final int count;
+  final String label;
+  final TextStyle? labelStyle;
 
   @override
   Widget build(BuildContext context) {
     if (count < 1) return const SizedBox.shrink();
-    final x = count == 1 ? 0.0 : -1 + 2 * index / (count - 1);
     final reduce = MediaQuery.of(context).disableAnimations;
-    return AnimatedAlign(
-      alignment: Alignment(x, 0),
-      duration: reduce ? Duration.zero : const Duration(milliseconds: 420),
-      curve: Curves.easeOutBack,
-      child: FractionallySizedBox(
-        widthFactor: 1 / count,
-        heightFactor: 1,
-        child: const Padding(
-          padding: EdgeInsets.symmetric(
-            horizontal: AppSpacing.xs,
-            vertical: AppSpacing.xs,
-          ),
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              color: AppPalette.sun,
-              borderRadius: BorderRadius.all(Radius.circular(AppRadii.pill)),
+    final labelWidth = (TextPainter(
+      text: TextSpan(text: label, style: labelStyle),
+      textDirection: Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+      maxLines: 1,
+    )..layout()).width;
+    return LayoutBuilder(
+      builder: (context, box) {
+        final slot = box.maxWidth / count;
+        final base = slot - 2 * AppSpacing.xs;
+        final width = (labelWidth + AppSpacing.lg).clamp(base, box.maxWidth);
+        final start = (slot * (index + 0.5) - width / 2).clamp(
+          0.0,
+          box.maxWidth - width,
+        );
+        return Stack(
+          children: [
+            AnimatedPositionedDirectional(
+              duration: reduce
+                  ? Duration.zero
+                  : const Duration(milliseconds: 420),
+              curve: Curves.easeOutBack,
+              start: start,
+              top: AppSpacing.xs,
+              bottom: AppSpacing.xs,
+              width: width,
+              child: const DecoratedBox(
+                decoration: BoxDecoration(
+                  color: AppPalette.sun,
+                  borderRadius: BorderRadius.all(
+                    Radius.circular(AppRadii.pill),
+                  ),
+                ),
+              ),
             ),
-          ),
-        ),
-      ),
+          ],
+        );
+      },
     );
   }
 }

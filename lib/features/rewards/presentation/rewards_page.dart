@@ -120,7 +120,9 @@ class _RewardsPageState extends ConsumerState<RewardsPage> {
                       InkCard(
                         icon: Icons.percent_rounded,
                         label: l10n.rewardsAppliedLabel,
-                        value: l10n.rewardsPercentValue(percent(rewards.appliedPercent)),
+                        value: l10n.rewardsPercentValue(
+                          percent(rewards.appliedPercent),
+                        ),
                         caption: l10n.rewardsStandardCaption(
                           percent(rewards.standardPercent),
                         ),

@@ -15,6 +15,7 @@ import 'package:yougc/design_system/theme/app_theme.dart';
 import 'package:yougc/design_system/tokens/app_effects.dart';
 import 'package:yougc/design_system/tokens/app_spacing.dart';
 import 'package:yougc/features/collections/presentation/collection_widgets.dart';
+import 'package:yougc/features/content/presentation/role_images.dart';
 import 'package:yougc/features/matching/application/creator_search_controller.dart';
 import 'package:yougc/features/matching/presentation/creator_filters_sheet.dart';
 import 'package:yougc/features/profile/domain/creative_role_label.dart';
@@ -51,7 +52,16 @@ class CreatorSearchPage extends StatelessWidget {
 /// Recherche réutilisable : la page « Créateurs » l'utilise pour consulter,
 /// « Construire mon équipe » y ajoute une action par carte ([actionBuilder]).
 class CreatorSearchPane extends ConsumerStatefulWidget {
-  const new({required this.onOpen, this.actionBuilder, super.key});
+  const new({
+    required this.onOpen,
+    this.actionBuilder,
+    this.singleColumn = false,
+    super.key,
+  });
+
+  /// Une carte par rangée : à utiliser quand l'action sous la carte est un
+  /// bouton à libellé (la grille à deux colonnes n'a la place que d'une icône).
+  final bool singleColumn;
 
   /// Toucher une carte.
   final void Function(CreatorSummaryView creator) onOpen;
@@ -164,6 +174,7 @@ class _CreatorSearchPaneState extends ConsumerState<CreatorSearchPane> {
               page: page,
               onOpen: widget.onOpen,
               actionBuilder: widget.actionBuilder,
+              singleColumn: widget.singleColumn,
             ),
           ),
         ),
@@ -177,8 +188,10 @@ class _ResultList extends ConsumerStatefulWidget {
     required this.page,
     required this.onOpen,
     required this.actionBuilder,
+    required this.singleColumn,
   });
 
+  final bool singleColumn;
   final Paged<CreatorSummaryView> page;
   final void Function(CreatorSummaryView creator) onOpen;
   final Widget Function(BuildContext context, CreatorSummaryView creator)?
@@ -223,6 +236,16 @@ class _ResultListState extends ConsumerState<_ResultList> {
       if (mounted) _loadMoreIfNeeded();
     });
 
+    // Deux cartes par rangée ; une seule quand le texte est très grand ou
+    // l'écran étroit.
+    final bigText = MediaQuery.textScalerOf(context).scale(1) > 1.3;
+    final wide =
+        widget.singleColumn ||
+        bigText ||
+        MediaQuery.sizeOf(context).width < 360;
+    final columns = wide ? 1 : 2;
+    final rows = (page.items.length / columns).ceil();
+
     return NotificationListener<ScrollNotification>(
       onNotification: (_) {
         _loadMoreIfNeeded();
@@ -237,7 +260,7 @@ class _ResultListState extends ConsumerState<_ResultList> {
           AppSpacing.xl,
         ),
         // + 1 : l'en-tête (nombre de résultats), + 1 : le pied (chargement / erreur).
-        itemCount: page.items.length + 2,
+        itemCount: rows + 2,
         itemBuilder: (context, index) {
           if (index == 0) {
             return Padding(
@@ -248,18 +271,35 @@ class _ResultListState extends ConsumerState<_ResultList> {
               ),
             );
           }
-          if (index == page.items.length + 1) {
+          if (index == rows + 1) {
             return _ListFooter(page: page);
           }
-          final creator = page.items[index - 1];
+          final first = (index - 1) * columns;
+          Widget card(int i) => CreatorResultCard(
+            creator: page.items[i],
+            locale: locale,
+            onOpen: widget.onOpen,
+            actionBuilder: widget.actionBuilder,
+            // Une colonne avec une action en bouton : bandeau bas ; texte très
+            // grand : carte plus haute pour que le texte tienne sur la photo.
+            aspectRatio: !wide ? 0.8 : (bigText ? 1.1 : 2.4),
+          );
           return Padding(
-            padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-            child: CreatorResultCard(
-              creator: creator,
-              locale: locale,
-              onOpen: widget.onOpen,
-              actionBuilder: widget.actionBuilder,
-            ),
+            padding: const EdgeInsets.only(bottom: AppSpacing.md),
+            child: columns == 1
+                ? card(first)
+                : Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(child: card(first)),
+                      const SizedBox(width: AppSpacing.md),
+                      Expanded(
+                        child: first + 1 < page.items.length
+                            ? card(first + 1)
+                            : const SizedBox.shrink(),
+                      ),
+                    ],
+                  ),
           );
         },
       ),
@@ -313,11 +353,15 @@ class CreatorResultCard extends StatelessWidget {
     required this.locale,
     required this.onOpen,
     required this.actionBuilder,
+    this.aspectRatio = 1.6,
     super.key,
   });
 
   final CreatorSummaryView creator;
   final String locale;
+
+  /// Largeur / hauteur de la photo : 0,8 en grille, plus large en liste.
+  final double aspectRatio;
   final void Function(CreatorSummaryView creator) onOpen;
   final Widget Function(BuildContext context, CreatorSummaryView creator)?
   actionBuilder;
@@ -367,6 +411,8 @@ class CreatorResultCard extends StatelessWidget {
         ?rate,
         availability,
       ].where((s) => s.isNotEmpty).join(', '),
+      imageAsset: roleImage(role?.name ?? ''),
+      aspectRatio: aspectRatio,
       footer: actionBuilder?.call(context, creator),
       onTap: () => onOpen(creator),
     );

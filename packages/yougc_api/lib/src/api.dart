@@ -8,11 +8,13 @@ import 'package:yougc_api/src/auth/basic_auth.dart';
 import 'package:yougc_api/src/auth/bearer_auth.dart';
 import 'package:yougc_api/src/auth/oauth.dart';
 import 'package:yougc_api/src/api/admin_api.dart';
+import 'package:yougc_api/src/api/admin_home_api.dart';
 import 'package:yougc_api/src/api/agencies_api.dart';
 import 'package:yougc_api/src/api/analytics_api.dart';
 import 'package:yougc_api/src/api/auth_api.dart';
 import 'package:yougc_api/src/api/booking_api.dart';
 import 'package:yougc_api/src/api/brand_collections_api.dart';
+import 'package:yougc_api/src/api/brand_home_api.dart';
 import 'package:yougc_api/src/api/brand_profile_api.dart';
 import 'package:yougc_api/src/api/brand_public_page_api.dart';
 import 'package:yougc_api/src/api/brief_api.dart';
@@ -21,6 +23,7 @@ import 'package:yougc_api/src/api/chat_api.dart';
 import 'package:yougc_api/src/api/content_api.dart';
 import 'package:yougc_api/src/api/contract_templates_api.dart';
 import 'package:yougc_api/src/api/creator_enrichment_api.dart';
+import 'package:yougc_api/src/api/creator_home_api.dart';
 import 'package:yougc_api/src/api/creator_profile_api.dart';
 import 'package:yougc_api/src/api/delivery_api.dart';
 import 'package:yougc_api/src/api/gigs_api.dart';
@@ -108,6 +111,12 @@ class YougcApi {
     return AdminApi(dio);
   }
 
+  /// Get AdminHomeApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  AdminHomeApi getAdminHomeApi() {
+    return AdminHomeApi(dio);
+  }
+
   /// Get AgenciesApi instance, base route and serializer can be overridden by a given but be careful,
   /// by doing that all interceptors will not be executed
   AgenciesApi getAgenciesApi() {
@@ -136,6 +145,12 @@ class YougcApi {
   /// by doing that all interceptors will not be executed
   BrandCollectionsApi getBrandCollectionsApi() {
     return BrandCollectionsApi(dio);
+  }
+
+  /// Get BrandHomeApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  BrandHomeApi getBrandHomeApi() {
+    return BrandHomeApi(dio);
   }
 
   /// Get BrandProfileApi instance, base route and serializer can be overridden by a given but be careful,
@@ -184,6 +199,12 @@ class YougcApi {
   /// by doing that all interceptors will not be executed
   CreatorEnrichmentApi getCreatorEnrichmentApi() {
     return CreatorEnrichmentApi(dio);
+  }
+
+  /// Get CreatorHomeApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  CreatorHomeApi getCreatorHomeApi() {
+    return CreatorHomeApi(dio);
   }
 
   /// Get CreatorProfileApi instance, base route and serializer can be overridden by a given but be careful,

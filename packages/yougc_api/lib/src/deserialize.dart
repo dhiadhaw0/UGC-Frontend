@@ -1,5 +1,19 @@
 import 'package:yougc_api/src/model/admin_brief_view.dart';
 import 'package:yougc_api/src/model/admin_creator_view.dart';
+import 'package:yougc_api/src/model/admin_home_alerts.dart';
+import 'package:yougc_api/src/model/admin_home_check.dart';
+import 'package:yougc_api/src/model/admin_home_documents.dart';
+import 'package:yougc_api/src/model/admin_home_finance.dart';
+import 'package:yougc_api/src/model/admin_home_growth.dart';
+import 'package:yougc_api/src/model/admin_home_moderation.dart';
+import 'package:yougc_api/src/model/admin_home_reconciliation.dart';
+import 'package:yougc_api/src/model/admin_home_signup_day.dart';
+import 'package:yougc_api/src/model/admin_home_support.dart';
+import 'package:yougc_api/src/model/admin_home_top_brand.dart';
+import 'package:yougc_api/src/model/admin_home_top_creator.dart';
+import 'package:yougc_api/src/model/admin_home_view.dart';
+import 'package:yougc_api/src/model/admin_home_volume_day.dart';
+import 'package:yougc_api/src/model/admin_home_volume_series.dart';
 import 'package:yougc_api/src/model/admin_payment_view.dart';
 import 'package:yougc_api/src/model/admin_report_view.dart';
 import 'package:yougc_api/src/model/admin_self_view.dart';
@@ -32,10 +46,12 @@ import 'package:yougc_api/src/model/booking_counts.dart';
 import 'package:yougc_api/src/model/booking_member_view.dart';
 import 'package:yougc_api/src/model/booking_summary_view.dart';
 import 'package:yougc_api/src/model/booking_view.dart';
+import 'package:yougc_api/src/model/brand_home_view.dart';
 import 'package:yougc_api/src/model/brand_performance_view.dart';
 import 'package:yougc_api/src/model/brand_public_view.dart';
 import 'package:yougc_api/src/model/brand_stats_view.dart';
 import 'package:yougc_api/src/model/brand_subscription_row.dart';
+import 'package:yougc_api/src/model/brand_todo_counts.dart';
 import 'package:yougc_api/src/model/brand_update.dart';
 import 'package:yougc_api/src/model/brand_view.dart';
 import 'package:yougc_api/src/model/brief_deliverable.dart';
@@ -81,6 +97,7 @@ import 'package:yougc_api/src/model/conversation_view.dart';
 import 'package:yougc_api/src/model/create_administrator_request.dart';
 import 'package:yougc_api/src/model/create_booking_request.dart';
 import 'package:yougc_api/src/model/creator_enrichment_view.dart';
+import 'package:yougc_api/src/model/creator_home_view.dart';
 import 'package:yougc_api/src/model/creator_insight_row.dart';
 import 'package:yougc_api/src/model/creator_list_request.dart';
 import 'package:yougc_api/src/model/creator_list_view.dart';
@@ -114,6 +131,9 @@ import 'package:yougc_api/src/model/gratuity_create_request.dart';
 import 'package:yougc_api/src/model/gratuity_pay_view.dart';
 import 'package:yougc_api/src/model/gratuity_view.dart';
 import 'package:yougc_api/src/model/health_response.dart';
+import 'package:yougc_api/src/model/home_best_content.dart';
+import 'package:yougc_api/src/model/home_live_campaign.dart';
+import 'package:yougc_api/src/model/home_next_deadline.dart';
 import 'package:yougc_api/src/model/insight_request.dart';
 import 'package:yougc_api/src/model/insight_view.dart';
 import 'package:yougc_api/src/model/invoice_view.dart';
@@ -206,6 +226,8 @@ import 'package:yougc_api/src/model/promo_code_request.dart';
 import 'package:yougc_api/src/model/promo_code_view.dart';
 import 'package:yougc_api/src/model/promo_redeem_request.dart';
 import 'package:yougc_api/src/model/public_review_view.dart';
+import 'package:yougc_api/src/model/public_stats_money.dart';
+import 'package:yougc_api/src/model/public_stats_view.dart';
 import 'package:yougc_api/src/model/quote_offer_request.dart';
 import 'package:yougc_api/src/model/quote_request.dart';
 import 'package:yougc_api/src/model/quote_view.dart';
@@ -267,6 +289,9 @@ import 'package:yougc_api/src/model/tag_view.dart';
 import 'package:yougc_api/src/model/taxonomy_view.dart';
 import 'package:yougc_api/src/model/team_member_view.dart';
 import 'package:yougc_api/src/model/team_view.dart';
+import 'package:yougc_api/src/model/testimonial_admin_view.dart';
+import 'package:yougc_api/src/model/testimonial_request.dart';
+import 'package:yougc_api/src/model/testimonial_view.dart';
 import 'package:yougc_api/src/model/token_response.dart';
 import 'package:yougc_api/src/model/ugc_brief_view.dart';
 import 'package:yougc_api/src/model/ugc_deliverable_request.dart';
@@ -315,6 +340,34 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return AdminBriefView.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminCreatorView':
           return AdminCreatorView.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminHomeAlerts':
+          return AdminHomeAlerts.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminHomeCheck':
+          return AdminHomeCheck.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminHomeDocuments':
+          return AdminHomeDocuments.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminHomeFinance':
+          return AdminHomeFinance.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminHomeGrowth':
+          return AdminHomeGrowth.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminHomeModeration':
+          return AdminHomeModeration.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminHomeReconciliation':
+          return AdminHomeReconciliation.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminHomeSignupDay':
+          return AdminHomeSignupDay.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminHomeSupport':
+          return AdminHomeSupport.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminHomeTopBrand':
+          return AdminHomeTopBrand.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminHomeTopCreator':
+          return AdminHomeTopCreator.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminHomeView':
+          return AdminHomeView.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminHomeVolumeDay':
+          return AdminHomeVolumeDay.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminHomeVolumeSeries':
+          return AdminHomeVolumeSeries.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminPaymentView':
           return AdminPaymentView.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminReportView':
@@ -400,6 +453,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return BookingSummaryView.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'BookingView':
           return BookingView.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'BrandHomeView':
+          return BrandHomeView.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'BrandPerformanceView':
           return BrandPerformanceView.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'BrandPublicView':
@@ -408,6 +463,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return BrandStatsView.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'BrandSubscriptionRow':
           return BrandSubscriptionRow.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'BrandTodoCounts':
+          return BrandTodoCounts.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'BrandUpdate':
           return BrandUpdate.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'BrandView':
@@ -534,6 +591,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           
         case 'CreatorEnrichmentView':
           return CreatorEnrichmentView.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'CreatorHomeView':
+          return CreatorHomeView.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'CreatorInsightRow':
           return CreatorInsightRow.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'CreatorListRequest':
@@ -642,6 +701,12 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return GratuityView.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'HealthResponse':
           return HealthResponse.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'HomeBestContent':
+          return HomeBestContent.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'HomeLiveCampaign':
+          return HomeLiveCampaign.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'HomeNextDeadline':
+          return HomeNextDeadline.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'InsightRequest':
           return InsightRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'InsightSource':
@@ -889,6 +954,10 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           
         case 'PublicReviewView':
           return PublicReviewView.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'PublicStatsMoney':
+          return PublicStatsMoney.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'PublicStatsView':
+          return PublicStatsView.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'QuoteOfferRequest':
           return QuoteOfferRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'QuoteRequest':
@@ -1059,6 +1128,15 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return TeamMemberView.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'TeamView':
           return TeamView.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'TestimonialAdminView':
+          return TestimonialAdminView.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'TestimonialKind':
+          
+          
+        case 'TestimonialRequest':
+          return TestimonialRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'TestimonialView':
+          return TestimonialView.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'TokenResponse':
           return TokenResponse.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'UgcBriefSource':

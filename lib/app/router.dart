@@ -20,6 +20,7 @@ import 'package:yougc/features/admin/presentation/admin_moderation_pages.dart';
 import 'package:yougc/features/admin/presentation/admin_more_page.dart';
 import 'package:yougc/features/admin/presentation/admin_payments_page.dart';
 import 'package:yougc/features/admin/presentation/admin_settings_page.dart';
+import 'package:yougc/features/admin/presentation/admin_testimonials_pages.dart';
 import 'package:yougc/features/admin/presentation/admin_users_pages.dart';
 import 'package:yougc/features/agency/presentation/agency_edit_page.dart';
 import 'package:yougc/features/agency/presentation/agency_invite_page.dart';
@@ -201,7 +202,9 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: AppRoutes.register,
-        builder: (context, state) => const RegisterPage(),
+        builder: (context, state) => RegisterPage(
+          initialType: state.uri.queryParameters[AppRoutes.registerTypeParam],
+        ),
       ),
       GoRoute(
         path: AppRoutes.verifyEmail,
@@ -309,6 +312,20 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: AppRoutes.adminSupport,
             builder: (context, state) => const AdminSupportPage(),
+          ),
+          GoRoute(
+            path: AppRoutes.adminTestimonials,
+            builder: (context, state) => const AdminTestimonialsPage(),
+          ),
+          GoRoute(
+            path: AppRoutes.adminTestimonialNew,
+            builder: (context, state) => const AdminTestimonialFormPage(),
+          ),
+          GoRoute(
+            path: AppRoutes.adminTestimonialPattern,
+            builder: (context, state) => AdminTestimonialFormPage(
+              testimonialId: state.pathParameters['testimonialId'],
+            ),
           ),
           GoRoute(
             path: AppRoutes.adminContent,

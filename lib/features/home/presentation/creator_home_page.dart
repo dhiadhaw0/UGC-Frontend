@@ -15,6 +15,10 @@ import 'package:yougc/design_system/tokens/app_colors.dart';
 import 'package:yougc/design_system/tokens/app_effects.dart';
 import 'package:yougc/design_system/tokens/app_spacing.dart';
 import 'package:yougc/features/booking/application/invitations_provider.dart';
+import 'package:yougc/features/home/presentation/creator_home_extras.dart';
+import 'package:yougc/features/home/presentation/creator_home_money.dart';
+import 'package:yougc/features/home/presentation/creator_home_reputation.dart';
+import 'package:yougc/features/home/presentation/creator_home_work.dart';
 import 'package:yougc/features/home/presentation/home_hero.dart';
 import 'package:yougc/features/onboarding/presentation/onboarding_card.dart';
 import 'package:yougc/features/payment/data/payment_repository.dart';
@@ -85,6 +89,7 @@ class _PendingHome extends ConsumerWidget {
       children: [
         const SizedBox(height: AppSpacing.md),
         const OnboardingCard(brand: false),
+        const CreatorValidationTimeline(),
         Card(
           child: Padding(
             padding: const EdgeInsets.all(AppSpacing.lg),
@@ -103,6 +108,9 @@ class _PendingHome extends ConsumerWidget {
             ),
           ),
         ),
+        const SizedBox(height: AppSpacing.lg),
+        const CreatorPortfolioStrip(),
+        const CreatorAdviceCard(),
       ],
     );
   }
@@ -139,6 +147,8 @@ class _VerifiedHome extends ConsumerWidget {
           ),
         ),
         const SizedBox(height: AppSpacing.lg),
+        const CreatorTodoCard(),
+        const CreatorEarningsCard(),
         Reveal(
           index: 1,
           child: BentoGrid(
@@ -202,6 +212,13 @@ class _VerifiedHome extends ConsumerWidget {
             ],
           ),
         ),
+        const SizedBox(height: AppSpacing.lg),
+        const CreatorWeekCard(),
+        const CreatorJobsSection(),
+        const CreatorReputationCard(),
+        const CreatorLastReviewSection(),
+        const CreatorPortfolioStrip(),
+        const CreatorAdviceCard(),
       ],
     );
   }

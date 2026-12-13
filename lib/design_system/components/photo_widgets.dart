@@ -190,15 +190,46 @@ class SectionHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Expanded(
-          child: Semantics(
-            header: true,
-            child: Text(title, style: context.text.titleMedium),
-          ),
-        ),
+        Expanded(child: Semantics(header: true, child: _TwoToneText(title))),
         if (actionLabel != null && onAction != null)
           TextButton(onPressed: onAction, child: Text(actionLabel!)),
       ],
+    );
+  }
+}
+
+/// Titre de section à deux graisses : le premier mot en gras, la suite en
+/// léger (latin seulement : l'arabe garde une seule graisse, ses lettres liées
+/// perdent en lisibilité quand le trait s'affine).
+class _TwoToneText extends StatelessWidget {
+  const new(this.title);
+
+  final String title;
+
+  @override
+  Widget build(BuildContext context) {
+    final base = context.text.titleLarge;
+    final space = title.indexOf(' ');
+    final latin = Localizations.localeOf(context).languageCode != 'ar';
+    if (!latin || space <= 0 || space == title.length - 1) {
+      return Text(title, style: base?.copyWith(fontWeight: FontWeight.w800));
+    }
+    return Text.rich(
+      TextSpan(
+        children: [
+          TextSpan(
+            text: title.substring(0, space),
+            style: base?.copyWith(fontWeight: FontWeight.w800),
+          ),
+          TextSpan(
+            text: title.substring(space),
+            style: base?.copyWith(
+              fontWeight: FontWeight.w300,
+              color: context.colors.onSurfaceVariant,
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -365,6 +396,7 @@ class PhotoBanner extends StatelessWidget {
     required this.title,
     this.subtitle,
     this.header,
+    this.large = false,
     super.key,
   });
 
@@ -374,6 +406,9 @@ class PhotoBanner extends StatelessWidget {
 
   /// Ligne du haut (logo).
   final Widget? header;
+
+  /// Héros d'une page d'accueil : titre plus grand, bandeau plus haut.
+  final bool large;
 
   @override
   Widget build(BuildContext context) {
@@ -405,28 +440,40 @@ class PhotoBanner extends StatelessWidget {
                 ),
               ),
               ConstrainedBox(
-                constraints: const BoxConstraints(minHeight: 220),
+                constraints: BoxConstraints(minHeight: large ? 340 : 220),
                 child: Padding(
                   padding: const EdgeInsets.all(AppSpacing.xl),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       ?header,
-                      const SizedBox(height: AppSpacing.xxl),
+                      SizedBox(
+                        height: large ? AppSpacing.xxl * 3 : AppSpacing.xxl,
+                      ),
                       Text(
                         title,
-                        style: context.text.headlineSmall?.copyWith(
-                          color: AppPalette.white,
-                          fontWeight: FontWeight.w800,
-                        ),
+                        style:
+                            (large
+                                    ? context.text.headlineLarge
+                                    : context.text.headlineSmall)
+                                ?.copyWith(
+                                  color: AppPalette.white,
+                                  fontWeight: FontWeight.w800,
+                                ),
                       ),
                       if (subtitle != null) ...[
                         const SizedBox(height: AppSpacing.xs),
                         Text(
                           subtitle!,
-                          style: context.text.bodyMedium?.copyWith(
-                            color: AppPalette.white.withValues(alpha: 0.9),
-                          ),
+                          style:
+                              (large
+                                      ? context.text.bodyLarge
+                                      : context.text.bodyMedium)
+                                  ?.copyWith(
+                                    color: AppPalette.white.withValues(
+                                      alpha: 0.9,
+                                    ),
+                                  ),
                         ),
                       ],
                     ],

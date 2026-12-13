@@ -27,8 +27,8 @@ void main() {
       final (server, _) = visitorContent();
       await visitor(tester, server);
 
-      expect(text('Trouvez les bons créatifs'), findsOneWidget);
-      expect(text('Photographe'), findsOneWidget);
+      expect(text('Trouvez le bon créateur en 24 h'), findsOneWidget);
+      expect(find.text('Photographe'), findsOneWidget);
       expect(text('Écrire un bon brief'), findsOneWidget);
       expect(text('Les cinq éléments d’un brief clair.'), findsOneWidget);
     });
@@ -40,14 +40,19 @@ void main() {
       await visitor(tester, server, landing: false);
 
       expect(text('Se connecter'), findsWidgets);
-      expect(text('Trouvez les bons créatifs'), findsNothing);
+      expect(text('Trouvez le bon créateur en 24 h'), findsNothing);
     });
 
     testWidgets('ouvre une page de métier puis s’inscrit', (tester) async {
       final (server, _) = visitorContent();
       final h = await visitor(tester, server);
 
-      await tapLabel(tester, 'Photographe');
+      // La page est longue : on la fait défiler, on laisse la mise en page se
+      // refaire, puis on touche (la carte du métier est en bas).
+      await tester.ensureVisible(find.text('Photographe'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Photographe'));
+      await tester.pumpAndSettle();
       expect(text('Des images qui vendent.'), findsOneWidget);
       expect(text('Un paragraphe.'), findsOneWidget);
       expect(text('un point'), findsOneWidget);

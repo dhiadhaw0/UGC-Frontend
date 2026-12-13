@@ -25,7 +25,7 @@ abstract final class AppShadows {
   static List<BoxShadow> floating(Brightness brightness) => [
     BoxShadow(
       color: AppPalette.ink.withValues(
-        alpha: brightness == Brightness.dark ? 0.5 : 0.28,
+        alpha: brightness == Brightness.dark ? 0.5 : 0.16,
       ),
       blurRadius: 28,
       offset: const Offset(0, 12),

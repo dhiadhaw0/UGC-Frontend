@@ -36,7 +36,9 @@ class AdminActions extends ActionNotifier {
       return ok ? result : null;
     } finally {
       if (ref.mounted) {
-        ref.invalidate(adminDashboardProvider);
+        ref
+          ..invalidate(adminDashboardProvider)
+          ..invalidate(adminHomeProvider);
         refresh?.call();
       }
     }

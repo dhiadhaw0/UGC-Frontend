@@ -1,0 +1,122 @@
+[
+ {
+  "n": 1,
+  "name": "accueil-public",
+  "url": "/welcome",
+  "final": "/welcome",
+  "parts": 6,
+  "flag": ""
+ },
+ {
+  "n": 2,
+  "name": "connexion",
+  "url": "/login",
+  "final": "/login",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 3,
+  "name": "inscription-marque",
+  "url": "/register",
+  "final": "/register",
+  "parts": 4,
+  "flag": ""
+ },
+ {
+  "n": 4,
+  "name": "inscription-createur",
+  "url": "/register?type=creator",
+  "final": "/register",
+  "parts": 4,
+  "flag": ""
+ },
+ {
+  "n": 5,
+  "name": "mot-de-passe-oublie",
+  "url": "/forgot-password",
+  "final": "/forgot-password",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 6,
+  "name": "reinitialiser-mot-de-passe",
+  "url": "/reset-password?token=demo",
+  "final": "/reset-password",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 7,
+  "name": "verifier-email",
+  "url": "/verify-email",
+  "final": "/verify-email",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 8,
+  "name": "aide",
+  "url": "/help",
+  "final": "/help",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 9,
+  "name": "ressources",
+  "url": "/resources",
+  "final": "/resources",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 10,
+  "name": "legal-cgu",
+  "url": "/legal/TERMS",
+  "final": "/legal/TERMS",
+  "parts": 6,
+  "flag": ""
+ },
+ {
+  "n": 11,
+  "name": "legal-confidentialite",
+  "url": "/legal/PRIVACY",
+  "final": "/legal/PRIVACY",
+  "parts": 5,
+  "flag": ""
+ },
+ {
+  "n": 12,
+  "name": "metier-photographe",
+  "url": "/metiers/PHOTOGRAPHER",
+  "final": "/metiers/PHOTOGRAPHER",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 13,
+  "name": "metier-videaste",
+  "url": "/metiers/VIDEOGRAPHER",
+  "final": "/metiers/VIDEOGRAPHER",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 14,
+  "name": "metier-ugc",
+  "url": "/metiers/UGC_CREATOR",
+  "final": "/metiers/UGC_CREATOR",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 15,
+  "name": "metier-community-manager",
+  "url": "/metiers/COMMUNITY_MANAGER",
+  "final": "/metiers/COMMUNITY_MANAGER",
+  "parts": 1,
+  "flag": ""
+ }
+]

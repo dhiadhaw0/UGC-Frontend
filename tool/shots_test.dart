@@ -14,6 +14,7 @@ import 'package:yougc/app/router.dart';
 import '../test/helpers/content_fixtures.dart';
 import '../test/helpers/f2_fixtures.dart';
 import '../test/helpers/f8_fixtures.dart';
+import '../test/helpers/landing_fixtures.dart';
 import '../test/helpers/market_fixtures.dart';
 import '../test/helpers/pump_yougc.dart';
 import '../test/helpers/subscription_fixtures.dart';
@@ -178,6 +179,41 @@ void main() {
         await openAt(tester, brand ? brandServer() : creatorServer(), e.value.$1);
       }
       await _phone(tester);
+      await tester.pumpAndSettle();
+      await _precacheAll(tester);
+      await _shot(tester, e.key);
+    });
+  }
+
+  // Accueil public : une capture très haute montre toute la page (la liste ne
+  // construit que ce qui est visible).
+  for (final e in {
+    'landing_web': const Size(1280, 3400),
+    'landing_phone': const Size(390, 5200),
+  }.entries) {
+    testWidgets('shot ${e.key}', (tester) async {
+      await _loadFonts();
+      final (server, _, _) = landingVisitor(
+        stats: statsJson(funds: [('EUR', 48250), ('TND', 1200.5)]),
+        testimonials: [
+          testimonialJson('t1', 'Sana Ben Ali'),
+          testimonialJson(
+            't2',
+            'Karim Trabelsi',
+            kind: 'CREATOR',
+            label: 'Photographe',
+            quote: 'Des paiements sans stress, des marques sérieuses.',
+          ),
+        ],
+      );
+      await pumpYouGc(
+        tester,
+        server: server,
+        overrides: [landingFirstProvider.overrideWithValue(true)],
+      );
+      tester.view.physicalSize = e.value * 2;
+      tester.view.devicePixelRatio = 2;
+      addTearDown(tester.view.reset);
       await tester.pumpAndSettle();
       await _precacheAll(tester);
       await _shot(tester, e.key);

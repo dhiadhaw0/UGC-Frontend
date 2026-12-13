@@ -214,6 +214,8 @@ String failureMessage(AppLocalizations l10n, ApiFailure failure) {
     'MILESTONE_LIMIT_REACHED' => l10n.errorMilestoneLimitReached,
     'TASK_LIMIT_REACHED' => l10n.errorTaskLimitReached,
     'REVIEW_ALREADY_REPLIED' => l10n.errorReviewAlreadyReplied,
+    'TESTIMONIAL_CONSENT_REQUIRED' => l10n.errTestimonialConsent,
+    'TESTIMONIAL_PHOTO_INVALID' => l10n.errTestimonialPhoto,
     'CURRENCY_NOT_SUPPORTED' => l10n.errorCurrencyNotSupported,
     'AMOUNT_PRECISION_INVALID' => l10n.errorAmountPrecisionInvalid,
     'STRIPE_ACCOUNT_NOT_READY' => l10n.errorStripeAccountNotReady,

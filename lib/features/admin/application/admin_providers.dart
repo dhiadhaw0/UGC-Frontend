@@ -2,12 +2,19 @@ import 'package:flutter/foundation.dart' show immutable;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:yougc/core/pagination/paged.dart';
 import 'package:yougc/core/pagination/paged_notifier.dart';
+import 'package:yougc/features/admin/data/admin_home_repository.dart';
 import 'package:yougc/features/admin/data/admin_repository.dart';
 import 'package:yougc_api/yougc_api.dart';
 
 // Toutes les données admin sont `autoDispose` : elles disparaissent à la
 // déconnexion. Les listes se relisent après chaque action (le serveur est
 // seul juge des statuts et de l'argent).
+
+/// Accueil de l'administrateur connecté : blocs de son rôle et courbes.
+final FutureProvider<AdminHomeView> adminHomeProvider =
+    FutureProvider.autoDispose(
+      (ref) => ref.watch(adminHomeRepositoryProvider).home(),
+    );
 
 /// Indicateurs de la plateforme.
 final FutureProvider<DashboardView> adminDashboardProvider =

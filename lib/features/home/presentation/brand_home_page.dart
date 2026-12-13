@@ -20,8 +20,10 @@ import 'package:yougc/design_system/tokens/app_spacing.dart';
 import 'package:yougc/features/brief/application/brief_list_controller.dart';
 import 'package:yougc/features/brief/domain/brief_status_label.dart';
 import 'package:yougc/features/catalog/application/catalog_providers.dart';
-import 'package:yougc/features/catalog/domain/catalog_labels.dart';
 import 'package:yougc/features/catalog/presentation/category_icon.dart';
+import 'package:yougc/features/home/presentation/brand_home_campaign.dart';
+import 'package:yougc/features/home/presentation/brand_home_discovery.dart';
+import 'package:yougc/features/home/presentation/brand_home_status.dart';
 import 'package:yougc/features/home/presentation/home_hero.dart';
 import 'package:yougc/features/onboarding/presentation/onboarding_card.dart';
 import 'package:yougc/features/profile/application/profile_providers.dart';
@@ -65,6 +67,9 @@ class BrandHomePage extends ConsumerWidget {
       children: [
         const SizedBox(height: AppSpacing.md),
         const OnboardingCard(brand: true),
+        const BrandTodoCard(),
+        const BrandNextDeadlineCard(),
+        const BrandFiguresBanner(),
         Reveal(
           child: BentoGrid(
             tiles: [
@@ -134,14 +139,26 @@ class BrandHomePage extends ConsumerWidget {
           ),
         ),
         const SizedBox(height: AppSpacing.xl),
+        const BrandLiveCampaignSection(),
         SectionHeader(
           title: l10n.brandHomeCategoriesTitle,
           actionLabel: l10n.commonSeeAll,
           onAction: () => open(AppRoutes.brandCatalog),
         ),
+        const SizedBox(height: AppSpacing.xs),
+        Text(
+          l10n.bhQuickHint,
+          style: context.text.bodySmall?.copyWith(
+            color: context.colors.onSurfaceVariant,
+          ),
+        ),
         const SizedBox(height: AppSpacing.sm),
-        const _CategoryStrip(),
+        const BrandQuickStartStrip(),
         const SizedBox(height: AppSpacing.xl),
+        const BrandRecommendedSection(),
+        const BrandResumeSection(),
+        const BrandEscrowBanner(),
+        const BrandOfferCard(),
         SectionHeader(title: l10n.brandHomeTitle),
         const SizedBox(height: AppSpacing.sm),
         InlineAsyncView<Paged<BriefView>>(
@@ -362,45 +379,6 @@ class _Thumbnail extends StatelessWidget {
                 ColoredBox(color: context.colors.surfaceContainerHigh),
           ),
         ),
-      ),
-    );
-  }
-}
-
-/// Bande horizontale de photos : une par catégorie, vers le catalogue.
-class _CategoryStrip extends StatelessWidget {
-  const new();
-
-  static const List<ProductionCategory> _categories = [
-    ProductionCategory.PHOTO_PRODUCTION,
-    ProductionCategory.VIDEO_PRODUCTION,
-    ProductionCategory.UGC_CONTENT,
-    ProductionCategory.PODCAST_INTERVIEW,
-    ProductionCategory.EVENT_COVERAGE,
-    ProductionCategory.CAMPAIGN_PRODUCTION,
-  ];
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      clipBehavior: Clip.none,
-      child: Row(
-        children: [
-          for (final (i, category) in _categories.indexed) ...[
-            if (i > 0) const SizedBox(width: AppSpacing.md),
-            SizedBox(
-              width: AppSpacing.xxl * 5,
-              child: PhotoCard(
-                image: productionCategoryImage(category),
-                title: productionCategoryLabel(l10n, category),
-                aspectRatio: 4 / 5,
-                onTap: () => unawaited(context.push(AppRoutes.brandCatalog)),
-              ),
-            ),
-          ],
-        ],
       ),
     );
   }

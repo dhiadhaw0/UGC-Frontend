@@ -8751,4 +8751,806 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get perfCreatorContent => 'نتائج محتواي';
+
+  @override
+  String get bhTodoTitle => 'المطلوب اليوم';
+
+  @override
+  String get bhTodoDone => 'لا شيء ينتظر قرارك. عمل رائع!';
+
+  @override
+  String bhTodoDeliveries(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count تسليم بانتظار المراجعة',
+      many: '$count تسليمًا بانتظار المراجعة',
+      few: '$count تسليمات بانتظار المراجعة',
+      two: 'تسليمان بانتظار المراجعة',
+      one: 'تسليم واحد بانتظار المراجعة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bhTodoContents(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count محتوى حملة للمراجعة',
+      many: '$count محتوى حملة للمراجعة',
+      few: '$count محتويات حملات للمراجعة',
+      two: 'محتويان للحملات للمراجعة',
+      one: 'محتوى حملة واحد للمراجعة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bhTodoApplications(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count طلب ترشح للفحص',
+      many: '$count طلب ترشح للفحص',
+      few: '$count طلبات ترشح للفحص',
+      two: 'طلبا ترشح للفحص',
+      one: 'طلب ترشح واحد للفحص',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bhTodoQuotes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count عرض سعر بانتظار قرارك',
+      many: '$count عرض سعر بانتظار قرارك',
+      few: '$count عروض أسعار بانتظار قرارك',
+      two: 'عرضا سعر بانتظار قرارك',
+      one: 'عرض سعر واحد بانتظار قرارك',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bhTodoToPay(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count حجز للدفع',
+      many: '$count حجزًا للدفع',
+      few: '$count حجوزات للدفع',
+      two: 'حجزان للدفع',
+      one: 'حجز واحد للدفع',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bhTodoContracts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count عقد للتوقيع',
+      many: '$count عقدًا للتوقيع',
+      few: '$count عقود للتوقيع',
+      two: 'عقدان للتوقيع',
+      one: 'عقد واحد للتوقيع',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bhTodoMeetings(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count اجتماع خلال 24 ساعة',
+      many: '$count اجتماعًا خلال 24 ساعة',
+      few: '$count اجتماعات خلال 24 ساعة',
+      two: 'اجتماعان خلال 24 ساعة',
+      one: 'اجتماع واحد خلال 24 ساعة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bhNextTitle => 'الموعد القادم';
+
+  @override
+  String get bhNextMeeting => 'اجتماع';
+
+  @override
+  String get bhNextMilestone => 'مرحلة';
+
+  @override
+  String get bhNextTask => 'مهمة';
+
+  @override
+  String get bhNextShoot => 'تصوير';
+
+  @override
+  String get bhNextToday => 'اليوم';
+
+  @override
+  String get bhNextTomorrow => 'غدًا';
+
+  @override
+  String bhNextInDays(int count) {
+    return 'خلال $count أيام';
+  }
+
+  @override
+  String bhNextInHours(int count) {
+    return 'خلال $count ساعة';
+  }
+
+  @override
+  String get bhNextNow => 'الآن';
+
+  @override
+  String get bhFiguresTitle => 'نشاطك';
+
+  @override
+  String get bhFiguresInProgress => 'الإنتاجات الجارية';
+
+  @override
+  String get bhFiguresSpent => 'الأموال الملتزم بها';
+
+  @override
+  String get bhFiguresRating => 'متوسط التقييم';
+
+  @override
+  String get bhFiguresNoRating => 'لا تقييم بعد';
+
+  @override
+  String get bhRecoTitle => 'مبدعون مقترحون لك';
+
+  @override
+  String get bhRecoFavorite => 'إضافة إلى المفضلة';
+
+  @override
+  String get bhRecoUnfavorite => 'إزالة من المفضلة';
+
+  @override
+  String get bhResumeTitle => 'تابع من حيث توقفت';
+
+  @override
+  String get bhResumeDraft => 'موجز قيد الإعداد';
+
+  @override
+  String get bhResumeProfiles => 'آخر الملفات التي زرتها';
+
+  @override
+  String get bhQuickHint => 'يفتح موجزًا مع اختيار النوع المناسب مسبقًا.';
+
+  @override
+  String get bhLiveTitle => 'الحملة الجارية';
+
+  @override
+  String bhLiveProgress(int delivered, int expected) {
+    return '$delivered من $expected محتوى تم تسليمه';
+  }
+
+  @override
+  String get bhLiveViews => 'إجمالي المشاهدات';
+
+  @override
+  String get bhLiveRoi => 'العائد المقاس';
+
+  @override
+  String get bhLiveNoMeasure => 'لا قياس بعد';
+
+  @override
+  String bhLiveBudget(int percent) {
+    return '$percent% من الميزانية ملتزم بها';
+  }
+
+  @override
+  String bhLiveBudgetAlert(int percent) {
+    return 'تنبيه: $percent% من الميزانية ملتزم بها بالفعل.';
+  }
+
+  @override
+  String get bhBestTitle => 'أفضل محتوى حاليًا';
+
+  @override
+  String bhBestBy(String name) {
+    return 'بواسطة $name';
+  }
+
+  @override
+  String bhBestViews(String views) {
+    return '$views مشاهدة';
+  }
+
+  @override
+  String get bhEscrowTitle => 'أموالك محفوظة في الضمان';
+
+  @override
+  String bhEscrowBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'محمية في $count دفعة: لا يُدفع للمبدعين إلا بعد موافقتك.',
+      many: 'محمية في $count دفعة: لا يُدفع للمبدعين إلا بعد موافقتك.',
+      few: 'محمية في $count دفعات: لا يُدفع للمبدعين إلا بعد موافقتك.',
+      two: 'محمية في دفعتين: لا يُدفع للمبدعين إلا بعد موافقتك.',
+      one: 'محمية في دفعة واحدة: لا يُدفع للمبدعين إلا بعد موافقتك.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bhOfferTitle => 'العرض الحالي';
+
+  @override
+  String bhOfferPlan(String name) {
+    return 'باقة $name';
+  }
+
+  @override
+  String get bhOfferNoPlan => 'لا توجد باقة مفعلة';
+
+  @override
+  String get bhOfferHint =>
+      'يمكن لباقة أو رمز ترويجي أو الإحالة أن يخفض عمولتك.';
+
+  @override
+  String get chEarningsTitle => 'أرباحي';
+
+  @override
+  String get chEarningsMonth => 'صافي أرباح الشهر';
+
+  @override
+  String get chEarningsWallet => 'رصيد المحفظة';
+
+  @override
+  String get chEarningsEscrow => 'في الضمان، بانتظار الإفراج';
+
+  @override
+  String get chEarningsEscrowHint => 'يُفرج عنه بعد موافقة العلامة.';
+
+  @override
+  String get chEarningsChart => 'آخر 6 أشهر';
+
+  @override
+  String get chEarningsNone => 'لا أرباح بعد. ستظهر أولى أرباحك هنا.';
+
+  @override
+  String chEarningsBar(String month, String amount) {
+    return '$month: $amount';
+  }
+
+  @override
+  String get chTasksTitle => 'للمعالجة';
+
+  @override
+  String get chTasksDone => 'لا شيء عاجل حاليًا.';
+
+  @override
+  String get chDueToday => 'التسليم اليوم';
+
+  @override
+  String get chDueTomorrow => 'التسليم غدًا';
+
+  @override
+  String chDueIn(int count) {
+    return 'التسليم خلال $count يوم';
+  }
+
+  @override
+  String chOverdue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'متأخر بـ $count يوم',
+      many: 'متأخر بـ $count يومًا',
+      few: 'متأخر بـ $count أيام',
+      two: 'متأخر بيومين',
+      one: 'متأخر بيوم واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String chRespondBy(String when) {
+    return 'ردّ قبل $when';
+  }
+
+  @override
+  String get chJobsTitle => 'مهام تناسب مهنتك';
+
+  @override
+  String chJobDeadline(String date) {
+    return 'قبل $date';
+  }
+
+  @override
+  String get chJobNoDeadline => 'بلا موعد نهائي';
+
+  @override
+  String get chProfileTitle => 'سمعتك';
+
+  @override
+  String chProfileComplete(int percent) {
+    return 'اكتمال الملف $percent%';
+  }
+
+  @override
+  String get chProfileFinish => 'إكمال ملفي';
+
+  @override
+  String chProfileSuccess(int percent) {
+    return 'نسبة النجاح: $percent%';
+  }
+
+  @override
+  String chProfileResponse(int hours) {
+    return 'يردّ خلال $hours ساعة في المتوسط';
+  }
+
+  @override
+  String get chProfileNoStats => 'ستظهر إحصاءاتك بعد مهامك الأولى.';
+
+  @override
+  String chViews(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'اطلعت $count علامة على ملفك هذا الأسبوع',
+      many: 'اطلعت $count علامة على ملفك هذا الأسبوع',
+      few: 'اطلعت $count علامات على ملفك هذا الأسبوع',
+      two: 'اطلعت علامتان على ملفك هذا الأسبوع',
+      one: 'اطلعت علامة واحدة على ملفك هذا الأسبوع',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get chLastReview => 'آخر تقييم وصلك';
+
+  @override
+  String get chPortfolioTitle => 'معرض أعمالك';
+
+  @override
+  String get chPortfolioAdd => 'إضافة مشروع';
+
+  @override
+  String get chPortfolioEmpty => 'اعرض عملك على العلامات: أضف أول مشروع لك.';
+
+  @override
+  String get chAgendaTitle => 'أسبوعك';
+
+  @override
+  String get chAgendaNext => 'الاجتماع القادم';
+
+  @override
+  String chAgendaCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count حدث هذا الأسبوع',
+      many: '$count حدثًا هذا الأسبوع',
+      few: '$count أحداث هذا الأسبوع',
+      two: 'حدثان هذا الأسبوع',
+      one: 'حدث واحد هذا الأسبوع',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get chAgendaEmpty => 'لا شيء مخطط له هذا الأسبوع.';
+
+  @override
+  String get chAdviceTitle => 'نصيحة اليوم';
+
+  @override
+  String get chTimelineTitle => 'رحلتك';
+
+  @override
+  String get chStepRegistered => 'تم التسجيل';
+
+  @override
+  String get chStepProfile => 'الملف الشخصي';
+
+  @override
+  String get chStepReview => 'مراجعة الفريق';
+
+  @override
+  String get chStepMissions => 'المهام الأولى';
+
+  @override
+  String get chStepDone => 'اكتملت المرحلة';
+
+  @override
+  String get chStepCurrent => 'المرحلة الحالية';
+
+  @override
+  String get chStepTodo => 'قادمة';
+
+  @override
+  String chEstimate(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'مدة المراجعة المعتادة: حوالي $count يوم',
+      many: 'مدة المراجعة المعتادة: حوالي $count يومًا',
+      few: 'مدة المراجعة المعتادة: حوالي $count أيام',
+      two: 'مدة المراجعة المعتادة: حوالي يومين',
+      one: 'مدة المراجعة المعتادة: حوالي يوم واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ahAlertsTitle => 'للمتابعة';
+
+  @override
+  String get ahAlertsAllClear => 'لا تنبيهات حاليًا.';
+
+  @override
+  String get ahAlertWithdrawals => 'سحوبات بانتظار المعالجة';
+
+  @override
+  String get ahAlertDisputes => 'نزاعات مفتوحة منذ أكثر من 48 ساعة';
+
+  @override
+  String get ahAlertScanStuck => 'ملفات بانتظار الفحص منذ أكثر من 10 دقائق';
+
+  @override
+  String get ahAlertScanError => 'ملفات بها خطأ في الفحص';
+
+  @override
+  String get ahAlertLedger => 'مدفوعات بدفتر أستاذ غير متوازن';
+
+  @override
+  String get ahFinanceTitle => 'المالية';
+
+  @override
+  String get ahFinanceEscrow => 'في الضمان';
+
+  @override
+  String get ahFinanceWithdrawals => 'سحوبات للدفع';
+
+  @override
+  String get ahFinanceWithdrawalsTotal => 'المجموع المطلوب تحويله';
+
+  @override
+  String get ahFinanceDocuments => 'مستندات صادرة هذا الشهر';
+
+  @override
+  String get ahDocInvoices => 'فواتير العمولة';
+
+  @override
+  String get ahDocStatements => 'كشوف الدفع';
+
+  @override
+  String get ahDocCertificates => 'شهادات الاقتطاع';
+
+  @override
+  String get ahFinanceRefunds => 'المبالغ المستردة (30 يومًا)';
+
+  @override
+  String ahFinanceRefundsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count استرداد',
+      many: '$count استردادًا',
+      few: '$count استردادات',
+      two: 'استردادان',
+      one: 'استرداد واحد',
+      zero: 'لا استردادات',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ahReconTitle => 'المطابقة';
+
+  @override
+  String get ahReconIntro =>
+      'فحوصات داخلية لدفتر الأستاذ والضمان والسحوبات. لا تقارن المنصة بمزوّد الدفع.';
+
+  @override
+  String get ahReconOk => 'كل شيء متطابق';
+
+  @override
+  String get ahReconIssue => 'يحتاج إلى تدقيق';
+
+  @override
+  String get ahCheckLedger => 'دفتر الأستاذ متوازن لكل دفعة';
+
+  @override
+  String get ahCheckEscrow => 'ضمان دفتر الأستاذ = الحصص المعلّقة';
+
+  @override
+  String get ahCheckWithdrawals => 'كل سحب حجز مبلغه من المحفظة';
+
+  @override
+  String ahCheckCount(int count) {
+    return '$count غير متطابق';
+  }
+
+  @override
+  String ahCheckGap(String amount) {
+    return 'الفرق: $amount';
+  }
+
+  @override
+  String get ahModerationTitle => 'الإشراف';
+
+  @override
+  String get ahModPending => 'مبدعون بانتظار المراجعة';
+
+  @override
+  String get ahModBatch => 'التحقق دفعة واحدة';
+
+  @override
+  String get ahModReports => 'بلاغات مفتوحة';
+
+  @override
+  String get ahModSuspended => 'حسابات معلّقة (7 أيام)';
+
+  @override
+  String get ahModDisputes => 'نزاعات مفتوحة';
+
+  @override
+  String get ahSupportTitle => 'الدعم';
+
+  @override
+  String get ahSupWaiting => 'تذاكر بلا رد';
+
+  @override
+  String get ahSupMediations => 'وساطات مفتوحة';
+
+  @override
+  String get ahSupAverage => 'متوسط الرد الأول';
+
+  @override
+  String ahSupAverageValue(String hours) {
+    return '$hours س';
+  }
+
+  @override
+  String ahSupSamples(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'على $count تذكرة خلال آخر 30 يومًا',
+      many: 'على $count تذكرة خلال آخر 30 يومًا',
+      few: 'على $count تذاكر خلال آخر 30 يومًا',
+      two: 'على تذكرتين خلال آخر 30 يومًا',
+      one: 'على تذكرة واحدة خلال آخر 30 يومًا',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ahSupNone => 'لا ردود لقياسها بعد.';
+
+  @override
+  String get ahGrowthTitle => 'النمو (30 يومًا)';
+
+  @override
+  String get ahGrowthSignups => 'التسجيلات';
+
+  @override
+  String ahGrowthSignupsTotals(int brands, int creators) {
+    return '$brands علامة · $creators مبدع';
+  }
+
+  @override
+  String ahGrowthVolume(String currency) {
+    return 'حجم المدفوعات ($currency)';
+  }
+
+  @override
+  String ahGrowthPeak(String amount) {
+    return 'الذروة: $amount';
+  }
+
+  @override
+  String ahGrowthToday(String amount) {
+    return 'اليوم: $amount';
+  }
+
+  @override
+  String get ahGrowthNoVolume => 'لا مدفوعات محصّلة خلال 30 يومًا.';
+
+  @override
+  String get ahTopBrands => 'أفضل العلامات';
+
+  @override
+  String get ahTopCreators => 'أفضل المبدعين';
+
+  @override
+  String ahTopBrandRow(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count دفعة',
+      many: '$count دفعة',
+      few: '$count دفعات',
+      two: 'دفعتان',
+      one: 'دفعة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ahTopCreatorRow(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count حصة مُفرج عنها',
+      many: '$count حصة مُفرج عنها',
+      few: '$count حصص مُفرج عنها',
+      two: 'حصتان مُفرج عنهما',
+      one: 'حصة واحدة مُفرج عنها',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ahTopEmpty => 'لا نشاط خلال آخر 30 يومًا.';
+
+  @override
+  String get ldHeroTitle => 'اعثر على المبدع المناسب في 24 ساعة';
+
+  @override
+  String get ldHeroSubtitle =>
+      'مصوّرون وصانعو فيديو ومبدعو محتوى ومستشارون موثّقون. يبقى دفعك في الضمان حتى يتم قبول التسليم.';
+
+  @override
+  String get ldImBrand => 'أنا علامة تجارية';
+
+  @override
+  String get ldImCreator => 'أنا مبدع';
+
+  @override
+  String get ldTrustTitle => 'الثقة بالأرقام';
+
+  @override
+  String ldTrustCreators(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'مبدع موثّق',
+      many: 'مبدعًا موثّقًا',
+      few: 'مبدعين موثّقين',
+      two: 'مبدعان موثّقان',
+      one: 'مبدع موثّق',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ldTrustProjects(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'مشروع مُسلَّم',
+      many: 'مشروعًا مُسلَّمًا',
+      few: 'مشاريع مُسلَّمة',
+      two: 'مشروعان مُسلَّمان',
+      one: 'مشروع مُسلَّم',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ldTrustFunds => 'مرّت عبر الضمان';
+
+  @override
+  String get ldStep1Title => 'صِف احتياجك';
+
+  @override
+  String get ldStep1Body =>
+      'نوع الإنتاج والميزانية والتواريخ: بضعة أسئلة، ثم تُقترح عليك مبدعون مناسبون فور الإرسال.';
+
+  @override
+  String get ldStep2Title => 'اختر فريقك';
+
+  @override
+  String get ldStep2Body =>
+      'قارن الأعمال والأسعار والتقييمات، ثم احجز المبدعين الذين يناسبونك.';
+
+  @override
+  String get ldStep3Title => 'ادفع بأمان واستلم ملفاتك';
+
+  @override
+  String get ldStep3Body =>
+      'يبقى مالك في الضمان ولا يُحوَّل إلى المبدع إلا بعد قبول التسليم.';
+
+  @override
+  String get ldTestimonialsTitle => 'يثقون بنا';
+
+  @override
+  String get ldKindBrand => 'علامة تجارية';
+
+  @override
+  String get ldKindCreator => 'مبدع';
+
+  @override
+  String get ldFaqAll => 'كل المساعدة';
+
+  @override
+  String get ldFinalTitle => 'هل أنت مستعد لإطلاق مشروعك الأول؟';
+
+  @override
+  String get ldFinalBody => 'أنشئ حسابًا مجانًا: لا تدفع إلا عند الحجز.';
+
+  @override
+  String get ldAdminTitle => 'الشهادات';
+
+  @override
+  String get ldAdminHint => 'اقتباسات وصور الصفحة الرئيسية العامة';
+
+  @override
+  String get ldAdminNew => 'شهادة جديدة';
+
+  @override
+  String get ldAdminEdit => 'تعديل الشهادة';
+
+  @override
+  String get ldAdminEmpty => 'لا توجد شهادات. أضف واحدة بموافقة صاحبها.';
+
+  @override
+  String get ldAdminDeleteTitle => 'حذف هذه الشهادة؟';
+
+  @override
+  String get ldAdminDeleteBody => 'ستختفي من الصفحة الرئيسية العامة.';
+
+  @override
+  String get ldAdminSaved => 'تم حفظ الشهادة.';
+
+  @override
+  String get ldAdminSectionPerson => 'الشخص';
+
+  @override
+  String get ldAdminSectionQuote => 'الاقتباس';
+
+  @override
+  String get ldAdminKind => 'من يشهد';
+
+  @override
+  String get ldAdminAuthor => 'الاسم المعروض';
+
+  @override
+  String get ldAdminLabel => 'الوظيفة أو الشركة (اختياري)';
+
+  @override
+  String get ldAdminQuote => 'الاقتباس';
+
+  @override
+  String get ldAdminPhoto => 'رابط الصورة (اختياري)';
+
+  @override
+  String get ldAdminPhotoHelp =>
+      'رابط https لصورة يحق لك استخدامها. لا يتم رفع أي ملف.';
+
+  @override
+  String get ldAdminPhotoInvalid => 'يجب أن يبدأ الرابط بـ https://';
+
+  @override
+  String get ldAdminConsent => 'لدي موافقة الشخص على نشر اقتباسه وصورته';
+
+  @override
+  String get ldAdminConsentHelp => 'إلزامي للنشر.';
+
+  @override
+  String get ldAdminPublished => 'منشورة في الصفحة الرئيسية';
+
+  @override
+  String get ldAdminNoConsent => 'بلا موافقة';
+
+  @override
+  String get errTestimonialConsent => 'أكّد موافقة الشخص قبل نشر هذه الشهادة.';
+
+  @override
+  String get errTestimonialPhoto => 'يجب أن تكون الصورة رابط https.';
 }

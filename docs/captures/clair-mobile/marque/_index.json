@@ -1,0 +1,746 @@
+[
+ {
+  "n": 1,
+  "name": "notifications",
+  "url": "/notifications",
+  "final": "/notifications",
+  "parts": 6,
+  "flag": ""
+ },
+ {
+  "n": 2,
+  "name": "reglages",
+  "url": "/settings",
+  "final": "/settings",
+  "parts": 5,
+  "flag": ""
+ },
+ {
+  "n": 3,
+  "name": "reglages-compte",
+  "url": "/settings/account",
+  "final": "/settings/account",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 4,
+  "name": "reglages-notifications",
+  "url": "/settings/notifications",
+  "final": "/settings/notifications",
+  "parts": 6,
+  "flag": ""
+ },
+ {
+  "n": 5,
+  "name": "mes-signalements",
+  "url": "/settings/reports",
+  "final": "/settings/reports",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 6,
+  "name": "support",
+  "url": "/support",
+  "final": "/support",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 7,
+  "name": "support-nouveau",
+  "url": "/support/new",
+  "final": "/support/new",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 8,
+  "name": "messages",
+  "url": "/chat",
+  "final": "/chat",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 9,
+  "name": "accueil",
+  "url": "/brand",
+  "final": "/brand",
+  "parts": 6,
+  "flag": ""
+ },
+ {
+  "n": 10,
+  "name": "reservations",
+  "url": "/brand/bookings",
+  "final": "/brand/bookings",
+  "parts": 6,
+  "flag": ""
+ },
+ {
+  "n": 11,
+  "name": "catalogue",
+  "url": "/brand/catalog",
+  "final": "/brand/catalog",
+  "parts": 6,
+  "flag": ""
+ },
+ {
+  "n": 12,
+  "name": "createurs",
+  "url": "/brand/creators",
+  "final": "/brand/creators",
+  "parts": 6,
+  "flag": ""
+ },
+ {
+  "n": 13,
+  "name": "profil",
+  "url": "/brand/profile",
+  "final": "/brand/profile",
+  "parts": 4,
+  "flag": ""
+ },
+ {
+  "n": 14,
+  "name": "nouveau-brief",
+  "url": "/brand/brief/new",
+  "final": "/brand/brief/new",
+  "parts": 6,
+  "flag": ""
+ },
+ {
+  "n": 15,
+  "name": "campagnes-ugc",
+  "url": "/brand/ugc",
+  "final": "/brand/ugc",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 16,
+  "name": "campagne-ugc-nouvelle",
+  "url": "/brand/ugc/new",
+  "final": "/brand/ugc/new",
+  "parts": 3,
+  "flag": ""
+ },
+ {
+  "n": 17,
+  "name": "missions",
+  "url": "/brand/jobs",
+  "final": "/brand/jobs",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 18,
+  "name": "mission-nouvelle",
+  "url": "/brand/jobs/new",
+  "final": "/brand/jobs/new",
+  "parts": 5,
+  "flag": ""
+ },
+ {
+  "n": 19,
+  "name": "services",
+  "url": "/brand/gigs",
+  "final": "/brand/gigs",
+  "parts": 6,
+  "flag": ""
+ },
+ {
+  "n": 20,
+  "name": "devis",
+  "url": "/brand/quotes",
+  "final": "/brand/quotes",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 21,
+  "name": "devis-nouveau",
+  "url": "/brand/quotes/new",
+  "final": "/brand/quotes/new",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 22,
+  "name": "agenda",
+  "url": "/brand/agenda",
+  "final": "/brand/agenda",
+  "parts": 6,
+  "flag": ""
+ },
+ {
+  "n": 23,
+  "name": "mes-createurs",
+  "url": "/brand/collections",
+  "final": "/brand/collections",
+  "parts": 6,
+  "flag": ""
+ },
+ {
+  "n": 24,
+  "name": "abonnement",
+  "url": "/brand/subscription",
+  "final": "/brand/subscription",
+  "parts": 5,
+  "flag": ""
+ },
+ {
+  "n": 25,
+  "name": "performance",
+  "url": "/brand/performance",
+  "final": "/brand/performance",
+  "parts": 4,
+  "flag": ""
+ },
+ {
+  "n": 26,
+  "name": "offres-parrainage",
+  "url": "/brand/rewards",
+  "final": "/brand/rewards",
+  "parts": 4,
+  "flag": ""
+ },
+ {
+  "n": 27,
+  "name": "engagements",
+  "url": "/brand/retainers",
+  "final": "/brand/retainers",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 28,
+  "name": "engagement-nouveau",
+  "url": "/brand/retainers/new",
+  "final": "/brand/retainers/new",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 29,
+  "name": "brief-1-edition",
+  "url": "/brand/brief/26e5293a-bea4-46c2-afe0-2d3b6ec30f2f/edit",
+  "final": "/brand/brief/26e5293a-bea4-46c2-afe0-2d3b6ec30f2f/teams",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 30,
+  "name": "brief-1-equipes",
+  "url": "/brand/brief/26e5293a-bea4-46c2-afe0-2d3b6ec30f2f/teams",
+  "final": "/brand/brief/26e5293a-bea4-46c2-afe0-2d3b6ec30f2f/teams",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 31,
+  "name": "brief-1-construire",
+  "url": "/brand/brief/26e5293a-bea4-46c2-afe0-2d3b6ec30f2f/build",
+  "final": "/brand/brief/26e5293a-bea4-46c2-afe0-2d3b6ec30f2f/build",
+  "parts": 6,
+  "flag": ""
+ },
+ {
+  "n": 32,
+  "name": "brief-2-edition",
+  "url": "/brand/brief/e8623e82-62c1-412f-bff9-95620af56b72/edit",
+  "final": "/brand/brief/e8623e82-62c1-412f-bff9-95620af56b72/edit",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 33,
+  "name": "brief-2-equipes",
+  "url": "/brand/brief/e8623e82-62c1-412f-bff9-95620af56b72/teams",
+  "final": "/brand/brief/e8623e82-62c1-412f-bff9-95620af56b72/edit",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 34,
+  "name": "brief-2-construire",
+  "url": "/brand/brief/e8623e82-62c1-412f-bff9-95620af56b72/build",
+  "final": "/brand/brief/e8623e82-62c1-412f-bff9-95620af56b72/build",
+  "parts": 6,
+  "flag": ""
+ },
+ {
+  "n": 35,
+  "name": "brief-3-edition",
+  "url": "/brand/brief/1f8e3ed3-679f-4ea0-b0a8-9e2db3ce97e1/edit",
+  "final": "/brand/brief/1f8e3ed3-679f-4ea0-b0a8-9e2db3ce97e1/edit",
+  "parts": 4,
+  "flag": ""
+ },
+ {
+  "n": 36,
+  "name": "brief-3-equipes",
+  "url": "/brand/brief/1f8e3ed3-679f-4ea0-b0a8-9e2db3ce97e1/teams",
+  "final": "/brand/brief/1f8e3ed3-679f-4ea0-b0a8-9e2db3ce97e1/edit",
+  "parts": 4,
+  "flag": ""
+ },
+ {
+  "n": 37,
+  "name": "brief-3-construire",
+  "url": "/brand/brief/1f8e3ed3-679f-4ea0-b0a8-9e2db3ce97e1/build",
+  "final": "/brand/brief/1f8e3ed3-679f-4ea0-b0a8-9e2db3ce97e1/build",
+  "parts": 6,
+  "flag": ""
+ },
+ {
+  "n": 38,
+  "name": "reservation-1",
+  "url": "/brand/bookings/3cb0f6cf-5671-4091-afd2-d6b5bebc362f",
+  "final": "/brand/bookings/3cb0f6cf-5671-4091-afd2-d6b5bebc362f",
+  "parts": 4,
+  "flag": ""
+ },
+ {
+  "n": 39,
+  "name": "reservation-1-livraisons",
+  "url": "/brand/bookings/3cb0f6cf-5671-4091-afd2-d6b5bebc362f/deliveries",
+  "final": "/brand/bookings/3cb0f6cf-5671-4091-afd2-d6b5bebc362f/deliveries",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 40,
+  "name": "reservation-1-projet",
+  "url": "/brand/bookings/3cb0f6cf-5671-4091-afd2-d6b5bebc362f/project",
+  "final": "/brand/bookings/3cb0f6cf-5671-4091-afd2-d6b5bebc362f/project",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 41,
+  "name": "reservation-1-fichiers",
+  "url": "/brand/bookings/3cb0f6cf-5671-4091-afd2-d6b5bebc362f/project/files",
+  "final": "/brand/bookings/3cb0f6cf-5671-4091-afd2-d6b5bebc362f/project/files",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 42,
+  "name": "reservation-1-contrats",
+  "url": "/brand/bookings/3cb0f6cf-5671-4091-afd2-d6b5bebc362f/project/contracts",
+  "final": "/brand/bookings/3cb0f6cf-5671-4091-afd2-d6b5bebc362f/project/contracts",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 43,
+  "name": "reservation-1-rendez-vous",
+  "url": "/brand/bookings/3cb0f6cf-5671-4091-afd2-d6b5bebc362f/project/meetings",
+  "final": "/brand/bookings/3cb0f6cf-5671-4091-afd2-d6b5bebc362f/project/meetings",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 44,
+  "name": "reservation-1-calendrier",
+  "url": "/brand/bookings/3cb0f6cf-5671-4091-afd2-d6b5bebc362f/project/calendar",
+  "final": "/brand/bookings/3cb0f6cf-5671-4091-afd2-d6b5bebc362f/project/calendar",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 45,
+  "name": "reservation-1-avis",
+  "url": "/brand/bookings/3cb0f6cf-5671-4091-afd2-d6b5bebc362f/review",
+  "final": "/brand/bookings/3cb0f6cf-5671-4091-afd2-d6b5bebc362f/review",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 46,
+  "name": "reservation-2",
+  "url": "/brand/bookings/52d8aa6d-fafe-4777-9018-c7831cc63ce3",
+  "final": "/brand/bookings/52d8aa6d-fafe-4777-9018-c7831cc63ce3",
+  "parts": 6,
+  "flag": ""
+ },
+ {
+  "n": 47,
+  "name": "reservation-2-livraisons",
+  "url": "/brand/bookings/52d8aa6d-fafe-4777-9018-c7831cc63ce3/deliveries",
+  "final": "/brand/bookings/52d8aa6d-fafe-4777-9018-c7831cc63ce3/deliveries",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 48,
+  "name": "reservation-2-projet",
+  "url": "/brand/bookings/52d8aa6d-fafe-4777-9018-c7831cc63ce3/project",
+  "final": "/brand/bookings/52d8aa6d-fafe-4777-9018-c7831cc63ce3/project",
+  "parts": 6,
+  "flag": ""
+ },
+ {
+  "n": 49,
+  "name": "reservation-2-fichiers",
+  "url": "/brand/bookings/52d8aa6d-fafe-4777-9018-c7831cc63ce3/project/files",
+  "final": "/brand/bookings/52d8aa6d-fafe-4777-9018-c7831cc63ce3/project/files",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 50,
+  "name": "reservation-2-contrats",
+  "url": "/brand/bookings/52d8aa6d-fafe-4777-9018-c7831cc63ce3/project/contracts",
+  "final": "/brand/bookings/52d8aa6d-fafe-4777-9018-c7831cc63ce3/project/contracts",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 51,
+  "name": "reservation-2-rendez-vous",
+  "url": "/brand/bookings/52d8aa6d-fafe-4777-9018-c7831cc63ce3/project/meetings",
+  "final": "/brand/bookings/52d8aa6d-fafe-4777-9018-c7831cc63ce3/project/meetings",
+  "parts": 5,
+  "flag": ""
+ },
+ {
+  "n": 52,
+  "name": "reservation-2-calendrier",
+  "url": "/brand/bookings/52d8aa6d-fafe-4777-9018-c7831cc63ce3/project/calendar",
+  "final": "/brand/bookings/52d8aa6d-fafe-4777-9018-c7831cc63ce3/project/calendar",
+  "parts": 5,
+  "flag": ""
+ },
+ {
+  "n": 53,
+  "name": "reservation-2-avis",
+  "url": "/brand/bookings/52d8aa6d-fafe-4777-9018-c7831cc63ce3/review",
+  "final": "/brand/bookings/52d8aa6d-fafe-4777-9018-c7831cc63ce3/review",
+  "parts": 3,
+  "flag": ""
+ },
+ {
+  "n": 54,
+  "name": "reservation-3",
+  "url": "/brand/bookings/e514924e-8f51-47d0-9bd4-55b36abede82",
+  "final": "/brand/bookings/e514924e-8f51-47d0-9bd4-55b36abede82",
+  "parts": 4,
+  "flag": ""
+ },
+ {
+  "n": 55,
+  "name": "reservation-3-livraisons",
+  "url": "/brand/bookings/e514924e-8f51-47d0-9bd4-55b36abede82/deliveries",
+  "final": "/brand/bookings/e514924e-8f51-47d0-9bd4-55b36abede82/deliveries",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 56,
+  "name": "reservation-3-projet",
+  "url": "/brand/bookings/e514924e-8f51-47d0-9bd4-55b36abede82/project",
+  "final": "/brand/bookings/e514924e-8f51-47d0-9bd4-55b36abede82/project",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 57,
+  "name": "reservation-3-fichiers",
+  "url": "/brand/bookings/e514924e-8f51-47d0-9bd4-55b36abede82/project/files",
+  "final": "/brand/bookings/e514924e-8f51-47d0-9bd4-55b36abede82/project/files",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 58,
+  "name": "reservation-3-contrats",
+  "url": "/brand/bookings/e514924e-8f51-47d0-9bd4-55b36abede82/project/contracts",
+  "final": "/brand/bookings/e514924e-8f51-47d0-9bd4-55b36abede82/project/contracts",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 59,
+  "name": "reservation-3-rendez-vous",
+  "url": "/brand/bookings/e514924e-8f51-47d0-9bd4-55b36abede82/project/meetings",
+  "final": "/brand/bookings/e514924e-8f51-47d0-9bd4-55b36abede82/project/meetings",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 60,
+  "name": "reservation-3-calendrier",
+  "url": "/brand/bookings/e514924e-8f51-47d0-9bd4-55b36abede82/project/calendar",
+  "final": "/brand/bookings/e514924e-8f51-47d0-9bd4-55b36abede82/project/calendar",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 61,
+  "name": "reservation-3-avis",
+  "url": "/brand/bookings/e514924e-8f51-47d0-9bd4-55b36abede82/review",
+  "final": "/brand/bookings/e514924e-8f51-47d0-9bd4-55b36abede82/review",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 62,
+  "name": "reservation-4",
+  "url": "/brand/bookings/4bf23ce5-9528-4679-bbcb-6513f7c79f82",
+  "final": "/brand/bookings/4bf23ce5-9528-4679-bbcb-6513f7c79f82",
+  "parts": 4,
+  "flag": ""
+ },
+ {
+  "n": 63,
+  "name": "reservation-4-livraisons",
+  "url": "/brand/bookings/4bf23ce5-9528-4679-bbcb-6513f7c79f82/deliveries",
+  "final": "/brand/bookings/4bf23ce5-9528-4679-bbcb-6513f7c79f82/deliveries",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 64,
+  "name": "reservation-4-projet",
+  "url": "/brand/bookings/4bf23ce5-9528-4679-bbcb-6513f7c79f82/project",
+  "final": "/brand/bookings/4bf23ce5-9528-4679-bbcb-6513f7c79f82/project",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 65,
+  "name": "reservation-4-fichiers",
+  "url": "/brand/bookings/4bf23ce5-9528-4679-bbcb-6513f7c79f82/project/files",
+  "final": "/brand/bookings/4bf23ce5-9528-4679-bbcb-6513f7c79f82/project/files",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 66,
+  "name": "reservation-4-contrats",
+  "url": "/brand/bookings/4bf23ce5-9528-4679-bbcb-6513f7c79f82/project/contracts",
+  "final": "/brand/bookings/4bf23ce5-9528-4679-bbcb-6513f7c79f82/project/contracts",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 67,
+  "name": "reservation-4-rendez-vous",
+  "url": "/brand/bookings/4bf23ce5-9528-4679-bbcb-6513f7c79f82/project/meetings",
+  "final": "/brand/bookings/4bf23ce5-9528-4679-bbcb-6513f7c79f82/project/meetings",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 68,
+  "name": "reservation-4-calendrier",
+  "url": "/brand/bookings/4bf23ce5-9528-4679-bbcb-6513f7c79f82/project/calendar",
+  "final": "/brand/bookings/4bf23ce5-9528-4679-bbcb-6513f7c79f82/project/calendar",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 69,
+  "name": "reservation-4-avis",
+  "url": "/brand/bookings/4bf23ce5-9528-4679-bbcb-6513f7c79f82/review",
+  "final": "/brand/bookings/4bf23ce5-9528-4679-bbcb-6513f7c79f82/review",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 70,
+  "name": "reservation-1-pourboire",
+  "url": "/brand/bookings/3cb0f6cf-5671-4091-afd2-d6b5bebc362f/tip",
+  "final": "/brand/bookings/3cb0f6cf-5671-4091-afd2-d6b5bebc362f/tip",
+  "parts": 3,
+  "flag": ""
+ },
+ {
+  "n": 71,
+  "name": "reservation-2-pourboire",
+  "url": "/brand/bookings/52d8aa6d-fafe-4777-9018-c7831cc63ce3/tip",
+  "final": "/brand/bookings/52d8aa6d-fafe-4777-9018-c7831cc63ce3/tip",
+  "parts": 3,
+  "flag": ""
+ },
+ {
+  "n": 72,
+  "name": "contrat-nouveau-3cb0",
+  "url": "/brand/bookings/3cb0f6cf-5671-4091-afd2-d6b5bebc362f/project/contracts/new",
+  "final": "/brand/bookings/3cb0f6cf-5671-4091-afd2-d6b5bebc362f/project/contracts/new",
+  "parts": 5,
+  "flag": ""
+ },
+ {
+  "n": 73,
+  "name": "fichier-52d8",
+  "url": "/brand/bookings/52d8aa6d-fafe-4777-9018-c7831cc63ce3/project/files/28ac482f-7b7f-49c3-a1f7-582a37c06dac",
+  "final": "/brand/bookings/52d8aa6d-fafe-4777-9018-c7831cc63ce3/project/files/28ac482f-7b7f-49c3-a1f7-582a37c06dac",
+  "parts": 5,
+  "flag": ""
+ },
+ {
+  "n": 74,
+  "name": "contrat-52d8",
+  "url": "/brand/bookings/52d8aa6d-fafe-4777-9018-c7831cc63ce3/project/contracts/b7355b41-eb0c-49cf-9d89-3866f84f1c23",
+  "final": "/brand/bookings/52d8aa6d-fafe-4777-9018-c7831cc63ce3/project/contracts/b7355b41-eb0c-49cf-9d89-3866f84f1c23",
+  "parts": 6,
+  "flag": ""
+ },
+ {
+  "n": 75,
+  "name": "contrat-edition-52d8",
+  "url": "/brand/bookings/52d8aa6d-fafe-4777-9018-c7831cc63ce3/project/contracts/b7355b41-eb0c-49cf-9d89-3866f84f1c23/edit",
+  "final": "/brand/bookings/52d8aa6d-fafe-4777-9018-c7831cc63ce3/project/contracts/b7355b41-eb0c-49cf-9d89-3866f84f1c23/edit",
+  "parts": 3,
+  "flag": ""
+ },
+ {
+  "n": 76,
+  "name": "contrat-nouveau-52d8",
+  "url": "/brand/bookings/52d8aa6d-fafe-4777-9018-c7831cc63ce3/project/contracts/new",
+  "final": "/brand/bookings/52d8aa6d-fafe-4777-9018-c7831cc63ce3/project/contracts/new",
+  "parts": 5,
+  "flag": ""
+ },
+ {
+  "n": 77,
+  "name": "mission",
+  "url": "/brand/jobs/6455440b-3ba4-43f1-90a1-2f99eb314f93",
+  "final": "/brand/jobs/6455440b-3ba4-43f1-90a1-2f99eb314f93",
+  "parts": 4,
+  "flag": ""
+ },
+ {
+  "n": 78,
+  "name": "mission-edition",
+  "url": "/brand/jobs/6455440b-3ba4-43f1-90a1-2f99eb314f93/edit",
+  "final": "/brand/jobs/6455440b-3ba4-43f1-90a1-2f99eb314f93/edit",
+  "parts": 5,
+  "flag": ""
+ },
+ {
+  "n": 79,
+  "name": "service-1",
+  "url": "/brand/gigs/976411ed-c9e1-402a-86b1-23fba8f5d7ba",
+  "final": "/brand/gigs/976411ed-c9e1-402a-86b1-23fba8f5d7ba",
+  "parts": 3,
+  "flag": ""
+ },
+ {
+  "n": 80,
+  "name": "service-2",
+  "url": "/brand/gigs/e5108c27-9e41-41c0-9efd-31b8e7bfb92b",
+  "final": "/brand/gigs/e5108c27-9e41-41c0-9efd-31b8e7bfb92b",
+  "parts": 3,
+  "flag": ""
+ },
+ {
+  "n": 81,
+  "name": "service-3",
+  "url": "/brand/gigs/6a5f30dd-4504-4ac2-89f5-8b6151333cb1",
+  "final": "/brand/gigs/6a5f30dd-4504-4ac2-89f5-8b6151333cb1",
+  "parts": 4,
+  "flag": ""
+ },
+ {
+  "n": 82,
+  "name": "devis-1",
+  "url": "/brand/quotes/c184a1d2-862c-44d0-bb30-12372d4a3fe3",
+  "final": "/brand/quotes/c184a1d2-862c-44d0-bb30-12372d4a3fe3",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 83,
+  "name": "devis-2",
+  "url": "/brand/quotes/739e488c-31a8-47a1-950a-84de49ec70d7",
+  "final": "/brand/quotes/739e488c-31a8-47a1-950a-84de49ec70d7",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 84,
+  "name": "liste-createurs-1",
+  "url": "/brand/collections/lists/a4b0e405-5fa0-4ef7-a72d-d9d681e720bc",
+  "final": "/brand/collections/lists/a4b0e405-5fa0-4ef7-a72d-d9d681e720bc",
+  "parts": 5,
+  "flag": ""
+ },
+ {
+  "n": 85,
+  "name": "liste-createurs-2",
+  "url": "/brand/collections/lists/ab5aac07-1549-495b-a226-9ef07e5d7e64",
+  "final": "/brand/collections/lists/ab5aac07-1549-495b-a226-9ef07e5d7e64",
+  "parts": 4,
+  "flag": ""
+ },
+ {
+  "n": 86,
+  "name": "conversation-1",
+  "url": "/chat/80e4da68-9976-4825-a497-25f2a1cc0ee2",
+  "final": "/chat/80e4da68-9976-4825-a497-25f2a1cc0ee2",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 87,
+  "name": "conversation-2",
+  "url": "/chat/e2f98bd6-4a30-4b6f-be33-3f98d39be3fb",
+  "final": "/chat/e2f98bd6-4a30-4b6f-be33-3f98d39be3fb",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 88,
+  "name": "conversation-3",
+  "url": "/chat/4256d743-4377-4de0-96f7-647bce3e6c3d",
+  "final": "/chat/4256d743-4377-4de0-96f7-647bce3e6c3d",
+  "parts": 1,
+  "flag": ""
+ },
+ {
+  "n": 89,
+  "name": "profil-public-createur-1",
+  "url": "/creators/00b8b325-d106-469f-89f9-924ab37d78b5",
+  "final": "/creators/00b8b325-d106-469f-89f9-924ab37d78b5",
+  "parts": 6,
+  "flag": ""
+ },
+ {
+  "n": 90,
+  "name": "profil-public-createur-2",
+  "url": "/creators/4fecc65f-d6f4-4228-b0f3-f59c5023ca83",
+  "final": "/creators/4fecc65f-d6f4-4228-b0f3-f59c5023ca83",
+  "parts": 6,
+  "flag": ""
+ },
+ {
+  "n": 91,
+  "name": "profil-public-createur-3",
+  "url": "/creators/500765c4-fa67-48e6-90f5-1d45eecfeed5",
+  "final": "/creators/500765c4-fa67-48e6-90f5-1d45eecfeed5",
+  "parts": 6,
+  "flag": ""
+ },
+ {
+  "n": 92,
+  "name": "profil-public-createur-4",
+  "url": "/creators/072f39be-54a6-4181-9c36-fcad1bcefa36",
+  "final": "/creators/072f39be-54a6-4181-9c36-fcad1bcefa36",
+  "parts": 6,
+  "flag": ""
+ },
+ {
+  "n": 93,
+  "name": "page-publique-marque",
+  "url": "/brands/63bd0395-e106-4b03-a223-c63097afa16f",
+  "final": "/brands/63bd0395-e106-4b03-a223-c63097afa16f",
+  "parts": 4,
+  "flag": ""
+ }
+]

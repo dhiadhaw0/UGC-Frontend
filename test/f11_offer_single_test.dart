@@ -24,7 +24,9 @@ void main() {
     await openAt(tester, server, '/creator/offers/cc1', overrides: overrides);
 
     expect(backend.offerReads, 1);
-    expect(listCalls, 0);
+    // une seule lecture de la liste : celle de l'accueil, ouvert avant l'offre
+    // (carte « À traiter ») ; l'écran de l'offre n'en ajoute aucune.
+    expect(listCalls, 1);
     expect(text('Lancement été'), findsWidgets);
     expect(text("Accepter l'offre"), findsOneWidget);
   });

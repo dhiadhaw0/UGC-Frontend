@@ -5,6 +5,12 @@ abstract final class AppRoutes {
   static const String splash = '/';
   static const String login = '/login';
   static const String register = '/register';
+
+  /// Paramètre de l'inscription qui présélectionne le profil (`brand` ou
+  /// `creator`), utilisé par l'accueil public.
+  static const String registerTypeParam = 'type';
+  static String registerAs({required bool creator}) =>
+      '$register?$registerTypeParam=${creator ? 'creator' : 'brand'}';
   static const String verifyEmail = '/verify-email';
   static const String forgotPassword = '/forgot-password';
   static const String resetPassword = '/reset-password';
@@ -50,6 +56,11 @@ abstract final class AppRoutes {
     queryParameters: {'category': ?category, 'booking': ?bookingId},
   ).toString();
   static const String adminSupport = '/admin/support';
+  static const String adminTestimonials = '/admin/testimonials';
+  static const String adminTestimonialNew = '/admin/testimonials/new';
+  static const String adminTestimonialPattern =
+      '/admin/testimonials/:testimonialId';
+  static String adminTestimonial(String id) => '/admin/testimonials/$id';
   static const String adminContent = '/admin/content';
   static const String adminContentNew = '/admin/content/new';
   static const String adminContentPattern = '/admin/content/:pageId';

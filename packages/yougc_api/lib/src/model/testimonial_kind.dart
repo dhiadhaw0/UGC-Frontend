@@ -1,0 +1,23 @@
+//
+// AUTO-GENERATED FILE, DO NOT MODIFY!
+//
+
+// ignore_for_file: unused_element
+import 'package:json_annotation/json_annotation.dart';
+
+
+enum TestimonialKind {
+      @JsonValue(r'BRAND')
+      BRAND(r'BRAND'),
+      @JsonValue(r'CREATOR')
+      CREATOR(r'CREATOR'),
+      @JsonValue(r'unknown_default_open_api')
+      unknownDefaultOpenApi(r'unknown_default_open_api');
+
+  const TestimonialKind(this.value);
+
+  final String value;
+
+  @override
+  String toString() => value;
+}

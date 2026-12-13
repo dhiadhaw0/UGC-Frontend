@@ -31,6 +31,9 @@ abstract final class AppBreakpoints {
   /// Largeur maximale d'un contenu de formulaire ou de page de lecture.
   static const double contentMax = 640;
 
+  /// Largeur maximale de l'accueil public (web) : hors de ce cadre, marges.
+  static const double landingMax = 1080;
+
   /// Largeur d'une colonne du tableau Kanban des tâches.
   static const double kanbanColumn = 300;
 

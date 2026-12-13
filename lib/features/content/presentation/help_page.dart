@@ -100,7 +100,7 @@ class _HelpPageState extends ConsumerState<HelpPage> {
                   ],
                 ),
               const SizedBox(height: AppSpacing.md),
-              for (final p in shown) _FaqTile(summary: p, language: language),
+              for (final p in shown) FaqTile(summary: p, language: language),
               const SizedBox(height: AppSpacing.lg),
               if (const [
                 AppRole.brand,
@@ -122,18 +122,18 @@ class _HelpPageState extends ConsumerState<HelpPage> {
   }
 }
 
-/// Une question : la réponse (le corps de la page) est lue à l'ouverture.
-class _FaqTile extends ConsumerStatefulWidget {
-  const new({required this.summary, required this.language});
+/// Une question de la FAQ (aide et accueil public) : la réponse (le corps de la page) est lue à l'ouverture.
+class FaqTile extends ConsumerStatefulWidget {
+  const new({required this.summary, required this.language, super.key});
 
   final ContentPageSummary summary;
   final String language;
 
   @override
-  ConsumerState<_FaqTile> createState() => _FaqTileState();
+  ConsumerState<FaqTile> createState() => _FaqTileState();
 }
 
-class _FaqTileState extends ConsumerState<_FaqTile> {
+class _FaqTileState extends ConsumerState<FaqTile> {
   bool _open = false;
 
   @override

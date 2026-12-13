@@ -108,6 +108,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
         ),
         const SizedBox(height: AppSpacing.lg),
         Text(l10n.loginNoAccount, textAlign: TextAlign.center),
+        const SizedBox(height: AppSpacing.sm),
         AppButton(
           label: l10n.loginCreateAccount,
           variant: AppButtonVariant.secondary,

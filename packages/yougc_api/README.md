@@ -97,6 +97,7 @@ Class | Method | HTTP request | Description
 [*AdminApi*](doc/AdminApi.md) | [**userDetail**](doc/AdminApi.md#userdetail) | **GET** /api/v1/admin/users/{id} | Détail d&#39;un compte et historique de ses changements d&#39;état
 [*AdminApi*](doc/AdminApi.md) | [**verify**](doc/AdminApi.md#verify) | **POST** /api/v1/admin/creators/{id}/verify | Valide (VERIFIED) ou rejette (REJECTED) un créateur
 [*AdminApi*](doc/AdminApi.md) | [**verifyCreatorsInBatch**](doc/AdminApi.md#verifycreatorsinbatch) | **POST** /api/v1/admin/creators/verify-batch | Valide ou rejette plusieurs créateurs (50 au plus) : chacun est traité à part, le résultat est détaillé
+[*AdminHomeApi*](doc/AdminHomeApi.md) | [**adminHome**](doc/AdminHomeApi.md#adminhome) | **GET** /api/v1/admin/home | Accueil de l&#39;administrateur : alertes (SUPER), finance, modération ou support selon son rôle, et courbes de croissance
 [*AgenciesApi*](doc/AgenciesApi.md) | [**acceptAgencyInvitation**](doc/AgenciesApi.md#acceptagencyinvitation) | **POST** /api/v1/agency-invitations/{id}/accept | Accepte une invitation : je rejoins l&#39;agence avec une part de 0 % jusqu&#39;à ce que le propriétaire la fixe
 [*AgenciesApi*](doc/AgenciesApi.md) | [**agencyInvitations**](doc/AgenciesApi.md#agencyinvitations) | **GET** /api/v1/creators/me/agency-invitations | Mes invitations à rejoindre une agence
 [*AgenciesApi*](doc/AgenciesApi.md) | [**createAgency**](doc/AgenciesApi.md#createagency) | **POST** /api/v1/agencies | Crée mon agence (je suis propriétaire, avec 100 % des revenus)
@@ -145,6 +146,7 @@ Class | Method | HTTP request | Description
 [*BrandCollectionsApi*](doc/BrandCollectionsApi.md) | [**removeCreatorFromList**](doc/BrandCollectionsApi.md#removecreatorfromlist) | **DELETE** /api/v1/brands/me/creator-lists/{listId}/creators/{creatorId} | Retire un créateur d&#39;une de mes listes (sans effet s&#39;il n&#39;y est pas)
 [*BrandCollectionsApi*](doc/BrandCollectionsApi.md) | [**removeFavoriteCreator**](doc/BrandCollectionsApi.md#removefavoritecreator) | **DELETE** /api/v1/brands/me/favorites/{creatorId} | Retire un créateur des favoris (sans effet s&#39;il n&#39;y est pas)
 [*BrandCollectionsApi*](doc/BrandCollectionsApi.md) | [**renameCreatorList**](doc/BrandCollectionsApi.md#renamecreatorlist) | **PUT** /api/v1/brands/me/creator-lists/{listId} | Renomme une de mes listes (404 si elle n&#39;est pas à moi)
+[*BrandHomeApi*](doc/BrandHomeApi.md) | [**brandHome**](doc/BrandHomeApi.md#brandhome) | **GET** /api/v1/brands/me/home | Accueil de la marque : ce qui l&#39;attend, prochaine échéance, fonds en séquestre, campagne en cours et meilleur contenu
 [*BrandProfileApi*](doc/BrandProfileApi.md) | [**me2**](doc/BrandProfileApi.md#me2) | **GET** /api/v1/brands/me | Profil de la marque connectée
 [*BrandProfileApi*](doc/BrandProfileApi.md) | [**update4**](doc/BrandProfileApi.md#update4) | **PUT** /api/v1/brands/me | Met à jour le profil de la marque connectée
 [*BrandPublicPageApi*](doc/BrandPublicPageApi.md) | [**brandPublicJobs**](doc/BrandPublicPageApi.md#brandpublicjobs) | **GET** /api/v1/brands/{brandId}/jobs | Historique public des missions d&#39;une marque (ouvertes et pourvues), de la plus récente à la plus ancienne
@@ -164,11 +166,17 @@ Class | Method | HTTP request | Description
 [*ChatApi*](doc/ChatApi.md) | [**read**](doc/ChatApi.md#read) | **POST** /api/v1/conversations/{id}/read | Accusé de lecture : marque la conversation comme lue
 [*ChatApi*](doc/ChatApi.md) | [**send**](doc/ChatApi.md#send) | **POST** /api/v1/conversations/{id}/messages | Envoie un message TEXT ou FILE (diffusé en temps réel aux abonnés du WebSocket)
 [*ContentApi*](doc/ContentApi.md) | [**adminContentPages**](doc/ContentApi.md#admincontentpages) | **GET** /api/v1/admin/content/pages | Toutes les pages de contenu, publiées ou non (filtrables par famille)
+[*ContentApi*](doc/ContentApi.md) | [**adminTestimonials**](doc/ContentApi.md#admintestimonials) | **GET** /api/v1/admin/content/testimonials | Tous les témoignages, publiés ou non
 [*ContentApi*](doc/ContentApi.md) | [**contentPage**](doc/ContentApi.md#contentpage) | **GET** /api/v1/content/pages/{kind}/{slug} | Une page publiée (public) : langue demandée ou, à défaut, français ; 404 sinon
 [*ContentApi*](doc/ContentApi.md) | [**contentPages**](doc/ContentApi.md#contentpages) | **GET** /api/v1/content/pages | Pages publiées d&#39;une famille (public) : langue demandée ou, à défaut, français
 [*ContentApi*](doc/ContentApi.md) | [**createContentPage**](doc/ContentApi.md#createcontentpage) | **POST** /api/v1/admin/content/pages | Crée une page (409 CONTENT_ALREADY_EXISTS pour une même famille, un même identifiant et une même langue)
+[*ContentApi*](doc/ContentApi.md) | [**createTestimonial**](doc/ContentApi.md#createtestimonial) | **POST** /api/v1/admin/content/testimonials | Crée un témoignage (422 TESTIMONIAL_CONSENT_REQUIRED si publié sans accord confirmé ; 422 TESTIMONIAL_PHOTO_INVALID si la photo n&#39;est pas un lien https)
 [*ContentApi*](doc/ContentApi.md) | [**deleteContentPage**](doc/ContentApi.md#deletecontentpage) | **DELETE** /api/v1/admin/content/pages/{pageId} | Supprime une page
+[*ContentApi*](doc/ContentApi.md) | [**deleteTestimonial**](doc/ContentApi.md#deletetestimonial) | **DELETE** /api/v1/admin/content/testimonials/{testimonialId} | Supprime un témoignage
+[*ContentApi*](doc/ContentApi.md) | [**publicStats**](doc/ContentApi.md#publicstats) | **GET** /api/v1/content/stats | Chiffres de confiance de l&#39;accueil (public) : créateurs vérifiés, projets livrés, fonds passés par le séquestre par devise ; une valeur à zéro est omise
+[*ContentApi*](doc/ContentApi.md) | [**publicTestimonials**](doc/ContentApi.md#publictestimonials) | **GET** /api/v1/content/testimonials | Témoignages publiés (public) : langue demandée ou, à défaut, français ; 6 au plus
 [*ContentApi*](doc/ContentApi.md) | [**updateContentPage**](doc/ContentApi.md#updatecontentpage) | **PUT** /api/v1/admin/content/pages/{pageId} | Modifie une page (famille, identifiant et langue ne changent pas)
+[*ContentApi*](doc/ContentApi.md) | [**updateTestimonial**](doc/ContentApi.md#updatetestimonial) | **PUT** /api/v1/admin/content/testimonials/{testimonialId} | Modifie un témoignage (la langue ne change pas)
 [*ContractTemplatesApi*](doc/ContractTemplatesApi.md) | [**activeContractTemplates**](doc/ContractTemplatesApi.md#activecontracttemplates) | **GET** /api/v1/contract-templates | Modèles de contrat actifs (texte avec variables), par code et langue
 [*ContractTemplatesApi*](doc/ContractTemplatesApi.md) | [**adminContractTemplates**](doc/ContractTemplatesApi.md#admincontracttemplates) | **GET** /api/v1/admin/contract-templates | Tous les modèles de contrat, actifs ou non
 [*ContractTemplatesApi*](doc/ContractTemplatesApi.md) | [**createContractTemplate**](doc/ContractTemplatesApi.md#createcontracttemplate) | **POST** /api/v1/admin/contract-templates | Crée un modèle (422 TEMPLATE_UNKNOWN_VARIABLE si une variable {{...}} est inconnue)
@@ -181,6 +189,7 @@ Class | Method | HTTP request | Description
 [*CreatorEnrichmentApi*](doc/CreatorEnrichmentApi.md) | [**deleteCertification**](doc/CreatorEnrichmentApi.md#deletecertification) | **DELETE** /api/v1/creators/me/certifications/{certificationId} | Retire une de mes certifications (404 si elle n&#39;est pas à moi)
 [*CreatorEnrichmentApi*](doc/CreatorEnrichmentApi.md) | [**updateCaseStudy**](doc/CreatorEnrichmentApi.md#updatecasestudy) | **PUT** /api/v1/creators/me/case-studies/{caseStudyId} | Modifie une de mes études de cas (404 si elle n&#39;est pas à moi)
 [*CreatorEnrichmentApi*](doc/CreatorEnrichmentApi.md) | [**updateEnrichment**](doc/CreatorEnrichmentApi.md#updateenrichment) | **PUT** /api/v1/creators/me/enrichment | Remplace compétences, langues, secteurs, vidéo de présentation et délai habituel
+[*CreatorHomeApi*](doc/CreatorHomeApi.md) | [**creatorHome**](doc/CreatorHomeApi.md#creatorhome) | **GET** /api/v1/creators/me/home | Accueil du créateur : marques ayant consulté son profil (anonyme, au-dessus d&#39;un seuil) et délai habituel de validation
 [*CreatorProfileApi*](doc/CreatorProfileApi.md) | [**addPortfolioItem**](doc/CreatorProfileApi.md#addportfolioitem) | **POST** /api/v1/creators/me/portfolio | Ajoute au portfolio un fichier déjà envoyé via l&#39;URL pré-signée
 [*CreatorProfileApi*](doc/CreatorProfileApi.md) | [**byId**](doc/CreatorProfileApi.md#byid) | **GET** /api/v1/creators/{id} | Profil d&#39;un créateur (visible s&#39;il est vérifié, ou pour son propriétaire / un admin)
 [*CreatorProfileApi*](doc/CreatorProfileApi.md) | [**deletePortfolioItem**](doc/CreatorProfileApi.md#deleteportfolioitem) | **DELETE** /api/v1/creators/me/portfolio/{itemId} | Retire un élément du portfolio (suppression logique)
@@ -391,6 +400,20 @@ Class | Method | HTTP request | Description
  - [AccountStatus](doc/AccountStatus.md)
  - [AdminBriefView](doc/AdminBriefView.md)
  - [AdminCreatorView](doc/AdminCreatorView.md)
+ - [AdminHomeAlerts](doc/AdminHomeAlerts.md)
+ - [AdminHomeCheck](doc/AdminHomeCheck.md)
+ - [AdminHomeDocuments](doc/AdminHomeDocuments.md)
+ - [AdminHomeFinance](doc/AdminHomeFinance.md)
+ - [AdminHomeGrowth](doc/AdminHomeGrowth.md)
+ - [AdminHomeModeration](doc/AdminHomeModeration.md)
+ - [AdminHomeReconciliation](doc/AdminHomeReconciliation.md)
+ - [AdminHomeSignupDay](doc/AdminHomeSignupDay.md)
+ - [AdminHomeSupport](doc/AdminHomeSupport.md)
+ - [AdminHomeTopBrand](doc/AdminHomeTopBrand.md)
+ - [AdminHomeTopCreator](doc/AdminHomeTopCreator.md)
+ - [AdminHomeView](doc/AdminHomeView.md)
+ - [AdminHomeVolumeDay](doc/AdminHomeVolumeDay.md)
+ - [AdminHomeVolumeSeries](doc/AdminHomeVolumeSeries.md)
  - [AdminPaymentView](doc/AdminPaymentView.md)
  - [AdminReportView](doc/AdminReportView.md)
  - [AdminRole](doc/AdminRole.md)
@@ -430,10 +453,12 @@ Class | Method | HTTP request | Description
  - [BookingStatus](doc/BookingStatus.md)
  - [BookingSummaryView](doc/BookingSummaryView.md)
  - [BookingView](doc/BookingView.md)
+ - [BrandHomeView](doc/BrandHomeView.md)
  - [BrandPerformanceView](doc/BrandPerformanceView.md)
  - [BrandPublicView](doc/BrandPublicView.md)
  - [BrandStatsView](doc/BrandStatsView.md)
  - [BrandSubscriptionRow](doc/BrandSubscriptionRow.md)
+ - [BrandTodoCounts](doc/BrandTodoCounts.md)
  - [BrandUpdate](doc/BrandUpdate.md)
  - [BrandView](doc/BrandView.md)
  - [BriefDeliverable](doc/BriefDeliverable.md)
@@ -491,6 +516,7 @@ Class | Method | HTTP request | Description
  - [CreatorBadge](doc/CreatorBadge.md)
  - [CreatorCampaignStatus](doc/CreatorCampaignStatus.md)
  - [CreatorEnrichmentView](doc/CreatorEnrichmentView.md)
+ - [CreatorHomeView](doc/CreatorHomeView.md)
  - [CreatorInsightRow](doc/CreatorInsightRow.md)
  - [CreatorListRequest](doc/CreatorListRequest.md)
  - [CreatorListView](doc/CreatorListView.md)
@@ -538,6 +564,9 @@ Class | Method | HTTP request | Description
  - [GratuityStatus](doc/GratuityStatus.md)
  - [GratuityView](doc/GratuityView.md)
  - [HealthResponse](doc/HealthResponse.md)
+ - [HomeBestContent](doc/HomeBestContent.md)
+ - [HomeLiveCampaign](doc/HomeLiveCampaign.md)
+ - [HomeNextDeadline](doc/HomeNextDeadline.md)
  - [InsightRequest](doc/InsightRequest.md)
  - [InsightSource](doc/InsightSource.md)
  - [InsightView](doc/InsightView.md)
@@ -651,6 +680,8 @@ Class | Method | HTTP request | Description
  - [ProposalSource](doc/ProposalSource.md)
  - [ProposalStatus](doc/ProposalStatus.md)
  - [PublicReviewView](doc/PublicReviewView.md)
+ - [PublicStatsMoney](doc/PublicStatsMoney.md)
+ - [PublicStatsView](doc/PublicStatsView.md)
  - [QuoteOfferRequest](doc/QuoteOfferRequest.md)
  - [QuoteRequest](doc/QuoteRequest.md)
  - [QuoteStatus](doc/QuoteStatus.md)
@@ -728,6 +759,10 @@ Class | Method | HTTP request | Description
  - [TaxonomyView](doc/TaxonomyView.md)
  - [TeamMemberView](doc/TeamMemberView.md)
  - [TeamView](doc/TeamView.md)
+ - [TestimonialAdminView](doc/TestimonialAdminView.md)
+ - [TestimonialKind](doc/TestimonialKind.md)
+ - [TestimonialRequest](doc/TestimonialRequest.md)
+ - [TestimonialView](doc/TestimonialView.md)
  - [TokenResponse](doc/TokenResponse.md)
  - [UgcBriefSource](doc/UgcBriefSource.md)
  - [UgcBriefView](doc/UgcBriefView.md)

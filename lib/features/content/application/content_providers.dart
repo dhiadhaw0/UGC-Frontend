@@ -37,6 +37,24 @@ final adminContentProvider = FutureProvider.autoDispose
       (ref, kind) => ref.watch(contentRepositoryProvider).adminList(kind),
     );
 
+/// Chiffres de confiance de l'accueil public.
+final publicStatsProvider = FutureProvider.autoDispose<PublicStatsView>(
+  (ref) => ref.watch(contentRepositoryProvider).stats(),
+);
+
+/// Témoignages publiés dans une langue (le serveur sert le français à défaut).
+final testimonialsProvider = FutureProvider.autoDispose
+    .family<List<TestimonialView>, String>(
+      (ref, language) =>
+          ref.watch(contentRepositoryProvider).testimonials(language: language),
+    );
+
+/// Tous les témoignages (publiés ou non), pour l'administrateur.
+final adminTestimonialsProvider =
+    FutureProvider.autoDispose<List<TestimonialAdminView>>(
+      (ref) => ref.watch(contentRepositoryProvider).adminTestimonials(),
+    );
+
 /// Gestion des pages par l'administrateur. Relit tout après chaque action,
 /// réussie ou refusée (doublon, texte trop long : le serveur tranche).
 class ContentActions extends ActionNotifier {
@@ -66,4 +84,36 @@ class ContentActions extends ActionNotifier {
 final NotifierProvider<ContentActions, ActionState> contentActionsProvider =
     NotifierProvider.autoDispose<ContentActions, ActionState>(
       ContentActions.new,
+    );
+
+/// Gestion des témoignages par l'administrateur : relit tout après chaque
+/// action, réussie ou refusée (accord manquant, lien de photo invalide : le
+/// serveur tranche).
+class TestimonialActions extends ActionNotifier {
+  Future<bool> _act(Future<void> Function(ContentRepository r) call) =>
+      run(() async {
+        try {
+          await call(ref.read(contentRepositoryProvider));
+        } finally {
+          ref
+            ..invalidate(adminTestimonialsProvider)
+            ..invalidate(testimonialsProvider);
+        }
+      });
+
+  void reset() => state = const ActionState();
+
+  Future<bool> create(TestimonialRequest request) =>
+      _act((r) => r.createTestimonial(request));
+
+  Future<bool> update(String id, TestimonialRequest request) =>
+      _act((r) => r.updateTestimonial(id, request));
+
+  Future<bool> delete(String id) => _act((r) => r.deleteTestimonial(id));
+}
+
+final NotifierProvider<TestimonialActions, ActionState>
+testimonialActionsProvider =
+    NotifierProvider.autoDispose<TestimonialActions, ActionState>(
+      TestimonialActions.new,
     );

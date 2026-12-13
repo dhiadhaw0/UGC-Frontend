@@ -63,6 +63,7 @@ class TeamBuildPage extends ConsumerWidget {
           return LayoutBuilder(
             builder: (context, constraints) {
               final search = CreatorSearchPane(
+                singleColumn: true,
                 onOpen: (c) {
                   final id = c.id;
                   if (id != null) {

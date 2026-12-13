@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:yougc/design_system/theme/app_theme.dart';
 import 'package:yougc/design_system/tokens/app_colors.dart';
+import 'package:yougc/design_system/tokens/app_effects.dart';
 import 'package:yougc/design_system/tokens/app_spacing.dart';
 
 /// Contenu du haut d'un [HeroSheetView]. [offset] = pixels déjà défilés,
@@ -22,6 +23,7 @@ class HeroSheetView extends StatelessWidget {
     required this.children,
     this.expandedHeight = 300,
     this.collapsedHeight = 72,
+    this.background,
     this.controller,
     super.key,
   });
@@ -36,6 +38,10 @@ class HeroSheetView extends StatelessWidget {
   final List<Widget> children;
   final double expandedHeight;
   final double collapsedHeight;
+
+  /// Photo plein cadre sous l'en-tête (remplace la lueur dorée) : elle se
+  /// fond dans le noir quand la barre se réduit.
+  final Widget? background;
   final ScrollController? controller;
 
   @override
@@ -54,6 +60,7 @@ class HeroSheetView extends StatelessWidget {
             maxHeight: expandedHeight,
             minHeight: collapsedHeight,
             sheetColor: sheet,
+            background: background,
           ),
         ),
         SliverFillRest(
@@ -93,8 +100,10 @@ class _HeroDelegate extends SliverPersistentHeaderDelegate {
     required this.maxHeight,
     required this.minHeight,
     required this.sheetColor,
+    this.background,
   });
 
+  final Widget? background;
   final HeroBuilder expanded;
   final HeroBuilder collapsed;
   final double maxHeight;
@@ -114,6 +123,7 @@ class _HeroDelegate extends SliverPersistentHeaderDelegate {
       old.maxHeight != maxHeight ||
       old.minHeight != minHeight ||
       old.sheetColor != sheetColor ||
+      old.background != background ||
       old.expanded != expanded ||
       old.collapsed != collapsed;
 
@@ -142,42 +152,64 @@ class _HeroDelegate extends SliverPersistentHeaderDelegate {
               ),
             ),
           ),
-          // Lueur dorée : elle glisse moins vite que le contenu (parallaxe).
-          Positioned.fill(
-            child: IgnorePointer(
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: RadialGradient(
-                    center: AlignmentDirectional(
-                      0.95 - t * 0.5,
-                      -0.9 + t * 1.2,
+          if (background != null)
+            Positioned.fill(
+              child: Opacity(
+                opacity: (1 - t * 1.4).clamp(0.0, 1.0),
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    Transform.translate(
+                      offset: Offset(0, shrinkOffset * 0.25),
+                      child: background,
                     ),
-                    radius: 0.9,
-                    colors: [
-                      AppPalette.sun.withValues(alpha: 0.55 * (1 - t * 0.5)),
-                      AppPalette.sun.withValues(alpha: 0),
-                    ],
+                    const DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: AppScrims.photoBottom,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          // Lueur dorée : elle glisse moins vite que le contenu (parallaxe).
+          if (background == null)
+            Positioned.fill(
+              child: IgnorePointer(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: RadialGradient(
+                      center: AlignmentDirectional(
+                        0.95 - t * 0.5,
+                        -0.9 + t * 1.2,
+                      ),
+                      radius: 0.9,
+                      colors: [
+                        AppPalette.sun.withValues(alpha: 0.55 * (1 - t * 0.5)),
+                        AppPalette.sun.withValues(alpha: 0),
+                      ],
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
-          Positioned.fill(
-            child: IgnorePointer(
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: RadialGradient(
-                    center: const AlignmentDirectional(-1.1, 0.9),
-                    radius: 0.8,
-                    colors: [
-                      AppPalette.honey.withValues(alpha: 0.22 * (1 - t)),
-                      AppPalette.honey.withValues(alpha: 0),
-                    ],
+          if (background == null)
+            Positioned.fill(
+              child: IgnorePointer(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: RadialGradient(
+                      center: const AlignmentDirectional(-1.1, 0.9),
+                      radius: 0.8,
+                      colors: [
+                        AppPalette.honey.withValues(alpha: 0.22 * (1 - t)),
+                        AppPalette.honey.withValues(alpha: 0),
+                      ],
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
           // Grand en-tête : monte plus lentement que le défilement.
           if (fadeOut > 0)
             Positioned(

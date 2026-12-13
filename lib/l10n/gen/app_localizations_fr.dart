@@ -8857,4 +8857,762 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get perfCreatorContent => 'Résultats de mes contenus';
+
+  @override
+  String get bhTodoTitle => 'À faire aujourd’hui';
+
+  @override
+  String get bhTodoDone => 'Rien n’attend votre décision. Beau travail !';
+
+  @override
+  String bhTodoDeliveries(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count livraisons à valider',
+      one: '1 livraison à valider',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bhTodoContents(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count contenus de campagne à relire',
+      one: '1 contenu de campagne à relire',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bhTodoApplications(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count candidatures à examiner',
+      one: '1 candidature à examiner',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bhTodoQuotes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count devis reçus à décider',
+      one: '1 devis reçu à décider',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bhTodoToPay(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count réservations à payer',
+      one: '1 réservation à payer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bhTodoContracts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count contrats à signer',
+      one: '1 contrat à signer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bhTodoMeetings(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rendez-vous dans les 24 h',
+      one: '1 rendez-vous dans les 24 h',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bhNextTitle => 'Prochaine échéance';
+
+  @override
+  String get bhNextMeeting => 'Rendez-vous';
+
+  @override
+  String get bhNextMilestone => 'Jalon';
+
+  @override
+  String get bhNextTask => 'Tâche';
+
+  @override
+  String get bhNextShoot => 'Tournage';
+
+  @override
+  String get bhNextToday => 'Aujourd’hui';
+
+  @override
+  String get bhNextTomorrow => 'Demain';
+
+  @override
+  String bhNextInDays(int count) {
+    return 'Dans $count jours';
+  }
+
+  @override
+  String bhNextInHours(int count) {
+    return 'Dans $count h';
+  }
+
+  @override
+  String get bhNextNow => 'Maintenant';
+
+  @override
+  String get bhFiguresTitle => 'Votre activité';
+
+  @override
+  String get bhFiguresInProgress => 'Productions en cours';
+
+  @override
+  String get bhFiguresSpent => 'Argent engagé';
+
+  @override
+  String get bhFiguresRating => 'Note moyenne';
+
+  @override
+  String get bhFiguresNoRating => 'Pas encore noté';
+
+  @override
+  String get bhRecoTitle => 'Créateurs pour vous';
+
+  @override
+  String get bhRecoFavorite => 'Ajouter aux favoris';
+
+  @override
+  String get bhRecoUnfavorite => 'Retirer des favoris';
+
+  @override
+  String get bhResumeTitle => 'Reprendre où vous étiez';
+
+  @override
+  String get bhResumeDraft => 'Brief commencé';
+
+  @override
+  String get bhResumeProfiles => 'Derniers profils consultés';
+
+  @override
+  String get bhQuickHint => 'Ouvre un brief avec le bon type déjà choisi.';
+
+  @override
+  String get bhLiveTitle => 'Campagne en cours';
+
+  @override
+  String bhLiveProgress(int delivered, int expected) {
+    return '$delivered contenus livrés sur $expected';
+  }
+
+  @override
+  String get bhLiveViews => 'Vues cumulées';
+
+  @override
+  String get bhLiveRoi => 'ROI mesuré';
+
+  @override
+  String get bhLiveNoMeasure => 'Pas encore de mesure';
+
+  @override
+  String bhLiveBudget(int percent) {
+    return '$percent % du budget engagé';
+  }
+
+  @override
+  String bhLiveBudgetAlert(int percent) {
+    return 'Attention : $percent % du budget est déjà engagé.';
+  }
+
+  @override
+  String get bhBestTitle => 'Meilleur contenu du moment';
+
+  @override
+  String bhBestBy(String name) {
+    return 'Par $name';
+  }
+
+  @override
+  String bhBestViews(String views) {
+    return '$views vues';
+  }
+
+  @override
+  String get bhEscrowTitle => 'Vos fonds sont en séquestre';
+
+  @override
+  String bhEscrowBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Protégés dans $count paiements : les créateurs ne sont payés qu’après votre validation.',
+      one: 'Protégés dans 1 paiement : les créateurs ne sont payés qu’après votre validation.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bhOfferTitle => 'Offre du moment';
+
+  @override
+  String bhOfferPlan(String name) {
+    return 'Formule $name';
+  }
+
+  @override
+  String get bhOfferNoPlan => 'Aucune formule active';
+
+  @override
+  String get bhOfferHint =>
+      'Une formule, un code promo ou le parrainage peuvent réduire votre commission.';
+
+  @override
+  String get chEarningsTitle => 'Mes gains';
+
+  @override
+  String get chEarningsMonth => 'Gain net du mois';
+
+  @override
+  String get chEarningsWallet => 'Solde du portefeuille';
+
+  @override
+  String get chEarningsEscrow => 'En séquestre, à libérer';
+
+  @override
+  String get chEarningsEscrowHint => 'Libéré après la validation de la marque.';
+
+  @override
+  String get chEarningsChart => '6 derniers mois';
+
+  @override
+  String get chEarningsNone =>
+      'Pas encore de gains. Vos premiers apparaîtront ici.';
+
+  @override
+  String chEarningsBar(String month, String amount) {
+    return '$month : $amount';
+  }
+
+  @override
+  String get chTasksTitle => 'À traiter';
+
+  @override
+  String get chTasksDone => 'Rien d’urgent pour le moment.';
+
+  @override
+  String get chDueToday => 'Livraison aujourd’hui';
+
+  @override
+  String get chDueTomorrow => 'Livraison demain';
+
+  @override
+  String chDueIn(int count) {
+    return 'Livraison dans $count jours';
+  }
+
+  @override
+  String chOverdue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'En retard de $count jours',
+      one: 'En retard d’1 jour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String chRespondBy(String when) {
+    return 'Répondez avant $when';
+  }
+
+  @override
+  String get chJobsTitle => 'Missions pour votre métier';
+
+  @override
+  String chJobDeadline(String date) {
+    return 'Avant le $date';
+  }
+
+  @override
+  String get chJobNoDeadline => 'Sans date limite';
+
+  @override
+  String get chProfileTitle => 'Votre réputation';
+
+  @override
+  String chProfileComplete(int percent) {
+    return 'Profil complété à $percent %';
+  }
+
+  @override
+  String get chProfileFinish => 'Compléter mon profil';
+
+  @override
+  String chProfileSuccess(int percent) {
+    return 'Taux de réussite : $percent %';
+  }
+
+  @override
+  String chProfileResponse(int hours) {
+    return 'Répond en $hours h en moyenne';
+  }
+
+  @override
+  String get chProfileNoStats =>
+      'Vos statistiques apparaîtront après vos premières missions.';
+
+  @override
+  String chViews(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count marques ont consulté votre profil cette semaine',
+      one: '1 marque a consulté votre profil cette semaine',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get chLastReview => 'Dernier avis reçu';
+
+  @override
+  String get chPortfolioTitle => 'Votre portfolio';
+
+  @override
+  String get chPortfolioAdd => 'Ajouter un projet';
+
+  @override
+  String get chPortfolioEmpty =>
+      'Montrez votre travail aux marques : ajoutez votre premier projet.';
+
+  @override
+  String get chAgendaTitle => 'Votre semaine';
+
+  @override
+  String get chAgendaNext => 'Prochain rendez-vous';
+
+  @override
+  String chAgendaCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count événements cette semaine',
+      one: '1 événement cette semaine',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get chAgendaEmpty => 'Rien de prévu cette semaine.';
+
+  @override
+  String get chAdviceTitle => 'Conseil du jour';
+
+  @override
+  String get chTimelineTitle => 'Votre parcours';
+
+  @override
+  String get chStepRegistered => 'Inscrit';
+
+  @override
+  String get chStepProfile => 'Profil';
+
+  @override
+  String get chStepReview => 'Validation par l’équipe';
+
+  @override
+  String get chStepMissions => 'Premières missions';
+
+  @override
+  String get chStepDone => 'Étape terminée';
+
+  @override
+  String get chStepCurrent => 'Étape en cours';
+
+  @override
+  String get chStepTodo => 'À venir';
+
+  @override
+  String chEstimate(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Délai habituel de validation : environ $count jours',
+      one: 'Délai habituel de validation : environ 1 jour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ahAlertsTitle => 'À surveiller';
+
+  @override
+  String get ahAlertsAllClear => 'Aucune alerte pour le moment.';
+
+  @override
+  String get ahAlertWithdrawals => 'Retraits en attente';
+
+  @override
+  String get ahAlertDisputes => 'Litiges ouverts depuis plus de 48 h';
+
+  @override
+  String get ahAlertScanStuck =>
+      'Fichiers en attente d’analyse depuis plus de 10 min';
+
+  @override
+  String get ahAlertScanError => 'Fichiers en erreur d’analyse';
+
+  @override
+  String get ahAlertLedger => 'Paiements au grand livre déséquilibré';
+
+  @override
+  String get ahFinanceTitle => 'Finance';
+
+  @override
+  String get ahFinanceEscrow => 'En séquestre';
+
+  @override
+  String get ahFinanceWithdrawals => 'Retraits à payer';
+
+  @override
+  String get ahFinanceWithdrawalsTotal => 'Total à virer';
+
+  @override
+  String get ahFinanceDocuments => 'Documents émis ce mois-ci';
+
+  @override
+  String get ahDocInvoices => 'Factures de commission';
+
+  @override
+  String get ahDocStatements => 'Relevés de versement';
+
+  @override
+  String get ahDocCertificates => 'Certificats de retenue';
+
+  @override
+  String get ahFinanceRefunds => 'Remboursements (30 jours)';
+
+  @override
+  String ahFinanceRefundsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count remboursements',
+      one: '1 remboursement',
+      zero: 'Aucun remboursement',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ahReconTitle => 'Rapprochement';
+
+  @override
+  String get ahReconIntro =>
+      'Contrôles internes du grand livre, du séquestre et des retraits. Ils ne comparent pas la plateforme à son prestataire de paiement.';
+
+  @override
+  String get ahReconOk => 'Tout concorde';
+
+  @override
+  String get ahReconIssue => 'À vérifier';
+
+  @override
+  String get ahCheckLedger => 'Grand livre équilibré pour chaque paiement';
+
+  @override
+  String get ahCheckEscrow => 'Séquestre du grand livre = parts en attente';
+
+  @override
+  String get ahCheckWithdrawals =>
+      'Chaque retrait a retenu son montant au portefeuille';
+
+  @override
+  String ahCheckCount(int count) {
+    return '$count en écart';
+  }
+
+  @override
+  String ahCheckGap(String amount) {
+    return 'Écart : $amount';
+  }
+
+  @override
+  String get ahModerationTitle => 'Modération';
+
+  @override
+  String get ahModPending => 'Créateurs en attente';
+
+  @override
+  String get ahModBatch => 'Vérifier par lot';
+
+  @override
+  String get ahModReports => 'Signalements ouverts';
+
+  @override
+  String get ahModSuspended => 'Comptes suspendus (7 jours)';
+
+  @override
+  String get ahModDisputes => 'Litiges ouverts';
+
+  @override
+  String get ahSupportTitle => 'Support';
+
+  @override
+  String get ahSupWaiting => 'Tickets sans réponse';
+
+  @override
+  String get ahSupMediations => 'Médiations ouvertes';
+
+  @override
+  String get ahSupAverage => 'Première réponse en moyenne';
+
+  @override
+  String ahSupAverageValue(String hours) {
+    return '$hours h';
+  }
+
+  @override
+  String ahSupSamples(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'sur $count tickets des 30 derniers jours',
+      one: 'sur 1 ticket des 30 derniers jours',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ahSupNone => 'Pas encore de réponse à mesurer.';
+
+  @override
+  String get ahGrowthTitle => 'Croissance (30 jours)';
+
+  @override
+  String get ahGrowthSignups => 'Inscriptions';
+
+  @override
+  String ahGrowthSignupsTotals(int brands, int creators) {
+    return '$brands marques · $creators créateurs';
+  }
+
+  @override
+  String ahGrowthVolume(String currency) {
+    return 'Volume de paiements ($currency)';
+  }
+
+  @override
+  String ahGrowthPeak(String amount) {
+    return 'Pic : $amount';
+  }
+
+  @override
+  String ahGrowthToday(String amount) {
+    return 'Aujourd’hui : $amount';
+  }
+
+  @override
+  String get ahGrowthNoVolume => 'Aucun paiement encaissé sur 30 jours.';
+
+  @override
+  String get ahTopBrands => 'Top marques';
+
+  @override
+  String get ahTopCreators => 'Top créateurs';
+
+  @override
+  String ahTopBrandRow(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count paiements',
+      one: '1 paiement',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ahTopCreatorRow(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count parts libérées',
+      one: '1 part libérée',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ahTopEmpty => 'Pas encore d’activité sur 30 jours.';
+
+  @override
+  String get ldHeroTitle => 'Trouvez le bon créateur en 24 h';
+
+  @override
+  String get ldHeroSubtitle =>
+      'Photographes, vidéastes, créateurs de contenu et consultants vérifiés. Votre paiement reste en séquestre jusqu’à la livraison validée.';
+
+  @override
+  String get ldImBrand => 'Je suis une marque';
+
+  @override
+  String get ldImCreator => 'Je suis un créateur';
+
+  @override
+  String get ldTrustTitle => 'La confiance, en chiffres';
+
+  @override
+  String ldTrustCreators(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'créateurs vérifiés',
+      one: 'créateur vérifié',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ldTrustProjects(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'projets livrés',
+      one: 'projet livré',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ldTrustFunds => 'passés par le séquestre';
+
+  @override
+  String get ldStep1Title => 'Décrivez votre besoin';
+
+  @override
+  String get ldStep1Body =>
+      'Type de production, budget, dates : quelques questions, et des créateurs adaptés vous sont proposés dès l’envoi.';
+
+  @override
+  String get ldStep2Title => 'Choisissez votre équipe';
+
+  @override
+  String get ldStep2Body =>
+      'Comparez portfolios, tarifs et avis, puis réservez les créateurs qui vous correspondent.';
+
+  @override
+  String get ldStep3Title => 'Payez en sécurité, recevez vos fichiers';
+
+  @override
+  String get ldStep3Body =>
+      'Votre argent reste en séquestre : il n’est libéré au créateur qu’une fois la livraison approuvée.';
+
+  @override
+  String get ldTestimonialsTitle => 'Ils nous font confiance';
+
+  @override
+  String get ldKindBrand => 'Marque';
+
+  @override
+  String get ldKindCreator => 'Créateur';
+
+  @override
+  String get ldFaqAll => 'Toute l’aide';
+
+  @override
+  String get ldFinalTitle => 'Prêt à lancer votre premier projet ?';
+
+  @override
+  String get ldFinalBody =>
+      'Créez un compte gratuitement : vous ne payez que lorsque vous réservez.';
+
+  @override
+  String get ldAdminTitle => 'Témoignages';
+
+  @override
+  String get ldAdminHint => 'Citations et photos de l’accueil public';
+
+  @override
+  String get ldAdminNew => 'Nouveau témoignage';
+
+  @override
+  String get ldAdminEdit => 'Modifier le témoignage';
+
+  @override
+  String get ldAdminEmpty =>
+      'Aucun témoignage. Ajoutez-en un avec l’accord de la personne.';
+
+  @override
+  String get ldAdminDeleteTitle => 'Supprimer ce témoignage ?';
+
+  @override
+  String get ldAdminDeleteBody => 'Il disparaîtra de l’accueil public.';
+
+  @override
+  String get ldAdminSaved => 'Témoignage enregistré.';
+
+  @override
+  String get ldAdminSectionPerson => 'Personne';
+
+  @override
+  String get ldAdminSectionQuote => 'Citation';
+
+  @override
+  String get ldAdminKind => 'Qui témoigne';
+
+  @override
+  String get ldAdminAuthor => 'Nom affiché';
+
+  @override
+  String get ldAdminLabel => 'Fonction ou entreprise (facultatif)';
+
+  @override
+  String get ldAdminQuote => 'Citation';
+
+  @override
+  String get ldAdminPhoto => 'Lien de la photo (facultatif)';
+
+  @override
+  String get ldAdminPhotoHelp =>
+      'Lien https d’une photo dont vous avez le droit de vous servir. Aucun fichier n’est envoyé.';
+
+  @override
+  String get ldAdminPhotoInvalid => 'Le lien doit commencer par https://';
+
+  @override
+  String get ldAdminConsent =>
+      'J’ai l’accord de la personne pour publier sa citation et sa photo';
+
+  @override
+  String get ldAdminConsentHelp => 'Obligatoire pour publier.';
+
+  @override
+  String get ldAdminPublished => 'Publié sur l’accueil';
+
+  @override
+  String get ldAdminNoConsent => 'Sans accord';
+
+  @override
+  String get errTestimonialConsent =>
+      'Confirmez l’accord de la personne avant de publier ce témoignage.';
+
+  @override
+  String get errTestimonialPhoto => 'La photo doit être un lien https.';
 }

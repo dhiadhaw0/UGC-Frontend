@@ -48,7 +48,7 @@ class PublicReviewsSection extends ConsumerWidget {
           data: (page) => Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              for (final review in page.items) _ReviewCard(review: review),
+              for (final review in page.items) PublicReviewCard(review: review),
               if (page.loadMoreFailure != null)
                 Text(
                   l10n.reviewsLoadMoreFailed,
@@ -71,8 +71,8 @@ class PublicReviewsSection extends ConsumerWidget {
   }
 }
 
-class _ReviewCard extends ConsumerWidget {
-  const new({required this.review});
+class PublicReviewCard extends ConsumerWidget {
+  const new({required this.review, super.key});
 
   final PublicReviewView review;
 

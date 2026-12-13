@@ -162,9 +162,9 @@ class BentoTile extends StatelessWidget {
   }
 }
 
-/// Grille « bento » : une grande tuile à gauche, deux petites empilées à
-/// droite, puis des rangées de deux. Texte agrandi : une seule colonne.
-/// Les trois premières tuiles sont les plus visibles : y mettre l'essentiel.
+/// Grille de raccourcis : des disques à icône avec leur libellé dessous, quatre
+/// par rangée (deux au-delà de 130 % de texte). Les tuiles fournissent l'icône,
+/// le libellé et l'action ; la teinte [BentoTone.sun] met l'icône en jaune.
 class BentoGrid extends StatelessWidget {
   const new({required this.tiles, super.key});
 
@@ -172,54 +172,86 @@ class BentoGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const gap = SizedBox(width: AppSpacing.md, height: AppSpacing.md);
     final scale = MediaQuery.textScalerOf(context).scale(1);
-    if (scale > 1.3 || tiles.length < 3) {
-      return Column(
-        children: [
-          for (final (i, t) in tiles.indexed) ...[if (i > 0) gap, t],
-        ],
-      );
-    }
-    final rest = tiles.sublist(3);
-    return Column(
-      children: [
-        IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Expanded(child: tiles[0]),
-              gap,
-              Expanded(
-                child: Column(
-                  children: [
-                    Expanded(child: tiles[1]),
-                    gap,
-                    Expanded(child: tiles[2]),
-                  ],
-                ),
+    final columns = scale > 1.3 ? 2 : 4;
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        const gap = AppSpacing.sm;
+        final width = (constraints.maxWidth - gap * (columns - 1)) / columns;
+        return Wrap(
+          spacing: gap,
+          runSpacing: AppSpacing.md,
+          children: [
+            for (final t in tiles)
+              SizedBox(
+                width: width,
+                child: _QuickAction(tile: t),
               ),
-            ],
-          ),
-        ),
-        for (var i = 0; i < rest.length; i += 2) ...[
-          gap,
-          IntrinsicHeight(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
+          ],
+        );
+      },
+    );
+  }
+}
+
+class _QuickAction extends StatelessWidget {
+  const new({required this.tile});
+
+  final BentoTile tile;
+
+  @override
+  Widget build(BuildContext context) {
+    final dark = context.theme.brightness == Brightness.dark;
+    final highlighted = tile.tone == BentoTone.sun;
+    final disc = highlighted
+        ? AppPalette.sun
+        : dark
+        ? AppPalette.night2
+        : AppPalette.white;
+    final iconColor = highlighted
+        ? AppPalette.ink
+        : dark
+        ? AppPalette.sun
+        : AppPalette.ink;
+    return PressScale(
+      child: Semantics(
+        button: true,
+        label: tile.label,
+        excludeSemantics: true,
+        onTap: tile.onTap,
+        child: InkWell(
+          onTap: tile.onTap,
+          borderRadius: BorderRadius.circular(AppRadii.lg),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+            child: Column(
               children: [
-                Expanded(child: rest[i]),
-                gap,
-                Expanded(
-                  child: i + 1 < rest.length
-                      ? rest[i + 1]
-                      : const SizedBox.shrink(),
+                DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: disc,
+                    shape: BoxShape.circle,
+                    boxShadow: AppShadows.soft(context.theme.brightness),
+                  ),
+                  child: SizedBox.square(
+                    dimension: AppSpacing.xxl + AppSpacing.xl,
+                    child: Icon(tile.icon, color: iconColor),
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.sm),
+                Text(
+                  tile.label,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  textAlign: TextAlign.center,
+                  style: context.text.labelSmall?.copyWith(
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ],
             ),
           ),
-        ],
-      ],
+        ),
+      ),
     );
   }
 }

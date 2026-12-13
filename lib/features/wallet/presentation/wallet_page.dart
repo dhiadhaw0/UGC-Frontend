@@ -137,24 +137,36 @@ class _WalletBody extends ConsumerWidget {
                             ChoiceChip(
                               label: Text(l10n.walletModeStripe),
                               selected: mode == PayoutMode.STRIPE,
-                              onSelected: busy || mode == PayoutMode.STRIPE
+                              // Une puce sélectionnée reste active (rien à faire) :
+                              // désactivée, le framework l'affiche en grisé.
+                              onSelected: busy
                                   ? null
-                                  : (_) => unawaited(
-                                      ref
-                                          .read(walletActionsProvider.notifier)
-                                          .setMode(PayoutMode.STRIPE),
-                                    ),
+                                  : (_) {
+                                      if (mode == PayoutMode.STRIPE) return;
+                                      unawaited(
+                                        ref
+                                            .read(
+                                              walletActionsProvider.notifier,
+                                            )
+                                            .setMode(PayoutMode.STRIPE),
+                                      );
+                                    },
                             ),
                             ChoiceChip(
                               label: Text(l10n.walletModeWallet),
                               selected: mode == PayoutMode.WALLET,
-                              onSelected: busy || mode == PayoutMode.WALLET
+                              onSelected: busy
                                   ? null
-                                  : (_) => unawaited(
-                                      ref
-                                          .read(walletActionsProvider.notifier)
-                                          .setMode(PayoutMode.WALLET),
-                                    ),
+                                  : (_) {
+                                      if (mode == PayoutMode.WALLET) return;
+                                      unawaited(
+                                        ref
+                                            .read(
+                                              walletActionsProvider.notifier,
+                                            )
+                                            .setMode(PayoutMode.WALLET),
+                                      );
+                                    },
                             ),
                           ],
                         ),

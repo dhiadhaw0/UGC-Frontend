@@ -8,10 +8,13 @@ import 'f5_fixtures.dart';
 import 'pump_yougc.dart';
 
 /// Espaces insécables (U+00A0 et U+202F) → espace normale.
+/// Texte d'un widget `Text` (simple ou composé de plusieurs graisses).
+String plainOf(Text w) => w.data ?? w.textSpan?.toPlainText() ?? '';
+
 String norm(String s) => s.replaceAll(RegExp('[  ]'), ' ');
 
 Finder text(String t) => find.byWidgetPredicate(
-  (w) => w is Text && norm(w.data ?? '').contains(t),
+  (w) => w is Text && norm(plainOf(w)).contains(t),
   description: 'text "$t"',
 );
 
@@ -22,7 +25,7 @@ Future<void> tapLabel(
   bool first = false,
 }) async {
   final all = find.byWidgetPredicate(
-    (w) => w is Text && norm(w.data ?? '') == t,
+    (w) => w is Text && norm(plainOf(w)) == t,
     description: 'label "$t"',
   );
   final finder = first ? all.first : all.last;

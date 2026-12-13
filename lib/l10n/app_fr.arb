@@ -4295,5 +4295,478 @@
   "perfUgcDone": "Campagnes livrées",
   "perfUgcViews": "Vues de mes contenus",
   "perfUgcEngagement": "Engagement moyen",
-  "perfCreatorContent": "Résultats de mes contenus"
+  "perfCreatorContent": "Résultats de mes contenus",
+  "bhTodoTitle": "À faire aujourd’hui",
+  "bhTodoDone": "Rien n’attend votre décision. Beau travail !",
+  "bhTodoDeliveries": "{count, plural, =1{1 livraison à valider} other{{count} livraisons à valider}}",
+  "@bhTodoDeliveries": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bhTodoContents": "{count, plural, =1{1 contenu de campagne à relire} other{{count} contenus de campagne à relire}}",
+  "@bhTodoContents": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bhTodoApplications": "{count, plural, =1{1 candidature à examiner} other{{count} candidatures à examiner}}",
+  "@bhTodoApplications": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bhTodoQuotes": "{count, plural, =1{1 devis reçu à décider} other{{count} devis reçus à décider}}",
+  "@bhTodoQuotes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bhTodoToPay": "{count, plural, =1{1 réservation à payer} other{{count} réservations à payer}}",
+  "@bhTodoToPay": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bhTodoContracts": "{count, plural, =1{1 contrat à signer} other{{count} contrats à signer}}",
+  "@bhTodoContracts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bhTodoMeetings": "{count, plural, =1{1 rendez-vous dans les 24 h} other{{count} rendez-vous dans les 24 h}}",
+  "@bhTodoMeetings": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bhNextTitle": "Prochaine échéance",
+  "bhNextMeeting": "Rendez-vous",
+  "bhNextMilestone": "Jalon",
+  "bhNextTask": "Tâche",
+  "bhNextShoot": "Tournage",
+  "bhNextToday": "Aujourd’hui",
+  "bhNextTomorrow": "Demain",
+  "bhNextInDays": "Dans {count} jours",
+  "@bhNextInDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bhNextInHours": "Dans {count} h",
+  "@bhNextInHours": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bhNextNow": "Maintenant",
+  "bhFiguresTitle": "Votre activité",
+  "bhFiguresInProgress": "Productions en cours",
+  "bhFiguresSpent": "Argent engagé",
+  "bhFiguresRating": "Note moyenne",
+  "bhFiguresNoRating": "Pas encore noté",
+  "bhRecoTitle": "Créateurs pour vous",
+  "bhRecoFavorite": "Ajouter aux favoris",
+  "bhRecoUnfavorite": "Retirer des favoris",
+  "bhResumeTitle": "Reprendre où vous étiez",
+  "bhResumeDraft": "Brief commencé",
+  "bhResumeProfiles": "Derniers profils consultés",
+  "bhQuickHint": "Ouvre un brief avec le bon type déjà choisi.",
+  "bhLiveTitle": "Campagne en cours",
+  "bhLiveProgress": "{delivered} contenus livrés sur {expected}",
+  "@bhLiveProgress": {
+    "placeholders": {
+      "delivered": {
+        "type": "int"
+      },
+      "expected": {
+        "type": "int"
+      }
+    }
+  },
+  "bhLiveViews": "Vues cumulées",
+  "bhLiveRoi": "ROI mesuré",
+  "bhLiveNoMeasure": "Pas encore de mesure",
+  "bhLiveBudget": "{percent} % du budget engagé",
+  "@bhLiveBudget": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "bhLiveBudgetAlert": "Attention : {percent} % du budget est déjà engagé.",
+  "@bhLiveBudgetAlert": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "bhBestTitle": "Meilleur contenu du moment",
+  "bhBestBy": "Par {name}",
+  "@bhBestBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "bhBestViews": "{views} vues",
+  "@bhBestViews": {
+    "placeholders": {
+      "views": {
+        "type": "String"
+      }
+    }
+  },
+  "bhEscrowTitle": "Vos fonds sont en séquestre",
+  "bhEscrowBody": "{count, plural, =1{Protégés dans 1 paiement : les créateurs ne sont payés qu’après votre validation.} other{Protégés dans {count} paiements : les créateurs ne sont payés qu’après votre validation.}}",
+  "@bhEscrowBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bhOfferTitle": "Offre du moment",
+  "bhOfferPlan": "Formule {name}",
+  "@bhOfferPlan": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "bhOfferNoPlan": "Aucune formule active",
+  "bhOfferHint": "Une formule, un code promo ou le parrainage peuvent réduire votre commission.",
+  "chEarningsTitle": "Mes gains",
+  "chEarningsMonth": "Gain net du mois",
+  "chEarningsWallet": "Solde du portefeuille",
+  "chEarningsEscrow": "En séquestre, à libérer",
+  "chEarningsEscrowHint": "Libéré après la validation de la marque.",
+  "chEarningsChart": "6 derniers mois",
+  "chEarningsNone": "Pas encore de gains. Vos premiers apparaîtront ici.",
+  "chEarningsBar": "{month} : {amount}",
+  "@chEarningsBar": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "chTasksTitle": "À traiter",
+  "chTasksDone": "Rien d’urgent pour le moment.",
+  "chDueToday": "Livraison aujourd’hui",
+  "chDueTomorrow": "Livraison demain",
+  "chDueIn": "Livraison dans {count} jours",
+  "@chDueIn": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chOverdue": "{count, plural, =1{En retard d’1 jour} other{En retard de {count} jours}}",
+  "@chOverdue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chRespondBy": "Répondez avant {when}",
+  "@chRespondBy": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "chJobsTitle": "Missions pour votre métier",
+  "chJobDeadline": "Avant le {date}",
+  "@chJobDeadline": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "chJobNoDeadline": "Sans date limite",
+  "chProfileTitle": "Votre réputation",
+  "chProfileComplete": "Profil complété à {percent} %",
+  "@chProfileComplete": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "chProfileFinish": "Compléter mon profil",
+  "chProfileSuccess": "Taux de réussite : {percent} %",
+  "@chProfileSuccess": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "chProfileResponse": "Répond en {hours} h en moyenne",
+  "@chProfileResponse": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "chProfileNoStats": "Vos statistiques apparaîtront après vos premières missions.",
+  "chViews": "{count, plural, =1{1 marque a consulté votre profil cette semaine} other{{count} marques ont consulté votre profil cette semaine}}",
+  "@chViews": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chLastReview": "Dernier avis reçu",
+  "chPortfolioTitle": "Votre portfolio",
+  "chPortfolioAdd": "Ajouter un projet",
+  "chPortfolioEmpty": "Montrez votre travail aux marques : ajoutez votre premier projet.",
+  "chAgendaTitle": "Votre semaine",
+  "chAgendaNext": "Prochain rendez-vous",
+  "chAgendaCount": "{count, plural, =1{1 événement cette semaine} other{{count} événements cette semaine}}",
+  "@chAgendaCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chAgendaEmpty": "Rien de prévu cette semaine.",
+  "chAdviceTitle": "Conseil du jour",
+  "chTimelineTitle": "Votre parcours",
+  "chStepRegistered": "Inscrit",
+  "chStepProfile": "Profil",
+  "chStepReview": "Validation par l’équipe",
+  "chStepMissions": "Premières missions",
+  "chStepDone": "Étape terminée",
+  "chStepCurrent": "Étape en cours",
+  "chStepTodo": "À venir",
+  "chEstimate": "{count, plural, =1{Délai habituel de validation : environ 1 jour} other{Délai habituel de validation : environ {count} jours}}",
+  "@chEstimate": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ahAlertsTitle": "À surveiller",
+  "ahAlertsAllClear": "Aucune alerte pour le moment.",
+  "ahAlertWithdrawals": "Retraits en attente",
+  "ahAlertDisputes": "Litiges ouverts depuis plus de 48 h",
+  "ahAlertScanStuck": "Fichiers en attente d’analyse depuis plus de 10 min",
+  "ahAlertScanError": "Fichiers en erreur d’analyse",
+  "ahAlertLedger": "Paiements au grand livre déséquilibré",
+  "ahFinanceTitle": "Finance",
+  "ahFinanceEscrow": "En séquestre",
+  "ahFinanceWithdrawals": "Retraits à payer",
+  "ahFinanceWithdrawalsTotal": "Total à virer",
+  "ahFinanceDocuments": "Documents émis ce mois-ci",
+  "ahDocInvoices": "Factures de commission",
+  "ahDocStatements": "Relevés de versement",
+  "ahDocCertificates": "Certificats de retenue",
+  "ahFinanceRefunds": "Remboursements (30 jours)",
+  "ahFinanceRefundsCount": "{count, plural, =0{Aucun remboursement} =1{1 remboursement} other{{count} remboursements}}",
+  "@ahFinanceRefundsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ahReconTitle": "Rapprochement",
+  "ahReconIntro": "Contrôles internes du grand livre, du séquestre et des retraits. Ils ne comparent pas la plateforme à son prestataire de paiement.",
+  "ahReconOk": "Tout concorde",
+  "ahReconIssue": "À vérifier",
+  "ahCheckLedger": "Grand livre équilibré pour chaque paiement",
+  "ahCheckEscrow": "Séquestre du grand livre = parts en attente",
+  "ahCheckWithdrawals": "Chaque retrait a retenu son montant au portefeuille",
+  "ahCheckCount": "{count} en écart",
+  "@ahCheckCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ahCheckGap": "Écart : {amount}",
+  "@ahCheckGap": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "ahModerationTitle": "Modération",
+  "ahModPending": "Créateurs en attente",
+  "ahModBatch": "Vérifier par lot",
+  "ahModReports": "Signalements ouverts",
+  "ahModSuspended": "Comptes suspendus (7 jours)",
+  "ahModDisputes": "Litiges ouverts",
+  "ahSupportTitle": "Support",
+  "ahSupWaiting": "Tickets sans réponse",
+  "ahSupMediations": "Médiations ouvertes",
+  "ahSupAverage": "Première réponse en moyenne",
+  "ahSupAverageValue": "{hours} h",
+  "@ahSupAverageValue": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "ahSupSamples": "{count, plural, =1{sur 1 ticket des 30 derniers jours} other{sur {count} tickets des 30 derniers jours}}",
+  "@ahSupSamples": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ahSupNone": "Pas encore de réponse à mesurer.",
+  "ahGrowthTitle": "Croissance (30 jours)",
+  "ahGrowthSignups": "Inscriptions",
+  "ahGrowthSignupsTotals": "{brands} marques · {creators} créateurs",
+  "@ahGrowthSignupsTotals": {
+    "placeholders": {
+      "brands": {
+        "type": "int"
+      },
+      "creators": {
+        "type": "int"
+      }
+    }
+  },
+  "ahGrowthVolume": "Volume de paiements ({currency})",
+  "@ahGrowthVolume": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "ahGrowthPeak": "Pic : {amount}",
+  "@ahGrowthPeak": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "ahGrowthToday": "Aujourd’hui : {amount}",
+  "@ahGrowthToday": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "ahGrowthNoVolume": "Aucun paiement encaissé sur 30 jours.",
+  "ahTopBrands": "Top marques",
+  "ahTopCreators": "Top créateurs",
+  "ahTopBrandRow": "{count, plural, =1{1 paiement} other{{count} paiements}}",
+  "@ahTopBrandRow": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ahTopCreatorRow": "{count, plural, =1{1 part libérée} other{{count} parts libérées}}",
+  "@ahTopCreatorRow": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ahTopEmpty": "Pas encore d’activité sur 30 jours.",
+  "ldHeroTitle": "Trouvez le bon créateur en 24 h",
+  "ldHeroSubtitle": "Photographes, vidéastes, créateurs de contenu et consultants vérifiés. Votre paiement reste en séquestre jusqu’à la livraison validée.",
+  "ldImBrand": "Je suis une marque",
+  "ldImCreator": "Je suis un créateur",
+  "ldTrustTitle": "La confiance, en chiffres",
+  "ldTrustCreators": "{count, plural, =1{créateur vérifié} other{créateurs vérifiés}}",
+  "@ldTrustCreators": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ldTrustProjects": "{count, plural, =1{projet livré} other{projets livrés}}",
+  "@ldTrustProjects": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ldTrustFunds": "passés par le séquestre",
+  "ldStep1Title": "Décrivez votre besoin",
+  "ldStep1Body": "Type de production, budget, dates : quelques questions, et des créateurs adaptés vous sont proposés dès l’envoi.",
+  "ldStep2Title": "Choisissez votre équipe",
+  "ldStep2Body": "Comparez portfolios, tarifs et avis, puis réservez les créateurs qui vous correspondent.",
+  "ldStep3Title": "Payez en sécurité, recevez vos fichiers",
+  "ldStep3Body": "Votre argent reste en séquestre : il n’est libéré au créateur qu’une fois la livraison approuvée.",
+  "ldTestimonialsTitle": "Ils nous font confiance",
+  "ldKindBrand": "Marque",
+  "ldKindCreator": "Créateur",
+  "ldFaqAll": "Toute l’aide",
+  "ldFinalTitle": "Prêt à lancer votre premier projet ?",
+  "ldFinalBody": "Créez un compte gratuitement : vous ne payez que lorsque vous réservez.",
+  "ldAdminTitle": "Témoignages",
+  "ldAdminHint": "Citations et photos de l’accueil public",
+  "ldAdminNew": "Nouveau témoignage",
+  "ldAdminEdit": "Modifier le témoignage",
+  "ldAdminEmpty": "Aucun témoignage. Ajoutez-en un avec l’accord de la personne.",
+  "ldAdminDeleteTitle": "Supprimer ce témoignage ?",
+  "ldAdminDeleteBody": "Il disparaîtra de l’accueil public.",
+  "ldAdminSaved": "Témoignage enregistré.",
+  "ldAdminSectionPerson": "Personne",
+  "ldAdminSectionQuote": "Citation",
+  "ldAdminKind": "Qui témoigne",
+  "ldAdminAuthor": "Nom affiché",
+  "ldAdminLabel": "Fonction ou entreprise (facultatif)",
+  "ldAdminQuote": "Citation",
+  "ldAdminPhoto": "Lien de la photo (facultatif)",
+  "ldAdminPhotoHelp": "Lien https d’une photo dont vous avez le droit de vous servir. Aucun fichier n’est envoyé.",
+  "ldAdminPhotoInvalid": "Le lien doit commencer par https://",
+  "ldAdminConsent": "J’ai l’accord de la personne pour publier sa citation et sa photo",
+  "ldAdminConsentHelp": "Obligatoire pour publier.",
+  "ldAdminPublished": "Publié sur l’accueil",
+  "ldAdminNoConsent": "Sans accord",
+  "errTestimonialConsent": "Confirmez l’accord de la personne avant de publier ce témoignage.",
+  "errTestimonialPhoto": "La photo doit être un lien https."
 }
