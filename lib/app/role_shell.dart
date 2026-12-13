@@ -9,6 +9,7 @@ import 'package:yougc/design_system/components/brand_widgets.dart';
 import 'package:yougc/design_system/components/floating_nav_bar.dart';
 import 'package:yougc/design_system/components/photo_widgets.dart';
 import 'package:yougc/design_system/tokens/app_spacing.dart';
+import 'package:yougc/features/admin/application/admin_providers.dart';
 import 'package:yougc/features/chat/application/conversations_providers.dart';
 import 'package:yougc/l10n/gen/app_localizations.dart';
 
@@ -21,6 +22,7 @@ class ShellDestination {
     required this.label,
     this.extraPrefixes = const [],
     this.showsUnreadMessages = false,
+    this.section,
   });
 
   final String route;
@@ -34,6 +36,10 @@ class ShellDestination {
 
   /// Affiche la pastille des messages non lus.
   final bool showsUnreadMessages;
+
+  /// Rubrique du back-office (`GET /admin/me`) : l'onglet est masqué quand le
+  /// rôle de l'administrateur ne la couvre pas.
+  final String? section;
 
   bool matches(String location) =>
       location == route ||
@@ -104,18 +110,21 @@ List<ShellDestination> destinationsFor(AppRole role) {
       home,
       ShellDestination(
         route: AppRoutes.adminCreators,
+        section: 'creators',
         icon: Icons.people_outline,
         selectedIcon: Icons.people,
         label: (l10n) => l10n.navCreators,
       ),
       ShellDestination(
         route: AppRoutes.adminPayments,
+        section: 'payments',
         icon: Icons.payments_outlined,
         selectedIcon: Icons.payments,
         label: (l10n) => l10n.navAdminPayments,
       ),
       ShellDestination(
         route: AppRoutes.adminDisputes,
+        section: 'disputes',
         icon: Icons.gavel_outlined,
         selectedIcon: Icons.gavel,
         label: (l10n) => l10n.navAdminDisputes,
@@ -131,6 +140,8 @@ List<ShellDestination> destinationsFor(AppRole role) {
           AppRoutes.adminReports,
           AppRoutes.adminFiles,
           AppRoutes.adminAudit,
+          AppRoutes.adminUsers,
+          AppRoutes.adminTeam,
           AppRoutes.settings,
         ],
         icon: Icons.more_horiz,
@@ -197,7 +208,18 @@ class _RoleShellState extends ConsumerState<RoleShell> {
     final l10n = AppLocalizations.of(context);
     final role = widget.role;
     final child = widget.child;
-    final destinations = destinationsFor(role);
+    // Back-office : seuls les onglets que le rôle couvre (le serveur reste juge ;
+    // tant que `/admin/me` n'a pas répondu, ou s'il échoue, tout est affiché).
+    final sections = role == AppRole.admin
+        ? ref.watch(adminSelfProvider).value?.sections
+        : null;
+    final destinations = [
+      for (final d in destinationsFor(role))
+        if (d.section == null ||
+            sections == null ||
+            sections.contains(d.section))
+          d,
+    ];
     final unreadMessages = destinations.any((d) => d.showsUnreadMessages)
         ? ref.watch(unreadMessagesProvider)
         : 0;

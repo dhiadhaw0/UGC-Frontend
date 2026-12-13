@@ -2,6 +2,9 @@ import 'package:yougc_api/src/model/admin_brief_view.dart';
 import 'package:yougc_api/src/model/admin_creator_view.dart';
 import 'package:yougc_api/src/model/admin_payment_view.dart';
 import 'package:yougc_api/src/model/admin_report_view.dart';
+import 'package:yougc_api/src/model/admin_self_view.dart';
+import 'package:yougc_api/src/model/admin_user_detail.dart';
+import 'package:yougc_api/src/model/admin_user_row.dart';
 import 'package:yougc_api/src/model/agency_create_request.dart';
 import 'package:yougc_api/src/model/agency_invitation_view.dart';
 import 'package:yougc_api/src/model/agency_invite_request.dart';
@@ -20,11 +23,16 @@ import 'package:yougc_api/src/model/availability_update.dart';
 import 'package:yougc_api/src/model/availability_view.dart';
 import 'package:yougc_api/src/model/basket_request.dart';
 import 'package:yougc_api/src/model/basket_view.dart';
+import 'package:yougc_api/src/model/batch_verify_creators_request.dart';
+import 'package:yougc_api/src/model/batch_verify_creators_result.dart';
+import 'package:yougc_api/src/model/batch_verify_outcome.dart';
 import 'package:yougc_api/src/model/billing_profile_request.dart';
 import 'package:yougc_api/src/model/billing_profile_view.dart';
+import 'package:yougc_api/src/model/booking_counts.dart';
 import 'package:yougc_api/src/model/booking_member_view.dart';
 import 'package:yougc_api/src/model/booking_summary_view.dart';
 import 'package:yougc_api/src/model/booking_view.dart';
+import 'package:yougc_api/src/model/brand_performance_view.dart';
 import 'package:yougc_api/src/model/brand_public_view.dart';
 import 'package:yougc_api/src/model/brand_stats_view.dart';
 import 'package:yougc_api/src/model/brand_subscription_row.dart';
@@ -40,8 +48,10 @@ import 'package:yougc_api/src/model/campaign_dashboard_view.dart';
 import 'package:yougc_api/src/model/campaign_history_view.dart';
 import 'package:yougc_api/src/model/campaign_insights_view.dart';
 import 'package:yougc_api/src/model/campaign_payment_view.dart';
+import 'package:yougc_api/src/model/campaign_performance_row.dart';
 import 'package:yougc_api/src/model/campaign_proposal_view.dart';
 import 'package:yougc_api/src/model/campaign_request.dart';
+import 'package:yougc_api/src/model/campaign_size_request.dart';
 import 'package:yougc_api/src/model/campaign_size_view.dart';
 import 'package:yougc_api/src/model/campaign_split_view.dart';
 import 'package:yougc_api/src/model/campaign_summary_view.dart';
@@ -52,6 +62,7 @@ import 'package:yougc_api/src/model/case_study_request.dart';
 import 'package:yougc_api/src/model/case_study_view.dart';
 import 'package:yougc_api/src/model/certification_request.dart';
 import 'package:yougc_api/src/model/certification_view.dart';
+import 'package:yougc_api/src/model/change_admin_role_request.dart';
 import 'package:yougc_api/src/model/confirm_shortlist_request.dart';
 import 'package:yougc_api/src/model/connect_social_request.dart';
 import 'package:yougc_api/src/model/content_page_request.dart';
@@ -67,17 +78,20 @@ import 'package:yougc_api/src/model/contract_template_view.dart';
 import 'package:yougc_api/src/model/contract_terms.dart';
 import 'package:yougc_api/src/model/contract_view.dart';
 import 'package:yougc_api/src/model/conversation_view.dart';
+import 'package:yougc_api/src/model/create_administrator_request.dart';
 import 'package:yougc_api/src/model/create_booking_request.dart';
 import 'package:yougc_api/src/model/creator_enrichment_view.dart';
 import 'package:yougc_api/src/model/creator_insight_row.dart';
 import 'package:yougc_api/src/model/creator_list_request.dart';
 import 'package:yougc_api/src/model/creator_list_view.dart';
+import 'package:yougc_api/src/model/creator_performance_view.dart';
 import 'package:yougc_api/src/model/creator_stats_view.dart';
 import 'package:yougc_api/src/model/creator_summary_view.dart';
 import 'package:yougc_api/src/model/creator_update.dart';
 import 'package:yougc_api/src/model/creator_view.dart';
 import 'package:yougc_api/src/model/curated_team_request.dart';
 import 'package:yougc_api/src/model/dashboard_view.dart';
+import 'package:yougc_api/src/model/default_role_request.dart';
 import 'package:yougc_api/src/model/default_role_view.dart';
 import 'package:yougc_api/src/model/delivery_file_request.dart';
 import 'package:yougc_api/src/model/delivery_file_view.dart';
@@ -137,6 +151,7 @@ import 'package:yougc_api/src/model/page_response_admin_brief_view.dart';
 import 'package:yougc_api/src/model/page_response_admin_creator_view.dart';
 import 'package:yougc_api/src/model/page_response_admin_payment_view.dart';
 import 'package:yougc_api/src/model/page_response_admin_report_view.dart';
+import 'package:yougc_api/src/model/page_response_admin_user_row.dart';
 import 'package:yougc_api/src/model/page_response_agency_payout_view.dart';
 import 'package:yougc_api/src/model/page_response_application_view.dart';
 import 'package:yougc_api/src/model/page_response_audit_log_view.dart';
@@ -165,6 +180,9 @@ import 'package:yougc_api/src/model/pay_intent_view.dart';
 import 'package:yougc_api/src/model/payment_view.dart';
 import 'package:yougc_api/src/model/payout_account_view.dart';
 import 'package:yougc_api/src/model/payout_mode_request.dart';
+import 'package:yougc_api/src/model/performance_money.dart';
+import 'package:yougc_api/src/model/performance_month.dart';
+import 'package:yougc_api/src/model/performance_rating.dart';
 import 'package:yougc_api/src/model/plan_request.dart';
 import 'package:yougc_api/src/model/plan_view.dart';
 import 'package:yougc_api/src/model/portfolio_item_create.dart';
@@ -174,6 +192,7 @@ import 'package:yougc_api/src/model/preferences_update.dart';
 import 'package:yougc_api/src/model/preferences_view.dart';
 import 'package:yougc_api/src/model/presign_request.dart';
 import 'package:yougc_api/src/model/presigned_upload.dart';
+import 'package:yougc_api/src/model/production_type_request.dart';
 import 'package:yougc_api/src/model/production_type_view.dart';
 import 'package:yougc_api/src/model/project_board_view.dart';
 import 'package:yougc_api/src/model/project_file_request.dart';
@@ -193,6 +212,7 @@ import 'package:yougc_api/src/model/quote_view.dart';
 import 'package:yougc_api/src/model/rate_range_update.dart';
 import 'package:yougc_api/src/model/rate_range_view.dart';
 import 'package:yougc_api/src/model/rate_ranges_update.dart';
+import 'package:yougc_api/src/model/reactivate_user_request.dart';
 import 'package:yougc_api/src/model/referral_apply_request.dart';
 import 'package:yougc_api/src/model/referral_row.dart';
 import 'package:yougc_api/src/model/referral_summary.dart';
@@ -218,12 +238,14 @@ import 'package:yougc_api/src/model/review_view.dart';
 import 'package:yougc_api/src/model/revision_request.dart';
 import 'package:yougc_api/src/model/reward_grant_view.dart';
 import 'package:yougc_api/src/model/send_message_request.dart';
+import 'package:yougc_api/src/model/setting_entry.dart';
 import 'package:yougc_api/src/model/setting_update.dart';
 import 'package:yougc_api/src/model/setting_view.dart';
 import 'package:yougc_api/src/model/shipping_update.dart';
 import 'package:yougc_api/src/model/shipping_view.dart';
 import 'package:yougc_api/src/model/shortlist_entry.dart';
 import 'package:yougc_api/src/model/shortlist_view.dart';
+import 'package:yougc_api/src/model/size_role_request.dart';
 import 'package:yougc_api/src/model/size_role_view.dart';
 import 'package:yougc_api/src/model/social_connection_view.dart';
 import 'package:yougc_api/src/model/split_view.dart';
@@ -240,6 +262,7 @@ import 'package:yougc_api/src/model/support_reply_request.dart';
 import 'package:yougc_api/src/model/support_ticket_detail.dart';
 import 'package:yougc_api/src/model/support_ticket_request.dart';
 import 'package:yougc_api/src/model/support_ticket_summary.dart';
+import 'package:yougc_api/src/model/suspend_user_request.dart';
 import 'package:yougc_api/src/model/tag_view.dart';
 import 'package:yougc_api/src/model/taxonomy_view.dart';
 import 'package:yougc_api/src/model/team_member_view.dart';
@@ -252,6 +275,7 @@ import 'package:yougc_api/src/model/ugc_profile_update.dart';
 import 'package:yougc_api/src/model/ugc_profile_view.dart';
 import 'package:yougc_api/src/model/unread_count_view.dart';
 import 'package:yougc_api/src/model/update_me_request.dart';
+import 'package:yougc_api/src/model/user_status_entry.dart';
 import 'package:yougc_api/src/model/user_view.dart';
 import 'package:yougc_api/src/model/verify_creator_request.dart';
 import 'package:yougc_api/src/model/verify_email_request.dart';
@@ -295,6 +319,15 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return AdminPaymentView.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminReportView':
           return AdminReportView.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminRole':
+          
+          
+        case 'AdminSelfView':
+          return AdminSelfView.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminUserDetail':
+          return AdminUserDetail.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminUserRow':
+          return AdminUserRow.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AgencyCreateRequest':
           return AgencyCreateRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AgencyInvitationView':
@@ -340,10 +373,18 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return BasketRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'BasketView':
           return BasketView.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'BatchVerifyCreatorsRequest':
+          return BatchVerifyCreatorsRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'BatchVerifyCreatorsResult':
+          return BatchVerifyCreatorsResult.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'BatchVerifyOutcome':
+          return BatchVerifyOutcome.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'BillingProfileRequest':
           return BillingProfileRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'BillingProfileView':
           return BillingProfileView.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'BookingCounts':
+          return BookingCounts.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'BookingMemberView':
           return BookingMemberView.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'BookingMode':
@@ -359,6 +400,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return BookingSummaryView.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'BookingView':
           return BookingView.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'BrandPerformanceView':
+          return BrandPerformanceView.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'BrandPublicView':
           return BrandPublicView.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'BrandStatsView':
@@ -401,6 +444,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           
         case 'CampaignPaymentView':
           return CampaignPaymentView.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'CampaignPerformanceRow':
+          return CampaignPerformanceRow.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'CampaignProposalView':
           return CampaignProposalView.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'CampaignRequest':
@@ -408,6 +453,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
         case 'CampaignSize':
           
           
+        case 'CampaignSizeRequest':
+          return CampaignSizeRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'CampaignSizeView':
           return CampaignSizeView.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'CampaignSplitView':
@@ -431,6 +478,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return CertificationRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'CertificationView':
           return CertificationView.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'ChangeAdminRoleRequest':
+          return ChangeAdminRoleRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ConfirmShortlistRequest':
           return ConfirmShortlistRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ConnectSocialRequest':
@@ -470,6 +519,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return ContractView.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ConversationView':
           return ConversationView.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'CreateAdministratorRequest':
+          return CreateAdministratorRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'CreateBookingRequest':
           return CreateBookingRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'CreativeRole':
@@ -489,6 +540,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return CreatorListRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'CreatorListView':
           return CreatorListView.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'CreatorPerformanceView':
+          return CreatorPerformanceView.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'CreatorStatsView':
           return CreatorStatsView.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'CreatorSummaryView':
@@ -504,6 +557,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return CuratedTeamRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'DashboardView':
           return DashboardView.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'DefaultRoleRequest':
+          return DefaultRoleRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'DefaultRoleView':
           return DefaultRoleView.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'DeliverableStatus':
@@ -700,6 +755,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return PageResponseAdminPaymentView.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'PageResponseAdminReportView':
           return PageResponseAdminReportView.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'PageResponseAdminUserRow':
+          return PageResponseAdminUserRow.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'PageResponseAgencyPayoutView':
           return PageResponseAgencyPayoutView.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'PageResponseApplicationView':
@@ -765,6 +822,12 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
         case 'PayoutOnboardingStatus':
           
           
+        case 'PerformanceMoney':
+          return PerformanceMoney.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'PerformanceMonth':
+          return PerformanceMonth.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'PerformanceRating':
+          return PerformanceRating.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'PlanRequest':
           return PlanRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'PlanView':
@@ -789,6 +852,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
         case 'ProductionComplexity':
           
           
+        case 'ProductionTypeRequest':
+          return ProductionTypeRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ProductionTypeView':
           return ProductionTypeView.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ProjectBoardView':
@@ -839,6 +904,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return RateRangeView.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'RateRangesUpdate':
           return RateRangesUpdate.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'ReactivateUserRequest':
+          return ReactivateUserRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ReferralApplyRequest':
           return ReferralApplyRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ReferralRow':
@@ -913,6 +980,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           
         case 'SendMessageRequest':
           return SendMessageRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'SettingEntry':
+          return SettingEntry.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'SettingUpdate':
           return SettingUpdate.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'SettingView':
@@ -928,6 +997,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return ShortlistEntry.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ShortlistView':
           return ShortlistView.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'SizeRoleRequest':
+          return SizeRoleRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'SizeRoleView':
           return SizeRoleView.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'SocialConnectionView':
@@ -975,6 +1046,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return SupportTicketRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'SupportTicketSummary':
           return SupportTicketSummary.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'SuspendUserRequest':
+          return SuspendUserRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'TagType':
           
           
@@ -1008,6 +1081,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
         case 'UsageScope':
           
           
+        case 'UserStatusEntry':
+          return UserStatusEntry.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'UserType':
           
           

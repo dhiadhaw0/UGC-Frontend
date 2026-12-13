@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show immutable;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:yougc/core/pagination/paged.dart';
 import 'package:yougc/core/pagination/paged_notifier.dart';
@@ -183,4 +184,81 @@ class AdminAuditController extends PagedNotifier<AuditLogView> {
 final adminAuditProvider = AsyncNotifierProvider.autoDispose
     .family<AdminAuditController, Paged<AuditLogView>, AuditFilter>(
       AdminAuditController.new,
+    );
+
+/// Mon rôle d'administration et les rubriques qu'il ouvre (`GET /admin/me`).
+/// Sert à masquer ce que le serveur refuserait ; **le serveur reste juge**.
+final FutureProvider<AdminSelfView> adminSelfProvider =
+    FutureProvider.autoDispose<AdminSelfView>(
+      (ref) => ref.watch(adminRepositoryProvider).self(),
+    );
+
+/// Critères immuables de la recherche de comptes (clé de famille).
+@immutable
+class UserSearch {
+  const new({this.query = '', this.type, this.status});
+
+  final String query;
+  final UserType? type;
+  final AccountStatus? status;
+
+  @override
+  bool operator ==(Object other) =>
+      other is UserSearch &&
+      other.query == query &&
+      other.type == type &&
+      other.status == status;
+
+  @override
+  int get hashCode => Object.hash(query, type, status);
+}
+
+class AdminUsersController extends PagedNotifier<AdminUserRow> {
+  new(this.search);
+
+  final UserSearch search;
+
+  @override
+  Future<PageChunk<AdminUserRow>> load(int page) => ref
+      .read(adminRepositoryProvider)
+      .users(
+        query: search.query,
+        type: search.type,
+        status: search.status,
+        page: page,
+      );
+
+  @override
+  String? idOf(AdminUserRow item) => item.id;
+}
+
+// Le type d'un provider `family` n'est pas exporté : laissé inféré.
+// ignore: specify_nonobvious_property_types
+final adminUsersProvider = AsyncNotifierProvider.autoDispose
+    .family<AdminUsersController, Paged<AdminUserRow>, UserSearch>(
+      AdminUsersController.new,
+    );
+
+/// Détail d'un compte et historique de ses changements d'état.
+// ignore: specify_nonobvious_property_types
+final adminUserDetailProvider = FutureProvider.autoDispose
+    .family<AdminUserDetail, String>(
+      (ref, id) => ref.watch(adminRepositoryProvider).userDetail(id),
+    );
+
+/// Paramètres métier et leur valeur actuelle (`GET /admin/settings`).
+final FutureProvider<List<SettingEntry>> adminSettingsProvider =
+    FutureProvider.autoDispose<List<SettingEntry>>(
+      (ref) => ref.watch(adminRepositoryProvider).settings(),
+    );
+
+/// Tous les types de production, actifs ou non.
+final FutureProvider<List<ProductionTypeView>> adminProductionTypesProvider =
+    FutureProvider.autoDispose<List<ProductionTypeView>>(
+      (ref) => ref.watch(adminRepositoryProvider).productionTypes(),
+    );
+
+final FutureProvider<List<CampaignSizeView>> adminCampaignSizesProvider =
+    FutureProvider.autoDispose<List<CampaignSizeView>>(
+      (ref) => ref.watch(adminRepositoryProvider).campaignSizes(),
     );

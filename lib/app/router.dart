@@ -8,6 +8,7 @@ import 'package:yougc/app/routes.dart';
 import 'package:yougc/core/auth/app_user.dart';
 import 'package:yougc/core/auth/session_state.dart';
 import 'package:yougc/features/account/presentation/account_page.dart';
+import 'package:yougc/features/admin/presentation/admin_catalog_manage_pages.dart';
 import 'package:yougc/features/admin/presentation/admin_catalog_page.dart';
 import 'package:yougc/features/admin/presentation/admin_content_pages.dart';
 import 'package:yougc/features/admin/presentation/admin_contract_templates_pages.dart';
@@ -19,6 +20,7 @@ import 'package:yougc/features/admin/presentation/admin_moderation_pages.dart';
 import 'package:yougc/features/admin/presentation/admin_more_page.dart';
 import 'package:yougc/features/admin/presentation/admin_payments_page.dart';
 import 'package:yougc/features/admin/presentation/admin_settings_page.dart';
+import 'package:yougc/features/admin/presentation/admin_users_pages.dart';
 import 'package:yougc/features/agency/presentation/agency_edit_page.dart';
 import 'package:yougc/features/agency/presentation/agency_invite_page.dart';
 import 'package:yougc/features/agency/presentation/agency_page.dart';
@@ -79,6 +81,7 @@ import 'package:yougc/features/meetings/presentation/meetings_page.dart';
 import 'package:yougc/features/notifications/presentation/notification_preferences_page.dart';
 import 'package:yougc/features/notifications/presentation/notifications_page.dart';
 import 'package:yougc/features/payment/presentation/payout_page.dart';
+import 'package:yougc/features/performance/presentation/performance_page.dart';
 import 'package:yougc/features/profile/presentation/availability_page.dart';
 import 'package:yougc/features/profile/presentation/brand_profile_page.dart';
 import 'package:yougc/features/profile/presentation/creator_profile_edit_page.dart';
@@ -334,6 +337,47 @@ final routerProvider = Provider<GoRouter>((ref) {
                 AdminPlanFormPage(planId: state.pathParameters['planId']),
           ),
           GoRoute(
+            path: AppRoutes.adminTypes,
+            builder: (context, state) => const AdminProductionTypesPage(),
+          ),
+          GoRoute(
+            path: AppRoutes.adminTypeNew,
+            builder: (context, state) => const AdminProductionTypeFormPage(),
+          ),
+          GoRoute(
+            path: AppRoutes.adminTypePattern,
+            builder: (context, state) => AdminProductionTypeFormPage(
+              typeId: state.pathParameters['typeId'],
+            ),
+          ),
+          GoRoute(
+            path: AppRoutes.adminSizes,
+            builder: (context, state) => const AdminCampaignSizesPage(),
+          ),
+          GoRoute(
+            path: AppRoutes.adminSizePattern,
+            builder: (context, state) => AdminCampaignSizeFormPage(
+              sizeId: state.pathParameters['sizeId']!,
+            ),
+          ),
+          GoRoute(
+            path: AppRoutes.adminUsers,
+            builder: (context, state) => const AdminUsersPage(),
+          ),
+          GoRoute(
+            path: AppRoutes.adminUserPattern,
+            builder: (context, state) =>
+                AdminUserDetailPage(userId: state.pathParameters['userId']!),
+          ),
+          GoRoute(
+            path: AppRoutes.adminTeam,
+            builder: (context, state) => const AdminTeamPage(),
+          ),
+          GoRoute(
+            path: AppRoutes.adminTeamNew,
+            builder: (context, state) => const AdminTeamFormPage(),
+          ),
+          GoRoute(
             path: AppRoutes.adminPromos,
             builder: (context, state) => const AdminPromosPage(),
           ),
@@ -470,6 +514,10 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: AppRoutes.brandRewards,
             builder: (context, state) => const RewardsPage(),
+          ),
+          GoRoute(
+            path: AppRoutes.brandPerformance,
+            builder: (context, state) => const PerformancePage(brand: true),
           ),
           GoRoute(
             path: AppRoutes.brandSubscription,
@@ -789,6 +837,10 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: AppRoutes.creatorPayout,
             builder: (context, state) => const PayoutPage(),
+          ),
+          GoRoute(
+            path: AppRoutes.creatorPerformance,
+            builder: (context, state) => const PerformancePage(brand: false),
           ),
           GoRoute(
             path: AppRoutes.creatorEarnings,

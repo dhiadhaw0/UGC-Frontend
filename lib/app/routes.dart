@@ -64,6 +64,18 @@ abstract final class AppRoutes {
   static const String adminPromoPattern = '/admin/promo-codes/:promoId';
   static String adminPromo(String id) => '/admin/promo-codes/$id';
   static const String adminReferrals = '/admin/referrals';
+  static const String adminUsers = '/admin/users';
+  static const String adminUserPattern = '/admin/users/:userId';
+  static String adminUser(String id) => '/admin/users/$id';
+  static const String adminTypes = '/admin/catalog/types';
+  static const String adminTypeNew = '/admin/catalog/types/new';
+  static const String adminTypePattern = '/admin/catalog/types/:typeId';
+  static String adminType(String id) => '/admin/catalog/types/$id';
+  static const String adminSizes = '/admin/catalog/sizes';
+  static const String adminSizePattern = '/admin/catalog/sizes/:sizeId';
+  static String adminSize(String id) => '/admin/catalog/sizes/$id';
+  static const String adminTeam = '/admin/admins';
+  static const String adminTeamNew = '/admin/admins/new';
 
   // Marque
   static const String brandProfile = '/brand/profile';
@@ -114,6 +126,7 @@ abstract final class AppRoutes {
   static const String creatorAvailability = '/creator/me/availability';
   static const String creatorPayout = '/creator/me/payout';
   static const String creatorEarnings = '/creator/me/earnings';
+  static const String creatorPerformance = '/creator/me/performance';
   static const String creatorInvoices = '/creator/me/invoices';
   static const String creatorBilling = '/creator/me/billing';
   static const String creatorEnrichment = '/creator/me/enrichment';
@@ -251,6 +264,7 @@ abstract final class AppRoutes {
   static const String creatorWallet = '/creator/me/wallet';
   static const String creatorWalletHistory = '/creator/me/wallet/history';
   static const String brandSubscription = '/brand/subscription';
+  static const String brandPerformance = '/brand/performance';
   static const String brandRewards = '/brand/rewards';
   static const String brandRetainers = '/brand/retainers';
   static const String brandRetainerNew = '/brand/retainers/new';

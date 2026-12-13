@@ -49,17 +49,12 @@ import 'package:yougc_api/yougc_api.dart';
 
 
 final api = YougcApi().getAdminApi();
-final String entityType = entityType_example; // String | 
-final String entityId = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
-final int page = 56; // int | Zero-based page index (0..N)
-final int size = 56; // int | The size of the page to be returned
-final List<String> sort = ; // List<String> | Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported.
 
 try {
-    final response = await api.auditLogs(entityType, entityId, page, size, sort);
+    final response = await api.adminCampaignSizes();
     print(response);
 } catch on DioException (e) {
-    print("Exception when calling AdminApi->auditLogs: $e\n");
+    print("Exception when calling AdminApi->adminCampaignSizes: $e\n");
 }
 
 ```
@@ -70,24 +65,38 @@ All URIs are relative to *http://localhost*
 
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
+[*AdminApi*](doc/AdminApi.md) | [**adminCampaignSizes**](doc/AdminApi.md#admincampaignsizes) | **GET** /api/v1/admin/campaign-sizes | Tailles de campagne S / M / L (lecture d&#39;administration)
+[*AdminApi*](doc/AdminApi.md) | [**adminProductionTypes**](doc/AdminApi.md#adminproductiontypes) | **GET** /api/v1/admin/production-types | Tous les types de production, actifs ou non
+[*AdminApi*](doc/AdminApi.md) | [**adminSelf**](doc/AdminApi.md#adminself) | **GET** /api/v1/admin/me | Mon rôle d&#39;administration et les rubriques du back-office qu&#39;il ouvre
 [*AdminApi*](doc/AdminApi.md) | [**auditLogs**](doc/AdminApi.md#auditlogs) | **GET** /api/v1/admin/audit-logs | Journal d&#39;audit (append-only), filtrable par type et identifiant d&#39;entité
+[*AdminApi*](doc/AdminApi.md) | [**changeAdminRole**](doc/AdminApi.md#changeadminrole) | **PUT** /api/v1/admin/users/{id}/admin-role | Change le rôle d&#39;un administrateur (SUPER seulement ; jamais le sien)
+[*AdminApi*](doc/AdminApi.md) | [**createAdministrator**](doc/AdminApi.md#createadministrator) | **POST** /api/v1/admin/admins | Crée un compte administrateur avec son rôle (SUPER seulement)
 [*AdminApi*](doc/AdminApi.md) | [**createCurated**](doc/AdminApi.md#createcurated) | **POST** /api/v1/admin/briefs/{briefId}/curated-teams | CURATED : crée une équipe sur mesure (avec moodboard) pour un brief en mode CURATED
+[*AdminApi*](doc/AdminApi.md) | [**createProductionType**](doc/AdminApi.md#createproductiontype) | **POST** /api/v1/admin/production-types | Crée un type de production (modes de réservation et rôles par défaut compris)
 [*AdminApi*](doc/AdminApi.md) | [**dashboard1**](doc/AdminApi.md#dashboard1) | **GET** /api/v1/admin/dashboard | Indicateurs : utilisateurs, bookings, paiements, séquestre, revenus de la plateforme, litiges ouverts
 [*AdminApi*](doc/AdminApi.md) | [**disputes**](doc/AdminApi.md#disputes) | **GET** /api/v1/admin/disputes | Litiges (filtre par statut)
 [*AdminApi*](doc/AdminApi.md) | [**list5**](doc/AdminApi.md#list5) | **GET** /api/v1/admin/reports | Signalements (filtre par statut : OPEN, ACTIONED, DISMISSED), avec un aperçu du contenu signalé
 [*AdminApi*](doc/AdminApi.md) | [**list6**](doc/AdminApi.md#list6) | **GET** /api/v1/admin/files | Fichiers et statut d&#39;analyse antivirus (filtre par statut : PENDING, CLEAN, INFECTED, ERROR)
 [*AdminApi*](doc/AdminApi.md) | [**list7**](doc/AdminApi.md#list7) | **GET** /api/v1/admin/creators | Liste des créateurs par statut de vérification (PENDING par défaut)
 [*AdminApi*](doc/AdminApi.md) | [**list8**](doc/AdminApi.md#list8) | **GET** /api/v1/admin/briefs | Briefs à traiter, filtrables par statut et mode de réservation (ex. SUBMITTED + CURATED)
+[*AdminApi*](doc/AdminApi.md) | [**listSettings**](doc/AdminApi.md#listsettings) | **GET** /api/v1/admin/settings | Paramètres métier avec leur valeur actuelle (l&#39;écriture reste PUT /admin/settings/{key})
 [*AdminApi*](doc/AdminApi.md) | [**payments**](doc/AdminApi.md#payments) | **GET** /api/v1/admin/payments | Paiements de la plateforme (filtre par statut) avec le solde restant en séquestre
 [*AdminApi*](doc/AdminApi.md) | [**rateRanges**](doc/AdminApi.md#rateranges) | **PUT** /api/v1/admin/rate-ranges | Met à jour (ou crée) des fourchettes de tarifs par rôle et palier de budget — audité
+[*AdminApi*](doc/AdminApi.md) | [**reactivateUser**](doc/AdminApi.md#reactivateuser) | **POST** /api/v1/admin/users/{id}/reactivate | Réactive un compte suspendu
 [*AdminApi*](doc/AdminApi.md) | [**removeCreator**](doc/AdminApi.md#removecreator) | **POST** /api/v1/admin/ugc/campaign-creators/{id}/refund | Retire un créateur après l&#39;activation et rembourse sa part à la marque (total, sans frais) — Idempotency-Key obligatoire
 [*AdminApi*](doc/AdminApi.md) | [**rescan**](doc/AdminApi.md#rescan) | **POST** /api/v1/admin/files/{id}/rescan | Relance l&#39;analyse d&#39;un fichier dont l&#39;analyse a échoué (ERROR → PENDING)
 [*AdminApi*](doc/AdminApi.md) | [**resolve**](doc/AdminApi.md#resolve) | **POST** /api/v1/admin/reports/{id}/resolve | Rejette le signalement (DISMISS) ou retire le contenu (REMOVE_CONTENT, motif obligatoire)
 [*AdminApi*](doc/AdminApi.md) | [**resolve1**](doc/AdminApi.md#resolve1) | **POST** /api/v1/admin/disputes/{id}/resolve | Tranche le litige : BRAND (remboursement), CREATOR (libération) ou SPLIT (partage en %) — audité
 [*AdminApi*](doc/AdminApi.md) | [**review1**](doc/AdminApi.md#review1) | **POST** /api/v1/admin/disputes/{id}/review | Prend le litige en charge (OPEN → UNDER_REVIEW)
+[*AdminApi*](doc/AdminApi.md) | [**searchUsers**](doc/AdminApi.md#searchusers) | **GET** /api/v1/admin/users | Recherche de comptes (texte libre sur e-mail, nom, société ; filtres type et état)
 [*AdminApi*](doc/AdminApi.md) | [**setWithholdingExemption**](doc/AdminApi.md#setwithholdingexemption) | **PUT** /api/v1/admin/creators/{id}/withholding-exemption | Exonère un créateur de la retenue à la source (ou la rétablit)
 [*AdminApi*](doc/AdminApi.md) | [**setting**](doc/AdminApi.md#setting) | **PUT** /api/v1/admin/settings/{key} | Modifie un paramètre métier de platform_settings (commission, délais, plafond de révisions…) — audité
+[*AdminApi*](doc/AdminApi.md) | [**suspendUser**](doc/AdminApi.md#suspenduser) | **POST** /api/v1/admin/users/{id}/suspend | Suspend un compte (motif obligatoire) : l&#39;accès est coupé tout de suite
+[*AdminApi*](doc/AdminApi.md) | [**updateCampaignSize**](doc/AdminApi.md#updatecampaignsize) | **PUT** /api/v1/admin/campaign-sizes/{id} | Modifie une taille de campagne : budget, volumes de livrables, rôles prédéfinis
+[*AdminApi*](doc/AdminApi.md) | [**updateProductionType**](doc/AdminApi.md#updateproductiontype) | **PUT** /api/v1/admin/production-types/{id} | Modifie un type de production, ses modes de réservation, ses rôles par défaut ou l&#39;active / désactive
+[*AdminApi*](doc/AdminApi.md) | [**userDetail**](doc/AdminApi.md#userdetail) | **GET** /api/v1/admin/users/{id} | Détail d&#39;un compte et historique de ses changements d&#39;état
 [*AdminApi*](doc/AdminApi.md) | [**verify**](doc/AdminApi.md#verify) | **POST** /api/v1/admin/creators/{id}/verify | Valide (VERIFIED) ou rejette (REJECTED) un créateur
+[*AdminApi*](doc/AdminApi.md) | [**verifyCreatorsInBatch**](doc/AdminApi.md#verifycreatorsinbatch) | **POST** /api/v1/admin/creators/verify-batch | Valide ou rejette plusieurs créateurs (50 au plus) : chacun est traité à part, le résultat est détaillé
 [*AgenciesApi*](doc/AgenciesApi.md) | [**acceptAgencyInvitation**](doc/AgenciesApi.md#acceptagencyinvitation) | **POST** /api/v1/agency-invitations/{id}/accept | Accepte une invitation : je rejoins l&#39;agence avec une part de 0 % jusqu&#39;à ce que le propriétaire la fixe
 [*AgenciesApi*](doc/AgenciesApi.md) | [**agencyInvitations**](doc/AgenciesApi.md#agencyinvitations) | **GET** /api/v1/creators/me/agency-invitations | Mes invitations à rejoindre une agence
 [*AgenciesApi*](doc/AgenciesApi.md) | [**createAgency**](doc/AgenciesApi.md#createagency) | **POST** /api/v1/agencies | Crée mon agence (je suis propriétaire, avec 100 % des revenus)
@@ -241,6 +250,8 @@ Class | Method | HTTP request | Description
 [*PaymentApi*](doc/PaymentApi.md) | [**refund**](doc/PaymentApi.md#refund) | **POST** /api/v1/bookings/{bookingId}/refund | Remboursement total (sans montant) ou partiel de ce qui reste en séquestre — Idempotency-Key obligatoire
 [*PayoutAccountApi*](doc/PayoutAccountApi.md) | [**startOnboarding**](doc/PayoutAccountApi.md#startonboarding) | **POST** /api/v1/creators/me/payout-account | Crée le compte Stripe Connect si besoin et renvoie un lien d&#39;onboarding (KYC) à ouvrir
 [*PayoutAccountApi*](doc/PayoutAccountApi.md) | [**status**](doc/PayoutAccountApi.md#status) | **GET** /api/v1/creators/me/payout-account | État du compte de paiement (rafraîchi depuis Stripe) : sans payoutsEnabled, le créateur ne peut pas être invité
+[*PerformanceApi*](doc/PerformanceApi.md) | [**brandPerformance**](doc/PerformanceApi.md#brandperformance) | **GET** /api/v1/brands/me/performance | Performance de la marque : dépenses, historique mensuel, avis et comparaison des campagnes UGC (ROI, CPM, engagement)
+[*PerformanceApi*](doc/PerformanceApi.md) | [**creatorPerformance**](doc/PerformanceApi.md#creatorperformance) | **GET** /api/v1/creators/me/performance | Performance du créateur : missions, gains nets par mois, avis et résultats de ses contenus de campagne
 [*PrivacyApi*](doc/PrivacyApi.md) | [**callExport**](doc/PrivacyApi.md#callexport) | **GET** /api/v1/me/export | Droit d&#39;accès : toutes mes données personnelles en JSON (profil, scores, messages, adresses, historique...)
 [*PrivacyApi*](doc/PrivacyApi.md) | [**erase**](doc/PrivacyApi.md#erase) | **POST** /api/v1/me/erasure | Droit à l&#39;effacement : anonymise mon compte (refusé tant qu&#39;un engagement est en cours) ; mot de passe requis
 [*ProjectBoardApi*](doc/ProjectBoardApi.md) | [**approveMilestone**](doc/ProjectBoardApi.md#approvemilestone) | **POST** /api/v1/bookings/{bookingId}/project/milestones/{milestoneId}/approve | La marque approuve un jalon soumis : il est ensuite verrouillé
@@ -382,6 +393,10 @@ Class | Method | HTTP request | Description
  - [AdminCreatorView](doc/AdminCreatorView.md)
  - [AdminPaymentView](doc/AdminPaymentView.md)
  - [AdminReportView](doc/AdminReportView.md)
+ - [AdminRole](doc/AdminRole.md)
+ - [AdminSelfView](doc/AdminSelfView.md)
+ - [AdminUserDetail](doc/AdminUserDetail.md)
+ - [AdminUserRow](doc/AdminUserRow.md)
  - [AgencyCreateRequest](doc/AgencyCreateRequest.md)
  - [AgencyInvitationView](doc/AgencyInvitationView.md)
  - [AgencyInviteRequest](doc/AgencyInviteRequest.md)
@@ -403,14 +418,19 @@ Class | Method | HTTP request | Description
  - [AvailabilityView](doc/AvailabilityView.md)
  - [BasketRequest](doc/BasketRequest.md)
  - [BasketView](doc/BasketView.md)
+ - [BatchVerifyCreatorsRequest](doc/BatchVerifyCreatorsRequest.md)
+ - [BatchVerifyCreatorsResult](doc/BatchVerifyCreatorsResult.md)
+ - [BatchVerifyOutcome](doc/BatchVerifyOutcome.md)
  - [BillingProfileRequest](doc/BillingProfileRequest.md)
  - [BillingProfileView](doc/BillingProfileView.md)
+ - [BookingCounts](doc/BookingCounts.md)
  - [BookingMemberView](doc/BookingMemberView.md)
  - [BookingMode](doc/BookingMode.md)
  - [BookingSource](doc/BookingSource.md)
  - [BookingStatus](doc/BookingStatus.md)
  - [BookingSummaryView](doc/BookingSummaryView.md)
  - [BookingView](doc/BookingView.md)
+ - [BrandPerformanceView](doc/BrandPerformanceView.md)
  - [BrandPublicView](doc/BrandPublicView.md)
  - [BrandStatsView](doc/BrandStatsView.md)
  - [BrandSubscriptionRow](doc/BrandSubscriptionRow.md)
@@ -430,9 +450,11 @@ Class | Method | HTTP request | Description
  - [CampaignInsightsView](doc/CampaignInsightsView.md)
  - [CampaignObjective](doc/CampaignObjective.md)
  - [CampaignPaymentView](doc/CampaignPaymentView.md)
+ - [CampaignPerformanceRow](doc/CampaignPerformanceRow.md)
  - [CampaignProposalView](doc/CampaignProposalView.md)
  - [CampaignRequest](doc/CampaignRequest.md)
  - [CampaignSize](doc/CampaignSize.md)
+ - [CampaignSizeRequest](doc/CampaignSizeRequest.md)
  - [CampaignSizeView](doc/CampaignSizeView.md)
  - [CampaignSplitView](doc/CampaignSplitView.md)
  - [CampaignStatus](doc/CampaignStatus.md)
@@ -444,6 +466,7 @@ Class | Method | HTTP request | Description
  - [CaseStudyView](doc/CaseStudyView.md)
  - [CertificationRequest](doc/CertificationRequest.md)
  - [CertificationView](doc/CertificationView.md)
+ - [ChangeAdminRoleRequest](doc/ChangeAdminRoleRequest.md)
  - [ConfirmShortlistRequest](doc/ConfirmShortlistRequest.md)
  - [ConnectSocialRequest](doc/ConnectSocialRequest.md)
  - [ConnectionStatus](doc/ConnectionStatus.md)
@@ -462,6 +485,7 @@ Class | Method | HTTP request | Description
  - [ContractTerms](doc/ContractTerms.md)
  - [ContractView](doc/ContractView.md)
  - [ConversationView](doc/ConversationView.md)
+ - [CreateAdministratorRequest](doc/CreateAdministratorRequest.md)
  - [CreateBookingRequest](doc/CreateBookingRequest.md)
  - [CreativeRole](doc/CreativeRole.md)
  - [CreatorBadge](doc/CreatorBadge.md)
@@ -470,6 +494,7 @@ Class | Method | HTTP request | Description
  - [CreatorInsightRow](doc/CreatorInsightRow.md)
  - [CreatorListRequest](doc/CreatorListRequest.md)
  - [CreatorListView](doc/CreatorListView.md)
+ - [CreatorPerformanceView](doc/CreatorPerformanceView.md)
  - [CreatorStatsView](doc/CreatorStatsView.md)
  - [CreatorSummaryView](doc/CreatorSummaryView.md)
  - [CreatorTier](doc/CreatorTier.md)
@@ -477,6 +502,7 @@ Class | Method | HTTP request | Description
  - [CreatorView](doc/CreatorView.md)
  - [CuratedTeamRequest](doc/CuratedTeamRequest.md)
  - [DashboardView](doc/DashboardView.md)
+ - [DefaultRoleRequest](doc/DefaultRoleRequest.md)
  - [DefaultRoleView](doc/DefaultRoleView.md)
  - [DeliverableStatus](doc/DeliverableStatus.md)
  - [DeliverableType](doc/DeliverableType.md)
@@ -562,6 +588,7 @@ Class | Method | HTTP request | Description
  - [PageResponseAdminCreatorView](doc/PageResponseAdminCreatorView.md)
  - [PageResponseAdminPaymentView](doc/PageResponseAdminPaymentView.md)
  - [PageResponseAdminReportView](doc/PageResponseAdminReportView.md)
+ - [PageResponseAdminUserRow](doc/PageResponseAdminUserRow.md)
  - [PageResponseAgencyPayoutView](doc/PageResponseAgencyPayoutView.md)
  - [PageResponseApplicationView](doc/PageResponseApplicationView.md)
  - [PageResponseAuditLogView](doc/PageResponseAuditLogView.md)
@@ -593,6 +620,9 @@ Class | Method | HTTP request | Description
  - [PayoutMode](doc/PayoutMode.md)
  - [PayoutModeRequest](doc/PayoutModeRequest.md)
  - [PayoutOnboardingStatus](doc/PayoutOnboardingStatus.md)
+ - [PerformanceMoney](doc/PerformanceMoney.md)
+ - [PerformanceMonth](doc/PerformanceMonth.md)
+ - [PerformanceRating](doc/PerformanceRating.md)
  - [PlanRequest](doc/PlanRequest.md)
  - [PlanView](doc/PlanView.md)
  - [PortfolioItemCreate](doc/PortfolioItemCreate.md)
@@ -604,6 +634,7 @@ Class | Method | HTTP request | Description
  - [PresignedUpload](doc/PresignedUpload.md)
  - [ProductionCategory](doc/ProductionCategory.md)
  - [ProductionComplexity](doc/ProductionComplexity.md)
+ - [ProductionTypeRequest](doc/ProductionTypeRequest.md)
  - [ProductionTypeView](doc/ProductionTypeView.md)
  - [ProjectBoardView](doc/ProjectBoardView.md)
  - [ProjectFileRequest](doc/ProjectFileRequest.md)
@@ -627,6 +658,7 @@ Class | Method | HTTP request | Description
  - [RateRangeUpdate](doc/RateRangeUpdate.md)
  - [RateRangeView](doc/RateRangeView.md)
  - [RateRangesUpdate](doc/RateRangesUpdate.md)
+ - [ReactivateUserRequest](doc/ReactivateUserRequest.md)
  - [ReferralApplyRequest](doc/ReferralApplyRequest.md)
  - [ReferralRow](doc/ReferralRow.md)
  - [ReferralStatus](doc/ReferralStatus.md)
@@ -660,6 +692,7 @@ Class | Method | HTTP request | Description
  - [RewardSource](doc/RewardSource.md)
  - [Sector](doc/Sector.md)
  - [SendMessageRequest](doc/SendMessageRequest.md)
+ - [SettingEntry](doc/SettingEntry.md)
  - [SettingUpdate](doc/SettingUpdate.md)
  - [SettingView](doc/SettingView.md)
  - [ShippingStatus](doc/ShippingStatus.md)
@@ -667,6 +700,7 @@ Class | Method | HTTP request | Description
  - [ShippingView](doc/ShippingView.md)
  - [ShortlistEntry](doc/ShortlistEntry.md)
  - [ShortlistView](doc/ShortlistView.md)
+ - [SizeRoleRequest](doc/SizeRoleRequest.md)
  - [SizeRoleView](doc/SizeRoleView.md)
  - [SocialConnectionView](doc/SocialConnectionView.md)
  - [SocialPlatform](doc/SocialPlatform.md)
@@ -688,6 +722,7 @@ Class | Method | HTTP request | Description
  - [SupportTicketDetail](doc/SupportTicketDetail.md)
  - [SupportTicketRequest](doc/SupportTicketRequest.md)
  - [SupportTicketSummary](doc/SupportTicketSummary.md)
+ - [SuspendUserRequest](doc/SuspendUserRequest.md)
  - [TagType](doc/TagType.md)
  - [TagView](doc/TagView.md)
  - [TaxonomyView](doc/TaxonomyView.md)
@@ -703,6 +738,7 @@ Class | Method | HTTP request | Description
  - [UnreadCountView](doc/UnreadCountView.md)
  - [UpdateMeRequest](doc/UpdateMeRequest.md)
  - [UsageScope](doc/UsageScope.md)
+ - [UserStatusEntry](doc/UserStatusEntry.md)
  - [UserType](doc/UserType.md)
  - [UserView](doc/UserView.md)
  - [VerificationStatus](doc/VerificationStatus.md)

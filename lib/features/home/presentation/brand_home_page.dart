@@ -114,6 +114,12 @@ class BrandHomePage extends ConsumerWidget {
                 onTap: () => open(AppRoutes.brandCollections),
               ),
               BentoTile(
+                icon: Icons.insights_rounded,
+                label: l10n.perfTitle,
+                tone: BentoTone.sun,
+                onTap: () => open(AppRoutes.brandPerformance),
+              ),
+              BentoTile(
                 icon: Icons.workspace_premium_rounded,
                 label: l10n.subscriptionTitle,
                 tone: BentoTone.ink,

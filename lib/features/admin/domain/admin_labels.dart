@@ -88,6 +88,52 @@ String? userTypeKeyLabel(AppLocalizations l10n, String key) => switch (key) {
   _ => null,
 };
 
+String userTypeLabel(AppLocalizations l10n, UserType t) => switch (t) {
+  UserType.BRAND => l10n.userTypeBrand,
+  UserType.CREATOR => l10n.userTypeCreator,
+  UserType.ADMIN => l10n.userTypeAdmin,
+  UserType.unknownDefaultOpenApi => l10n.verificationUnknown,
+};
+
+String accountStatusLabel(AppLocalizations l10n, AccountStatus s) =>
+    switch (s) {
+      AccountStatus.ACTIVE => l10n.adminUserStatusActive,
+      AccountStatus.SUSPENDED => l10n.adminUserStatusSuspended,
+      AccountStatus.DELETED => l10n.adminUserStatusDeleted,
+      AccountStatus.unknownDefaultOpenApi => l10n.verificationUnknown,
+    };
+
+StatusTone accountStatusTone(AccountStatus s) => switch (s) {
+  AccountStatus.ACTIVE => StatusTone.positive,
+  AccountStatus.SUSPENDED => StatusTone.critical,
+  AccountStatus.DELETED => StatusTone.neutral,
+  AccountStatus.unknownDefaultOpenApi => StatusTone.neutral,
+};
+
+String adminRoleLabel(AppLocalizations l10n, AdminRole r) => switch (r) {
+  AdminRole.SUPER => l10n.adminRoleSuper,
+  AdminRole.SUPPORT => l10n.adminRoleSupport,
+  AdminRole.FINANCE => l10n.adminRoleFinance,
+  AdminRole.MODERATION => l10n.adminRoleModeration,
+  AdminRole.unknownDefaultOpenApi => l10n.verificationUnknown,
+};
+
+String adminRoleDescription(AppLocalizations l10n, AdminRole r) => switch (r) {
+  AdminRole.SUPER => l10n.adminRoleSuperDesc,
+  AdminRole.SUPPORT => l10n.adminRoleSupportDesc,
+  AdminRole.FINANCE => l10n.adminRoleFinanceDesc,
+  AdminRole.MODERATION => l10n.adminRoleModerationDesc,
+  AdminRole.unknownDefaultOpenApi => l10n.verificationUnknown,
+};
+
+/// Rôles proposables à la création ou au changement (hors valeur inconnue).
+const List<AdminRole> assignableAdminRoles = [
+  AdminRole.SUPER,
+  AdminRole.SUPPORT,
+  AdminRole.FINANCE,
+  AdminRole.MODERATION,
+];
+
 /// Paramètres métier connus (`PUT /admin/settings/{key}`) : clé → libellé.
 const List<String> knownSettingKeys = [
   'platform_fee_percent',

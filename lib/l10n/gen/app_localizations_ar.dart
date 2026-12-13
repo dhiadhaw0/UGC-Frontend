@@ -8200,4 +8200,555 @@ class AppLocalizationsAr extends AppLocalizations {
   String rewardsPercentValue(String percent) {
     return '$percent٪';
   }
+
+  @override
+  String get adminUsersTitle => 'الحسابات';
+
+  @override
+  String get adminUsersHint => 'البحث عن حساب وتعليقه أو إعادة تفعيله';
+
+  @override
+  String get adminUsersSearch => 'بحث (البريد الإلكتروني، الاسم، الشركة)';
+
+  @override
+  String get adminUsersEmpty => 'لا يوجد حساب مطابق لهذا البحث.';
+
+  @override
+  String get adminUsersFilterAll => 'الكل';
+
+  @override
+  String get adminUserStatusActive => 'نشط';
+
+  @override
+  String get adminUserStatusSuspended => 'معلّق';
+
+  @override
+  String get adminUserStatusDeleted => 'محذوف';
+
+  @override
+  String get adminUserEmailVerified => 'البريد الإلكتروني مؤكَّد';
+
+  @override
+  String get adminUserEmailNotVerified => 'البريد الإلكتروني غير مؤكَّد';
+
+  @override
+  String adminUserLastLogin(String date) {
+    return 'آخر تسجيل دخول: $date';
+  }
+
+  @override
+  String get adminUserNeverLoggedIn => 'لم يسجّل الدخول قط';
+
+  @override
+  String get adminRoleSuper => 'مشرف عام';
+
+  @override
+  String get adminRoleSupport => 'الدعم';
+
+  @override
+  String get adminRoleFinance => 'المالية';
+
+  @override
+  String get adminRoleModeration => 'الإشراف';
+
+  @override
+  String get adminRoleSuperDesc =>
+      'كل الصلاحيات: الإعدادات والفهرس وسجل التدقيق وإدارة المشرفين.';
+
+  @override
+  String get adminRoleSupportDesc =>
+      'يطّلع على الحسابات ويردّ على طلبات الدعم ويحرّر المحتوى العام.';
+
+  @override
+  String get adminRoleFinanceDesc =>
+      'المدفوعات والسحوبات والفواتير والاشتراكات ورموز الترويج والنزاعات.';
+
+  @override
+  String get adminRoleModerationDesc =>
+      'يتحقق من المبدعين ويعالج البلاغات ويعلّق الحسابات ويتابع النزاعات.';
+
+  @override
+  String adminMoreRole(String role) {
+    return 'دورك: $role';
+  }
+
+  @override
+  String get adminUserDetailTitle => 'الحساب';
+
+  @override
+  String get adminUserFieldEmail => 'البريد الإلكتروني';
+
+  @override
+  String get adminUserFieldType => 'نوع الحساب';
+
+  @override
+  String get adminUserFieldName => 'الاسم';
+
+  @override
+  String get adminUserFieldPhone => 'الهاتف';
+
+  @override
+  String get adminUserFieldCreated => 'تاريخ التسجيل';
+
+  @override
+  String get adminUserFieldLastLogin => 'آخر تسجيل دخول';
+
+  @override
+  String get adminUserFieldVerification => 'التحقق من ملف المبدع';
+
+  @override
+  String get adminUserFieldRole => 'دور الإشراف';
+
+  @override
+  String get adminUserSuspend => 'تعليق';
+
+  @override
+  String get adminUserSuspendTitle => 'تعليق هذا الحساب؟';
+
+  @override
+  String get adminUserSuspendBody =>
+      'يُنهى تسجيل دخول الشخص فورًا ولا يمكنه الدخول من جديد. تُحفظ بياناته والتزاماته الجارية، ويُسجَّل السبب في السجل وفي سجل التدقيق.';
+
+  @override
+  String get adminUserSuspendReason => 'السبب (إلزامي)';
+
+  @override
+  String get adminUserReactivate => 'إعادة التفعيل';
+
+  @override
+  String get adminUserReactivateTitle => 'إعادة تفعيل هذا الحساب؟';
+
+  @override
+  String get adminUserReactivateBody => 'سيتمكن الشخص من تسجيل الدخول من جديد.';
+
+  @override
+  String get adminUserReactivateReason => 'ملاحظة (اختيارية)';
+
+  @override
+  String get adminUserHistory => 'سجل تغيّرات الحالة';
+
+  @override
+  String get adminUserHistoryEmpty => 'لا توجد تغييرات في الحالة.';
+
+  @override
+  String adminUserHistoryLine(String from, String to) {
+    return '$from ← $to';
+  }
+
+  @override
+  String adminUserHistoryBy(String actor, String date) {
+    return 'بواسطة $actor بتاريخ $date';
+  }
+
+  @override
+  String get adminUserUpdated => 'تم تحديث الحساب.';
+
+  @override
+  String get adminUserChangeRole => 'تغيير الدور';
+
+  @override
+  String get adminUserChangeRoleTitle => 'دور الإشراف';
+
+  @override
+  String get adminUserOpenCreators => 'التحقق من المبدعين';
+
+  @override
+  String get adminTeamHint => 'إنشاء مشرفين وضبط صلاحياتهم';
+
+  @override
+  String get adminTeamEmpty => 'لا يوجد مشرفون.';
+
+  @override
+  String get adminTeamNew => 'مشرف جديد';
+
+  @override
+  String get adminTeamSectionAccess => 'الصلاحيات';
+
+  @override
+  String get adminTeamPasswordHint =>
+      'كلمة مرور مؤقتة تُسلَّم بطريقة آمنة، ويمكن للشخص تغييرها لاحقًا.';
+
+  @override
+  String adminBatchSelected(int count) {
+    return 'المحدَّد: $count';
+  }
+
+  @override
+  String get adminBatchSelectAll => 'تحديد الكل';
+
+  @override
+  String get adminBatchClear => 'إلغاء التحديد';
+
+  @override
+  String adminBatchSelectOne(String name) {
+    return 'تحديد $name';
+  }
+
+  @override
+  String get adminBatchApprove => 'قبول المحدَّد';
+
+  @override
+  String get adminBatchReject => 'رفض المحدَّد';
+
+  @override
+  String adminBatchApproveTitle(int count) {
+    return 'قبول $count من المبدعين؟';
+  }
+
+  @override
+  String adminBatchRejectTitle(int count) {
+    return 'رفض $count من المبدعين؟';
+  }
+
+  @override
+  String get adminBatchBody =>
+      'يُعالَج كل ملف على حدة: رفض الخادم لأحدها لا يمنع البقية. تُسجَّل القرارات في سجل التدقيق.';
+
+  @override
+  String get adminBatchResultTitle => 'نتيجة الدفعة';
+
+  @override
+  String adminBatchResultSummary(int ok, int failed) {
+    return 'تمت معالجة $ok، وفشلت $failed';
+  }
+
+  @override
+  String adminBatchResultFailureLine(String name, String reason) {
+    return '$name: $reason';
+  }
+
+  @override
+  String get errorAdminScopeForbidden => 'دورك كمشرف لا يشمل هذا القسم.';
+
+  @override
+  String get errorAdminTargetForbidden =>
+      'المشرف العام وحده يمكنه إدارة مشرف آخر.';
+
+  @override
+  String get errorCannotSuspendSelf => 'لا يمكنك تعليق حسابك أنت.';
+
+  @override
+  String get errorCannotChangeOwnRole => 'لا يمكنك تغيير دورك أنت.';
+
+  @override
+  String get errorNotAnAdministrator => 'حسابات المشرفين وحدها لها دور إشراف.';
+
+  @override
+  String get errorLastSuperAdmin => 'يجب أن يبقى مشرف عام نشط واحد على الأقل.';
+
+  @override
+  String get errorUserAlreadySuspended => 'هذا الحساب معلّق بالفعل.';
+
+  @override
+  String get errorUserNotSuspended => 'هذا الحساب غير معلّق.';
+
+  @override
+  String get errorUserDeleted => 'هذا الحساب محذوف ولا يمكن تعديله.';
+
+  @override
+  String get errorUserNotActive => 'يجب أن يكون الحساب نشطًا.';
+
+  @override
+  String get adminCatalogTypesTitle => 'أنواع الإنتاج';
+
+  @override
+  String get adminCatalogTypesHint =>
+      'إنشاء الأنواع المعروضة على العلامات التجارية أو تعديلها أو تعطيلها';
+
+  @override
+  String get adminCatalogSizesTitle => 'أحجام الحملات';
+
+  @override
+  String get adminCatalogSizesHint =>
+      'الميزانيات والأحجام والفرق الأولية للأحجام S وM وL';
+
+  @override
+  String get adminCatalogCodeNote =>
+      'المهن والفئات ومستويات الميزانية والأحجام S وM وL ثابتة في التطبيق: إضافة أي منها تتطلب تحديث الشيفرة وقاعدة البيانات.';
+
+  @override
+  String get adminCatalogRatesSection => 'نطاقات الأسعار';
+
+  @override
+  String get adminTypeNew => 'نوع جديد';
+
+  @override
+  String get adminTypeEdit => 'تعديل النوع';
+
+  @override
+  String get adminTypeEmpty => 'لا توجد أنواع إنتاج.';
+
+  @override
+  String get adminTypeName => 'الاسم';
+
+  @override
+  String get adminTypeCategory => 'الفئة';
+
+  @override
+  String get adminTypeComplexity => 'التعقيد';
+
+  @override
+  String get adminTypeDescription => 'الوصف';
+
+  @override
+  String get adminTypeActive => 'معروض على العلامات التجارية';
+
+  @override
+  String get adminTypeInactive => 'معطَّل';
+
+  @override
+  String get adminTypeCampaign => 'حملة';
+
+  @override
+  String get adminTypeSectionIdentity => 'الهوية';
+
+  @override
+  String get adminTypeSectionBooking => 'أنماط الحجز';
+
+  @override
+  String get adminTypeBookingHint =>
+      'يُحجز إنتاج الحملات عبر الاقتراحات (وليس بتكوين الفريق بحرية).';
+
+  @override
+  String get adminTypeSectionRoles => 'الفريق الافتراضي';
+
+  @override
+  String get adminTypeRoleRequired => 'إلزامي';
+
+  @override
+  String get adminTypeRoleQuantity => 'الكمية';
+
+  @override
+  String get adminTypeAddRole => 'إضافة مهنة';
+
+  @override
+  String get adminTypeRemoveRole => 'إزالة هذه المهنة';
+
+  @override
+  String get adminTypeRolesNeedRequired =>
+      'يجب أن تكون مهنة واحدة على الأقل إلزامية.';
+
+  @override
+  String get adminTypeModesNeeded => 'اختر نمط حجز واحدًا على الأقل.';
+
+  @override
+  String get adminTypeRolesNeeded => 'أضف مهنة واحدة على الأقل.';
+
+  @override
+  String get adminTypeSaved => 'تم حفظ النوع.';
+
+  @override
+  String adminTypeSummary(int modes, int roles) {
+    return '$modes أنماط، $roles مهن';
+  }
+
+  @override
+  String adminSizeLine(String size) {
+    return 'الحجم $size';
+  }
+
+  @override
+  String adminSizeEdit(String size) {
+    return 'تعديل الحجم $size';
+  }
+
+  @override
+  String adminSizePhotos(int min, int max) {
+    return 'الصور: من $min إلى $max';
+  }
+
+  @override
+  String adminSizeVideos(int min, int max) {
+    return 'الفيديوهات: من $min إلى $max';
+  }
+
+  @override
+  String get adminSizeSectionBudget => 'الميزانية';
+
+  @override
+  String get adminSizeSectionVolumes => 'المخرجات';
+
+  @override
+  String get adminSizeSectionTeam => 'الفريق الأولي';
+
+  @override
+  String get adminSizeMinBudget => 'الحد الأدنى للميزانية';
+
+  @override
+  String get adminSizeMaxBudget => 'الحد الأقصى للميزانية';
+
+  @override
+  String get adminSizeMinPhotos => 'الحد الأدنى للصور';
+
+  @override
+  String get adminSizeMaxPhotos => 'الحد الأقصى للصور';
+
+  @override
+  String get adminSizeMinVideos => 'الحد الأدنى للفيديوهات';
+
+  @override
+  String get adminSizeMaxVideos => 'الحد الأقصى للفيديوهات';
+
+  @override
+  String get adminSizeCurrency => 'العملة';
+
+  @override
+  String get adminSizeSaved => 'تم حفظ الحجم.';
+
+  @override
+  String get adminSizeInvalid => 'لا يمكن أن يتجاوز الحد الأدنى الحد الأقصى.';
+
+  @override
+  String get adminSettingsCurrent => 'القيم الحالية';
+
+  @override
+  String get adminSettingsCurrentHint => 'المس إعدادًا لتعديله.';
+
+  @override
+  String get adminSettingsEmpty => 'لا توجد إعدادات.';
+
+  @override
+  String get errorProductionTypeNameTaken =>
+      'يوجد نوع إنتاج بهذا الاسم بالفعل.';
+
+  @override
+  String get errorProductionTypeCampaignFixed =>
+      'لا يمكن لنوع أن يصبح حملة ولا أن يتوقف عن كونه حملة.';
+
+  @override
+  String get errorProductionTypeCampaignMode =>
+      'يُحجز إنتاج الحملات عبر الاقتراحات وليس بتكوين الفريق بحرية.';
+
+  @override
+  String get errorProductionTypeNeedsRequiredRole =>
+      'يجب أن تكون مهنة واحدة على الأقل إلزامية.';
+
+  @override
+  String get errorDuplicateRole => 'تظهر مهنة مرتين.';
+
+  @override
+  String get errorCampaignSizeRangeInvalid =>
+      'لا يمكن أن يتجاوز الحد الأدنى الحد الأقصى.';
+
+  @override
+  String get errorCampaignSizeOverlap =>
+      'نطاق الميزانية هذا يتداخل مع حجم حملة آخر.';
+
+  @override
+  String get perfTitle => 'الأداء';
+
+  @override
+  String get perfBrandIntro =>
+      'إنفاقك وتقييماتك وحملات المحتوى لديك جنبًا إلى جنب. كل الأرقام تأتي من الخادم.';
+
+  @override
+  String get perfCreatorIntro =>
+      'مهامك وأرباحك الصافية ونتائج محتواك. كل الأرقام تأتي من الخادم.';
+
+  @override
+  String get perfOverview => 'نظرة عامة';
+
+  @override
+  String get perfBookings => 'الحجوزات';
+
+  @override
+  String get perfBookingsActive => 'قيد التنفيذ';
+
+  @override
+  String get perfBookingsCompleted => 'مكتملة';
+
+  @override
+  String get perfBookingsCancelled => 'ملغاة';
+
+  @override
+  String get perfBookingsDisputed => 'قيد النزاع';
+
+  @override
+  String get perfSpend => 'المبالغ الملتزم بها';
+
+  @override
+  String get perfSpendHint =>
+      'المدفوعات المستلمة (الحجوزات والحملات) باستثناء المبالغ المستردة.';
+
+  @override
+  String get perfNet => 'الصافي المدفوع';
+
+  @override
+  String get perfNetHint => 'بعد العمولة والاقتطاع من المصدر.';
+
+  @override
+  String get perfRating => 'متوسط التقييم';
+
+  @override
+  String perfRatingCount(int count) {
+    return 'التقييمات المستلمة: $count';
+  }
+
+  @override
+  String get perfNoRating => 'لا توجد تقييمات بعد';
+
+  @override
+  String get perfMonthly => 'آخر 12 شهرًا';
+
+  @override
+  String get perfMonthlyEmpty => 'لا يوجد نشاط خلال آخر 12 شهرًا.';
+
+  @override
+  String perfMonthCount(int count) {
+    return '$count عملية';
+  }
+
+  @override
+  String get perfCampaigns => 'مقارنة حملات المحتوى';
+
+  @override
+  String get perfCampaignsEmpty => 'لا توجد حملات محتوى بعد.';
+
+  @override
+  String get perfCampaignsHint =>
+      'الأحدث أولًا. العائد وتكلفة الألف ظهور والتفاعل هي نفسها في شاشة إحصاءات كل حملة.';
+
+  @override
+  String get perfAverageRoi => 'متوسط العائد المقاس';
+
+  @override
+  String get perfUgcCampaigns => 'حملات المحتوى';
+
+  @override
+  String get perfViews => 'المشاهدات';
+
+  @override
+  String get perfEngagement => 'التفاعل';
+
+  @override
+  String get perfCpm => 'تكلفة الألف ظهور';
+
+  @override
+  String get perfRoi => 'العائد المقدّر';
+
+  @override
+  String get perfMeasuredSpend => 'الإنفاق المقاس';
+
+  @override
+  String get perfBudget => 'الميزانية';
+
+  @override
+  String perfReporting(int reporting, int total) {
+    return 'المحتوى المقاس: $reporting من $total';
+  }
+
+  @override
+  String get perfNotMeasured => 'لا توجد قياسات بعد';
+
+  @override
+  String get perfUgcDone => 'حملات تم تسليمها';
+
+  @override
+  String get perfUgcViews => 'مشاهدات محتواي';
+
+  @override
+  String get perfUgcEngagement => 'متوسط التفاعل';
+
+  @override
+  String get perfCreatorContent => 'نتائج محتواي';
 }

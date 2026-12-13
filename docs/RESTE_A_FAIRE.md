@@ -85,6 +85,12 @@ Quatre tranches livrées, backend + front, avec tests (migrations `V24` à `V30`
 - **F-4 codes promo et parrainage** : codés (remise de commission financée par la plateforme, migration `V39`) — **argent : à relire** (`docs/F4_PARRAINAGE_PROMO_FIDELITE.md`). **Fidélité à paliers non codée.** Le parrainage est **désactivé tant que `referral_reward_days` vaut 0** : choisir taux et durée dans « Paramètres ».
 - **À faire relire** : textes arabes de la section F ; **textes légaux par un juriste tunisien** (point de départ seulement) ; contenu FAQ et articles.
 
+## 1 nonies. Performance, catalogue et administration — items 25 à 27, 13 décembre 2026
+- **Livré (back + front + tests)** : tableaux de bord de performance marque et créateur (ROI, historique mensuel, comparaison des campagnes UGC) ; catalogue en écriture (types de production, tailles de campagne) et lecture des paramètres ; comptes (recherche, suspension, historique), vérification de créateurs par lot, rôles d'administration SUPER / SUPPORT / FINANCE / MODERATION (migration `V40`).
+- **Limites assumées** : métiers, catégories, paliers et lettres S/M/L restent définis par le code et les migrations (pas d'écran) ; pas de comparaison entre créateurs ni entre marques ; la performance d'une marque ne couvre pas les gains de productions hors campagne UGC (pas de mesure de ROI hors UGC) ; le ROI se fonde sur le CPM de référence (`ugc_benchmark_cpm`), pas sur des ventes.
+- **À valider** : textes arabes (relecture par un locuteur tunisien) ; définition des rôles (qui voit quoi : `AdminScopes`) avec votre équipe ; suppression d'un administrateur non prévue (on change son rôle ou on le suspend).
+- **Non testé de bout en bout** : le dernier SUPER (`LAST_SUPER_ADMIN`) n'est pas couvert par un test d'intégration (la base de test partagée contient d'autres SUPER) ; réactivation d'un compte et jeton d'accès encore valide ; environnement de dev (migrations V37 à V40 jouées seulement par Testcontainers).
+
 ## 2. Qualité et mise en production — [Front] / [Vous]
 - **Aucun test de bout en bout contre le vrai backend** : `integration_test/` est vide. Les 850+ tests front tournent contre un faux serveur ;
   l'app n'a été lancée contre le vrai backend qu'aujourd'hui (et le premier essai a révélé le lien d'e-mail sans `#`). Chaque « À vérifier contre le vrai backend »

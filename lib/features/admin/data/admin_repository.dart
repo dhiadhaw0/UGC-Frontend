@@ -272,6 +272,122 @@ class AdminRepository {
       ),
     ),
   );
+
+  // -------------------------------------------- catalogue et paramètres (lecture)
+
+  /// `GET /admin/settings` : tous les paramètres métier et leur valeur actuelle.
+  Future<List<SettingEntry>> settings() =>
+      guardApi(() => _data(_admin.listSettings()));
+
+  Future<List<ProductionTypeView>> productionTypes() =>
+      guardApi(() => _data(_admin.adminProductionTypes()));
+
+  Future<ProductionTypeView> createProductionType(ProductionTypeRequest body) =>
+      guardApi(
+        () => _data(_admin.createProductionType(productionTypeRequest: body)),
+      );
+
+  Future<ProductionTypeView> updateProductionType(
+    String id,
+    ProductionTypeRequest body,
+  ) => guardApi(
+    () =>
+        _data(_admin.updateProductionType(id: id, productionTypeRequest: body)),
+  );
+
+  Future<List<CampaignSizeView>> campaignSizes() =>
+      guardApi(() => _data(_admin.adminCampaignSizes()));
+
+  Future<CampaignSizeView> updateCampaignSize(
+    String id,
+    CampaignSizeRequest body,
+  ) => guardApi(
+    () => _data(_admin.updateCampaignSize(id: id, campaignSizeRequest: body)),
+  );
+
+  // ---------------------------------------- comptes et rôles d'administration
+
+  /// `GET /admin/me` : mon rôle et les rubriques du back-office qu'il ouvre.
+  Future<AdminSelfView> self() => guardApi(() => _data(_admin.adminSelf()));
+
+  /// `GET /admin/users` : texte libre (e-mail, nom, société) + type + état.
+  Future<PageChunk<AdminUserRow>> users({
+    String? query,
+    UserType? type,
+    AccountStatus? status,
+    int page = 0,
+  }) => guardApi(() async {
+    final b = await _data(
+      _admin.searchUsers(
+        q: (query ?? '').trim().isEmpty ? null : query!.trim(),
+        type: type,
+        status: status,
+        page: page,
+      ),
+    );
+    return PageChunk(
+      items: b.content ?? const [],
+      page: b.page ?? page,
+      totalPages: b.totalPages ?? 0,
+      totalElements: b.totalElements ?? 0,
+    );
+  });
+
+  Future<AdminUserDetail> userDetail(String id) =>
+      guardApi(() => _data(_admin.userDetail(id: id)));
+
+  Future<AdminUserDetail> suspendUser(String id, String reason) => guardApi(
+    () => _data(
+      _admin.suspendUser(
+        id: id,
+        suspendUserRequest: SuspendUserRequest(reason: reason),
+      ),
+    ),
+  );
+
+  Future<AdminUserDetail> reactivateUser(String id, {String? reason}) =>
+      guardApi(
+        () => _data(
+          _admin.reactivateUser(
+            id: id,
+            reactivateUserRequest: ReactivateUserRequest(reason: reason),
+          ),
+        ),
+      );
+
+  Future<AdminUserDetail> changeAdminRole(String id, AdminRole role) =>
+      guardApi(
+        () => _data(
+          _admin.changeAdminRole(
+            id: id,
+            changeAdminRoleRequest: ChangeAdminRoleRequest(role: role),
+          ),
+        ),
+      );
+
+  Future<AdminUserDetail> createAdministrator(
+    CreateAdministratorRequest body,
+  ) => guardApi(
+    () => _data(_admin.createAdministrator(createAdministratorRequest: body)),
+  );
+
+  /// `POST /admin/creators/verify-batch` : la même décision pour 1 à 50
+  /// créateurs ; le serveur rapporte chacun (les autres sont traités quand même).
+  Future<BatchVerifyCreatorsResult> verifyCreatorsInBatch(
+    List<String> creatorIds, {
+    required VerificationStatus decision,
+    String? reason,
+  }) => guardApi(
+    () => _data(
+      _admin.verifyCreatorsInBatch(
+        batchVerifyCreatorsRequest: BatchVerifyCreatorsRequest(
+          creatorIds: creatorIds,
+          decision: decision,
+          reason: reason,
+        ),
+      ),
+    ),
+  );
 }
 
 final adminRepositoryProvider = Provider<AdminRepository>((ref) {

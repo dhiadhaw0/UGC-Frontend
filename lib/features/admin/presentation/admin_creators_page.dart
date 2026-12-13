@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:yougc/core/errors/api_failure.dart';
+import 'package:yougc/core/errors/failure_messages.dart';
 import 'package:yougc/core/format/money.dart';
 import 'package:yougc/design_system/components/app_button.dart';
 import 'package:yougc/design_system/components/form_widgets.dart';
@@ -28,6 +30,69 @@ class AdminCreatorsPage extends ConsumerStatefulWidget {
 
 class _AdminCreatorsPageState extends ConsumerState<AdminCreatorsPage> {
   VerificationStatus _status = VerificationStatus.PENDING;
+
+  /// Créateurs cochés pour une décision par lot (profils en attente seulement).
+  final Set<String> _selected = {};
+
+  /// Le serveur accepte 50 créateurs par lot au plus.
+  static const _batchMax = 50;
+
+  void _toggle(String id, {required bool on}) => setState(() {
+    if (on) {
+      if (_selected.length < _batchMax) _selected.add(id);
+    } else {
+      _selected.remove(id);
+    }
+  });
+
+  Future<void> _decideBatch(
+    List<AdminCreatorView> shown, {
+    required bool approve,
+  }) async {
+    final l10n = AppLocalizations.of(context);
+    final ids = _selected.toList();
+    if (ids.isEmpty) return;
+    String? reason;
+    if (approve) {
+      final ok = await showAdminConfirm(
+        context,
+        title: l10n.adminBatchApproveTitle(ids.length),
+        body: l10n.adminBatchBody,
+        confirmLabel: l10n.adminBatchApprove,
+      );
+      if (!ok) return;
+    } else {
+      reason = await showReasonDialog(
+        context,
+        title: l10n.adminBatchRejectTitle(ids.length),
+        body: l10n.adminBatchBody,
+        label: l10n.adminCreatorRejectReason,
+        confirmLabel: l10n.adminBatchReject,
+        requiredMessage: l10n.adminReasonRequired,
+        destructive: true,
+      );
+      if (reason == null) return;
+    }
+    final result = await ref
+        .read(adminActionsProvider.notifier)
+        .verifyBatch(
+          ids,
+          decision: approve
+              ? VerificationStatus.VERIFIED
+              : VerificationStatus.REJECTED,
+          reason: reason,
+        );
+    if (result == null || !mounted) return;
+    final names = {
+      for (final c in shown)
+        if (c.id != null) c.id!: c.displayName ?? c.username ?? shortId(c.id),
+    };
+    setState(_selected.clear);
+    await showDialog<void>(
+      context: context,
+      builder: (_) => _BatchResultDialog(result: result, names: names),
+    );
+  }
 
   Future<void> _approve(AdminCreatorView c) async {
     final l10n = AppLocalizations.of(context);
@@ -84,6 +149,9 @@ class _AdminCreatorsPageState extends ConsumerState<AdminCreatorsPage> {
     final locale = Localizations.localeOf(context).toString();
     final list = ref.watch(adminCreatorsProvider(_status));
     final action = ref.watch(adminActionsProvider);
+    final shown = list.value?.items ?? const <AdminCreatorView>[];
+    final selectable = _status == VerificationStatus.PENDING;
+    final busy = action.isSubmitting;
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.navCreators)),
@@ -91,7 +159,10 @@ class _AdminCreatorsPageState extends ConsumerState<AdminCreatorsPage> {
         children: [
           AdminFilterChips<VerificationStatus>(
             selected: _status,
-            onSelected: (s) => setState(() => _status = s),
+            onSelected: (s) => setState(() {
+              _status = s;
+              _selected.clear();
+            }),
             options: [
               for (final s in const [
                 VerificationStatus.PENDING,
@@ -105,6 +176,33 @@ class _AdminCreatorsPageState extends ConsumerState<AdminCreatorsPage> {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
               child: FailureBanner(failure: action.failure),
+            ),
+          if (selectable && shown.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+              child: Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: Wrap(
+                  spacing: AppSpacing.sm,
+                  children: [
+                    ActionChip(
+                      label: Text(l10n.adminBatchSelectAll),
+                      onPressed: () => setState(() {
+                        for (final c in shown) {
+                          if (c.id != null && _selected.length < _batchMax) {
+                            _selected.add(c.id!);
+                          }
+                        }
+                      }),
+                    ),
+                    if (_selected.isNotEmpty)
+                      ActionChip(
+                        label: Text(l10n.adminBatchClear),
+                        onPressed: () => setState(_selected.clear),
+                      ),
+                  ],
+                ),
+              ),
             ),
           Expanded(
             child: AdminPagedList<AdminCreatorView>(
@@ -125,9 +223,18 @@ class _AdminCreatorsPageState extends ConsumerState<AdminCreatorsPage> {
                   currency: c.currency,
                   locale: locale,
                 );
-                final busy = action.isSubmitting;
+                final id = c.id;
                 return AdminCard(
                   title: c.displayName ?? c.username ?? '',
+                  selected: selectable && id != null
+                      ? _selected.contains(id)
+                      : null,
+                  onSelected: busy || id == null
+                      ? null
+                      : (on) => _toggle(id, on: on),
+                  selectLabel: l10n.adminBatchSelectOne(
+                    c.displayName ?? c.username ?? '',
+                  ),
                   subtitle: l10n.adminCreatorSubtitle(
                     c.username ?? '',
                     creativeRoleLabel(
@@ -175,8 +282,96 @@ class _AdminCreatorsPageState extends ConsumerState<AdminCreatorsPage> {
               },
             ),
           ),
+          if (_selected.isNotEmpty)
+            Material(
+              elevation: 4,
+              child: Padding(
+                padding: const EdgeInsets.all(AppSpacing.md),
+                child: Wrap(
+                  spacing: AppSpacing.sm,
+                  runSpacing: AppSpacing.sm,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    Text(l10n.adminBatchSelected(_selected.length)),
+                    AppButton(
+                      label: l10n.adminBatchApprove,
+                      icon: Icons.verified_outlined,
+                      onPressed: busy
+                          ? null
+                          : () => unawaited(_decideBatch(shown, approve: true)),
+                    ),
+                    AppButton(
+                      label: l10n.adminBatchReject,
+                      variant: AppButtonVariant.secondary,
+                      onPressed: busy
+                          ? null
+                          : () =>
+                                unawaited(_decideBatch(shown, approve: false)),
+                    ),
+                  ],
+                ),
+              ),
+            ),
         ],
       ),
+    );
+  }
+}
+
+/// Résultat d'un lot : combien ont été traités et, pour chaque échec, le motif
+/// donné par le serveur (les autres créateurs ont été traités quand même).
+class _BatchResultDialog extends StatelessWidget {
+  const new({required this.result, required this.names});
+
+  final BatchVerifyCreatorsResult result;
+  final Map<String, String> names;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final failures = (result.results ?? const <BatchVerifyOutcome>[])
+        .where((r) => !(r.ok ?? false))
+        .toList();
+    return AlertDialog(
+      title: Text(l10n.adminBatchResultTitle),
+      content: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              l10n.adminBatchResultSummary(
+                result.succeeded ?? 0,
+                result.failed ?? failures.length,
+              ),
+            ),
+            for (final f in failures)
+              Padding(
+                padding: const EdgeInsets.only(top: AppSpacing.sm),
+                child: Text(
+                  l10n.adminBatchResultFailureLine(
+                    names[f.creatorId] ?? shortId(f.creatorId),
+                    failureMessage(
+                      l10n,
+                      ApiFailure(
+                        kind: FailureKind.server,
+                        status: 422,
+                        code: f.code,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ),
+      actions: [
+        AppButton(
+          label: l10n.commonClose,
+          variant: AppButtonVariant.text,
+          onPressed: () => Navigator.of(context).pop(),
+        ),
+      ],
     );
   }
 }

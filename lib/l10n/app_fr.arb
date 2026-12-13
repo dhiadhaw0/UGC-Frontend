@@ -3981,5 +3981,319 @@
         "type": "String"
       }
     }
-  }
+  },
+  "adminUsersTitle": "Comptes",
+  "adminUsersHint": "Rechercher, suspendre ou réactiver un compte",
+  "adminUsersSearch": "Rechercher (e-mail, nom, société)",
+  "adminUsersEmpty": "Aucun compte ne correspond à cette recherche.",
+  "adminUsersFilterAll": "Tous",
+  "adminUserStatusActive": "Actif",
+  "adminUserStatusSuspended": "Suspendu",
+  "adminUserStatusDeleted": "Supprimé",
+  "adminUserEmailVerified": "E-mail vérifié",
+  "adminUserEmailNotVerified": "E-mail non vérifié",
+  "adminUserLastLogin": "Dernière connexion : {date}",
+  "adminUserNeverLoggedIn": "Jamais connecté",
+  "adminRoleSuper": "Super administrateur",
+  "adminRoleSupport": "Support",
+  "adminRoleFinance": "Finance",
+  "adminRoleModeration": "Modération",
+  "adminRoleSuperDesc": "Tous les accès : réglages, catalogue, journal d’audit et gestion des administrateurs.",
+  "adminRoleSupportDesc": "Consulte les comptes, répond au support et édite le contenu public.",
+  "adminRoleFinanceDesc": "Paiements, retraits, factures, abonnements, codes promo et litiges.",
+  "adminRoleModerationDesc": "Vérifie les créateurs, traite les signalements, suspend des comptes et suit les litiges.",
+  "adminMoreRole": "Votre rôle : {role}",
+  "adminUserDetailTitle": "Compte",
+  "adminUserFieldEmail": "E-mail",
+  "adminUserFieldType": "Type de compte",
+  "adminUserFieldName": "Nom",
+  "adminUserFieldPhone": "Téléphone",
+  "adminUserFieldCreated": "Inscription",
+  "adminUserFieldLastLogin": "Dernière connexion",
+  "adminUserFieldVerification": "Vérification du profil créateur",
+  "adminUserFieldRole": "Rôle d’administration",
+  "adminUserSuspend": "Suspendre",
+  "adminUserSuspendTitle": "Suspendre ce compte ?",
+  "adminUserSuspendBody": "La personne est déconnectée tout de suite et ne peut plus se connecter. Ses données et ses engagements en cours sont conservés ; le motif est enregistré dans l’historique et le journal d’audit.",
+  "adminUserSuspendReason": "Motif (obligatoire)",
+  "adminUserReactivate": "Réactiver",
+  "adminUserReactivateTitle": "Réactiver ce compte ?",
+  "adminUserReactivateBody": "La personne pourra de nouveau se connecter.",
+  "adminUserReactivateReason": "Note (facultative)",
+  "adminUserHistory": "Historique des changements d’état",
+  "adminUserHistoryEmpty": "Aucun changement d’état.",
+  "adminUserHistoryLine": "{from} → {to}",
+  "adminUserHistoryBy": "Par {actor} le {date}",
+  "adminUserUpdated": "Compte mis à jour.",
+  "adminUserChangeRole": "Changer le rôle",
+  "adminUserChangeRoleTitle": "Rôle d’administration",
+  "adminUserOpenCreators": "Vérification des créateurs",
+  "adminTeamHint": "Créer des administrateurs et régler leurs accès",
+  "adminTeamEmpty": "Aucun administrateur.",
+  "adminTeamNew": "Nouvel administrateur",
+  "adminTeamSectionAccess": "Accès",
+  "adminTeamPasswordHint": "Mot de passe provisoire à transmettre de façon sûre ; la personne peut le changer ensuite.",
+  "adminBatchSelected": "Sélection : {count}",
+  "adminBatchSelectAll": "Tout sélectionner",
+  "adminBatchClear": "Tout désélectionner",
+  "adminBatchSelectOne": "Sélectionner {name}",
+  "adminBatchApprove": "Valider la sélection",
+  "adminBatchReject": "Refuser la sélection",
+  "adminBatchApproveTitle": "Valider {count} créateur(s) ?",
+  "adminBatchRejectTitle": "Refuser {count} créateur(s) ?",
+  "adminBatchBody": "Chaque profil est traité séparément : un refus du serveur n’empêche pas les autres. Les décisions sont enregistrées dans le journal d’audit.",
+  "adminBatchResultTitle": "Résultat du lot",
+  "adminBatchResultSummary": "{ok} traité(s), {failed} en échec",
+  "adminBatchResultFailureLine": "{name} : {reason}",
+  "errorAdminScopeForbidden": "Votre rôle d’administrateur ne couvre pas cette rubrique.",
+  "errorAdminTargetForbidden": "Seul un super administrateur peut gérer un autre administrateur.",
+  "errorCannotSuspendSelf": "Vous ne pouvez pas suspendre votre propre compte.",
+  "errorCannotChangeOwnRole": "Vous ne pouvez pas changer votre propre rôle.",
+  "errorNotAnAdministrator": "Seuls les comptes administrateurs ont un rôle d’administration.",
+  "errorLastSuperAdmin": "Il doit rester au moins un super administrateur actif.",
+  "errorUserAlreadySuspended": "Ce compte est déjà suspendu.",
+  "errorUserNotSuspended": "Ce compte n’est pas suspendu.",
+  "errorUserDeleted": "Ce compte est supprimé : il ne peut plus être modifié.",
+  "errorUserNotActive": "Le compte doit être actif.",
+  "@adminUserLastLogin": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@adminMoreRole": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "@adminUserHistoryLine": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "@adminUserHistoryBy": {
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@adminBatchSelected": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@adminBatchSelectOne": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@adminBatchApproveTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@adminBatchRejectTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@adminBatchResultSummary": {
+    "placeholders": {
+      "ok": {
+        "type": "int"
+      },
+      "failed": {
+        "type": "int"
+      }
+    }
+  },
+  "@adminBatchResultFailureLine": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "adminCatalogTypesTitle": "Types de production",
+  "adminCatalogTypesHint": "Créer, modifier ou désactiver les types proposés aux marques",
+  "adminCatalogSizesTitle": "Tailles de campagne",
+  "adminCatalogSizesHint": "Budgets, volumes et équipes de départ des tailles S, M et L",
+  "adminCatalogCodeNote": "Les métiers, les catégories, les paliers de budget et les tailles S, M et L sont fixés par l’application : en ajouter demande une mise à jour du code et de la base de données.",
+  "adminCatalogRatesSection": "Fourchettes de tarifs",
+  "adminTypeNew": "Nouveau type",
+  "adminTypeEdit": "Modifier le type",
+  "adminTypeEmpty": "Aucun type de production.",
+  "adminTypeName": "Nom",
+  "adminTypeCategory": "Catégorie",
+  "adminTypeComplexity": "Complexité",
+  "adminTypeDescription": "Description",
+  "adminTypeActive": "Proposé aux marques",
+  "adminTypeInactive": "Désactivé",
+  "adminTypeCampaign": "Campagne",
+  "adminTypeSectionIdentity": "Identité",
+  "adminTypeSectionBooking": "Modes de réservation",
+  "adminTypeBookingHint": "Une production de campagne se réserve par propositions (jamais en constitution libre).",
+  "adminTypeSectionRoles": "Équipe par défaut",
+  "adminTypeRoleRequired": "Obligatoire",
+  "adminTypeRoleQuantity": "Quantité",
+  "adminTypeAddRole": "Ajouter un métier",
+  "adminTypeRemoveRole": "Retirer ce métier",
+  "adminTypeRolesNeedRequired": "Au moins un métier doit être obligatoire.",
+  "adminTypeModesNeeded": "Choisissez au moins un mode de réservation.",
+  "adminTypeRolesNeeded": "Ajoutez au moins un métier.",
+  "adminTypeSaved": "Type enregistré.",
+  "adminTypeSummary": "{modes} mode(s), {roles} métier(s)",
+  "adminSizeLine": "Taille {size}",
+  "adminSizeEdit": "Modifier la taille {size}",
+  "adminSizePhotos": "Photos : {min} à {max}",
+  "adminSizeVideos": "Vidéos : {min} à {max}",
+  "adminSizeSectionBudget": "Budget",
+  "adminSizeSectionVolumes": "Livrables",
+  "adminSizeSectionTeam": "Équipe de départ",
+  "adminSizeMinBudget": "Budget minimal",
+  "adminSizeMaxBudget": "Budget maximal",
+  "adminSizeMinPhotos": "Photos au minimum",
+  "adminSizeMaxPhotos": "Photos au maximum",
+  "adminSizeMinVideos": "Vidéos au minimum",
+  "adminSizeMaxVideos": "Vidéos au maximum",
+  "adminSizeCurrency": "Devise",
+  "adminSizeSaved": "Taille enregistrée.",
+  "adminSizeInvalid": "Un minimum ne peut pas dépasser son maximum.",
+  "adminSettingsCurrent": "Valeurs actuelles",
+  "adminSettingsCurrentHint": "Touchez un paramètre pour le modifier.",
+  "adminSettingsEmpty": "Aucun paramètre.",
+  "errorProductionTypeNameTaken": "Un type de production porte déjà ce nom.",
+  "errorProductionTypeCampaignFixed": "Un type ne peut pas devenir une campagne, ni cesser d’en être une.",
+  "errorProductionTypeCampaignMode": "Une production de campagne se réserve par propositions, jamais en constitution libre.",
+  "errorProductionTypeNeedsRequiredRole": "Au moins un métier doit être obligatoire.",
+  "errorDuplicateRole": "Un métier apparaît deux fois.",
+  "errorCampaignSizeRangeInvalid": "Un minimum ne peut pas dépasser son maximum.",
+  "errorCampaignSizeOverlap": "Cette plage de budget chevauche une autre taille de campagne.",
+  "@adminTypeSummary": {
+    "placeholders": {
+      "modes": {
+        "type": "int"
+      },
+      "roles": {
+        "type": "int"
+      }
+    }
+  },
+  "@adminSizeLine": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "@adminSizeEdit": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "@adminSizePhotos": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "@adminSizeVideos": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "perfTitle": "Performance",
+  "perfBrandIntro": "Vos dépenses, vos avis et vos campagnes UGC côte à côte. Tous les chiffres viennent du serveur.",
+  "perfCreatorIntro": "Vos missions, vos gains nets et les résultats de vos contenus. Tous les chiffres viennent du serveur.",
+  "perfOverview": "Vue d’ensemble",
+  "perfBookings": "Réservations",
+  "perfBookingsActive": "En cours",
+  "perfBookingsCompleted": "Terminées",
+  "perfBookingsCancelled": "Annulées",
+  "perfBookingsDisputed": "En litige",
+  "perfSpend": "Argent engagé",
+  "perfSpendHint": "Paiements encaissés (réservations et campagnes), hors remboursements.",
+  "perfNet": "Net versé",
+  "perfNetHint": "Après commission et retenue à la source.",
+  "perfRating": "Note moyenne",
+  "perfRatingCount": "Avis reçus : {count}",
+  "@perfRatingCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "perfNoRating": "Pas encore d’avis",
+  "perfMonthly": "12 derniers mois",
+  "perfMonthlyEmpty": "Aucun mouvement sur les 12 derniers mois.",
+  "perfMonthCount": "{count} opération(s)",
+  "@perfMonthCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "perfCampaigns": "Comparer mes campagnes UGC",
+  "perfCampaignsEmpty": "Aucune campagne UGC pour l’instant.",
+  "perfCampaignsHint": "Les plus récentes d’abord. ROI, CPM et engagement sont ceux de l’écran de statistiques de chaque campagne.",
+  "perfAverageRoi": "ROI moyen mesuré",
+  "perfUgcCampaigns": "Campagnes UGC",
+  "perfViews": "Vues",
+  "perfEngagement": "Engagement",
+  "perfCpm": "CPM",
+  "perfRoi": "ROI estimé",
+  "perfMeasuredSpend": "Dépense mesurée",
+  "perfBudget": "Budget",
+  "perfReporting": "Contenus mesurés : {reporting} sur {total}",
+  "@perfReporting": {
+    "placeholders": {
+      "reporting": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "perfNotMeasured": "Pas encore de mesure",
+  "perfUgcDone": "Campagnes livrées",
+  "perfUgcViews": "Vues de mes contenus",
+  "perfUgcEngagement": "Engagement moyen",
+  "perfCreatorContent": "Résultats de mes contenus"
 }

@@ -8297,4 +8297,564 @@ class AppLocalizationsFr extends AppLocalizations {
   String rewardsPercentValue(String percent) {
     return '$percent %';
   }
+
+  @override
+  String get adminUsersTitle => 'Comptes';
+
+  @override
+  String get adminUsersHint => 'Rechercher, suspendre ou réactiver un compte';
+
+  @override
+  String get adminUsersSearch => 'Rechercher (e-mail, nom, société)';
+
+  @override
+  String get adminUsersEmpty => 'Aucun compte ne correspond à cette recherche.';
+
+  @override
+  String get adminUsersFilterAll => 'Tous';
+
+  @override
+  String get adminUserStatusActive => 'Actif';
+
+  @override
+  String get adminUserStatusSuspended => 'Suspendu';
+
+  @override
+  String get adminUserStatusDeleted => 'Supprimé';
+
+  @override
+  String get adminUserEmailVerified => 'E-mail vérifié';
+
+  @override
+  String get adminUserEmailNotVerified => 'E-mail non vérifié';
+
+  @override
+  String adminUserLastLogin(String date) {
+    return 'Dernière connexion : $date';
+  }
+
+  @override
+  String get adminUserNeverLoggedIn => 'Jamais connecté';
+
+  @override
+  String get adminRoleSuper => 'Super administrateur';
+
+  @override
+  String get adminRoleSupport => 'Support';
+
+  @override
+  String get adminRoleFinance => 'Finance';
+
+  @override
+  String get adminRoleModeration => 'Modération';
+
+  @override
+  String get adminRoleSuperDesc =>
+      'Tous les accès : réglages, catalogue, journal d’audit et gestion des administrateurs.';
+
+  @override
+  String get adminRoleSupportDesc =>
+      'Consulte les comptes, répond au support et édite le contenu public.';
+
+  @override
+  String get adminRoleFinanceDesc =>
+      'Paiements, retraits, factures, abonnements, codes promo et litiges.';
+
+  @override
+  String get adminRoleModerationDesc =>
+      'Vérifie les créateurs, traite les signalements, suspend des comptes et suit les litiges.';
+
+  @override
+  String adminMoreRole(String role) {
+    return 'Votre rôle : $role';
+  }
+
+  @override
+  String get adminUserDetailTitle => 'Compte';
+
+  @override
+  String get adminUserFieldEmail => 'E-mail';
+
+  @override
+  String get adminUserFieldType => 'Type de compte';
+
+  @override
+  String get adminUserFieldName => 'Nom';
+
+  @override
+  String get adminUserFieldPhone => 'Téléphone';
+
+  @override
+  String get adminUserFieldCreated => 'Inscription';
+
+  @override
+  String get adminUserFieldLastLogin => 'Dernière connexion';
+
+  @override
+  String get adminUserFieldVerification => 'Vérification du profil créateur';
+
+  @override
+  String get adminUserFieldRole => 'Rôle d’administration';
+
+  @override
+  String get adminUserSuspend => 'Suspendre';
+
+  @override
+  String get adminUserSuspendTitle => 'Suspendre ce compte ?';
+
+  @override
+  String get adminUserSuspendBody =>
+      'La personne est déconnectée tout de suite et ne peut plus se connecter. Ses données et ses engagements en cours sont conservés ; le motif est enregistré dans l’historique et le journal d’audit.';
+
+  @override
+  String get adminUserSuspendReason => 'Motif (obligatoire)';
+
+  @override
+  String get adminUserReactivate => 'Réactiver';
+
+  @override
+  String get adminUserReactivateTitle => 'Réactiver ce compte ?';
+
+  @override
+  String get adminUserReactivateBody =>
+      'La personne pourra de nouveau se connecter.';
+
+  @override
+  String get adminUserReactivateReason => 'Note (facultative)';
+
+  @override
+  String get adminUserHistory => 'Historique des changements d’état';
+
+  @override
+  String get adminUserHistoryEmpty => 'Aucun changement d’état.';
+
+  @override
+  String adminUserHistoryLine(String from, String to) {
+    return '$from → $to';
+  }
+
+  @override
+  String adminUserHistoryBy(String actor, String date) {
+    return 'Par $actor le $date';
+  }
+
+  @override
+  String get adminUserUpdated => 'Compte mis à jour.';
+
+  @override
+  String get adminUserChangeRole => 'Changer le rôle';
+
+  @override
+  String get adminUserChangeRoleTitle => 'Rôle d’administration';
+
+  @override
+  String get adminUserOpenCreators => 'Vérification des créateurs';
+
+  @override
+  String get adminTeamHint => 'Créer des administrateurs et régler leurs accès';
+
+  @override
+  String get adminTeamEmpty => 'Aucun administrateur.';
+
+  @override
+  String get adminTeamNew => 'Nouvel administrateur';
+
+  @override
+  String get adminTeamSectionAccess => 'Accès';
+
+  @override
+  String get adminTeamPasswordHint =>
+      'Mot de passe provisoire à transmettre de façon sûre ; la personne peut le changer ensuite.';
+
+  @override
+  String adminBatchSelected(int count) {
+    return 'Sélection : $count';
+  }
+
+  @override
+  String get adminBatchSelectAll => 'Tout sélectionner';
+
+  @override
+  String get adminBatchClear => 'Tout désélectionner';
+
+  @override
+  String adminBatchSelectOne(String name) {
+    return 'Sélectionner $name';
+  }
+
+  @override
+  String get adminBatchApprove => 'Valider la sélection';
+
+  @override
+  String get adminBatchReject => 'Refuser la sélection';
+
+  @override
+  String adminBatchApproveTitle(int count) {
+    return 'Valider $count créateur(s) ?';
+  }
+
+  @override
+  String adminBatchRejectTitle(int count) {
+    return 'Refuser $count créateur(s) ?';
+  }
+
+  @override
+  String get adminBatchBody =>
+      'Chaque profil est traité séparément : un refus du serveur n’empêche pas les autres. Les décisions sont enregistrées dans le journal d’audit.';
+
+  @override
+  String get adminBatchResultTitle => 'Résultat du lot';
+
+  @override
+  String adminBatchResultSummary(int ok, int failed) {
+    return '$ok traité(s), $failed en échec';
+  }
+
+  @override
+  String adminBatchResultFailureLine(String name, String reason) {
+    return '$name : $reason';
+  }
+
+  @override
+  String get errorAdminScopeForbidden =>
+      'Votre rôle d’administrateur ne couvre pas cette rubrique.';
+
+  @override
+  String get errorAdminTargetForbidden =>
+      'Seul un super administrateur peut gérer un autre administrateur.';
+
+  @override
+  String get errorCannotSuspendSelf =>
+      'Vous ne pouvez pas suspendre votre propre compte.';
+
+  @override
+  String get errorCannotChangeOwnRole =>
+      'Vous ne pouvez pas changer votre propre rôle.';
+
+  @override
+  String get errorNotAnAdministrator =>
+      'Seuls les comptes administrateurs ont un rôle d’administration.';
+
+  @override
+  String get errorLastSuperAdmin =>
+      'Il doit rester au moins un super administrateur actif.';
+
+  @override
+  String get errorUserAlreadySuspended => 'Ce compte est déjà suspendu.';
+
+  @override
+  String get errorUserNotSuspended => 'Ce compte n’est pas suspendu.';
+
+  @override
+  String get errorUserDeleted =>
+      'Ce compte est supprimé : il ne peut plus être modifié.';
+
+  @override
+  String get errorUserNotActive => 'Le compte doit être actif.';
+
+  @override
+  String get adminCatalogTypesTitle => 'Types de production';
+
+  @override
+  String get adminCatalogTypesHint =>
+      'Créer, modifier ou désactiver les types proposés aux marques';
+
+  @override
+  String get adminCatalogSizesTitle => 'Tailles de campagne';
+
+  @override
+  String get adminCatalogSizesHint =>
+      'Budgets, volumes et équipes de départ des tailles S, M et L';
+
+  @override
+  String get adminCatalogCodeNote =>
+      'Les métiers, les catégories, les paliers de budget et les tailles S, M et L sont fixés par l’application : en ajouter demande une mise à jour du code et de la base de données.';
+
+  @override
+  String get adminCatalogRatesSection => 'Fourchettes de tarifs';
+
+  @override
+  String get adminTypeNew => 'Nouveau type';
+
+  @override
+  String get adminTypeEdit => 'Modifier le type';
+
+  @override
+  String get adminTypeEmpty => 'Aucun type de production.';
+
+  @override
+  String get adminTypeName => 'Nom';
+
+  @override
+  String get adminTypeCategory => 'Catégorie';
+
+  @override
+  String get adminTypeComplexity => 'Complexité';
+
+  @override
+  String get adminTypeDescription => 'Description';
+
+  @override
+  String get adminTypeActive => 'Proposé aux marques';
+
+  @override
+  String get adminTypeInactive => 'Désactivé';
+
+  @override
+  String get adminTypeCampaign => 'Campagne';
+
+  @override
+  String get adminTypeSectionIdentity => 'Identité';
+
+  @override
+  String get adminTypeSectionBooking => 'Modes de réservation';
+
+  @override
+  String get adminTypeBookingHint =>
+      'Une production de campagne se réserve par propositions (jamais en constitution libre).';
+
+  @override
+  String get adminTypeSectionRoles => 'Équipe par défaut';
+
+  @override
+  String get adminTypeRoleRequired => 'Obligatoire';
+
+  @override
+  String get adminTypeRoleQuantity => 'Quantité';
+
+  @override
+  String get adminTypeAddRole => 'Ajouter un métier';
+
+  @override
+  String get adminTypeRemoveRole => 'Retirer ce métier';
+
+  @override
+  String get adminTypeRolesNeedRequired =>
+      'Au moins un métier doit être obligatoire.';
+
+  @override
+  String get adminTypeModesNeeded =>
+      'Choisissez au moins un mode de réservation.';
+
+  @override
+  String get adminTypeRolesNeeded => 'Ajoutez au moins un métier.';
+
+  @override
+  String get adminTypeSaved => 'Type enregistré.';
+
+  @override
+  String adminTypeSummary(int modes, int roles) {
+    return '$modes mode(s), $roles métier(s)';
+  }
+
+  @override
+  String adminSizeLine(String size) {
+    return 'Taille $size';
+  }
+
+  @override
+  String adminSizeEdit(String size) {
+    return 'Modifier la taille $size';
+  }
+
+  @override
+  String adminSizePhotos(int min, int max) {
+    return 'Photos : $min à $max';
+  }
+
+  @override
+  String adminSizeVideos(int min, int max) {
+    return 'Vidéos : $min à $max';
+  }
+
+  @override
+  String get adminSizeSectionBudget => 'Budget';
+
+  @override
+  String get adminSizeSectionVolumes => 'Livrables';
+
+  @override
+  String get adminSizeSectionTeam => 'Équipe de départ';
+
+  @override
+  String get adminSizeMinBudget => 'Budget minimal';
+
+  @override
+  String get adminSizeMaxBudget => 'Budget maximal';
+
+  @override
+  String get adminSizeMinPhotos => 'Photos au minimum';
+
+  @override
+  String get adminSizeMaxPhotos => 'Photos au maximum';
+
+  @override
+  String get adminSizeMinVideos => 'Vidéos au minimum';
+
+  @override
+  String get adminSizeMaxVideos => 'Vidéos au maximum';
+
+  @override
+  String get adminSizeCurrency => 'Devise';
+
+  @override
+  String get adminSizeSaved => 'Taille enregistrée.';
+
+  @override
+  String get adminSizeInvalid => 'Un minimum ne peut pas dépasser son maximum.';
+
+  @override
+  String get adminSettingsCurrent => 'Valeurs actuelles';
+
+  @override
+  String get adminSettingsCurrentHint =>
+      'Touchez un paramètre pour le modifier.';
+
+  @override
+  String get adminSettingsEmpty => 'Aucun paramètre.';
+
+  @override
+  String get errorProductionTypeNameTaken =>
+      'Un type de production porte déjà ce nom.';
+
+  @override
+  String get errorProductionTypeCampaignFixed =>
+      'Un type ne peut pas devenir une campagne, ni cesser d’en être une.';
+
+  @override
+  String get errorProductionTypeCampaignMode =>
+      'Une production de campagne se réserve par propositions, jamais en constitution libre.';
+
+  @override
+  String get errorProductionTypeNeedsRequiredRole =>
+      'Au moins un métier doit être obligatoire.';
+
+  @override
+  String get errorDuplicateRole => 'Un métier apparaît deux fois.';
+
+  @override
+  String get errorCampaignSizeRangeInvalid =>
+      'Un minimum ne peut pas dépasser son maximum.';
+
+  @override
+  String get errorCampaignSizeOverlap =>
+      'Cette plage de budget chevauche une autre taille de campagne.';
+
+  @override
+  String get perfTitle => 'Performance';
+
+  @override
+  String get perfBrandIntro =>
+      'Vos dépenses, vos avis et vos campagnes UGC côte à côte. Tous les chiffres viennent du serveur.';
+
+  @override
+  String get perfCreatorIntro =>
+      'Vos missions, vos gains nets et les résultats de vos contenus. Tous les chiffres viennent du serveur.';
+
+  @override
+  String get perfOverview => 'Vue d’ensemble';
+
+  @override
+  String get perfBookings => 'Réservations';
+
+  @override
+  String get perfBookingsActive => 'En cours';
+
+  @override
+  String get perfBookingsCompleted => 'Terminées';
+
+  @override
+  String get perfBookingsCancelled => 'Annulées';
+
+  @override
+  String get perfBookingsDisputed => 'En litige';
+
+  @override
+  String get perfSpend => 'Argent engagé';
+
+  @override
+  String get perfSpendHint =>
+      'Paiements encaissés (réservations et campagnes), hors remboursements.';
+
+  @override
+  String get perfNet => 'Net versé';
+
+  @override
+  String get perfNetHint => 'Après commission et retenue à la source.';
+
+  @override
+  String get perfRating => 'Note moyenne';
+
+  @override
+  String perfRatingCount(int count) {
+    return 'Avis reçus : $count';
+  }
+
+  @override
+  String get perfNoRating => 'Pas encore d’avis';
+
+  @override
+  String get perfMonthly => '12 derniers mois';
+
+  @override
+  String get perfMonthlyEmpty => 'Aucun mouvement sur les 12 derniers mois.';
+
+  @override
+  String perfMonthCount(int count) {
+    return '$count opération(s)';
+  }
+
+  @override
+  String get perfCampaigns => 'Comparer mes campagnes UGC';
+
+  @override
+  String get perfCampaignsEmpty => 'Aucune campagne UGC pour l’instant.';
+
+  @override
+  String get perfCampaignsHint =>
+      'Les plus récentes d’abord. ROI, CPM et engagement sont ceux de l’écran de statistiques de chaque campagne.';
+
+  @override
+  String get perfAverageRoi => 'ROI moyen mesuré';
+
+  @override
+  String get perfUgcCampaigns => 'Campagnes UGC';
+
+  @override
+  String get perfViews => 'Vues';
+
+  @override
+  String get perfEngagement => 'Engagement';
+
+  @override
+  String get perfCpm => 'CPM';
+
+  @override
+  String get perfRoi => 'ROI estimé';
+
+  @override
+  String get perfMeasuredSpend => 'Dépense mesurée';
+
+  @override
+  String get perfBudget => 'Budget';
+
+  @override
+  String perfReporting(int reporting, int total) {
+    return 'Contenus mesurés : $reporting sur $total';
+  }
+
+  @override
+  String get perfNotMeasured => 'Pas encore de mesure';
+
+  @override
+  String get perfUgcDone => 'Campagnes livrées';
+
+  @override
+  String get perfUgcViews => 'Vues de mes contenus';
+
+  @override
+  String get perfUgcEngagement => 'Engagement moyen';
+
+  @override
+  String get perfCreatorContent => 'Résultats de mes contenus';
 }

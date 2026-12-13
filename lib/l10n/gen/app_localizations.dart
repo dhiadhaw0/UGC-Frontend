@@ -14577,6 +14577,990 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{percent} %'**
   String rewardsPercentValue(String percent);
+
+  /// No description provided for @adminUsersTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Comptes'**
+  String get adminUsersTitle;
+
+  /// No description provided for @adminUsersHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher, suspendre ou réactiver un compte'**
+  String get adminUsersHint;
+
+  /// No description provided for @adminUsersSearch.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher (e-mail, nom, société)'**
+  String get adminUsersSearch;
+
+  /// No description provided for @adminUsersEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun compte ne correspond à cette recherche.'**
+  String get adminUsersEmpty;
+
+  /// No description provided for @adminUsersFilterAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tous'**
+  String get adminUsersFilterAll;
+
+  /// No description provided for @adminUserStatusActive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Actif'**
+  String get adminUserStatusActive;
+
+  /// No description provided for @adminUserStatusSuspended.
+  ///
+  /// In fr, this message translates to:
+  /// **'Suspendu'**
+  String get adminUserStatusSuspended;
+
+  /// No description provided for @adminUserStatusDeleted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimé'**
+  String get adminUserStatusDeleted;
+
+  /// No description provided for @adminUserEmailVerified.
+  ///
+  /// In fr, this message translates to:
+  /// **'E-mail vérifié'**
+  String get adminUserEmailVerified;
+
+  /// No description provided for @adminUserEmailNotVerified.
+  ///
+  /// In fr, this message translates to:
+  /// **'E-mail non vérifié'**
+  String get adminUserEmailNotVerified;
+
+  /// No description provided for @adminUserLastLogin.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dernière connexion : {date}'**
+  String adminUserLastLogin(String date);
+
+  /// No description provided for @adminUserNeverLoggedIn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jamais connecté'**
+  String get adminUserNeverLoggedIn;
+
+  /// No description provided for @adminRoleSuper.
+  ///
+  /// In fr, this message translates to:
+  /// **'Super administrateur'**
+  String get adminRoleSuper;
+
+  /// No description provided for @adminRoleSupport.
+  ///
+  /// In fr, this message translates to:
+  /// **'Support'**
+  String get adminRoleSupport;
+
+  /// No description provided for @adminRoleFinance.
+  ///
+  /// In fr, this message translates to:
+  /// **'Finance'**
+  String get adminRoleFinance;
+
+  /// No description provided for @adminRoleModeration.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modération'**
+  String get adminRoleModeration;
+
+  /// No description provided for @adminRoleSuperDesc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tous les accès : réglages, catalogue, journal d’audit et gestion des administrateurs.'**
+  String get adminRoleSuperDesc;
+
+  /// No description provided for @adminRoleSupportDesc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Consulte les comptes, répond au support et édite le contenu public.'**
+  String get adminRoleSupportDesc;
+
+  /// No description provided for @adminRoleFinanceDesc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Paiements, retraits, factures, abonnements, codes promo et litiges.'**
+  String get adminRoleFinanceDesc;
+
+  /// No description provided for @adminRoleModerationDesc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vérifie les créateurs, traite les signalements, suspend des comptes et suit les litiges.'**
+  String get adminRoleModerationDesc;
+
+  /// No description provided for @adminMoreRole.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre rôle : {role}'**
+  String adminMoreRole(String role);
+
+  /// No description provided for @adminUserDetailTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compte'**
+  String get adminUserDetailTitle;
+
+  /// No description provided for @adminUserFieldEmail.
+  ///
+  /// In fr, this message translates to:
+  /// **'E-mail'**
+  String get adminUserFieldEmail;
+
+  /// No description provided for @adminUserFieldType.
+  ///
+  /// In fr, this message translates to:
+  /// **'Type de compte'**
+  String get adminUserFieldType;
+
+  /// No description provided for @adminUserFieldName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom'**
+  String get adminUserFieldName;
+
+  /// No description provided for @adminUserFieldPhone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Téléphone'**
+  String get adminUserFieldPhone;
+
+  /// No description provided for @adminUserFieldCreated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Inscription'**
+  String get adminUserFieldCreated;
+
+  /// No description provided for @adminUserFieldLastLogin.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dernière connexion'**
+  String get adminUserFieldLastLogin;
+
+  /// No description provided for @adminUserFieldVerification.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vérification du profil créateur'**
+  String get adminUserFieldVerification;
+
+  /// No description provided for @adminUserFieldRole.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rôle d’administration'**
+  String get adminUserFieldRole;
+
+  /// No description provided for @adminUserSuspend.
+  ///
+  /// In fr, this message translates to:
+  /// **'Suspendre'**
+  String get adminUserSuspend;
+
+  /// No description provided for @adminUserSuspendTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Suspendre ce compte ?'**
+  String get adminUserSuspendTitle;
+
+  /// No description provided for @adminUserSuspendBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'La personne est déconnectée tout de suite et ne peut plus se connecter. Ses données et ses engagements en cours sont conservés ; le motif est enregistré dans l’historique et le journal d’audit.'**
+  String get adminUserSuspendBody;
+
+  /// No description provided for @adminUserSuspendReason.
+  ///
+  /// In fr, this message translates to:
+  /// **'Motif (obligatoire)'**
+  String get adminUserSuspendReason;
+
+  /// No description provided for @adminUserReactivate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réactiver'**
+  String get adminUserReactivate;
+
+  /// No description provided for @adminUserReactivateTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réactiver ce compte ?'**
+  String get adminUserReactivateTitle;
+
+  /// No description provided for @adminUserReactivateBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'La personne pourra de nouveau se connecter.'**
+  String get adminUserReactivateBody;
+
+  /// No description provided for @adminUserReactivateReason.
+  ///
+  /// In fr, this message translates to:
+  /// **'Note (facultative)'**
+  String get adminUserReactivateReason;
+
+  /// No description provided for @adminUserHistory.
+  ///
+  /// In fr, this message translates to:
+  /// **'Historique des changements d’état'**
+  String get adminUserHistory;
+
+  /// No description provided for @adminUserHistoryEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun changement d’état.'**
+  String get adminUserHistoryEmpty;
+
+  /// No description provided for @adminUserHistoryLine.
+  ///
+  /// In fr, this message translates to:
+  /// **'{from} → {to}'**
+  String adminUserHistoryLine(String from, String to);
+
+  /// No description provided for @adminUserHistoryBy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Par {actor} le {date}'**
+  String adminUserHistoryBy(String actor, String date);
+
+  /// No description provided for @adminUserUpdated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compte mis à jour.'**
+  String get adminUserUpdated;
+
+  /// No description provided for @adminUserChangeRole.
+  ///
+  /// In fr, this message translates to:
+  /// **'Changer le rôle'**
+  String get adminUserChangeRole;
+
+  /// No description provided for @adminUserChangeRoleTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rôle d’administration'**
+  String get adminUserChangeRoleTitle;
+
+  /// No description provided for @adminUserOpenCreators.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vérification des créateurs'**
+  String get adminUserOpenCreators;
+
+  /// No description provided for @adminTeamHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer des administrateurs et régler leurs accès'**
+  String get adminTeamHint;
+
+  /// No description provided for @adminTeamEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun administrateur.'**
+  String get adminTeamEmpty;
+
+  /// No description provided for @adminTeamNew.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvel administrateur'**
+  String get adminTeamNew;
+
+  /// No description provided for @adminTeamSectionAccess.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accès'**
+  String get adminTeamSectionAccess;
+
+  /// No description provided for @adminTeamPasswordHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mot de passe provisoire à transmettre de façon sûre ; la personne peut le changer ensuite.'**
+  String get adminTeamPasswordHint;
+
+  /// No description provided for @adminBatchSelected.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sélection : {count}'**
+  String adminBatchSelected(int count);
+
+  /// No description provided for @adminBatchSelectAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout sélectionner'**
+  String get adminBatchSelectAll;
+
+  /// No description provided for @adminBatchClear.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout désélectionner'**
+  String get adminBatchClear;
+
+  /// No description provided for @adminBatchSelectOne.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sélectionner {name}'**
+  String adminBatchSelectOne(String name);
+
+  /// No description provided for @adminBatchApprove.
+  ///
+  /// In fr, this message translates to:
+  /// **'Valider la sélection'**
+  String get adminBatchApprove;
+
+  /// No description provided for @adminBatchReject.
+  ///
+  /// In fr, this message translates to:
+  /// **'Refuser la sélection'**
+  String get adminBatchReject;
+
+  /// No description provided for @adminBatchApproveTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Valider {count} créateur(s) ?'**
+  String adminBatchApproveTitle(int count);
+
+  /// No description provided for @adminBatchRejectTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Refuser {count} créateur(s) ?'**
+  String adminBatchRejectTitle(int count);
+
+  /// No description provided for @adminBatchBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chaque profil est traité séparément : un refus du serveur n’empêche pas les autres. Les décisions sont enregistrées dans le journal d’audit.'**
+  String get adminBatchBody;
+
+  /// No description provided for @adminBatchResultTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Résultat du lot'**
+  String get adminBatchResultTitle;
+
+  /// No description provided for @adminBatchResultSummary.
+  ///
+  /// In fr, this message translates to:
+  /// **'{ok} traité(s), {failed} en échec'**
+  String adminBatchResultSummary(int ok, int failed);
+
+  /// No description provided for @adminBatchResultFailureLine.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} : {reason}'**
+  String adminBatchResultFailureLine(String name, String reason);
+
+  /// No description provided for @errorAdminScopeForbidden.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre rôle d’administrateur ne couvre pas cette rubrique.'**
+  String get errorAdminScopeForbidden;
+
+  /// No description provided for @errorAdminTargetForbidden.
+  ///
+  /// In fr, this message translates to:
+  /// **'Seul un super administrateur peut gérer un autre administrateur.'**
+  String get errorAdminTargetForbidden;
+
+  /// No description provided for @errorCannotSuspendSelf.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous ne pouvez pas suspendre votre propre compte.'**
+  String get errorCannotSuspendSelf;
+
+  /// No description provided for @errorCannotChangeOwnRole.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous ne pouvez pas changer votre propre rôle.'**
+  String get errorCannotChangeOwnRole;
+
+  /// No description provided for @errorNotAnAdministrator.
+  ///
+  /// In fr, this message translates to:
+  /// **'Seuls les comptes administrateurs ont un rôle d’administration.'**
+  String get errorNotAnAdministrator;
+
+  /// No description provided for @errorLastSuperAdmin.
+  ///
+  /// In fr, this message translates to:
+  /// **'Il doit rester au moins un super administrateur actif.'**
+  String get errorLastSuperAdmin;
+
+  /// No description provided for @errorUserAlreadySuspended.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce compte est déjà suspendu.'**
+  String get errorUserAlreadySuspended;
+
+  /// No description provided for @errorUserNotSuspended.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce compte n’est pas suspendu.'**
+  String get errorUserNotSuspended;
+
+  /// No description provided for @errorUserDeleted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce compte est supprimé : il ne peut plus être modifié.'**
+  String get errorUserDeleted;
+
+  /// No description provided for @errorUserNotActive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le compte doit être actif.'**
+  String get errorUserNotActive;
+
+  /// No description provided for @adminCatalogTypesTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Types de production'**
+  String get adminCatalogTypesTitle;
+
+  /// No description provided for @adminCatalogTypesHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer, modifier ou désactiver les types proposés aux marques'**
+  String get adminCatalogTypesHint;
+
+  /// No description provided for @adminCatalogSizesTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tailles de campagne'**
+  String get adminCatalogSizesTitle;
+
+  /// No description provided for @adminCatalogSizesHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Budgets, volumes et équipes de départ des tailles S, M et L'**
+  String get adminCatalogSizesHint;
+
+  /// No description provided for @adminCatalogCodeNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les métiers, les catégories, les paliers de budget et les tailles S, M et L sont fixés par l’application : en ajouter demande une mise à jour du code et de la base de données.'**
+  String get adminCatalogCodeNote;
+
+  /// No description provided for @adminCatalogRatesSection.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fourchettes de tarifs'**
+  String get adminCatalogRatesSection;
+
+  /// No description provided for @adminTypeNew.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau type'**
+  String get adminTypeNew;
+
+  /// No description provided for @adminTypeEdit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier le type'**
+  String get adminTypeEdit;
+
+  /// No description provided for @adminTypeEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun type de production.'**
+  String get adminTypeEmpty;
+
+  /// No description provided for @adminTypeName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom'**
+  String get adminTypeName;
+
+  /// No description provided for @adminTypeCategory.
+  ///
+  /// In fr, this message translates to:
+  /// **'Catégorie'**
+  String get adminTypeCategory;
+
+  /// No description provided for @adminTypeComplexity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Complexité'**
+  String get adminTypeComplexity;
+
+  /// No description provided for @adminTypeDescription.
+  ///
+  /// In fr, this message translates to:
+  /// **'Description'**
+  String get adminTypeDescription;
+
+  /// No description provided for @adminTypeActive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Proposé aux marques'**
+  String get adminTypeActive;
+
+  /// No description provided for @adminTypeInactive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Désactivé'**
+  String get adminTypeInactive;
+
+  /// No description provided for @adminTypeCampaign.
+  ///
+  /// In fr, this message translates to:
+  /// **'Campagne'**
+  String get adminTypeCampaign;
+
+  /// No description provided for @adminTypeSectionIdentity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Identité'**
+  String get adminTypeSectionIdentity;
+
+  /// No description provided for @adminTypeSectionBooking.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modes de réservation'**
+  String get adminTypeSectionBooking;
+
+  /// No description provided for @adminTypeBookingHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une production de campagne se réserve par propositions (jamais en constitution libre).'**
+  String get adminTypeBookingHint;
+
+  /// No description provided for @adminTypeSectionRoles.
+  ///
+  /// In fr, this message translates to:
+  /// **'Équipe par défaut'**
+  String get adminTypeSectionRoles;
+
+  /// No description provided for @adminTypeRoleRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Obligatoire'**
+  String get adminTypeRoleRequired;
+
+  /// No description provided for @adminTypeRoleQuantity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quantité'**
+  String get adminTypeRoleQuantity;
+
+  /// No description provided for @adminTypeAddRole.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter un métier'**
+  String get adminTypeAddRole;
+
+  /// No description provided for @adminTypeRemoveRole.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer ce métier'**
+  String get adminTypeRemoveRole;
+
+  /// No description provided for @adminTypeRolesNeedRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Au moins un métier doit être obligatoire.'**
+  String get adminTypeRolesNeedRequired;
+
+  /// No description provided for @adminTypeModesNeeded.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez au moins un mode de réservation.'**
+  String get adminTypeModesNeeded;
+
+  /// No description provided for @adminTypeRolesNeeded.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajoutez au moins un métier.'**
+  String get adminTypeRolesNeeded;
+
+  /// No description provided for @adminTypeSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Type enregistré.'**
+  String get adminTypeSaved;
+
+  /// No description provided for @adminTypeSummary.
+  ///
+  /// In fr, this message translates to:
+  /// **'{modes} mode(s), {roles} métier(s)'**
+  String adminTypeSummary(int modes, int roles);
+
+  /// No description provided for @adminSizeLine.
+  ///
+  /// In fr, this message translates to:
+  /// **'Taille {size}'**
+  String adminSizeLine(String size);
+
+  /// No description provided for @adminSizeEdit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier la taille {size}'**
+  String adminSizeEdit(String size);
+
+  /// No description provided for @adminSizePhotos.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photos : {min} à {max}'**
+  String adminSizePhotos(int min, int max);
+
+  /// No description provided for @adminSizeVideos.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vidéos : {min} à {max}'**
+  String adminSizeVideos(int min, int max);
+
+  /// No description provided for @adminSizeSectionBudget.
+  ///
+  /// In fr, this message translates to:
+  /// **'Budget'**
+  String get adminSizeSectionBudget;
+
+  /// No description provided for @adminSizeSectionVolumes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Livrables'**
+  String get adminSizeSectionVolumes;
+
+  /// No description provided for @adminSizeSectionTeam.
+  ///
+  /// In fr, this message translates to:
+  /// **'Équipe de départ'**
+  String get adminSizeSectionTeam;
+
+  /// No description provided for @adminSizeMinBudget.
+  ///
+  /// In fr, this message translates to:
+  /// **'Budget minimal'**
+  String get adminSizeMinBudget;
+
+  /// No description provided for @adminSizeMaxBudget.
+  ///
+  /// In fr, this message translates to:
+  /// **'Budget maximal'**
+  String get adminSizeMaxBudget;
+
+  /// No description provided for @adminSizeMinPhotos.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photos au minimum'**
+  String get adminSizeMinPhotos;
+
+  /// No description provided for @adminSizeMaxPhotos.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photos au maximum'**
+  String get adminSizeMaxPhotos;
+
+  /// No description provided for @adminSizeMinVideos.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vidéos au minimum'**
+  String get adminSizeMinVideos;
+
+  /// No description provided for @adminSizeMaxVideos.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vidéos au maximum'**
+  String get adminSizeMaxVideos;
+
+  /// No description provided for @adminSizeCurrency.
+  ///
+  /// In fr, this message translates to:
+  /// **'Devise'**
+  String get adminSizeCurrency;
+
+  /// No description provided for @adminSizeSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Taille enregistrée.'**
+  String get adminSizeSaved;
+
+  /// No description provided for @adminSizeInvalid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un minimum ne peut pas dépasser son maximum.'**
+  String get adminSizeInvalid;
+
+  /// No description provided for @adminSettingsCurrent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Valeurs actuelles'**
+  String get adminSettingsCurrent;
+
+  /// No description provided for @adminSettingsCurrentHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Touchez un paramètre pour le modifier.'**
+  String get adminSettingsCurrentHint;
+
+  /// No description provided for @adminSettingsEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun paramètre.'**
+  String get adminSettingsEmpty;
+
+  /// No description provided for @errorProductionTypeNameTaken.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un type de production porte déjà ce nom.'**
+  String get errorProductionTypeNameTaken;
+
+  /// No description provided for @errorProductionTypeCampaignFixed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un type ne peut pas devenir une campagne, ni cesser d’en être une.'**
+  String get errorProductionTypeCampaignFixed;
+
+  /// No description provided for @errorProductionTypeCampaignMode.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une production de campagne se réserve par propositions, jamais en constitution libre.'**
+  String get errorProductionTypeCampaignMode;
+
+  /// No description provided for @errorProductionTypeNeedsRequiredRole.
+  ///
+  /// In fr, this message translates to:
+  /// **'Au moins un métier doit être obligatoire.'**
+  String get errorProductionTypeNeedsRequiredRole;
+
+  /// No description provided for @errorDuplicateRole.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un métier apparaît deux fois.'**
+  String get errorDuplicateRole;
+
+  /// No description provided for @errorCampaignSizeRangeInvalid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un minimum ne peut pas dépasser son maximum.'**
+  String get errorCampaignSizeRangeInvalid;
+
+  /// No description provided for @errorCampaignSizeOverlap.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette plage de budget chevauche une autre taille de campagne.'**
+  String get errorCampaignSizeOverlap;
+
+  /// No description provided for @perfTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Performance'**
+  String get perfTitle;
+
+  /// No description provided for @perfBrandIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vos dépenses, vos avis et vos campagnes UGC côte à côte. Tous les chiffres viennent du serveur.'**
+  String get perfBrandIntro;
+
+  /// No description provided for @perfCreatorIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vos missions, vos gains nets et les résultats de vos contenus. Tous les chiffres viennent du serveur.'**
+  String get perfCreatorIntro;
+
+  /// No description provided for @perfOverview.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vue d’ensemble'**
+  String get perfOverview;
+
+  /// No description provided for @perfBookings.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réservations'**
+  String get perfBookings;
+
+  /// No description provided for @perfBookingsActive.
+  ///
+  /// In fr, this message translates to:
+  /// **'En cours'**
+  String get perfBookingsActive;
+
+  /// No description provided for @perfBookingsCompleted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Terminées'**
+  String get perfBookingsCompleted;
+
+  /// No description provided for @perfBookingsCancelled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annulées'**
+  String get perfBookingsCancelled;
+
+  /// No description provided for @perfBookingsDisputed.
+  ///
+  /// In fr, this message translates to:
+  /// **'En litige'**
+  String get perfBookingsDisputed;
+
+  /// No description provided for @perfSpend.
+  ///
+  /// In fr, this message translates to:
+  /// **'Argent engagé'**
+  String get perfSpend;
+
+  /// No description provided for @perfSpendHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Paiements encaissés (réservations et campagnes), hors remboursements.'**
+  String get perfSpendHint;
+
+  /// No description provided for @perfNet.
+  ///
+  /// In fr, this message translates to:
+  /// **'Net versé'**
+  String get perfNet;
+
+  /// No description provided for @perfNetHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Après commission et retenue à la source.'**
+  String get perfNetHint;
+
+  /// No description provided for @perfRating.
+  ///
+  /// In fr, this message translates to:
+  /// **'Note moyenne'**
+  String get perfRating;
+
+  /// No description provided for @perfRatingCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Avis reçus : {count}'**
+  String perfRatingCount(int count);
+
+  /// No description provided for @perfNoRating.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas encore d’avis'**
+  String get perfNoRating;
+
+  /// No description provided for @perfMonthly.
+  ///
+  /// In fr, this message translates to:
+  /// **'12 derniers mois'**
+  String get perfMonthly;
+
+  /// No description provided for @perfMonthlyEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun mouvement sur les 12 derniers mois.'**
+  String get perfMonthlyEmpty;
+
+  /// No description provided for @perfMonthCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} opération(s)'**
+  String perfMonthCount(int count);
+
+  /// No description provided for @perfCampaigns.
+  ///
+  /// In fr, this message translates to:
+  /// **'Comparer mes campagnes UGC'**
+  String get perfCampaigns;
+
+  /// No description provided for @perfCampaignsEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune campagne UGC pour l’instant.'**
+  String get perfCampaignsEmpty;
+
+  /// No description provided for @perfCampaignsHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les plus récentes d’abord. ROI, CPM et engagement sont ceux de l’écran de statistiques de chaque campagne.'**
+  String get perfCampaignsHint;
+
+  /// No description provided for @perfAverageRoi.
+  ///
+  /// In fr, this message translates to:
+  /// **'ROI moyen mesuré'**
+  String get perfAverageRoi;
+
+  /// No description provided for @perfUgcCampaigns.
+  ///
+  /// In fr, this message translates to:
+  /// **'Campagnes UGC'**
+  String get perfUgcCampaigns;
+
+  /// No description provided for @perfViews.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vues'**
+  String get perfViews;
+
+  /// No description provided for @perfEngagement.
+  ///
+  /// In fr, this message translates to:
+  /// **'Engagement'**
+  String get perfEngagement;
+
+  /// No description provided for @perfCpm.
+  ///
+  /// In fr, this message translates to:
+  /// **'CPM'**
+  String get perfCpm;
+
+  /// No description provided for @perfRoi.
+  ///
+  /// In fr, this message translates to:
+  /// **'ROI estimé'**
+  String get perfRoi;
+
+  /// No description provided for @perfMeasuredSpend.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dépense mesurée'**
+  String get perfMeasuredSpend;
+
+  /// No description provided for @perfBudget.
+  ///
+  /// In fr, this message translates to:
+  /// **'Budget'**
+  String get perfBudget;
+
+  /// No description provided for @perfReporting.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contenus mesurés : {reporting} sur {total}'**
+  String perfReporting(int reporting, int total);
+
+  /// No description provided for @perfNotMeasured.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas encore de mesure'**
+  String get perfNotMeasured;
+
+  /// No description provided for @perfUgcDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Campagnes livrées'**
+  String get perfUgcDone;
+
+  /// No description provided for @perfUgcViews.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vues de mes contenus'**
+  String get perfUgcViews;
+
+  /// No description provided for @perfUgcEngagement.
+  ///
+  /// In fr, this message translates to:
+  /// **'Engagement moyen'**
+  String get perfUgcEngagement;
+
+  /// No description provided for @perfCreatorContent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Résultats de mes contenus'**
+  String get perfCreatorContent;
 }
 
 class _AppLocalizationsDelegate

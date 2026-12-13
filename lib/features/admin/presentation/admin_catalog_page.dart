@@ -1,14 +1,18 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:yougc/app/routes.dart';
 import 'package:yougc/core/errors/failure_messages.dart';
 import 'package:yougc/core/forms/validators.dart';
 import 'package:yougc/design_system/components/app_button.dart';
 import 'package:yougc/design_system/components/app_text_field.dart';
+import 'package:yougc/design_system/components/brand_widgets.dart';
 import 'package:yougc/design_system/components/form_layout.dart';
 import 'package:yougc/design_system/components/form_widgets.dart';
 import 'package:yougc/design_system/components/state_views.dart';
+import 'package:yougc/design_system/theme/app_theme.dart';
 import 'package:yougc/design_system/tokens/app_spacing.dart';
 import 'package:yougc/features/admin/application/admin_actions.dart';
 import 'package:yougc/features/catalog/application/catalog_providers.dart';
@@ -71,6 +75,27 @@ class _AdminCatalogPageState extends ConsumerState<AdminCatalogPage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                ActionTile(
+                  icon: Icons.category_outlined,
+                  label: l10n.adminCatalogTypesTitle,
+                  subtitle: l10n.adminCatalogTypesHint,
+                  onTap: () => unawaited(context.push(AppRoutes.adminTypes)),
+                ),
+                const SizedBox(height: AppSpacing.sm),
+                ActionTile(
+                  icon: Icons.straighten_outlined,
+                  label: l10n.adminCatalogSizesTitle,
+                  subtitle: l10n.adminCatalogSizesHint,
+                  onTap: () => unawaited(context.push(AppRoutes.adminSizes)),
+                ),
+                const SizedBox(height: AppSpacing.md),
+                Text(l10n.adminCatalogCodeNote),
+                const SizedBox(height: AppSpacing.lg),
+                Text(
+                  l10n.adminCatalogRatesSection,
+                  style: context.text.titleMedium,
+                ),
+                const SizedBox(height: AppSpacing.xs),
                 Text(l10n.adminCatalogHint),
                 const SizedBox(height: AppSpacing.md),
                 Wrap(

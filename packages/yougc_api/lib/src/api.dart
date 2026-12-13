@@ -35,6 +35,7 @@ import 'package:yougc_api/src/api/notification_api.dart';
 import 'package:yougc_api/src/api/onboarding_api.dart';
 import 'package:yougc_api/src/api/payment_api.dart';
 import 'package:yougc_api/src/api/payout_account_api.dart';
+import 'package:yougc_api/src/api/performance_api.dart';
 import 'package:yougc_api/src/api/privacy_api.dart';
 import 'package:yougc_api/src/api/project_board_api.dart';
 import 'package:yougc_api/src/api/project_contracts_api.dart';
@@ -267,6 +268,12 @@ class YougcApi {
   /// by doing that all interceptors will not be executed
   PayoutAccountApi getPayoutAccountApi() {
     return PayoutAccountApi(dio);
+  }
+
+  /// Get PerformanceApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  PerformanceApi getPerformanceApi() {
+    return PerformanceApi(dio);
   }
 
   /// Get PrivacyApi instance, base route and serializer can be overridden by a given but be careful,

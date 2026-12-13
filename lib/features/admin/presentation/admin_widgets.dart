@@ -120,6 +120,9 @@ class AdminCard extends StatelessWidget {
     this.badge,
     this.details = const [],
     this.actions = const [],
+    this.selected,
+    this.onSelected,
+    this.selectLabel,
     super.key,
   });
 
@@ -128,6 +131,13 @@ class AdminCard extends StatelessWidget {
   final Widget? badge;
   final List<String> details;
   final List<Widget> actions;
+
+  /// Non nul : la carte porte une case à cocher (sélection pour une action par lot).
+  final bool? selected;
+  final ValueChanged<bool>? onSelected;
+
+  /// Nom accessible de la case à cocher.
+  final String? selectLabel;
 
   @override
   Widget build(BuildContext context) => Card(
@@ -140,6 +150,17 @@ class AdminCard extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              if (selected != null) ...[
+                Semantics(
+                  label: selectLabel,
+                  child: Checkbox(
+                    value: selected,
+                    onChanged: onSelected == null
+                        ? null
+                        : (v) => onSelected!(v ?? false),
+                  ),
+                ),
+              ],
               ExcludeSemantics(child: InitialsAvatar(name: title)),
               const SizedBox(width: AppSpacing.md),
               Expanded(

@@ -156,6 +156,11 @@ class _VerifiedHome extends ConsumerWidget {
                 onTap: () => open(AppRoutes.creatorEarnings),
               ),
               BentoTile(
+                icon: Icons.insights_rounded,
+                label: l10n.perfTitle,
+                onTap: () => open(AppRoutes.creatorPerformance),
+              ),
+              BentoTile(
                 icon: Icons.local_offer_rounded,
                 label: l10n.ugcOffersMineTitle,
                 onTap: () => open(AppRoutes.creatorOffers),

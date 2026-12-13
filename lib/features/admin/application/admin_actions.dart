@@ -42,6 +42,81 @@ class AdminActions extends ActionNotifier {
     }
   }
 
+  // --------------------------------------------------------- catalogue
+
+  void _refreshCatalog() => ref
+    ..invalidate(adminProductionTypesProvider)
+    ..invalidate(adminCampaignSizesProvider)
+    // le catalogue vu par les marques change aussi
+    ..invalidate(productionTypesProvider)
+    ..invalidate(campaignSizesProvider);
+
+  Future<bool> saveProductionType(
+    ProductionTypeRequest body, {
+    String? id,
+  }) async =>
+      await _act(
+        () => id == null
+            ? _repo.createProductionType(body)
+            : _repo.updateProductionType(id, body),
+        refresh: _refreshCatalog,
+      ) !=
+      null;
+
+  Future<bool> saveCampaignSize(String id, CampaignSizeRequest body) async =>
+      await _act(
+        () => _repo.updateCampaignSize(id, body),
+        refresh: _refreshCatalog,
+      ) !=
+      null;
+
+  // ------------------------------------------- comptes et rôles d'administration
+
+  void _refreshUsers() => ref
+    ..invalidate(adminUsersProvider)
+    ..invalidate(adminUserDetailProvider)
+    ..invalidate(adminSelfProvider);
+
+  Future<bool> suspendUser(String id, String reason) async =>
+      await _act(() => _repo.suspendUser(id, reason), refresh: _refreshUsers) !=
+      null;
+
+  Future<bool> reactivateUser(String id, {String? reason}) async =>
+      await _act(
+        () => _repo.reactivateUser(id, reason: reason),
+        refresh: _refreshUsers,
+      ) !=
+      null;
+
+  Future<bool> changeAdminRole(String id, AdminRole role) async =>
+      await _act(
+        () => _repo.changeAdminRole(id, role),
+        refresh: _refreshUsers,
+      ) !=
+      null;
+
+  Future<bool> createAdministrator(CreateAdministratorRequest body) async =>
+      await _act(
+        () => _repo.createAdministrator(body),
+        refresh: _refreshUsers,
+      ) !=
+      null;
+
+  /// Vérification par lot : le résultat détaille chaque créateur (les refus
+  /// n'empêchent pas les autres). `null` si l'appel entier a échoué.
+  Future<BatchVerifyCreatorsResult?> verifyBatch(
+    List<String> creatorIds, {
+    required VerificationStatus decision,
+    String? reason,
+  }) => _act(
+    () => _repo.verifyCreatorsInBatch(
+      creatorIds,
+      decision: decision,
+      reason: reason,
+    ),
+    refresh: () => ref.invalidate(adminCreatorsProvider),
+  );
+
   // ---------------------------------------------------------- créateurs
 
   Future<bool> approveCreator(String id) async =>
@@ -188,8 +263,10 @@ class AdminActions extends ActionNotifier {
       ) !=
       null;
 
-  Future<SettingView?> saveSetting(String key, String value) =>
-      _act(() => _repo.saveSetting(key, value));
+  Future<SettingView?> saveSetting(String key, String value) => _act(
+    () => _repo.saveSetting(key, value),
+    refresh: () => ref.invalidate(adminSettingsProvider),
+  );
 }
 
 final NotifierProvider<AdminActions, ActionState> adminActionsProvider =
