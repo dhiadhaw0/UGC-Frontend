@@ -328,11 +328,16 @@ class InitialsAvatar extends StatelessWidget {
   const new({
     required this.name,
     this.size = AppSpacing.xxl + AppSpacing.md,
+    this.imageUrl,
     super.key,
   });
 
   final String name;
   final double size;
+
+  /// Photo à la place des initiales (lien fourni par le serveur) ; si elle ne
+  /// se charge pas, les initiales reviennent.
+  final String? imageUrl;
 
   String get _initials {
     final parts = name
@@ -352,23 +357,34 @@ class InitialsAvatar extends StatelessWidget {
     final color =
         AppPalette.yellows[name.runes.fold<int>(0, (a, b) => a + b) %
             AppPalette.yellows.length];
+    final initials = Text(
+      _initials,
+      style: context.text.titleSmall?.copyWith(
+        color: AppPalette.ink,
+        fontWeight: FontWeight.w900,
+      ),
+    );
+    final url = imageUrl;
     return ExcludeSemantics(
       child: Container(
         width: size,
         height: size,
         alignment: Alignment.center,
+        clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(
           color: color,
           shape: BoxShape.circle,
           border: Border.all(color: AppPalette.ink, width: 2),
         ),
-        child: Text(
-          _initials,
-          style: context.text.titleSmall?.copyWith(
-            color: AppPalette.ink,
-            fontWeight: FontWeight.w900,
-          ),
-        ),
+        child: url == null || url.isEmpty
+            ? initials
+            : Image.network(
+                url,
+                width: size,
+                height: size,
+                fit: BoxFit.cover,
+                errorBuilder: (_, _, _) => initials,
+              ),
       ),
     );
   }

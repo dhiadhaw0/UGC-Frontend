@@ -163,9 +163,12 @@ String? routeForNotification({
     'QUOTE_REQUESTED' ||
     'QUOTE_OFFERED' ||
     'QUOTE_ACCEPTED' ||
-    'QUOTE_DECLINED' => quote(),
+    'QUOTE_DECLINED' ||
+    'QUOTE_EXPIRED' => quote(),
     'WITHDRAWAL_PAID' || 'WITHDRAWAL_REJECTED' =>
       role == AppRole.creator ? AppRoutes.creatorWalletHistory : null,
+    'WITHDRAWAL_REQUESTED' =>
+      role == AppRole.admin ? AppRoutes.adminWithdrawals : null,
     'GRATUITY_RECEIVED' => booking(),
     'SUPPORT_REPLY' =>
       id('ticketId') == null

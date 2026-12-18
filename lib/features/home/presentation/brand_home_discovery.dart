@@ -157,7 +157,12 @@ class _CreatorTile extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  ExcludeSemantics(child: InitialsAvatar(name: name)),
+                  ExcludeSemantics(
+                    child: InitialsAvatar(
+                      name: name,
+                      imageUrl: creator.coverUrl,
+                    ),
+                  ),
                   const Spacer(),
                   if (id != null) FavoriteToggleButton(creatorId: id),
                 ],
@@ -335,7 +340,7 @@ class _RecentChip extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                InitialsAvatar(name: name),
+                InitialsAvatar(name: name, imageUrl: creator.coverUrl),
                 const SizedBox(height: AppSpacing.xs),
                 Text(
                   name,

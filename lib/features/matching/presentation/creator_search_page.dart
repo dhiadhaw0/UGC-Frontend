@@ -412,6 +412,7 @@ class CreatorResultCard extends StatelessWidget {
         availability,
       ].where((s) => s.isNotEmpty).join(', '),
       imageAsset: roleImage(role?.name ?? ''),
+      imageUrl: creator.coverUrl,
       aspectRatio: aspectRatio,
       footer: actionBuilder?.call(context, creator),
       onTap: () => onOpen(creator),

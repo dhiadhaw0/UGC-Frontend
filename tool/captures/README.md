@@ -1,14 +1,16 @@
-# Captures de toute l'application
+# Captures de toutes les interfaces
 
-Outil jetable (hors app) : pilote l'application web réelle avec Chrome (puppeteer-core) et enregistre chaque écran.
+Outil jetable (hors app) : pilote l'application web réelle avec Chrome (puppeteer-core) et garde **une capture par interface**.
 
-Prérequis : `npm i puppeteer-core` dans ce dossier, Chrome installé, backend sur :8080 avec les données de démo (`tool/demo`),
+Prérequis : `npm i puppeteer-core` dans ce dossier, Chrome installé, backend avec les données de démo (`tool/demo`),
 app web servie sur :3000 (`flutter run -d web-server --web-port 3000 --release -t lib/main_dev.dart --dart-define=API_BASE_URL=http://localhost:8080/api/v1`).
+Si le backend n'est pas sur :8080 : `API=http://localhost:8081/api/v1 node capture.mjs …` (et le même `API_BASE_URL` pour l'app).
 
 ```
-node capture.mjs --accounts=marque,createur,admin --theme=light --size=phone --out=../../docs/captures/clair-mobile
-node index.mjs ../../docs/captures      # écrit docs/captures/INDEX.md
+# 1. une capture par écran, brutes (un dossier par compte)
+node capture.mjs --accounts=public,marque,marque-ugc,marque-atlas,createur,createur-video,createur-ugc,createur-portefeuille,createur-agence,createur-attente,admin --single=1 --maxparts=1 --theme=light --size=phone --out=raw
+# 2. ne garder qu'une image par interface (dédoublonnage par rôle et par image) + INDEX.md
+node curate.mjs raw ../../docs/captures
 ```
-Comptes : `public, marque, marque-ugc, marque-atlas, createur, createur-video, createur-ugc, createur-portefeuille, createur-agence, createur-attente, admin`.
-Options : `--theme=light|dark`, `--size=phone|desktop`, `--maxparts=6`.
-Connue : la page publique d'une marque vue par un créateur n'est pas captée (identifiant mal lu) ; celle de la marque l'est.
+Options : `--theme=light|dark`, `--size=phone|desktop`. Sans `--single=1 --maxparts=1`, les écrans longs sont découpés en plusieurs images.
+Limite : une page de formulaire qui exige un paramètre d'URL (ex. nouveau devis) peut afficher l'écran précédent ; elle est alors écartée comme doublon.

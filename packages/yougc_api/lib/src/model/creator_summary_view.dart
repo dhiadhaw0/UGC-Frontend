@@ -55,6 +55,8 @@ class CreatorSummaryView {
      this.tier,
 
      this.verificationStatus,
+
+     this.coverUrl,
   });
 
   @JsonKey(
@@ -265,6 +267,18 @@ class CreatorSummaryView {
 
 
 
+  @JsonKey(
+    
+    name: r'coverUrl',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? coverUrl;
+
+
+
 
 
     @override
@@ -285,7 +299,8 @@ class CreatorSummaryView {
       other.ratingAvg == ratingAvg &&
       other.ratingCount == ratingCount &&
       other.tier == tier &&
-      other.verificationStatus == verificationStatus;
+      other.verificationStatus == verificationStatus &&
+      other.coverUrl == coverUrl;
 
     @override
     int get hashCode =>
@@ -305,7 +320,8 @@ class CreatorSummaryView {
         ratingAvg.hashCode +
         ratingCount.hashCode +
         tier.hashCode +
-        verificationStatus.hashCode;
+        verificationStatus.hashCode +
+        coverUrl.hashCode;
 
   factory CreatorSummaryView.fromJson(Map<String, dynamic> json) => _$CreatorSummaryViewFromJson(json);
 

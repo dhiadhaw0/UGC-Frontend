@@ -1,3 +1,6 @@
+import 'dart:typed_data';
+
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:yougc/core/api/dio_client.dart';
 import 'package:yougc/core/errors/api_failure.dart';
@@ -8,9 +11,10 @@ import 'package:yougc_api/yougc_api.dart';
 /// (`/creators/me/wallet/*`, `/admin/withdrawals*`). Soldes, retenues et statuts
 /// viennent du serveur : l'app n'additionne ni ne déduit rien.
 class WalletRepository {
-  new(this._api);
+  new(this._api, this._dio);
 
   final WalletApi _api;
+  final Dio _dio;
 
   static const _invalid = ApiFailure(
     kind: FailureKind.unknown,
@@ -105,6 +109,20 @@ class WalletRepository {
         return response.data ?? (throw _invalid);
       });
 
+  /// `GET /admin/withdrawals/export` : octets du CSV (retraits, tous les
+  /// statuts ou un seul). Exception assumée au client généré, comme les PDF :
+  /// il décode toute réponse en texte. Le numéro de compte n'y est que tronqué
+  /// (4 derniers caractères) ; la décision vient du serveur.
+  Future<Uint8List> exportWithdrawalsCsv({WithdrawalStatus? status}) =>
+      guardApi(() async {
+        final response = await _dio.get<List<int>>(
+          '/api/v1/admin/withdrawals/export',
+          queryParameters: {if (status != null) 'status': status.value},
+          options: Options(responseType: ResponseType.bytes),
+        );
+        return Uint8List.fromList(response.data ?? (throw _invalid));
+      });
+
   PageChunk<WithdrawalView> _withdrawalChunk(
     PageResponseWithdrawalView? body,
     int page,
@@ -116,6 +134,7 @@ class WalletRepository {
   );
 }
 
-final walletRepositoryProvider = Provider<WalletRepository>(
-  (ref) => WalletRepository(WalletApi(ref.watch(dioProvider))),
-);
+final walletRepositoryProvider = Provider<WalletRepository>((ref) {
+  final dio = ref.watch(dioProvider);
+  return WalletRepository(WalletApi(dio), dio);
+});

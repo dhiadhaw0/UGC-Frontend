@@ -92,5 +92,10 @@ void main() {
       // TODO
     });
 
+    // String coverUrl
+    test('to test the property `coverUrl`', () async {
+      // TODO
+    });
+
   });
 }

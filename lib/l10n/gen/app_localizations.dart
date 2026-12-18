@@ -12250,6 +12250,18 @@ abstract class AppLocalizations {
   /// **'Aucun retrait dans cette liste.'**
   String get adminWithdrawalsEmpty;
 
+  /// No description provided for @adminWithdrawalsExport.
+  ///
+  /// In fr, this message translates to:
+  /// **'Exporter en CSV'**
+  String get adminWithdrawalsExport;
+
+  /// No description provided for @adminWithdrawalsExportSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Export enregistré. Le numéro de compte n\'y figure qu\'avec ses 4 derniers caractères.'**
+  String get adminWithdrawalsExportSaved;
+
   /// No description provided for @adminWithdrawalHolder.
   ///
   /// In fr, this message translates to:

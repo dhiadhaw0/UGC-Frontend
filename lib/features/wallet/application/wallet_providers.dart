@@ -3,6 +3,7 @@ import 'package:yougc/core/api/idempotency.dart';
 import 'package:yougc/core/async/action_state.dart';
 import 'package:yougc/core/pagination/paged.dart';
 import 'package:yougc/core/pagination/paged_notifier.dart';
+import 'package:yougc/core/storage/file_save_service.dart';
 import 'package:yougc/features/wallet/data/wallet_repository.dart';
 import 'package:yougc_api/yougc_api.dart';
 
@@ -134,6 +135,23 @@ class WalletActions extends ActionNotifier {
   Future<bool> reject(String id, {required String reason}) => _act(() async {
     await _repo.reject(id, reason: reason);
   });
+
+  /// Télécharge l'export CSV puis propose de l'enregistrer. `true` si
+  /// enregistré, `false` si l'utilisateur annule (ni succès ni échec affiché).
+  Future<bool> exportWithdrawals({WithdrawalStatus? status}) async {
+    var saved = false;
+    await run(() async {
+      final bytes = await _repo.exportWithdrawalsCsv(status: status);
+      saved = await ref
+          .read(fileSaveServiceProvider)
+          .save(
+            fileName: 'withdrawals.csv',
+            bytes: bytes,
+            mimeType: 'text/csv',
+          );
+    });
+    return saved;
+  }
 }
 
 final NotifierProvider<WalletActions, ActionState> walletActionsProvider =

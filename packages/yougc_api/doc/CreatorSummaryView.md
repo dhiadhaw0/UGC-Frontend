@@ -25,6 +25,7 @@ Name | Type | Description | Notes
 **ratingCount** | **int** |  | [optional] 
 **tier** | [**CreatorTier**](CreatorTier.md) |  | [optional] 
 **verificationStatus** | [**VerificationStatus**](VerificationStatus.md) |  | [optional] 
+**coverUrl** | **String** |  | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

@@ -8,7 +8,8 @@ import 'package:yougc/design_system/tokens/app_effects.dart';
 import 'package:yougc/design_system/tokens/app_spacing.dart';
 
 /// Carte d'un créateur dans une grille de résultats : une photo plein cadre
-/// (le métier, tant que le créateur n'a pas de couverture), des pastilles de
+/// (la couverture du créateur si le serveur en donne une, sinon celle du
+/// métier), des pastilles de
 /// verre (disponibilité, niveau) et, en bas sur dégradé, le nom, le métier, la
 /// note et les tarifs.
 ///
@@ -27,6 +28,7 @@ class CreatorCard extends StatelessWidget {
     this.availabilityLabel,
     this.isAvailable = true,
     this.imageAsset,
+    this.imageUrl,
     this.aspectRatio = 0.8,
     this.footer,
     super.key,
@@ -45,6 +47,10 @@ class CreatorCard extends StatelessWidget {
 
   /// Photo d'illustration (chemin d'asset) ; sans elle, initiales sur fond sombre.
   final String? imageAsset;
+
+  /// Couverture du créateur (lien fourni par le serveur, image saine) : prime
+  /// sur [imageAsset], qui reste le repli si elle ne se charge pas.
+  final String? imageUrl;
 
   /// Largeur / hauteur de la photo.
   final double aspectRatio;
@@ -103,6 +109,15 @@ class _Content extends StatelessWidget {
 
   final CreatorCard card;
 
+  /// Photo du métier, ou initiales quand aucune image n'est disponible.
+  Widget _fallback() => card.imageAsset != null
+      ? Image.asset(
+          card.imageAsset!,
+          fit: BoxFit.cover,
+          errorBuilder: (_, _, _) => const SizedBox.shrink(),
+        )
+      : Center(child: InitialsAvatar(name: card.name, size: 72));
+
   @override
   Widget build(BuildContext context) {
     const onPhoto = AppPalette.white;
@@ -110,14 +125,14 @@ class _Content extends StatelessWidget {
     return Stack(
       fit: StackFit.expand,
       children: [
-        if (card.imageAsset != null)
-          Image.asset(
-            card.imageAsset!,
+        if (card.imageUrl != null && card.imageUrl!.isNotEmpty)
+          Image.network(
+            card.imageUrl!,
             fit: BoxFit.cover,
-            errorBuilder: (_, _, _) => const SizedBox.shrink(),
+            errorBuilder: (_, _, _) => _fallback(),
           )
         else
-          Center(child: InitialsAvatar(name: card.name, size: 72)),
+          _fallback(),
         const DecoratedBox(
           decoration: BoxDecoration(gradient: AppScrims.photoBottom),
         ),

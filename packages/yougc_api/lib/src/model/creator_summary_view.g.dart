@@ -65,6 +65,7 @@ CreatorSummaryView _$CreatorSummaryViewFromJson(Map<String, dynamic> json) =>
             unknownValue: VerificationStatus.unknownDefaultOpenApi,
           ),
         ),
+        coverUrl: $checkedConvert('coverUrl', (v) => v as String?),
       );
       return val;
     });
@@ -91,6 +92,7 @@ Map<String, dynamic> _$CreatorSummaryViewToJson(CreatorSummaryView instance) =>
       'tier': ?_$CreatorTierEnumMap[instance.tier],
       'verificationStatus':
           ?_$VerificationStatusEnumMap[instance.verificationStatus],
+      'coverUrl': ?instance.coverUrl,
     };
 
 const _$CreativeRoleEnumMap = {

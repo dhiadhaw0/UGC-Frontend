@@ -9,7 +9,7 @@ import path from 'node:path';
 
 const args = Object.fromEntries(process.argv.slice(2).map((a) => a.replace(/^--/, '').split('=')));
 const BASE = 'http://localhost:3000';
-const API = 'http://localhost:8080/api/v1';
+const API = process.env.API ?? 'http://localhost:8080/api/v1';
 const THEME = args.theme ?? 'light';
 const SIZE = args.size ?? 'phone';
 const OUT = args.out ?? 'shots';
@@ -56,7 +56,7 @@ const ids = (arr, n = 3) => arr.filter((x) => x && x.id).slice(0, n).map((x) => 
 async function routesFor(key, api) {
   const R = [];
   const add = (name, url) => R.push({ name, url });
-  const many = (prefix, list, fn) => list.forEach((id, i) => fn(id, `${prefix}${list.length > 1 ? '-' + (i + 1) : ''}`));
+  const many = (prefix, list, fn) => (args.single === '1' ? list.slice(0, 1) : list).forEach((id, i, l) => fn(id, `${prefix}${l.length > 1 ? '-' + (i + 1) : ''}`));
 
   if (key === 'public') {
     [['accueil-public', '/welcome'], ['connexion', '/login'], ['inscription-marque', '/register'], ['inscription-createur', '/register?type=creator'],
@@ -161,7 +161,7 @@ async function routesFor(key, api) {
     many('conversation', ids(await api('/conversations'), 2), (id, n) => add(n, `/chat/${id}`));
     many('ticket-support', ids(await api('/support/tickets'), 1), (id, n) => add(n, `/support/tickets/${id}`));
     many('profil-public-createur', ids(await api('/creators?size=3'), 2), (id, n) => add(n, `/creators/${id}`));
-    many('page-publique-marque', (await api('/jobs?size=3')).map((j) => ({ id: j.brandId })).filter((x) => x.id), (id, n) => add(n, `/brands/${id}`));
+    many('page-publique-marque', (await api('/jobs?size=3')).map((j) => j.brandId).filter((x) => typeof x === 'string'), (id, n) => add(n, `/brands/${id}`));
   }
   return R;
 }

@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:typed_data';
+
 import 'package:dio/dio.dart';
 
 import 'f2_fixtures.dart';
@@ -45,6 +48,16 @@ class FakeWalletBackend {
         w['status'] = 'CANCELLED';
         available += (w['amount']! as num).toDouble();
         return jsonResponse(200, w);
+      })
+      ..on('GET /api/v1/admin/withdrawals/export', (r) {
+        exportQueries.add(r.uri.queryParameters['status']);
+        return ResponseBody.fromBytes(
+          Uint8List.fromList(utf8.encode('id,status\r\nw1,REQUESTED\r\n')),
+          200,
+          headers: {
+            Headers.contentTypeHeader: ['text/csv; charset=UTF-8'],
+          },
+        );
       })
       ..on('GET /api/v1/admin/withdrawals', (r) {
         final status = r.uri.queryParameters['status'];
@@ -95,6 +108,7 @@ class FakeWalletBackend {
   final List<Map<String, dynamic>> paidBodies = [];
   final List<Map<String, dynamic>> rejectBodies = [];
   final List<String?> adminQueries = [];
+  final List<String?> exportQueries = [];
   final List<String?> withdrawKeys = [];
 
   Map<String, Object?>? get open {

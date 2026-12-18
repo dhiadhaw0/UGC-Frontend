@@ -1,6 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:yougc/core/storage/file_save_service.dart';
+import 'package:yougc/design_system/components/form_widgets.dart';
 
+import 'helpers/f7_fixtures.dart';
 import 'helpers/fakes.dart';
 import 'helpers/ui_helpers.dart';
 import 'helpers/wallet_fixtures.dart';
@@ -237,6 +240,55 @@ void main() {
 
       expect(wallet.adminQueries, contains('PAID'));
       expect(text('100,00'), findsOneWidget);
+    });
+
+    testWidgets(
+      'l’export CSV enregistre le fichier du serveur, filtre compris',
+      (tester) async {
+        final (server, wallet) = adminWallet();
+        final saver = FakeFileSave();
+        await openAt(
+          tester,
+          server,
+          '/admin/withdrawals',
+          overrides: [fileSaveServiceProvider.overrideWithValue(saver)],
+        );
+
+        await tester.tap(find.byTooltip('Exporter en CSV'));
+        await tester.pumpAndSettle();
+
+        expect(wallet.exportQueries, ['REQUESTED']);
+        expect(saver.saved.single.fileName, 'withdrawals.csv');
+        expect(saver.saved.single.mimeType, 'text/csv');
+        expect(
+          String.fromCharCodes(saver.saved.single.bytes),
+          startsWith('id,status'),
+        );
+        expect(text('Export enregistré.'), findsOneWidget);
+      },
+    );
+
+    testWidgets('annuler l’enregistrement de l’export : ni succès ni échec', (
+      tester,
+    ) async {
+      final (server, _) = adminWallet();
+      final saver = FakeFileSave()..result = false;
+      await openAt(
+        tester,
+        server,
+        '/admin/withdrawals',
+        overrides: [fileSaveServiceProvider.overrideWithValue(saver)],
+      );
+
+      await tester.tap(find.byTooltip('Exporter en CSV'));
+      await tester.pumpAndSettle();
+
+      expect(saver.saved, hasLength(1));
+      expect(text('Export enregistré.'), findsNothing);
+      expect(
+        tester.widget<FailureBanner>(find.byType(FailureBanner)).failure,
+        isNull,
+      );
     });
 
     testWidgets('« Plus » mène aux retraits', (tester) async {

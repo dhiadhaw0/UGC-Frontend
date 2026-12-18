@@ -127,6 +127,7 @@ void main() {
         'QUOTE_OFFERED',
         'QUOTE_ACCEPTED',
         'QUOTE_DECLINED',
+        'QUOTE_EXPIRED',
       ]) {
         expect(
           _route(AppRole.brand, type, {'quoteId': 'q1'}),
@@ -138,6 +139,15 @@ void main() {
         );
         expect(_route(AppRole.brand, type, {}), isNull);
       }
+    });
+
+    test('demande de retrait : la file des retraits, côté admin seulement', () {
+      expect(
+        _route(AppRole.admin, 'WITHDRAWAL_REQUESTED', {'withdrawalId': 'w1'}),
+        '/admin/withdrawals',
+      );
+      expect(_route(AppRole.creator, 'WITHDRAWAL_REQUESTED', {}), isNull);
+      expect(_route(AppRole.brand, 'WITHDRAWAL_REQUESTED', {}), isNull);
     });
 
     test('retrait : l’historique du portefeuille, côté créateur seulement', () {

@@ -2025,6 +2025,8 @@
   "adminWithdrawalsTitle": "عمليات السحب",
   "adminWithdrawalsHint": "تحويلات يجب إجراؤها للمبدعين",
   "adminWithdrawalsEmpty": "لا توجد عمليات سحب في هذه القائمة.",
+  "adminWithdrawalsExport": "تصدير بصيغة CSV",
+  "adminWithdrawalsExportSaved": "تم حفظ الملف. يظهر رقم الحساب بآخر 4 أحرف فقط.",
   "adminWithdrawalHolder": "صاحب الحساب: {name}",
   "adminWithdrawalBank": "البنك: {name}",
   "adminWithdrawalAccount": "الحساب: {number}",

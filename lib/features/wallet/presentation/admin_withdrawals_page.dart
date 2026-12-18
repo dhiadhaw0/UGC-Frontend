@@ -46,7 +46,18 @@ class _AdminWithdrawalsPageState extends ConsumerState<AdminWithdrawalsPage> {
     final provider = adminWithdrawalsProvider(_status);
     final actions = ref.watch(walletActionsProvider);
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.adminWithdrawalsTitle)),
+      appBar: AppBar(
+        title: Text(l10n.adminWithdrawalsTitle),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.download_rounded),
+            tooltip: l10n.adminWithdrawalsExport,
+            onPressed: actions.isSubmitting
+                ? null
+                : () => unawaited(_export(context)),
+          ),
+        ],
+      ),
       body: Column(
         children: [
           FailureBanner(failure: actions.failure),
@@ -121,6 +132,18 @@ class _AdminWithdrawalsPageState extends ConsumerState<AdminWithdrawalsPage> {
         ],
       ),
     );
+  }
+
+  Future<void> _export(BuildContext context) async {
+    final l10n = AppLocalizations.of(context);
+    final saved = await ref
+        .read(walletActionsProvider.notifier)
+        .exportWithdrawals(status: _status);
+    if (saved && context.mounted) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.adminWithdrawalsExportSaved)));
+    }
   }
 
   Future<void> _paid(BuildContext context, String id) async {

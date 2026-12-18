@@ -6984,6 +6984,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get adminWithdrawalsEmpty => 'Aucun retrait dans cette liste.';
 
   @override
+  String get adminWithdrawalsExport => 'Exporter en CSV';
+
+  @override
+  String get adminWithdrawalsExportSaved =>
+      'Export enregistré. Le numéro de compte n\'y figure qu\'avec ses 4 derniers caractères.';
+
+  @override
   String adminWithdrawalHolder(String name) {
     return 'Titulaire : $name';
   }

@@ -11,6 +11,7 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**adminWithdrawals**](WalletApi.md#adminwithdrawals) | **GET** /api/v1/admin/withdrawals | File des retraits (les demandes ouvertes d&#39;abord) avec le compte bancaire en clair pour faire le virement
 [**cancelWithdrawal**](WalletApi.md#cancelwithdrawal) | **POST** /api/v1/creators/me/wallet/withdrawals/{withdrawalId}/cancel | Retire ma demande tant qu&#39;elle n&#39;est pas traitée : le montant revient sur mon solde
+[**exportWithdrawals**](WalletApi.md#exportwithdrawals) | **GET** /api/v1/admin/withdrawals/export | Export CSV des retraits (au plus 5 000 lignes, filtre status facultatif) ; le numéro de compte n&#39;y figure qu&#39;en 4 derniers caractères
 [**markWithdrawalPaid**](WalletApi.md#markwithdrawalpaid) | **POST** /api/v1/admin/withdrawals/{withdrawalId}/paid | Le virement a été fait : le marque payé avec sa référence bancaire (audité)
 [**myWallet**](WalletApi.md#mywallet) | **GET** /api/v1/creators/me/wallet | Mon portefeuille : mode de versement, soldes par devise, compte bancaire (4 derniers caractères), retrait ouvert
 [**myWithdrawals**](WalletApi.md#mywithdrawals) | **GET** /api/v1/creators/me/wallet/withdrawals | Mes demandes de retrait, de la plus récente à la plus ancienne
@@ -97,6 +98,47 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**WithdrawalView**](WithdrawalView.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **exportWithdrawals**
+> String exportWithdrawals(status)
+
+Export CSV des retraits (au plus 5 000 lignes, filtre status facultatif) ; le numéro de compte n'y figure qu'en 4 derniers caractères
+
+### Example
+```dart
+import 'package:yougc_api/api.dart';
+
+final api = YougcApi().getWalletApi();
+final WithdrawalStatus status = ; // WithdrawalStatus | 
+
+try {
+    final response = api.exportWithdrawals(status);
+    print(response);
+} catch on DioException (e) {
+    print('Exception when calling WalletApi->exportWithdrawals: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **status** | [**WithdrawalStatus**](.md)|  | [optional] 
+
+### Return type
+
+**String**
 
 ### Authorization
 

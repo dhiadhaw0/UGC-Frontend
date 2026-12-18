@@ -21,6 +21,13 @@ void main() {
       // TODO
     });
 
+    // Export CSV des retraits (au plus 5 000 lignes, filtre status facultatif) ; le numéro de compte n'y figure qu'en 4 derniers caractères
+    //
+    //Future<String> exportWithdrawals({ WithdrawalStatus status }) async
+    test('test exportWithdrawals', () async {
+      // TODO
+    });
+
     // Le virement a été fait : le marque payé avec sa référence bancaire (audité)
     //
     //Future<WithdrawalView> markWithdrawalPaid(String withdrawalId, WithdrawalPaidRequest withdrawalPaidRequest) async

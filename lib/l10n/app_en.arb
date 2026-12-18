@@ -2025,6 +2025,8 @@
   "adminWithdrawalsTitle": "Withdrawals",
   "adminWithdrawalsHint": "Transfers to make to creators",
   "adminWithdrawalsEmpty": "No withdrawals in this list.",
+  "adminWithdrawalsExport": "Export as CSV",
+  "adminWithdrawalsExportSaved": "Export saved. The account number only shows its last 4 characters.",
   "adminWithdrawalHolder": "Holder: {name}",
   "adminWithdrawalBank": "Bank: {name}",
   "adminWithdrawalAccount": "Account: {number}",
